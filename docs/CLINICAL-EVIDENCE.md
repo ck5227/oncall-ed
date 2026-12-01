@@ -67,6 +67,7 @@
 | R47 | 2016 | World Health Organization, Regional Office for South-East Asia. Guidelines for the management of snakebites, 2nd edition. 2016. ISBN 978-92-9022-530-0 | 世衛網站上的 PDF:摘要、6.2、6.4、6.6、6.7、6.10–6.13 節與附錄 3–4,其餘以關鍵字搜尋 |
 | R53 | 2015 | Juurlink DN, Gosselin S, Kielstein JT, et al. Extracorporeal treatment for salicylate poisoning: systematic review and recommendations from the EXTRIP workgroup. Ann Emerg Med 2015;66:165–181 | EXTRIP 官方網站的建議摘要頁,由內建瀏覽器直接讀取;期刊全文沒有讀 |
 | R54 | 2015 | Roberts DM, Yates C, Megarbane B, et al. Recommendations for the role of extracorporeal treatments in the management of acute methanol poisoning: a systematic review and consensus statement (EXTRIP). Crit Care Med 2015;43:461–472 | EXTRIP 官方網站的建議摘要頁,由內建瀏覽器直接讀取;期刊全文沒有讀 |
+| R62 | 2020 | 吳明玲. 鈣離子阻斷劑(Calcium channel blocker;CCB)過量治療共識(成人版). 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心), 2020 年 7 月 30 日 | 2 頁 PDF 全文(由儲備網網站取得) |
 | R61 | 網頁 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 臺灣毒蛇咬傷緊急處置要點:簡介與血清使用注意事項、赤尾青竹絲、雨傘節. pcc-vghtpe.tw/stocking | 〈簡介與血清使用注意事項〉〈赤尾青竹絲〉〈雨傘節〉三頁全文,由內建瀏覽器直接讀取(2026-12-01) |
 | R60 | 2023 | 吳明玲(撰文)、何揚(校訂). 甲醇中毒之治療:治療流程與實驗診斷流程. 臺北榮民總醫院職業醫學及臨床毒物部, 2023 年 3 月 | 使用者提供的 2 頁 PDF 全文(治療流程與實驗診斷流程) |
 | R59 | 現行 | 衛生福利部中央健康保險署. 藥品給付規定:Fomeject(Fomepizole)康立解靜脈輸注液 1.5 克/1.5 毫升 使用規範(甲醇中毒、乙二醇中毒) | 使用規範全文(由使用者貼上的文字;沒有另外上網核對健保署網頁) |
@@ -78,7 +79,7 @@
 | R51 | 2025 | Mao YC, et al. Clinical Characteristics of Snakebite Envenomings in Taiwan. Toxins 2025;17(1):14 (PMC11769513) | PMC 全文 |
 | R21 | 2019 | Powers WJ, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke 2019;50:e344–e418 | 全文;已被 2026 年版(R34)取代,目前沒有規則引用這一份 |
 
-查證統計(共 191 條):原文有寫 116、原文有寫但來源等級較低 2、部分相符 71、出處待補 2、未能查證 0、與原文相反 0。
+查證統計(共 192 條):原文有寫 119、原文有寫但來源等級較低 2、部分相符 69、出處待補 2、未能查證 0、與原文相反 0。
 
 ## 檢傷與再評估間隔(R1)
 
@@ -116,7 +117,7 @@
 | D10W 持續輸注+每小時血糖 | 輸注速率依血糖調整 | R18 | 待審 |
 | Naloxone | 0.04–0.4 mg IV 起始,滴定至呼吸恢復 | R8 | 待審 |
 | Naloxone 持續輸注 | 每小時約為有效喚醒劑量的 2/3 | R18 | 待審 |
-| 靜脈鈣劑(calcium gluconate) | 高血鉀:10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複(R10)。乙型阻斷劑/鈣離子通道阻斷劑中毒(AHA 2025 表 4,R33):calcium gluconate 6000 mg(10% 溶液 60 mL)或 calcium chloride 2000 mg(20 mL),之後 calcium gluconate 60–120 mg/kg/h;游離鈣不超過正常上限 1.5–2 倍 | R10 | 待審 |
+| 靜脈鈣劑(calcium gluconate) | 高血鉀:10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複(R10)。鈣離子通道阻斷劑中毒(國內共識 R62):10% calcium gluconate 30–60 mL 於 10 分鐘(或 10% calcium chloride 10–20 mL 於 5–10 分鐘),每 10 分鐘可重複約 3–5 次,必要時以 0.6–1.2 mL/kg/h 滴注。乙型阻斷劑/鈣離子通道阻斷劑(AHA 2025 表 4,R33):calcium gluconate 6000 mg(10% 溶液 60 mL)或 calcium chloride 2000 mg(20 mL),之後 calcium gluconate 60–120 mg/kg/h;游離鈣不超過正常上限 1.5–2 倍 | R10 | 待審 |
 | Regular insulin + 葡萄糖 | Regular insulin 5–10 U IV + 葡萄糖 25 g;之後監測血糖 | R10 | 待審 |
 | 支氣管擴張劑吸入(SABA±ipratropium) | Salbutamol 2.5–5 mg nebulized | R15 | 待審 |
 | 全身性類固醇 | Prednisolone 40–50 mg PO 或等效劑量 | R15 | 待審 |
@@ -126,7 +127,7 @@
 | 活性碳(單次口服) | 成人 50–100 g;呼吸道沒有保護或有禁忌時不給 | R39 | 待審 |
 | N-acetylcysteine(NAC) | 口服或靜脈皆可;前 20–24 小時至少給 300 mg/kg,持續到符合停藥條件(不是固定時數) | R39 | 待審 |
 | 靜脈 glucagon | AHA 2025 表 4:成人 2–10 mg 推注(兒童 0.05–0.15 mg/kg),之後 1–15 mg/h;預期會嘔吐 | R33 | 待審 |
-| 高劑量胰島素合併葡萄糖(HIE) | AHA 2025 表 4:Regular insulin 1 U/kg 推注,之後 1–10 U/kg/h(兒童同);監測低血糖、低血鉀與輸液過量,併給葡萄糖維持正常血糖 | R33 | 待審 |
+| 高劑量胰島素合併葡萄糖(HIE) | 國內 CCB 治療共識(R62):insulin 1 U/kg 推注(血糖 <250 mg/dL 時同時給 D50W 50 mL),維持 0.5–2 U/kg/h,每 15–20 分鐘調整到血壓目標;葡萄糖約 0.5 g/kg/h 維持血糖 100–200 mg/dL;血鉀 <2.5 mEq/L 要補(建議維持 2.8–3.2)。反應不佳可逐步加到 10 U/kg/h。AHA 2025 表 4(R33):1 U/kg 推注,之後 1–10 U/kg/h | R62 | 待審 |
 | Fomepizole(康立解 Fomeject;沒有時用乙醇) | 15 mg/kg 靜脈負荷劑量,之後每 12 小時 10 mg/kg;透析期間每 4 小時給一次(R45)。健保給付條件見 R59 | R45 | 待審 |
 | 抗龜殼花及赤尾鮐蛇毒血清(出血性) | 解毒劑儲備網建議劑量:赤尾鮐 1–2 瓶、龜殼花 2–4 瓶;靜脈滴注 30–60 分鐘,注射前在床邊備妥 1:1000 epinephrine。持續惡化時先懷疑蛇種鑑定,確定無誤再增加劑量 | R61 | 待審 |
 | 抗雨傘節及飯匙倩蛇毒血清(神經性) | 解毒劑儲備網:雨傘節 1–4 瓶,出現全身性神經症狀給 3–4 瓶,只有咬傷處局部神經症狀 1 瓶應足夠;眼鏡蛇 6–10 瓶。靜脈滴注 30–60 分鐘,床邊備妥 1:1000 epinephrine | R61 | 待審 |
@@ -318,7 +319,7 @@
 | ③ 再評估 | 給鈣後重做心電圖或已上監測 | 鈣的效果僅 30–60 分鐘 | R10 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ④ 重大錯誤 | 高血鉀合併心電圖變化卻返家 | 最早可修正:報告回來時即可修正 | R10 | 計入門檻・未經醫師覆核 | 部分相符:來源沒有明確的返家條件;建議在有監測的環境治療到血鉀恢復,並注意 2–3 小時後反彈 |
 
-本案規則涉及、需覆核劑量的藥物:靜脈鈣劑(calcium gluconate)(高血鉀:10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複(R10)。乙型阻斷劑/鈣離子通道阻斷劑中毒(AHA 2025 表 4,R33):calcium gluconate 6000 mg(10% 溶液 60 mL)或 calcium chloride 2000 mg(20 mL),之後 calcium gluconate 60–120 mg/kg/h;游離鈣不超過正常上限 1.5–2 倍;R10);Regular insulin + 葡萄糖(Regular insulin 5–10 U IV + 葡萄糖 25 g;之後監測血糖;R10)
+本案規則涉及、需覆核劑量的藥物:靜脈鈣劑(calcium gluconate)(高血鉀:10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複(R10)。鈣離子通道阻斷劑中毒(國內共識 R62):10% calcium gluconate 30–60 mL 於 10 分鐘(或 10% calcium chloride 10–20 mL 於 5–10 分鐘),每 10 分鐘可重複約 3–5 次,必要時以 0.6–1.2 mL/kg/h 滴注。乙型阻斷劑/鈣離子通道阻斷劑(AHA 2025 表 4,R33):calcium gluconate 6000 mg(10% 溶液 60 mL)或 calcium chloride 2000 mg(20 mL),之後 calcium gluconate 60–120 mg/kg/h;游離鈣不超過正常上限 1.5–2 倍;R10);Regular insulin + 葡萄糖(Regular insulin 5–10 U IV + 葡萄糖 25 g;之後監測血糖;R10)
 
 ### l_renal｜38 歲男・左腰痛(已止痛,尿液與超音波待確認)
 
@@ -564,7 +565,7 @@
 | ③ 再評估 | 連續監測 | 原文要求連續監測生命徵象 | R43 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ④ 重大錯誤 | 清醒後返家 | 最早可修正:懷疑中毒的病人就應該住加護病房 | R43 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
-本案規則涉及、需覆核劑量的藥物:靜脈乙型阻斷劑(labetalol/esmolol)(主動脈剝離目標:心率 60–80、收縮壓 <120 mmHg;R4);靜脈葡萄糖(D50W)(D50W 25 g(50 mL)IV;R7);高劑量胰島素合併葡萄糖(HIE)(AHA 2025 表 4:Regular insulin 1 U/kg 推注,之後 1–10 U/kg/h(兒童同);監測低血糖、低血鉀與輸液過量,併給葡萄糖維持正常血糖;R33);等張晶體液快速輸注(敗血性休克:30 mL/kg 於前 3 小時內(弱建議);R9);升壓劑(norepinephrine)(目標 MAP ≥65 mmHg;起始劑量依院內規範;R9);靜脈 glucagon(AHA 2025 表 4:成人 2–10 mg 推注(兒童 0.05–0.15 mg/kg),之後 1–15 mg/h;預期會嘔吐;R33)
+本案規則涉及、需覆核劑量的藥物:靜脈乙型阻斷劑(labetalol/esmolol)(主動脈剝離目標:心率 60–80、收縮壓 <120 mmHg;R4);靜脈葡萄糖(D50W)(D50W 25 g(50 mL)IV;R7);高劑量胰島素合併葡萄糖(HIE)(國內 CCB 治療共識(R62):insulin 1 U/kg 推注(血糖 <250 mg/dL 時同時給 D50W 50 mL),維持 0.5–2 U/kg/h,每 15–20 分鐘調整到血壓目標;葡萄糖約 0.5 g/kg/h 維持血糖 100–200 mg/dL;血鉀 <2.5 mEq/L 要補(建議維持 2.8–3.2)。反應不佳可逐步加到 10 U/kg/h。AHA 2025 表 4(R33):1 U/kg 推注,之後 1–10 U/kg/h;R62);等張晶體液快速輸注(敗血性休克:30 mL/kg 於前 3 小時內(弱建議);R9);升壓劑(norepinephrine)(目標 MAP ≥65 mmHg;起始劑量依院內規範;R9);靜脈 glucagon(AHA 2025 表 4:成人 2–10 mg 推注(兒童 0.05–0.15 mg/kg),之後 1–15 mg/h;預期會嘔吐;R33)
 
 ### tox_ccb｜71 歲女・女兒發現頭暈站不起來、冒冷汗
 
@@ -575,15 +576,16 @@
 
 | 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
 |---|---|---|---|---|---|
-| ② 治療 | 做心電圖 | Verapamil 常造成心搏過緩與房室傳導阻滯 | R44 | 計入門檻・未經醫師覆核 | 部分相符:原文描述 verapamil 與 diltiazem 常造成心搏過緩與房室傳導阻滯;沒有逐字寫「要做心電圖」 |
-| ② 治療 | 低血壓:給靜脈輸液 | 給晶體輸液,但要小心輸液過量 | R44 | 計入門檻・未經醫師覆核 | 原文有寫 |
-| ② 治療 | 低血壓:給高劑量胰島素 | AHA 2025(Class 1,B-NR):危及生命的鈣離子通道阻斷劑中毒,低血壓要給高劑量胰島素 | R33 | 計入門檻・未經醫師覆核 | 原文有寫 |
-| ② 治療 | 低血壓:給升壓藥 | AHA 2025(Class 1):低血壓要給升壓藥;靜脈鈣是合理的輔助(Class 2a) | R33 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 做心電圖 | 國內共識:有症狀者做心電圖監測,設備充足時以心臟超音波評估心肌收縮力 | R62 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 低血壓:給靜脈輸液 | 國內共識第一線:靜脈輸液 10–20 mL/kg(最多 2 L)± 升壓劑,避免輸入過多造成肺水腫或心衰竭惡化 | R62 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 給靜脈鈣劑 | 國內共識第一線:10% calcium chloride 10–20 mL 於 5–10 分鐘,或 10% calcium gluconate 30–60 mL 於 10 分鐘;每 10 分鐘可重複,約 3–5 次;必要時連續滴注,維持游離鈣高於正常(低於兩倍) | R62 | 計入門檻・未經醫師覆核 | 原文有寫 AHA 2025(R33)把靜脈鈣列為 Class 2a(合理) |
+| ② 治療 | 低血壓:給高劑量胰島素 | 國內共識第一線:高劑量胰島素增加收縮力與血壓;1 U/kg 推注後 0.5–2 U/kg/h,監測血糖與血鉀 | R62 | 計入門檻・未經醫師覆核 | 原文有寫 AHA 2025(R33,Class 1,B-NR)同樣建議低血壓給高劑量胰島素 |
+| ② 治療 | 低血壓:給升壓藥 | 國內共識第一線:血管擴張型休克(超音波收縮力正常)優先 norepinephrine,初始 8–12 mcg/min,收縮壓維持 80–100 mmHg;心因性休克(收縮力低下)用 dobutamine 或 epinephrine | R62 | 計入門檻・未經醫師覆核 | 原文有寫 AHA 2025(R33,Class 1)同樣建議低血壓給升壓藥 |
 | ③ 再評估 | 處置後重新評估生命徵象 | 決定要不要加上下一線治療 | R44 | 計入門檻・未經醫師覆核 | 部分相符:原文要求連續監測;「處置後回頭重新評估」是由此延伸 |
-| ③ 再評估 | 連續監測 | 緩釋劑型的毒性可能延後 12–24 小時 | R44 | 計入門檻・未經醫師覆核 | 部分相符:原文:有中毒表現的病人在加護病房治療;緩釋劑型的毒性可能延後 12–24 小時。沒有逐字寫連續監測 |
-| ④ 重大錯誤 | 血壓回升後返家 | 最早可修正:有中毒表現的病人在加護病房治療;吃了緩釋劑型的人即使沒症狀也要觀察到 24 小時 | R44 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ③ 再評估 | 連續監測(心電圖) | 國內共識:有症狀者心電圖監測;緩釋劑型的毒性可能延後 | R62 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ④ 重大錯誤 | 血壓回升後返家 | 最早可修正:有症狀(心跳 <60 或收縮壓 <90)要開始第一線治療;即使沒症狀,長效型也要觀察 24–36 小時、短效型 6–12 小時 | R62 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
-本案規則涉及、需覆核劑量的藥物:等張晶體液快速輸注(敗血性休克:30 mL/kg 於前 3 小時內(弱建議);R9);高劑量胰島素合併葡萄糖(HIE)(AHA 2025 表 4:Regular insulin 1 U/kg 推注,之後 1–10 U/kg/h(兒童同);監測低血糖、低血鉀與輸液過量,併給葡萄糖維持正常血糖;R33);升壓劑(norepinephrine)(目標 MAP ≥65 mmHg;起始劑量依院內規範;R9);靜脈鈣劑(calcium gluconate)(高血鉀:10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複(R10)。乙型阻斷劑/鈣離子通道阻斷劑中毒(AHA 2025 表 4,R33):calcium gluconate 6000 mg(10% 溶液 60 mL)或 calcium chloride 2000 mg(20 mL),之後 calcium gluconate 60–120 mg/kg/h;游離鈣不超過正常上限 1.5–2 倍;R10)
+本案規則涉及、需覆核劑量的藥物:等張晶體液快速輸注(敗血性休克:30 mL/kg 於前 3 小時內(弱建議);R9);靜脈鈣劑(calcium gluconate)(高血鉀:10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複(R10)。鈣離子通道阻斷劑中毒(國內共識 R62):10% calcium gluconate 30–60 mL 於 10 分鐘(或 10% calcium chloride 10–20 mL 於 5–10 分鐘),每 10 分鐘可重複約 3–5 次,必要時以 0.6–1.2 mL/kg/h 滴注。乙型阻斷劑/鈣離子通道阻斷劑(AHA 2025 表 4,R33):calcium gluconate 6000 mg(10% 溶液 60 mL)或 calcium chloride 2000 mg(20 mL),之後 calcium gluconate 60–120 mg/kg/h;游離鈣不超過正常上限 1.5–2 倍;R10);高劑量胰島素合併葡萄糖(HIE)(國內 CCB 治療共識(R62):insulin 1 U/kg 推注(血糖 <250 mg/dL 時同時給 D50W 50 mL),維持 0.5–2 U/kg/h,每 15–20 分鐘調整到血壓目標;葡萄糖約 0.5 g/kg/h 維持血糖 100–200 mg/dL;血鉀 <2.5 mEq/L 要補(建議維持 2.8–3.2)。反應不佳可逐步加到 10 U/kg/h。AHA 2025 表 4(R33):1 U/kg 推注,之後 1–10 U/kg/h;R62);升壓劑(norepinephrine)(目標 MAP ≥65 mmHg;起始劑量依院內規範;R9)
 
 ### tox_meoh｜52 歲男・朋友陪同:昨晚喝酒,今天看東西霧霧的、喘、想吐
 

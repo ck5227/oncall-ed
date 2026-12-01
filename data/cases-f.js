@@ -15,6 +15,7 @@
     R47: ['World Health Organization, Regional Office for South-East Asia. Guidelines for the management of snakebites, 2nd edition. 2016. ISBN 978-92-9022-530-0', '2016'],
     R53: ['Juurlink DN, Gosselin S, Kielstein JT, et al. Extracorporeal treatment for salicylate poisoning: systematic review and recommendations from the EXTRIP workgroup. Ann Emerg Med 2015;66:165–181', '2015'],
     R54: ['Roberts DM, Yates C, Megarbane B, et al. Recommendations for the role of extracorporeal treatments in the management of acute methanol poisoning: a systematic review and consensus statement (EXTRIP). Crit Care Med 2015;43:461–472', '2015'],
+    R62: ['吳明玲. 鈣離子阻斷劑(Calcium channel blocker;CCB)過量治療共識(成人版). 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心), 2020 年 7 月 30 日', '2020'],
     R61: ['衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 臺灣毒蛇咬傷緊急處置要點:簡介與血清使用注意事項、赤尾青竹絲、雨傘節. pcc-vghtpe.tw/stocking', '網頁'],
     R60: ['吳明玲(撰文)、何揚(校訂). 甲醇中毒之治療:治療流程與實驗診斷流程. 臺北榮民總醫院職業醫學及臨床毒物部, 2023 年 3 月', '2023'],
     R59: ['衛生福利部中央健康保險署. 藥品給付規定:Fomeject(Fomepizole)康立解靜脈輸注液 1.5 克/1.5 毫升 使用規範(甲醇中毒、乙二醇中毒)', '現行'],
@@ -28,7 +29,7 @@
 
   Object.assign(OC.ORD, {
     glucagon_iv: o(['靜脈 glucagon', 'IV glucagon'], 'tx', 3, 0, null, ['AHA 2025 表 4:成人 2–10 mg 推注(兒童 0.05–0.15 mg/kg),之後 1–15 mg/h;預期會嘔吐', 'AHA 2025 Table 4: adults 2–10 mg bolus (children 0.05–0.15 mg/kg), then 1–15 mg/h; anticipate vomiting'], 'R33'),
-    hie: o(['高劑量胰島素合併葡萄糖(HIE)', 'High-dose insulin with dextrose (HIE)'], 'tx', 6, 0, null, ['AHA 2025 表 4:Regular insulin 1 U/kg 推注,之後 1–10 U/kg/h(兒童同);監測低血糖、低血鉀與輸液過量,併給葡萄糖維持正常血糖', 'AHA 2025 Table 4: regular insulin 1 unit/kg bolus, then 1–10 units/kg/h (same in children); monitor for hypoglycemia, hypokalemia and volume overload, giving dextrose to keep euglycemia'], 'R33'),
+    hie: o(['高劑量胰島素合併葡萄糖(HIE)', 'High-dose insulin with dextrose (HIE)'], 'tx', 6, 0, null, ['國內 CCB 治療共識(R62):insulin 1 U/kg 推注(血糖 <250 mg/dL 時同時給 D50W 50 mL),維持 0.5–2 U/kg/h,每 15–20 分鐘調整到血壓目標;葡萄糖約 0.5 g/kg/h 維持血糖 100–200 mg/dL;血鉀 <2.5 mEq/L 要補(建議維持 2.8–3.2)。反應不佳可逐步加到 10 U/kg/h。AHA 2025 表 4(R33):1 U/kg 推注,之後 1–10 U/kg/h', 'Taiwan CCB consensus (R62): insulin 1 unit/kg bolus (with 50 mL of D50W if glucose is under 250 mg/dL), then 0.5–2 units/kg/h, adjusted every 15–20 minutes to the blood pressure target; dextrose about 0.5 g/kg/h to keep glucose at 100–200 mg/dL; replace potassium below 2.5 mEq/L (aim for 2.8–3.2). If the response is poor, increase stepwise up to 10 units/kg/h. AHA 2025 Table 4 (R33): 1 unit/kg bolus, then 1–10 units/kg/h'], 'R62'),
     lipid: o(['靜脈脂肪乳劑', 'IV lipid emulsion'], 'tx', 6, 0),
     osm: o(['血清滲透壓(算滲透壓差)', 'Serum osmolality (for the osmolar gap)'], 'lab', 4, 30, ['288 mOsm/kg,滲透壓差 6', '288 mOsm/kg, osmolar gap 6']),
     sal_lv: o(['血中水楊酸濃度', 'Serum salicylate concentration'], 'lab', 4, 40, ['未檢出', 'Not detected']),
@@ -169,7 +170,7 @@
     },
     consult: {
       icu: [{ r: ['加護病房:可以收。緩釋劑型會拖很久,我們準備好升壓藥和胰島素輸注。', 'ICU: We can take her. A sustained-release preparation will run long; we will have vasopressor and insulin infusions ready.'] }],
-      tox: [{ r: ['毒物科:低血壓要上高劑量胰島素合併葡萄糖,也要上升壓藥,胰島素不用等升壓藥失敗;靜脈鈣可以給,但不是主角。緩釋劑型至少觀察 24 小時。', 'Toxicology: the hypotension needs high-dose insulin with dextrose and a vasopressor, and the insulin need not wait for the vasopressor to fail; IV calcium is reasonable but not the mainstay. With a sustained-release preparation, observe for at least 24 hours.'] }],
+      tox: [{ r: ['毒物科:心跳 44、收縮壓 72,照第一線處理:輸液 10–20 mL/kg(最多 2 L,小心肺水腫)、靜脈鈣、升壓藥(血管擴張型休克優先 norepinephrine)、高劑量胰島素合併葡萄糖;心跳慢可以先給 atropine。能做心臟超音波就看收縮力,決定升壓藥的種類。', 'Toxicology: with a heart rate of 44 and a systolic of 72, follow the first-line steps: fluids 10–20 mL/kg (up to 2 L, watch for pulmonary oedema), IV calcium, a vasopressor (norepinephrine first for vasodilatory shock) and high-dose insulin with dextrose; atropine can be tried for the bradycardia. If you can do an echo, use the contractility to choose the vasopressor.'] }],
       cv: [{ r: ['心臟內科:藥物造成的,先解毒治療。', 'Cardiology: Drug-induced; treat the poisoning first.'] }]
     },
     dxOpts: ['ccb', 'bb', 'avb', 'stemi', 'hyperk', 'sepsis', 'dka', 's_tox', 's_ams'],
@@ -179,23 +180,24 @@
       { id: 'six', ok: 0, t: ['血壓回到 100 以上,觀察 6 小時即可返家', 'Once the pressure is back above 100 she can go home after 6 hours of observation'] }
     ],
     nextOk: ['ecg'],
-    sbar: ['71 歲女性,今早誤服多顆 verapamil 緩釋錠 240 毫克。到院血壓 72/40、心搏 44(交界性心律)、血糖 292、乳酸 4.2。輸液與靜脈鈣後血壓略升,已上高劑量胰島素與升壓藥;緩釋劑型,需加護病房長時間監測。',
-      '71-year-old woman who took several verapamil sustained-release 240 mg tablets by mistake this morning. On arrival BP 72/40, HR 44 (junctional), glucose 292, lactate 4.2. Pressure rose a little after fluids and IV calcium; high-dose insulin and a vasopressor started. Sustained-release preparation: needs ICU and prolonged monitoring.'],
+    sbar: ['71 歲女性,今早誤服多顆 verapamil 緩釋錠 240 毫克。到院血壓 72/40、心搏 44(交界性心律)、血糖 292、乳酸 4.2。輸液與靜脈鈣後血壓略升,已上 norepinephrine 與高劑量胰島素;緩釋劑型,需加護病房長時間監測。',
+      '71-year-old woman who took several verapamil sustained-release 240 mg tablets by mistake this morning. On arrival BP 72/40, HR 44 (junctional), glucose 292, lactate 4.2. Pressure rose a little after fluids and IV calcium; norepinephrine and high-dose insulin started. Sustained-release preparation: needs ICU and prolonged monitoring.'],
     rules: {
       dx: { core: ['ccb'], syn: ['s_tox'], must: ['ccb'], confirm: { or: [{ done: 'hx:box' }, { done: 'hx:pt' }] }, verify: { any: ['ord:ecg', 'ord:ca_gluc', 'ord:hie'] } },
       tx: [
-        { l: ['做心電圖', 'ECG obtained'], w: { done: 'ecg' }, src: 'R44', ev: 'part', evn: ['原文描述 verapamil 與 diltiazem 常造成心搏過緩與房室傳導阻滯;沒有逐字寫「要做心電圖」', 'The source describes bradycardia and AV block with verapamil and diltiazem; it does not say in so many words to obtain an ECG'], why: ['Verapamil 常造成心搏過緩與房室傳導阻滯', 'Verapamil commonly causes bradycardia and AV block'] },
-        { l: ['低血壓:給靜脈輸液', 'Hypotension: IV fluid given'], w: { done: 'fluids' }, src: 'R44', why: ['給晶體輸液,但要小心輸液過量', 'Give crystalloid, with caution about fluid overload'] },
-        { l: ['低血壓:給高劑量胰島素', 'Hypotension: high-dose insulin given'], w: { done: 'hie' }, src: 'R33', why: ['AHA 2025(Class 1,B-NR):危及生命的鈣離子通道阻斷劑中毒,低血壓要給高劑量胰島素', 'AHA 2025 (Class 1, B-NR): high-dose insulin should be given for hypotension in life-threatening calcium channel blocker poisoning'] },
-        { l: ['低血壓:給升壓藥', 'Hypotension: vasopressor given'], w: { done: 'pressor' }, src: 'R33', why: ['AHA 2025(Class 1):低血壓要給升壓藥;靜脈鈣是合理的輔助(Class 2a)', 'AHA 2025 (Class 1): vasopressors should be given for hypotension; IV calcium is a reasonable adjunct (Class 2a)'] },
+        { l: ['做心電圖', 'ECG obtained'], w: { done: 'ecg' }, src: 'R62', why: ['國內共識:有症狀者做心電圖監測,設備充足時以心臟超音波評估心肌收縮力', 'Taiwan consensus: symptomatic patients get ECG monitoring, with an echo to assess contractility where available'] },
+        { l: ['低血壓:給靜脈輸液', 'Hypotension: IV fluid given'], w: { done: 'fluids' }, src: 'R62', why: ['國內共識第一線:靜脈輸液 10–20 mL/kg(最多 2 L)± 升壓劑,避免輸入過多造成肺水腫或心衰竭惡化', 'Taiwan consensus, first line: IV fluid 10–20 mL/kg (up to 2 L) with or without a vasopressor, avoiding excess fluid that would cause pulmonary oedema or worsen heart failure'] },
+        { l: ['給靜脈鈣劑', 'IV calcium given'], w: { done: 'ca_gluc' }, src: 'R62', evx: ['AHA 2025(R33)把靜脈鈣列為 Class 2a(合理)', 'AHA 2025 (R33) rates IV calcium as Class 2a (reasonable)'], why: ['國內共識第一線:10% calcium chloride 10–20 mL 於 5–10 分鐘,或 10% calcium gluconate 30–60 mL 於 10 分鐘;每 10 分鐘可重複,約 3–5 次;必要時連續滴注,維持游離鈣高於正常(低於兩倍)', 'Taiwan consensus, first line: 10% calcium chloride 10–20 mL over 5–10 minutes, or 10% calcium gluconate 30–60 mL over 10 minutes; repeat every 10 minutes about 3–5 times; infuse if needed, keeping ionized calcium above normal (below twice normal)'] },
+        { l: ['低血壓:給高劑量胰島素', 'Hypotension: high-dose insulin given'], w: { done: 'hie' }, src: 'R62', evx: ['AHA 2025(R33,Class 1,B-NR)同樣建議低血壓給高劑量胰島素', 'AHA 2025 (R33, Class 1, B-NR) likewise recommends high-dose insulin for hypotension'], why: ['國內共識第一線:高劑量胰島素增加收縮力與血壓;1 U/kg 推注後 0.5–2 U/kg/h,監測血糖與血鉀', 'Taiwan consensus, first line: high-dose insulin raises contractility and blood pressure; 1 unit/kg bolus then 0.5–2 units/kg/h, monitoring glucose and potassium'] },
+        { l: ['低血壓:給升壓藥', 'Hypotension: vasopressor given'], w: { done: 'pressor' }, src: 'R62', evx: ['AHA 2025(R33,Class 1)同樣建議低血壓給升壓藥', 'AHA 2025 (R33, Class 1) likewise recommends vasopressors for hypotension'], why: ['國內共識第一線:血管擴張型休克(超音波收縮力正常)優先 norepinephrine,初始 8–12 mcg/min,收縮壓維持 80–100 mmHg;心因性休克(收縮力低下)用 dobutamine 或 epinephrine', 'Taiwan consensus, first line: for vasodilatory shock (normal contractility on echo) norepinephrine first, starting at 8–12 mcg/min to hold a systolic of 80–100 mmHg; for cardiogenic shock (poor contractility) dobutamine or epinephrine'] },
       ],
       re: [
         { l: ['處置後重新評估生命徵象', 'Vital signs reassessed after treatment'], w: { re: { what: ['vit'], after: ['ca_gluc', 'hie', 'pressor'] } }, src: 'R44', ev: 'part', evn: ['原文要求連續監測;「處置後回頭重新評估」是由此延伸', 'The source calls for continuous monitoring; going back to reassess after treatment is an extension of that'], why: ['決定要不要加上下一線治療', 'Decides whether the next line of therapy is needed'] },
-        { l: ['連續監測', 'Continuous monitoring in place'], w: { done: 'monitor' }, src: 'R44', ev: 'part', evn: ['原文:有中毒表現的病人在加護病房治療;緩釋劑型的毒性可能延後 12–24 小時。沒有逐字寫連續監測', 'The source treats patients with toxicity in intensive care and notes that sustained-release toxicity may be delayed 12–24 hours; it does not use the words continuous monitoring'], why: ['緩釋劑型的毒性可能延後 12–24 小時', 'Toxicity from a sustained-release preparation may be delayed 12–24 hours'] }
+        { l: ['連續監測(心電圖)', 'Continuous monitoring (ECG)'], w: { done: 'monitor' }, src: 'R62', why: ['國內共識:有症狀者心電圖監測;緩釋劑型的毒性可能延後', 'Taiwan consensus: ECG monitoring for symptomatic patients; toxicity from a sustained-release preparation may be delayed'] },
       ],
       resp: [{ ok: ['partial'] }],
       dispo: [{ ok: ['icu'] }],
-      crit: [HOME(['血壓回升後返家', 'Discharged once the pressure recovered'], ['hx:box', 'pe:heart'], ['有中毒表現的病人在加護病房治療;吃了緩釋劑型的人即使沒症狀也要觀察到 24 小時', 'Patients with toxicity are treated in intensive care; after a sustained-release ingestion even an asymptomatic patient is observed for up to 24 hours'], 'R44')]
+      crit: [HOME(['血壓回升後返家', 'Discharged once the pressure recovered'], ['hx:box', 'pe:heart'], ['有症狀(心跳 <60 或收縮壓 <90)要開始第一線治療;即使沒症狀,長效型也要觀察 24–36 小時、短效型 6–12 小時', 'Symptoms (heart rate below 60 or systolic below 90) call for first-line treatment; even without symptoms, a long-acting preparation needs 24–36 hours of observation and a short-acting one 6–12 hours'], 'R62')]
     }
   };
 
