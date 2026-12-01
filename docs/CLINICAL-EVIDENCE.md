@@ -67,6 +67,7 @@
 | R47 | 2016 | World Health Organization, Regional Office for South-East Asia. Guidelines for the management of snakebites, 2nd edition. 2016. ISBN 978-92-9022-530-0 | 世衛網站上的 PDF:摘要、6.2、6.4、6.6、6.7、6.10–6.13 節與附錄 3–4,其餘以關鍵字搜尋 |
 | R53 | 2015 | Juurlink DN, Gosselin S, Kielstein JT, et al. Extracorporeal treatment for salicylate poisoning: systematic review and recommendations from the EXTRIP workgroup. Ann Emerg Med 2015;66:165–181 | EXTRIP 官方網站的建議摘要頁,由內建瀏覽器直接讀取;期刊全文沒有讀 |
 | R54 | 2015 | Roberts DM, Yates C, Megarbane B, et al. Recommendations for the role of extracorporeal treatments in the management of acute methanol poisoning: a systematic review and consensus statement (EXTRIP). Crit Care Med 2015;43:461–472 | EXTRIP 官方網站的建議摘要頁,由內建瀏覽器直接讀取;期刊全文沒有讀 |
+| R59 | 現行 | 衛生福利部中央健康保險署. 藥品給付規定:Fomeject(Fomepizole)康立解靜脈輸注液 1.5 克/1.5 毫升 使用規範(甲醇中毒、乙二醇中毒) | 使用規範全文(由使用者貼上的文字;沒有另外上網核對健保署網頁) |
 | R57 | 2016 | McMartin K, Jacobsen D, Hovda KE. Antidotes for poisoning by alcohols that form toxic metabolites. Br J Clin Pharmacol 2016;81:505–515 (PMC4767193) | PMC 全文的表 2 與相關段落(由 AI 代理讀取) |
 | R58 | 2025 | Fomepizole injection: FDA prescribing information (DailyMed), revised 21 November 2025 | DailyMed 仿單的適應症與用法段落(由 AI 代理讀取) |
 | R48 | 2017 | Mao YC, Liu PY, Chiang LC, et al. Bungarus multicinctus multicinctus Snakebite in Taiwan. Am J Trop Med Hyg 2017;96(6):1497–1504 (PMC5462592) | PMC 全文:摘要、方法、結果、討論與結論 |
@@ -124,7 +125,7 @@
 | N-acetylcysteine(NAC) | 口服或靜脈皆可;前 20–24 小時至少給 300 mg/kg,持續到符合停藥條件(不是固定時數) | R39 | 待審 |
 | 靜脈 glucagon | AHA 2025 表 4:成人 2–10 mg 推注(兒童 0.05–0.15 mg/kg),之後 1–15 mg/h;預期會嘔吐 | R33 | 待審 |
 | 高劑量胰島素合併葡萄糖(HIE) | AHA 2025 表 4:Regular insulin 1 U/kg 推注,之後 1–10 U/kg/h(兒童同);監測低血糖、低血鉀與輸液過量,併給葡萄糖維持正常血糖 | R33 | 待審 |
-| Fomepizole(沒有時用乙醇) | 15 mg/kg 靜脈負荷劑量,之後每 12 小時 10 mg/kg;透析期間每 4 小時給一次 | R45 | 待審 |
+| Fomepizole(康立解 Fomeject;沒有時用乙醇) | 15 mg/kg 靜脈負荷劑量,之後每 12 小時 10 mg/kg;透析期間每 4 小時給一次(R45)。健保給付條件見 R59 | R45 | 待審 |
 | 抗龜殼花及赤尾鮐蛇毒血清(出血性) | 赤尾鮐:毒物中心建議 1–2 瓶(該研究實際用量中位數 5 瓶)。靜脈給予 | R49 | 待審 |
 | 抗雨傘節及飯匙倩蛇毒血清(神經性) | 雨傘節:毒物中心建議 2–4 瓶;該研究作者建議起始 4 瓶,惡化時再加 4 瓶。靜脈給予 | R48 | 待審 |
 
@@ -592,14 +593,14 @@
 | 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
 |---|---|---|---|---|---|
 | ② 治療 | 確認代謝性酸中毒(血液氣體) | 甲酸造成高陰離子間隙代謝性酸中毒 | R45 | 計入門檻・未經醫師覆核 | 原文有寫 |
-| ② 治療 | 算陰離子間隙或滲透壓差 | 甲醇濃度常要等很久。2016 年更新的標準:有攝入史加上滲透壓差 >25,或 pH <7.3、HCO₃ <20、滲透壓差 >25、視力障礙其中兩項,就開始解毒劑(舊版 AACT 標準用的是 >10);滲透壓差正常不能排除中毒,不要因此延誤 | R57 | 計入門檻・未經醫師覆核 | 原文有寫 |
-| ② 治療 | 給 fomepizole(或乙醇) | 仿單:依病史、陰離子間隙酸中毒、滲透壓差上升或視力障礙,一懷疑就立即開始,不必等濃度;沒有 fomepizole 時用乙醇 | R58 | 計入門檻・未經醫師覆核 | 原文有寫 StatPearls(R45)同樣寫病史強烈懷疑就立即給 |
+| ② 治療 | 算陰離子間隙或滲透壓差 | 健保規範:確認服用史;或血中甲醇 >20 mg/dL;或食入達中毒劑量且滲透壓差 >10 mOsm/L;或臨床高度懷疑且 pH <7.3、bicarbonate <20 mEq/L、滲透壓差 >10 三項中至少兩項。甲醇濃度常要等很久,所以要算滲透壓差與看酸鹼 | R59 | 計入門檻・未經醫師覆核 | 原文有寫 2016 年的國外更新標準(R57)把滲透壓差門檻提高到 >25,但也強調滲透壓差正常不能排除中毒;本關以國內健保規範為準 |
+| ② 治療 | 給 fomepizole(或乙醇) | 本例符合健保規範的三項:有喝來路不明的酒、滲透壓差 38(>10),而且 pH 7.08、HCO₃ 6 也符合「至少兩項」;不必等甲醇濃度。沒有 fomepizole 時用乙醇 | R59 | 計入門檻・未經醫師覆核 | 原文有寫 FDA 仿單(R58)與 StatPearls(R45)同樣寫一懷疑就立即給,不必等濃度 |
 | ② 治療 | 聯絡腎臟科安排血液透析 | EXTRIP(1D):有昏迷、抽搐、新的視力缺損、pH ≤7.15、陰離子間隙 >24 等任何一項就建議透析;本例視力缺損、pH 7.08、陰離子間隙 34 | R54 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ② 治療 | 給葉酸 | 透析期間 fomepizole 與葉酸都要繼續 | R54 | 計入門檻・未經醫師覆核 | 部分相符:EXTRIP 寫透析期間 ADH 抑制劑與葉酸都要繼續給;沒有寫劑量,也不是針對葉酸本身的分級建議 |
 | ③ 再評估 | 治療後重新評估(生命徵象、視力或血液氣體) | 酸中毒與視力的變化決定透析的急迫性 | R45 | 計入門檻・未經醫師覆核 | 部分相符:原文沒有逐字寫治療後的再評估;這一條是把「以酸鹼與症狀決定是否透析」具體化的遊戲設定 |
 | ④ 重大錯誤 | 當成宿醉或腸胃炎返家 | 最早可修正:來路不明的酒加上視力症狀與代謝性酸中毒,要當甲醇中毒處理 | R45 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
-本案規則涉及、需覆核劑量的藥物:Fomepizole(沒有時用乙醇)(15 mg/kg 靜脈負荷劑量,之後每 12 小時 10 mg/kg;透析期間每 4 小時給一次;R45)
+本案規則涉及、需覆核劑量的藥物:Fomepizole(康立解 Fomeject;沒有時用乙醇)(15 mg/kg 靜脈負荷劑量,之後每 12 小時 10 mg/kg;透析期間每 4 小時給一次(R45)。健保給付條件見 R59;R45)
 
 ### tox_sal｜24 歲女・男友陪同:耳鳴、喘、嘔吐,越來越躁動
 

@@ -290,4 +290,5 @@
   Object.assign(OC.REFREAD, { R53: ['EXTRIP 官方網站的建議摘要頁,由內建瀏覽器直接讀取;期刊全文沒有讀', 'The recommendation summary page on the EXTRIP website, read directly in the built-in browser; the journal article was not read'], R54: ['EXTRIP 官方網站的建議摘要頁,由內建瀏覽器直接讀取;期刊全文沒有讀', 'The recommendation summary page on the EXTRIP website, read directly in the built-in browser; the journal article was not read'] });
   Object.assign(OC.REFREAD, { R55: ['PMC 全文的一氧化碳中毒段落,由內建瀏覽器直接讀取', 'The carbon monoxide section of the PMC full text, read directly in the built-in browser'] });
   Object.assign(OC.REFREAD, { R56: ['PMC 全文(由 AI 代理讀取)', 'PMC full text (read by an AI agent)'], R57: ['PMC 全文的表 2 與相關段落(由 AI 代理讀取)', 'Table 2 and related passages of the PMC full text (read by an AI agent)'], R58: ['DailyMed 仿單的適應症與用法段落(由 AI 代理讀取)', 'The indications and dosing sections of the DailyMed label (read by an AI agent)'] });
+  Object.assign(OC.REFREAD, { R59: ['使用規範全文(由使用者貼上的文字;沒有另外上網核對健保署網頁)', 'The full criteria (text pasted by the user; the NHI web page itself was not checked separately)'] });
 })();
