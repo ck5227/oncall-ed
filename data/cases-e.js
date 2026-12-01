@@ -15,6 +15,7 @@
     R39: ['Dart RC, Mullins ME, Matoushek T, Ruha AM, Burns MM, Simone K, et al. Management of Acetaminophen Poisoning in the US and Canada: A Consensus Statement. JAMA Netw Open 2023;6(8):e2327739. doi:10.1001/jamanetworkopen.2023.27739', '2023'],
     R40: ['Centers for Disease Control and Prevention. Clinical Guidance for Carbon Monoxide Poisoning Following Disasters and Severe Weather (for health care providers). cdc.gov/carbon-monoxide/hcp/clinical-guidance, page dated 21 August 2026', '2026'],
     R41: ['Wolf SJ, Maloney GE, Shih RD, Shy BD, Brown MD. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Acute Carbon Monoxide Poisoning. Ann Emerg Med 2017;69:98–107', '2017'],
+    R52: ['解毒劑儲備網(衛生福利部委託臺北榮民總醫院臨床毒物與職業醫學科). Atropine 1 mg/1 ml/amp 阿托平:中毒物質、劑量與注意事項. 最後更新 2023/02/06', '2023'],
     R42: ['NICE guideline NG225. Self-harm: assessment, management and preventing recurrence. Published 7 September 2022', '2022']
   });
 
@@ -23,7 +24,7 @@
     apap_lv: o(['血中 acetaminophen 濃度', 'Serum acetaminophen concentration'], 'lab', 4, 40, ['未檢出', 'Not detected']),
     che: o(['膽鹼酯酶活性(外送)', 'Cholinesterase activity (send-out)'], 'lab', 4, 120, ['在參考範圍內', 'Within the reference range']),
     decon: o(['除污:脫除全部衣物、肥皂清水沖洗皮膚(人員先穿防護裝備)', 'Decontamination: remove all clothing, wash skin with soap and water (staff in protective equipment first)'], 'tx', 5, 0),
-    atropine: o(['Atropine 靜脈注射(滴定)', 'IV atropine (titrated)'], 'tx', 2, 0, null, ['成人起始 2–5 mg IV;沒有反應就每 3–5 分鐘加倍,直到呼吸道分泌物清除、沒有支氣管收縮', 'Adults 2–5 mg IV initially; if no response, double every 3–5 minutes until respiratory secretions clear and bronchoconstriction resolves'], 'R37'),
+    atropine: o(['Atropine 靜脈注射(滴定)', 'IV atropine (titrated)'], 'tx', 2, 0, null, ['成人初始 1–2 mg IV,每 10–15 分鐘給予;維持劑量每 10–30 分鐘,依氣管分泌物等密切觀察給藥,停藥時逐漸減量。也可持續靜脈輸注,成人每小時 0.004–0.016 mg/kg。監測看呼吸狀況與囉音;瞳孔大小與心跳快慢不能作為監測依據', 'Adults 1–2 mg IV initially, given every 10–15 minutes; maintenance every 10–30 minutes, titrated by close observation of airway secretions, and tapered gradually when stopping. A continuous infusion of 0.004–0.016 mg/kg per hour is an alternative in adults. Monitor breathing and rales; pupil size and heart rate cannot be used for monitoring'], 'R52'),
     pam: o(['Pralidoxime(PAM)', 'Pralidoxime (2-PAM)'], 'tx', 6, 0, null, ['成人至少 30 mg/kg 於 30 分鐘輸注,之後至少 8 mg/kg/h;快速注射可能造成心跳停止', 'Adults at least 30 mg/kg over 30 minutes, then at least 8 mg/kg/h; rapid injection can cause cardiac arrest'], 'R37'),
     benzo: o(['靜脈 benzodiazepine(抽搐時)', 'IV benzodiazepine (for seizures)'], 'tx', 2, 0),
     bicarb: o(['靜脈碳酸氫鈉(sodium bicarbonate)', 'IV sodium bicarbonate'], 'tx', 3, 0, null, ['1 mEq/kg 靜脈推注,之後 150 mEq 加入 1 L D5W 以 150–250 mL/h 輸注;目標血液 pH 7.5–7.55', '1 mEq/kg IV bolus, then 150 mEq in 1 L D5W at 150–250 mL/h; target serum pH 7.5–7.55'], 'R38'),
@@ -75,7 +76,7 @@
       gen: [{ f: ['流口水、流淚、全身大汗,衣服濕透且有刺鼻溶劑味;褲子有大小便', 'Drooling, tearing, drenched in sweat; clothes soaked with a pungent solvent smell; incontinent of urine and stool'], abn: 1, k: 1 },
         { w: { since: { ids: ['atropine'], m: 5 } }, f: ['口水明顯變少,皮膚較乾,可簡單對答', 'Much less drooling, skin drier, answers simple questions'] }],
       heent: [{ f: ['雙側瞳孔縮小約 1 mm,淚液多', 'Pupils constricted to about 1 mm bilaterally, with lacrimation'], abn: 1, k: 1, imp: ['縮瞳+分泌物增加+心搏過緩:膽鹼性中毒症候群', 'Miosis + increased secretions + bradycardia: cholinergic toxidrome'] }],
-      chest: [{ f: ['雙側瀰漫性濕囉音與喘鳴,口咽大量泡沫狀分泌物', 'Diffuse bilateral wet rales and wheeze; copious frothy oropharyngeal secretions'], abn: 1, k: 1, imp: ['呼吸道分泌物與支氣管收縮是致命原因,也是 atropine 的滴定終點', 'Airway secretions and bronchoconstriction are what kills, and they are the end point for atropine'] },
+      chest: [{ f: ['雙側瀰漫性濕囉音與喘鳴,口咽大量泡沫狀分泌物', 'Diffuse bilateral wet rales and wheeze; copious frothy oropharyngeal secretions'], abn: 1, k: 1, imp: ['呼吸道分泌物是致命原因;atropine 要看呼吸狀況與囉音來調整,不是看瞳孔或心跳', 'Airway secretions are what kills; atropine is adjusted by breathing and rales, not by pupils or heart rate'] },
         { w: { since: { ids: ['atropine'], m: 5 } }, f: ['囉音明顯減少,仍有少許喘鳴', 'Rales much reduced; a little wheeze remains'], abn: 1 }],
       heart: [{ f: ['心搏過緩約 48/分,規則', 'Bradycardia about 48/min, regular'], abn: 1 }],
       abd: [{ f: ['腸音亢進,腹部柔軟', 'Hyperactive bowel sounds; soft abdomen'], abn: 1 }],
@@ -92,7 +93,7 @@
     },
     consult: {
       icu: [{ r: ['加護病房:可以收。請先除污完成,atropine 繼續滴定,我們準備呼吸器。', 'ICU: We can take him. Finish decontamination, keep titrating atropine; we will have a ventilator ready.'] }],
-      tox: [{ r: ['毒物科:atropine 每 3–5 分鐘加倍到分泌物清乾淨、沒有喘鳴;之後接 pralidoxime。24–96 小時要留意頸部與呼吸肌無力。', 'Toxicology: double the atropine every 3–5 minutes until secretions are clear and the wheeze is gone, then give pralidoxime. Watch for neck and respiratory muscle weakness at 24–96 hours.'] }]
+      tox: [{ r: ['毒物科:atropine 初始 1–2 mg,每 10–15 分鐘再給,看呼吸狀況和囉音調整,不要看瞳孔或心跳;抽全血驗膽鹼酯酶,但不要等報告。之後接 pralidoxime。24–96 小時要留意頸部與呼吸肌無力。', 'Toxicology: atropine 1–2 mg initially, repeated every 10–15 minutes and adjusted by breathing and rales, not by pupils or heart rate; send whole blood for cholinesterase but do not wait for it. Then give pralidoxime. Watch for neck and respiratory muscle weakness at 24–96 hours.'] }]
     },
     dxOpts: ['op', 'opioid', 'chf', 'asthma', 'sepsis', 'stroke', 'age', 's_tox', 's_ams'],
     esc: [
@@ -107,13 +108,13 @@
       dx: { core: ['op'], syn: ['s_tox'], must: ['op'], confirm: { or: [{ done: 'pe:chest' }, { done: 'pe:heent' }, { done: 'hx:scene' }] }, verify: { any: ['ord:atropine', 'ord:che'] } },
       tx: [
         { l: ['除污:脫除衣物並清洗皮膚', 'Decontamination: clothing removed and skin washed'], w: { done: 'decon' }, src: 'R37', why: ['人員先穿防護裝備,脫掉並丟棄全部衣物,用肥皂和清水清洗皮膚;但除污不可延誤緊急處置', 'Staff put on protective equipment first; all clothing is removed and discarded and the skin washed with soap and water. Decontamination must not delay urgent treatment'] },
-        { l: ['給予 atropine', 'Atropine given'], w: { done: 'atropine' }, src: 'R37', why: ['成人起始 2–5 mg 靜脈注射,沒有反應就每 3–5 分鐘加倍;終點是呼吸道分泌物清除、沒有支氣管收縮', 'Adults 2–5 mg IV initially, doubled every 3–5 minutes if there is no response; the end point is clear respiratory secretions and no bronchoconstriction'] },
+        { l: ['給予 atropine', 'Atropine given'], w: { done: 'atropine' }, src: 'R52', evx: ['另一份出處(R37,StatPearls)寫的是成人 2–5 mg、每 3–5 分鐘加倍;本關以解毒劑儲備網為準', 'Another source (R37, StatPearls) gives 2–5 mg in adults, doubled every 3–5 minutes; this stage follows the national antidote network'], why: ['成人初始 1–2 mg 靜脈注射,每 10–15 分鐘給予;依氣管分泌物密切觀察,看的是呼吸狀況與囉音', 'Adults 1–2 mg IV initially, given every 10–15 minutes; titrate by close observation of airway secretions, watching breathing and rales'] },
         { l: ['支持呼吸(給氧、袋瓣罩或插管)', 'Breathing supported (oxygen, BVM or intubation)'], w: { any: ['o2', 'o2_100', 'bvm', 'intubate'] }, src: 'R37', why: ['呼吸道是優先事項;支氣管痙攣、大量分泌物或抽搐時可能需要插管', 'The airway is a priority; intubation may be needed for bronchospasm, bronchorrhea or seizures'] },
         { l: ['給予 pralidoxime,或已會診毒物科決定', 'Pralidoxime given, or toxicology consulted to decide'], w: { any: ['pam', 'consult:tox'] }, src: 'R37', ev: 'part', evn: ['原文:先給 atropine 再給 pralidoxime;證據並不一致,但目前仍建議中毒病人都給。本關把「已會診毒物科」也算達成,是遊戲設定', 'The source gives atropine first and then pralidoxime; the evidence is inconsistent, but an oxime is still advised for poisoned patients for now. Counting a toxicology consult as meeting this item is this stage\'s setting'], why: ['Atropine 之後接 pralidoxime;緩慢輸注,快速注射可能造成心跳停止', 'Pralidoxime follows atropine; infuse slowly, as rapid injection can cause cardiac arrest'] },
         { l: ['Atropine 於到院 10 分鐘內給予', 'Atropine given within 10 minutes of arrival'], w: { within: { atropine: 10 } }, src: 'R37', st: 'pending', ev: 'part', evn: ['原文強調儘早處置,但沒有以分鐘計的門檻;10 分鐘是本關的設定,所以不計分', 'The source stresses early treatment but gives no limit in minutes; ten minutes is this stage\'s setting, so the item is not scored'], why: GAME10 }
       ],
       re: [
-        { l: ['Atropine 後重新評估呼吸音與生命徵象', 'Breath sounds and vital signs reassessed after atropine'], w: { re: { what: ['vit', 'pe:chest', 'pe:gen'], after: ['atropine'] } }, src: 'R37', ev: 'part', evn: ['原文以「分泌物清除、沒有支氣管收縮」作為滴定終點,並指出心跳、血壓與呼吸狀態比瞳孔和皮膚濕度重要;「給藥後要回頭重新評估」是由此推得', 'The source titrates to clear secretions and no bronchoconstriction, and says heart rate, blood pressure and respiratory status matter more than pupil size and skin moisture; the need to go back and reassess after each dose is inferred from that'], why: ['要不要再加倍,看的是分泌物和喘鳴有沒有消失', 'Whether to double the dose again depends on whether the secretions and wheeze have gone'] },
+        { l: ['Atropine 後重新評估呼吸狀況與囉音', 'Breathing and rales reassessed after atropine'], w: { re: { what: ['vit', 'pe:chest', 'pe:gen'], after: ['atropine'] } }, src: 'R52', why: ['治療時務必觀察呼吸狀況與囉音有無;瞳孔大小與心跳快慢不能作為監測依據', 'During treatment the breathing and the presence of rales must be observed; pupil size and heart rate cannot be used for monitoring'] },
         { l: ['連續監測', 'Continuous monitoring in place'], w: { done: 'monitor' }, src: 'R37', ev: 'part', evn: ['原文:有症狀或需要解毒劑的病人住加護病房至少 48 小時;沒有逐字寫「連續監測」', 'The source sends symptomatic patients and those needing antidotes to ICU for at least 48 hours; it does not use the words continuous monitoring'], why: ['中毒後 24–96 小時可能出現呼吸肌無力', 'Respiratory muscle weakness can appear 24–96 hours after poisoning'] }
       ],
       resp: [{ ok: ['partial'] }],

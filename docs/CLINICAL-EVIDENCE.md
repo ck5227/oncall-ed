@@ -56,6 +56,7 @@
 | R39 | 2023 | Dart RC, Mullins ME, Matoushek T, Ruha AM, Burns MM, Simone K, et al. Management of Acetaminophen Poisoning in the US and Canada: A Consensus Statement. JAMA Netw Open 2023;6(8):e2327739. doi:10.1001/jamanetworkopen.2023.27739 | 期刊網站的全文與圖說;流程圖與停藥條件的圖片內容沒有讀到 |
 | R40 | 2026 | Centers for Disease Control and Prevention. Clinical Guidance for Carbon Monoxide Poisoning Following Disasters and Severe Weather (for health care providers). cdc.gov/carbon-monoxide/hcp/clinical-guidance, page dated 21 August 2026 | 整頁原文,由內建瀏覽器直接讀取 |
 | R41 | 2017 | Wolf SJ, Maloney GE, Shih RD, Shy BD, Brown MD. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Acute Carbon Monoxide Poisoning. Ann Emerg Med 2017;69:98–107 | 2017 年版全文(官方網站需登入,讀的是第三方轉載的 PDF);2025 年更新版只讀到公開徵求意見稿 |
+| R52 | 2023 | 解毒劑儲備網(衛生福利部委託臺北榮民總醫院臨床毒物與職業醫學科). Atropine 1 mg/1 ml/amp 阿托平:中毒物質、劑量與注意事項. 最後更新 2023/02/06 | Atropine 條目全文(由使用者貼上的文字;沒有另外上網核對該網頁) |
 | R42 | 2022 | NICE guideline NG225. Self-harm: assessment, management and preventing recurrence. Published 7 September 2022 | 建議 1.5.1–1.5.5 原文,由內建瀏覽器直接讀取 |
 | R43 | 2023 | Chen RJ, Galuska MA, Hamilton RJ. Beta-Blocker Toxicity. StatPearls (NCBI Bookshelf NBK448097), updated 28 July 2023 | 全文(經 Europe PMC;經摘要式擷取)。這一章很短,幾乎沒有劑量 |
 | R44 | 2026 | Font A, Schaffer DH, Hamilton RJ. Calcium Channel Blocker Toxicity. StatPearls (NCBI Bookshelf NBK537147), updated 18 June 2026 | 全文(經 Europe PMC;經摘要式擷取) |
@@ -68,7 +69,7 @@
 | R51 | 2025 | Mao YC, et al. Clinical Characteristics of Snakebite Envenomings in Taiwan. Toxins 2025;17(1):14 (PMC11769513) | PMC 全文 |
 | R21 | 2019 | Powers WJ, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke 2019;50:e344–e418 | 全文;已被 2026 年版(R34)取代,目前沒有規則引用這一份 |
 
-查證統計(共 187 條):原文有寫 109、原文有寫但來源等級較低 2、部分相符 74、出處待補 2、未能查證 0、與原文相反 0。
+查證統計(共 187 條):原文有寫 110、原文有寫但來源等級較低 2、部分相符 73、出處待補 2、未能查證 0、與原文相反 0。
 
 ## 檢傷與再評估間隔(R1)
 
@@ -110,7 +111,7 @@
 | Regular insulin + 葡萄糖 | Regular insulin 5–10 U IV + 葡萄糖 25 g;之後監測血糖 | R10 | 待審 |
 | 支氣管擴張劑吸入(SABA±ipratropium) | Salbutamol 2.5–5 mg nebulized | R15 | 待審 |
 | 全身性類固醇 | Prednisolone 40–50 mg PO 或等效劑量 | R15 | 待審 |
-| Atropine 靜脈注射(滴定) | 成人起始 2–5 mg IV;沒有反應就每 3–5 分鐘加倍,直到呼吸道分泌物清除、沒有支氣管收縮 | R37 | 待審 |
+| Atropine 靜脈注射(滴定) | 成人初始 1–2 mg IV,每 10–15 分鐘給予;維持劑量每 10–30 分鐘,依氣管分泌物等密切觀察給藥,停藥時逐漸減量。也可持續靜脈輸注,成人每小時 0.004–0.016 mg/kg。監測看呼吸狀況與囉音;瞳孔大小與心跳快慢不能作為監測依據 | R52 | 待審 |
 | Pralidoxime(PAM) | 成人至少 30 mg/kg 於 30 分鐘輸注,之後至少 8 mg/kg/h;快速注射可能造成心跳停止 | R37 | 待審 |
 | 靜脈碳酸氫鈉(sodium bicarbonate) | 1 mEq/kg 靜脈推注,之後 150 mEq 加入 1 L D5W 以 150–250 mL/h 輸注;目標血液 pH 7.5–7.55 | R38 | 待審 |
 | 活性碳(單次口服) | 成人 50–100 g;呼吸道沒有保護或有禁忌時不給 | R39 | 待審 |
@@ -462,15 +463,15 @@
 | 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
 |---|---|---|---|---|---|
 | ② 治療 | 除污:脫除衣物並清洗皮膚 | 人員先穿防護裝備,脫掉並丟棄全部衣物,用肥皂和清水清洗皮膚;但除污不可延誤緊急處置 | R37 | 計入門檻・未經醫師覆核 | 原文有寫 |
-| ② 治療 | 給予 atropine | 成人起始 2–5 mg 靜脈注射,沒有反應就每 3–5 分鐘加倍;終點是呼吸道分泌物清除、沒有支氣管收縮 | R37 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 給予 atropine | 成人初始 1–2 mg 靜脈注射,每 10–15 分鐘給予;依氣管分泌物密切觀察,看的是呼吸狀況與囉音 | R52 | 計入門檻・未經醫師覆核 | 原文有寫 另一份出處(R37,StatPearls)寫的是成人 2–5 mg、每 3–5 分鐘加倍;本關以解毒劑儲備網為準 |
 | ② 治療 | 支持呼吸(給氧、袋瓣罩或插管) | 呼吸道是優先事項;支氣管痙攣、大量分泌物或抽搐時可能需要插管 | R37 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ② 治療 | 給予 pralidoxime,或已會診毒物科決定 | Atropine 之後接 pralidoxime;緩慢輸注,快速注射可能造成心跳停止 | R37 | 計入門檻・未經醫師覆核 | 部分相符:原文:先給 atropine 再給 pralidoxime;證據並不一致,但目前仍建議中毒病人都給。本關把「已會診毒物科」也算達成,是遊戲設定 |
 | ② 治療 | Atropine 於到院 10 分鐘內給予 | 時間門檻為本遊戲設定,待審 | R37 | 待審・不計入門檻 | 部分相符:原文強調儘早處置,但沒有以分鐘計的門檻;10 分鐘是本關的設定,所以不計分 |
-| ③ 再評估 | Atropine 後重新評估呼吸音與生命徵象 | 要不要再加倍,看的是分泌物和喘鳴有沒有消失 | R37 | 計入門檻・未經醫師覆核 | 部分相符:原文以「分泌物清除、沒有支氣管收縮」作為滴定終點,並指出心跳、血壓與呼吸狀態比瞳孔和皮膚濕度重要;「給藥後要回頭重新評估」是由此推得 |
+| ③ 再評估 | Atropine 後重新評估呼吸狀況與囉音 | 治療時務必觀察呼吸狀況與囉音有無;瞳孔大小與心跳快慢不能作為監測依據 | R52 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ③ 再評估 | 連續監測 | 中毒後 24–96 小時可能出現呼吸肌無力 | R37 | 計入門檻・未經醫師覆核 | 部分相符:原文:有症狀或需要解毒劑的病人住加護病房至少 48 小時;沒有逐字寫「連續監測」 |
 | ④ 重大錯誤 | 症狀改善後返家 | 最早可修正:需要 atropine 的有機磷中毒要住加護病房觀察至少 48 小時 | R37 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
-本案規則涉及、需覆核劑量的藥物:Atropine 靜脈注射(滴定)(成人起始 2–5 mg IV;沒有反應就每 3–5 分鐘加倍,直到呼吸道分泌物清除、沒有支氣管收縮;R37);Pralidoxime(PAM)(成人至少 30 mg/kg 於 30 分鐘輸注,之後至少 8 mg/kg/h;快速注射可能造成心跳停止;R37)
+本案規則涉及、需覆核劑量的藥物:Atropine 靜脈注射(滴定)(成人初始 1–2 mg IV,每 10–15 分鐘給予;維持劑量每 10–30 分鐘,依氣管分泌物等密切觀察給藥,停藥時逐漸減量。也可持續靜脈輸注,成人每小時 0.004–0.016 mg/kg。監測看呼吸狀況與囉音;瞳孔大小與心跳快慢不能作為監測依據;R52);Pralidoxime(PAM)(成人至少 30 mg/kg 於 30 分鐘輸注,之後至少 8 mg/kg/h;快速注射可能造成心跳停止;R37)
 
 本案的時間窗規則:「Atropine 於到院 10 分鐘內給予」(R37,待審・不計入門檻)
 
