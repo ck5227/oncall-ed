@@ -15,7 +15,7 @@
     R39: ['Dart RC, Mullins ME, Matoushek T, Ruha AM, Burns MM, Simone K, et al. Management of Acetaminophen Poisoning in the US and Canada: A Consensus Statement. JAMA Netw Open 2023;6(8):e2327739. doi:10.1001/jamanetworkopen.2023.27739', '2023'],
     R40: ['Centers for Disease Control and Prevention. Clinical Guidance for Carbon Monoxide Poisoning Following Disasters and Severe Weather (for health care providers). cdc.gov/carbon-monoxide/hcp/clinical-guidance, page dated 21 August 2026', '2026'],
     R41: ['Wolf SJ, Maloney GE, Shih RD, Shy BD, Brown MD. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Acute Carbon Monoxide Poisoning. Ann Emerg Med 2017;69:98–107', '2017'],
-    R52: ['衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Atropine(最後更新 2023/02/06)、Pralidoxime(2023/2/6)、Obidoxime(2024/08/31)條目. pcc-vghtpe.tw/stocking', '2023–2024'],
+    R52: ['衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Atropine(最後更新 2023/02/06)、Pralidoxime(2023/2/6)、Obidoxime(2024/08/31)、N-Acetylcysteine 條目. pcc-vghtpe.tw/stocking', '2023–2024'],
     R56: ['Khanal S, Poudel S. Organophosphate poisoning: a narrative review (intermediate syndrome and critical care monitoring). Acute Crit Care 2026;41:262–269 (PMC13268731)', '2026'],
     R63: ['衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Flumazenil、Physostigmine 條目. pcc-vghtpe.tw/stocking', '網頁'],
     R55: ['Mathieu D, Marroni A, Kot J. Tenth European Consensus Conference on Hyperbaric Medicine: recommendations for accepted and non-accepted clinical indications and practice of hyperbaric oxygen treatment. Diving Hyperb Med 2017;47(1):24–32 (PMC6147240)', '2017'],
@@ -35,7 +35,7 @@
     flumazenil: o(['Flumazenil', 'Flumazenil'], 'tx', 2, 0, null, ['解毒劑儲備網:成人 0.1–0.2 mg IV 推注 15–30 秒,可重複到清醒或總量 1 mg。合併三環抗憂鬱劑明顯中毒、易抽搐(如癲癇病史)、安眠藥成癮者最好不要使用;給藥前先看心電圖有沒有三環抗憂鬱劑中毒表現', 'Antidote network: adults 0.1–0.2 mg IV over 15–30 seconds, repeated until awake or a total of 1 mg. Best avoided with significant co-ingested tricyclic toxicity, conditions prone to seizures (such as epilepsy) or hypnotic dependence; check the ECG for tricyclic toxicity before giving it'], 'R63'),
     physo: o(['Physostigmine', 'Physostigmine'], 'tx', 6, 0, null, ['解毒劑儲備網:用於抗膽鹼症候群合併中樞症狀;成人 1–2 mg IV 5–10 分鐘。避免用於有機磷或三環抗憂鬱劑中毒', 'Antidote network: for an anticholinergic syndrome with central nervous system signs; adults 1–2 mg IV over 5–10 minutes. Avoid in organophosphate or tricyclic poisoning'], 'R63'),
     charcoal: o(['活性碳(單次口服)', 'Activated charcoal (single oral dose)'], 'tx', 5, 0, null, ['成人 50–100 g;呼吸道沒有保護或有禁忌時不給', 'Adults 50–100 g; not if the airway is unprotected or it is contraindicated'], 'R39'),
-    nac: o(['N-acetylcysteine(NAC)', 'N-acetylcysteine (NAC)'], 'tx', 8, 0, null, ['口服或靜脈皆可;前 20–24 小時至少給 300 mg/kg,持續到符合停藥條件(不是固定時數)', 'Oral or IV; at least 300 mg/kg in the first 20–24 hours, continued until stopping criteria are met (not for a fixed time)'], 'R39'),
+    nac: o(['N-acetylcysteine(NAC)', 'N-acetylcysteine (NAC)'], 'tx', 8, 0, null, ['解毒劑儲備網:靜脈 21 小時療程(國內外急診常用)— 三袋法:150 mg/kg 至少 1 小時、50 mg/kg 至少 4 小時、100 mg/kg 至少 16 小時;或兩袋法:200 mg/kg 滴注 4 小時、100 mg/kg 至少 16 小時。停藥前檢測 ALT/AST,異常就繼續給。另有口服 72 小時(140 mg/kg 後 70 mg/kg 每 4 小時 ×17)與靜脈 48 小時療程。滴注不可過快(建議 60 分鐘),以免蕁麻疹、支氣管痙攣、低血壓;嘔吐時給止吐藥或鼻胃管補給。(美加共識 R39:前 20–24 小時至少 300 mg/kg,持續到符合停藥條件)', 'Antidote network: IV 21-hour regimen (common in emergency departments) — three-bag: 150 mg/kg over at least 1 hour, 50 mg/kg over at least 4 hours, 100 mg/kg over at least 16 hours; or two-bag: 200 mg/kg over 4 hours, then 100 mg/kg over at least 16 hours. Check ALT/AST before stopping and continue if abnormal. Oral 72-hour (140 mg/kg then 70 mg/kg every 4 hours x 17) and IV 48-hour regimens also exist. Do not infuse too fast (60 minutes is advised) to avoid urticaria, bronchospasm and hypotension; for vomiting give an antiemetic or use a nasogastric tube. (US/Canada consensus R39: at least 300 mg/kg in the first 20–24 hours, continued until stopping criteria are met)'], 'R52'),
     o2_100: o(['100% 氧氣(非再吸入面罩)', '100% oxygen (non-rebreather mask)'], 'tx', 1, 0)
   });
   Object.assign(OC.DX, {
@@ -162,14 +162,14 @@
     },
     consult: {
       psy: [{ r: ['精神科:會過來評估。評估完成前請安排人陪伴,不要讓她自行離院。', 'Psychiatry: We will come and assess her. Until then keep someone with her and do not let her leave on her own.'] }],
-      tox: [{ r: ['毒物科:濃度高於治療線,現在開始 NAC;療程結束前追蹤肝指數。', 'Toxicology: the level is above the treatment line, start NAC now; follow liver tests before the course ends.'] }],
+      tox: [{ r: ['毒物科:濃度高於治療線,現在開始 NAC。用靜脈 21 小時療程,第一袋不要滴太快;停藥前驗 ALT/AST,不正常就繼續給。', 'Toxicology: the level is above the treatment line, start NAC now. Use the IV 21-hour regimen and do not run the first bag too fast; check ALT/AST before stopping and continue if they are abnormal.'] }],
       med: [{ r: ['內科:可以收住院完成 NAC 療程。', 'Medicine: We can admit her to complete the NAC course.'] }]
     },
     dxOpts: ['apap', 'age', 'gerd', 'alcohol', 'bzd', 'anxiety', 'pancreatitis', 's_tox'],
     esc: [
       { id: 'liver', ok: 1, t: ['持續嘔吐、右上腹痛、意識改變或肝指數上升 → 通知醫師', 'Persistent vomiting, right upper quadrant pain, confusion or rising liver tests → notify physician'] },
       { id: 'leave', ok: 1, t: ['要求離院或表達自傷念頭 → 留人陪伴並通知醫師', 'Asks to leave or voices thoughts of self-harm → stay with her and notify physician'] },
-      { id: 'well', ok: 0, t: ['沒有症狀、肝指數正常即可停藥出院', 'Stop treatment and discharge once she is symptom-free with normal liver tests'] }
+      { id: 'well', ok: 0, t: ['現在沒有症狀、肝指數正常,不必等療程結束就可以停藥出院', 'She has no symptoms and normal liver tests now, so treatment can stop and she can go home before the course is finished'] }
     ],
     nextOk: ['apap_lv'],
     sbar: ['19 歲女性,約 5 小時前單次吞服 acetaminophen 20 g(約 400 mg/kg),蓄意。目前只有噁心,肝指數正常;5.5 小時濃度 210 µg/mL,高於治療線,已開始 NAC。需住院完成療程並由精神科評估,不可自行離院。',
@@ -178,8 +178,8 @@
       dx: { core: ['apap'], syn: ['s_tox'], must: ['apap'], confirm: { done: 'hx:amount' }, verify: { any: ['ord:apap_lv'] } },
       tx: [
         { l: ['抽血中 acetaminophen 濃度(服藥 4 小時後)', 'Serum acetaminophen concentration drawn (4 hours or more after ingestion)'], w: { any: ['ord:apap_lv'] }, src: 'R39', why: ['單次急性過量:服藥後 4 小時或之後的濃度才能對照列線圖', 'Acute single ingestion: only a level drawn 4 hours or more after ingestion can be plotted on the nomogram'] },
-        { l: ['抽基準肝指數', 'Baseline liver tests sent'], w: { any: ['ord:chem'] }, src: 'R39', why: ['作為之後比較的基準', 'A baseline for later comparison'] },
-        { l: ['濃度高於治療線:開始 NAC', 'Level above the treatment line: NAC started'], w: { done: 'nac' }, src: 'R39', why: ['濃度落在治療線上或以上就給 acetylcysteine', 'Acetylcysteine is given when the level is on or above the treatment line'] },
+        { l: ['抽基準肝指數', 'Baseline liver tests sent'], w: { any: ['ord:chem'] }, src: 'R39', evx: ['解毒劑儲備網(R52):21 小時療程停藥前要檢測 ALT/AST,異常就繼續給 NAC', 'Antidote network (R52): check ALT/AST before stopping the 21-hour regimen, and continue NAC if they are abnormal'], why: ['基準值,之後和停藥前的 ALT/AST 比較', 'A baseline to compare with the ALT/AST checked before stopping'] },
+        { l: ['濃度高於治療線:開始 NAC', 'Level above the treatment line: NAC started'], w: { done: 'nac' }, src: 'R39', evx: ['解毒劑儲備網(R52):靜脈 21 小時療程國內外急診常用,負荷劑量建議滴注 60 分鐘', 'Antidote network (R52): the IV 21-hour regimen is common in emergency departments, with the loading dose run over 60 minutes'], why: ['濃度落在治療線上或以上就給 acetylcysteine', 'Acetylcysteine is given when the level is on or above the treatment line'] },
         { l: ['蓄意過量:會診精神科', 'Deliberate overdose: psychiatry consulted'], w: { done: 'consult:psy' }, src: 'R42', why: ['自傷後要儘早由精神專業人員做心理社會評估,不要等內科治療結束', 'After self-harm a mental health professional should carry out a psychosocial assessment at the earliest opportunity, without waiting for medical treatment to finish'] }
       ],
       re: [

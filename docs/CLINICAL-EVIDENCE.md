@@ -56,7 +56,7 @@
 | R39 | 2023 | Dart RC, Mullins ME, Matoushek T, Ruha AM, Burns MM, Simone K, et al. Management of Acetaminophen Poisoning in the US and Canada: A Consensus Statement. JAMA Netw Open 2023;6(8):e2327739. doi:10.1001/jamanetworkopen.2023.27739 | 期刊網站的全文與圖說;流程圖與停藥條件的圖片內容沒有讀到 |
 | R40 | 2026 | Centers for Disease Control and Prevention. Clinical Guidance for Carbon Monoxide Poisoning Following Disasters and Severe Weather (for health care providers). cdc.gov/carbon-monoxide/hcp/clinical-guidance, page dated 21 August 2026 | 整頁原文,由內建瀏覽器直接讀取 |
 | R41 | 2017 | Wolf SJ, Maloney GE, Shih RD, Shy BD, Brown MD. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Acute Carbon Monoxide Poisoning. Ann Emerg Med 2017;69:98–107 | 2017 年版全文(官方網站需登入,讀的是第三方轉載的 PDF);2025 年更新版只讀到公開徵求意見稿 |
-| R52 | 2023–2024 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Atropine(最後更新 2023/02/06)、Pralidoxime(2023/2/6)、Obidoxime(2024/08/31)條目. pcc-vghtpe.tw/stocking | Atropine、Pralidoxime、Obidoxime 三頁全文,由內建瀏覽器直接讀取(2026-12-01;Atropine 頁與使用者先前貼上的文字一致) |
+| R52 | 2023–2024 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Atropine(最後更新 2023/02/06)、Pralidoxime(2023/2/6)、Obidoxime(2024/08/31)、N-Acetylcysteine 條目. pcc-vghtpe.tw/stocking | Atropine、Pralidoxime、Obidoxime、N-Acetylcysteine 四頁全文,由內建瀏覽器直接讀取(2026-12-01;Atropine 頁與使用者先前貼上的文字一致) |
 | R56 | 2026 | Khanal S, Poudel S. Organophosphate poisoning: a narrative review (intermediate syndrome and critical care monitoring). Acute Crit Care 2026;41:262–269 (PMC13268731) | PMC 全文(由 AI 代理讀取) |
 | R63 | 網頁 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Flumazenil、Physostigmine 條目. pcc-vghtpe.tw/stocking | Flumazenil 與 Physostigmine 兩頁全文,由內建瀏覽器直接讀取(2026-12-01) |
 | R55 | 2017 | Mathieu D, Marroni A, Kot J. Tenth European Consensus Conference on Hyperbaric Medicine: recommendations for accepted and non-accepted clinical indications and practice of hyperbaric oxygen treatment. Diving Hyperb Med 2017;47(1):24–32 (PMC6147240) | PMC 全文的一氧化碳中毒段落,由內建瀏覽器直接讀取 |
@@ -129,7 +129,7 @@
 | Flumazenil | 解毒劑儲備網:成人 0.1–0.2 mg IV 推注 15–30 秒,可重複到清醒或總量 1 mg。合併三環抗憂鬱劑明顯中毒、易抽搐(如癲癇病史)、安眠藥成癮者最好不要使用;給藥前先看心電圖有沒有三環抗憂鬱劑中毒表現 | R63 | 待審 |
 | Physostigmine | 解毒劑儲備網:用於抗膽鹼症候群合併中樞症狀;成人 1–2 mg IV 5–10 分鐘。避免用於有機磷或三環抗憂鬱劑中毒 | R63 | 待審 |
 | 活性碳(單次口服) | 成人 50–100 g;呼吸道沒有保護或有禁忌時不給 | R39 | 待審 |
-| N-acetylcysteine(NAC) | 口服或靜脈皆可;前 20–24 小時至少給 300 mg/kg,持續到符合停藥條件(不是固定時數) | R39 | 待審 |
+| N-acetylcysteine(NAC) | 解毒劑儲備網:靜脈 21 小時療程(國內外急診常用)— 三袋法:150 mg/kg 至少 1 小時、50 mg/kg 至少 4 小時、100 mg/kg 至少 16 小時;或兩袋法:200 mg/kg 滴注 4 小時、100 mg/kg 至少 16 小時。停藥前檢測 ALT/AST,異常就繼續給。另有口服 72 小時(140 mg/kg 後 70 mg/kg 每 4 小時 ×17)與靜脈 48 小時療程。滴注不可過快(建議 60 分鐘),以免蕁麻疹、支氣管痙攣、低血壓;嘔吐時給止吐藥或鼻胃管補給。(美加共識 R39:前 20–24 小時至少 300 mg/kg,持續到符合停藥條件) | R52 | 待審 |
 | 靜脈 glucagon | AHA 2025 表 4:成人 2–10 mg 推注(兒童 0.05–0.15 mg/kg),之後 1–15 mg/h;預期會嘔吐 | R33 | 待審 |
 | 高劑量胰島素合併葡萄糖(HIE) | 國內 CCB 治療共識(R62):insulin 1 U/kg 推注(血糖 <250 mg/dL 時同時給 D50W 50 mL),維持 0.5–2 U/kg/h,每 15–20 分鐘調整到血壓目標;葡萄糖約 0.5 g/kg/h 維持血糖 100–200 mg/dL;血鉀 <2.5 mEq/L 要補(建議維持 2.8–3.2)。反應不佳可逐步加到 10 U/kg/h。AHA 2025 表 4(R33):1 U/kg 推注,之後 1–10 U/kg/h | R62 | 待審 |
 | Fomepizole(康立解 Fomeject;沒有時用乙醇) | 15 mg/kg 靜脈負荷劑量,之後每 12 小時 10 mg/kg;透析期間每 4 小時給一次(R45)。健保給付條件見 R59 | R45 | 待審 |
@@ -501,13 +501,13 @@
 | 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
 |---|---|---|---|---|---|
 | ② 治療 | 抽血中 acetaminophen 濃度(服藥 4 小時後) | 單次急性過量:服藥後 4 小時或之後的濃度才能對照列線圖 | R39 | 計入門檻・未經醫師覆核 | 原文有寫 |
-| ② 治療 | 抽基準肝指數 | 作為之後比較的基準 | R39 | 計入門檻・未經醫師覆核 | 原文有寫 |
-| ② 治療 | 濃度高於治療線:開始 NAC | 濃度落在治療線上或以上就給 acetylcysteine | R39 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 抽基準肝指數 | 基準值,之後和停藥前的 ALT/AST 比較 | R39 | 計入門檻・未經醫師覆核 | 原文有寫 解毒劑儲備網(R52):21 小時療程停藥前要檢測 ALT/AST,異常就繼續給 NAC |
+| ② 治療 | 濃度高於治療線:開始 NAC | 濃度落在治療線上或以上就給 acetylcysteine | R39 | 計入門檻・未經醫師覆核 | 原文有寫 解毒劑儲備網(R52):靜脈 21 小時療程國內外急診常用,負荷劑量建議滴注 60 分鐘 |
 | ② 治療 | 蓄意過量:會診精神科 | 自傷後要儘早由精神專業人員做心理社會評估,不要等內科治療結束 | R42 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ③ 再評估 | 看過濃度結果再決定動向 | 要不要治療,看的是濃度落在列線圖治療線的哪一側 | R39 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ④ 重大錯誤 | 濃度高於治療線、又是蓄意過量,卻讓病人返家 | 最早可修正:濃度在治療線上或以上就要給 acetylcysteine,並持續到符合停藥條件;自傷後要儘早做心理社會評估,不要等內科治療結束(R42) | R39 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
-本案規則涉及、需覆核劑量的藥物:N-acetylcysteine(NAC)(口服或靜脈皆可;前 20–24 小時至少給 300 mg/kg,持續到符合停藥條件(不是固定時數);R39)
+本案規則涉及、需覆核劑量的藥物:N-acetylcysteine(NAC)(解毒劑儲備網:靜脈 21 小時療程(國內外急診常用)— 三袋法:150 mg/kg 至少 1 小時、50 mg/kg 至少 4 小時、100 mg/kg 至少 16 小時;或兩袋法:200 mg/kg 滴注 4 小時、100 mg/kg 至少 16 小時。停藥前檢測 ALT/AST,異常就繼續給。另有口服 72 小時(140 mg/kg 後 70 mg/kg 每 4 小時 ×17)與靜脈 48 小時療程。滴注不可過快(建議 60 分鐘),以免蕁麻疹、支氣管痙攣、低血壓;嘔吐時給止吐藥或鼻胃管補給。(美加共識 R39:前 20–24 小時至少 300 mg/kg,持續到符合停藥條件);R52)
 
 本案的時間窗規則:「抽血中 acetaminophen 濃度(服藥 4 小時後)」(R39,計入門檻・未經醫師覆核)
 
