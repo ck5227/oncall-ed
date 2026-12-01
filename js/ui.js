@@ -99,6 +99,7 @@
     demoT: ['毒物題展示', 'Toxicology demonstration'], demoD: ['教學展示或帶討論用:任選一題直接開始,有姿姊的提示與引導視窗,不計入前後測。學員做前後測之前請不要讓他們先看這裡。', 'For demonstrations or teaching: start any case directly, with the nurse\'s hints and the guide window on; nothing counts toward the tests. Do not let trainees see these before they take the tests.'], demoGo: ['教師展示單題 →', 'Demonstrate a single case →'],
     twHome: ['📖 ToxWeb 臨床毒物學精要', '📖 ToxWeb clinical toxicology'], twTeach: ['翻轉教學檢核卡', 'Flipped-teaching checklists'], twTox: ['Toxidrome 鑑別工具', 'Toxidrome tool'], twLook: ['📖 先查 ToxWeb 再提案', '📖 Look it up on ToxWeb first'], twRead: ['📖 ToxWeb 專頁:這一題的處置重點', '📖 ToxWeb page for this case'], twAfter: ['訓練期間的查詢與複習:', 'For look-up and review during training:'], twNote: ['(另開新分頁)', '(opens in a new tab)'],
     guideTestOpen: ['🧭 打開作答引導', '🧭 Open the answer guide'], guideTestNote: ['測驗的引導只帶你一步一步作答,不會提示該選什麼。', 'In a test the guide only walks you through the steps; it gives no hints about what to choose.'],
+    ebmLink: ['EBM 自動稽核報告:每條計分規則的出處等級、查證結果與是否過期(另開新分頁)', 'Automated EBM audit: source tier, verification status and age for every scored rule (opens in a new tab)'],
     contT: ['繼續', 'Continue'], contResume: ['回到進行中的班', 'Back to the shift in progress'], scoreL: ['這一班', 'This shift'], bestL: ['最佳', 'Best'], newBest: ['新紀錄', 'New best'], to3: ['再 {n} 分就三星', '{n} more for three stars'], to3fail: ['通過後才有星等', 'Stars are awarded once you pass'], nextAch: ['下一個成就', 'Next achievement'], allDone: ['每一床都完成了', 'Every bed is done'], seeReview: ['看這一班的回顧', 'See the shift review'], pts: ['分', 'pts'],
     guideOpen: ['這一步的選項在引導視窗裡。', 'The choices for this step are in the guide window.'], guideShow: ['打開引導視窗', 'Open the guide'], guideClose: ['關閉引導', 'Close guide'], guideNever: ['開班時不要自動跳出', 'Don\'t open automatically at the start of a shift'], guideTake: ['候診的新病人。要不要接手?', 'A new patient is waiting. Take them on?'], guideNextDec: ['🧭 換下一個決定', '🧭 Next decision'],
     zoomOut: ['全景', 'Whole room'], zoomIn: ['拉近', 'Zoom in'],
@@ -610,7 +611,7 @@
       <label>${sel('ui.tcase', Object.keys(OC.cases).map((k) => [k, k + ' — ' + Tp(OC.cases[k].cc)]), id, 'data-ui="1" data-rr="1"')}</label>
       <textarea id="rules" spellcheck="false">${esc(JSON.stringify(cur, null, 1))}</textarea>
       <div class="btnrow"><button class="pri" data-a="saveRules" data-id="${id}">${t('saveRules')}</button><button data-a="restoreRules" data-id="${id}">${t('restoreRules')}</button><button data-a="home">${t('backHome')}</button> <span id="tmsg" class="small">${S.overrides[id] ? '● override' : ''}</span></div></div>
-      ${demoBox()}${statBox()}${verifyBox()}<div class="card"><h3>${t('refs')}</h3><ul class="plain">${Object.keys(OC.REFS).map((k) => `<li><b>${k}</b> (${OC.REFS[k][1]}) ${esc(OC.REFS[k][0])}</li>`).join('')}</ul></div></div>`;
+      ${demoBox()}${statBox()}${verifyBox()}<div class="card"><h3>${t('refs')}</h3><p class="small"><a href="https://github.com/ck5227/oncall-ed/blob/main/docs/EBM-AUDIT.md" target="_blank" rel="noopener">${t('ebmLink')}</a></p><ul class="plain">${Object.keys(OC.REFS).map((k) => `<li><b>${k}</b> (${OC.REFS[k][1]}) ${esc(OC.REFS[k][0])}</li>`).join('')}</ul></div></div>`;
   }
 
   /* 英文模式的標點:版面字串以全形排版習慣寫成「標籤:值」「數字(說明)」,英文顯示時補上空格。

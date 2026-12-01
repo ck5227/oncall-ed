@@ -93,7 +93,7 @@
     naloxone: o(['Naloxone', 'Naloxone'], 'tx', 2, 0, null, ['0.04–0.4 mg IV 起始,滴定至呼吸恢復', '0.04–0.4 mg IV initially, titrate to adequate ventilation'], 'R8'),
     naloxone_inf: o(['Naloxone 持續輸注', 'Naloxone infusion'], 'tx', 6, 0, null, ['每小時約為有效喚醒劑量的 2/3', 'About two-thirds of the effective reversal dose per hour'], 'R18'),
     remove_patch: o(['移除皮膚貼片並清潔皮膚', 'Remove transdermal patches and clean skin'], 'tx', 1, 0),
-    ca_gluc: o(['靜脈鈣劑(calcium gluconate)', 'IV calcium (calcium gluconate)'], 'tx', 3, 0, null, ['10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複', '10% calcium gluconate 10 mL IV; may repeat in 5–10 min'], 'R10'),
+    ca_gluc: o(['靜脈鈣劑(calcium gluconate)', 'IV calcium (calcium gluconate)'], 'tx', 3, 0, null, ['高血鉀:10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複(R10)。鈣離子通道阻斷劑過量的劑量不同:起始 30–60 mL(R44)', 'Hyperkalemia: 10% calcium gluconate 10 mL IV, may repeat in 5–10 min (R10). The dose in calcium channel blocker overdose is different: 30–60 mL initially (R44)'], 'R10'),
     insulin_glu: o(['Regular insulin + 葡萄糖', 'Regular insulin + dextrose'], 'tx', 4, 0, null, ['Regular insulin 5–10 U IV + 葡萄糖 25 g;之後監測血糖', 'Regular insulin 5–10 U IV + dextrose 25 g; monitor glucose'], 'R10'),
     neb: o(['支氣管擴張劑吸入(SABA±ipratropium)', 'Nebulized bronchodilator (SABA±ipratropium)'], 'tx', 3, 0, null, ['Salbutamol 2.5–5 mg nebulized', 'Salbutamol 2.5–5 mg nebulized'], 'R15'),
     steroid: o(['全身性類固醇', 'Systemic corticosteroid'], 'tx', 3, 0, null, ['Prednisolone 40–50 mg PO 或等效劑量', 'Prednisolone 40–50 mg PO or equivalent'], 'R15')

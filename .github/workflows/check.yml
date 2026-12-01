@@ -1,0 +1,28 @@
+name: 測試與 EBM 稽核
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 1 1 * *'   # 每月 1 日再跑一次:出處會隨時間變舊
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 引擎測試
+        run: node tests/run-tests.js
+      - name: EBM 稽核(有錯誤就失敗;摘要寫在這次執行的 Summary)
+        run: node tools/ebm-audit.js
+      - name: 臨床依據文件與規則一致
+        run: |
+          node tools/gen-evidence.js
+          git diff --exit-code -- docs/CLINICAL-EVIDENCE.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ebm-audit
+          path: docs/EBM-AUDIT.md

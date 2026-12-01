@@ -106,7 +106,7 @@
 | D10W 持續輸注+每小時血糖 | 輸注速率依血糖調整 | R18 | 待審 |
 | Naloxone | 0.04–0.4 mg IV 起始,滴定至呼吸恢復 | R8 | 待審 |
 | Naloxone 持續輸注 | 每小時約為有效喚醒劑量的 2/3 | R18 | 待審 |
-| 靜脈鈣劑(calcium gluconate) | 10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複 | R10 | 待審 |
+| 靜脈鈣劑(calcium gluconate) | 高血鉀:10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複(R10)。鈣離子通道阻斷劑過量的劑量不同:起始 30–60 mL(R44) | R10 | 待審 |
 | Regular insulin + 葡萄糖 | Regular insulin 5–10 U IV + 葡萄糖 25 g;之後監測血糖 | R10 | 待審 |
 | 支氣管擴張劑吸入(SABA±ipratropium) | Salbutamol 2.5–5 mg nebulized | R15 | 待審 |
 | 全身性類固醇 | Prednisolone 40–50 mg PO 或等效劑量 | R15 | 待審 |
@@ -307,7 +307,7 @@
 | ③ 再評估 | 給鈣後重做心電圖或已上監測 | 鈣的效果僅 30–60 分鐘 | R10 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ④ 重大錯誤 | 高血鉀合併心電圖變化卻返家 | 最早可修正:報告回來時即可修正 | R10 | 計入門檻・未經醫師覆核 | 部分相符:來源沒有明確的返家條件;建議在有監測的環境治療到血鉀恢復,並注意 2–3 小時後反彈 |
 
-本案規則涉及、需覆核劑量的藥物:靜脈鈣劑(calcium gluconate)(10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複;R10);Regular insulin + 葡萄糖(Regular insulin 5–10 U IV + 葡萄糖 25 g;之後監測血糖;R10)
+本案規則涉及、需覆核劑量的藥物:靜脈鈣劑(calcium gluconate)(高血鉀:10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複(R10)。鈣離子通道阻斷劑過量的劑量不同:起始 30–60 mL(R44);R10);Regular insulin + 葡萄糖(Regular insulin 5–10 U IV + 葡萄糖 25 g;之後監測血糖;R10)
 
 ### l_renal｜38 歲男・左腰痛(已止痛,尿液與超音波待確認)
 
@@ -571,7 +571,7 @@
 | ③ 再評估 | 連續監測 | 緩釋劑型的毒性可能延後 12–24 小時 | R44 | 計入門檻・未經醫師覆核 | 部分相符:原文:有中毒表現的病人在加護病房治療;緩釋劑型的毒性可能延後 12–24 小時。沒有逐字寫連續監測 |
 | ④ 重大錯誤 | 血壓回升後返家 | 最早可修正:有中毒表現的病人在加護病房治療;吃了緩釋劑型的人即使沒症狀也要觀察到 24 小時 | R44 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
-本案規則涉及、需覆核劑量的藥物:等張晶體液快速輸注(敗血性休克:30 mL/kg 於前 3 小時內(弱建議);R9);靜脈鈣劑(calcium gluconate)(10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複;R10);高劑量胰島素合併葡萄糖(HIE)(Regular insulin 1 U/kg 靜脈推注,之後 1–10 U/kg/h 依灌流滴定;開始前先看血糖與鉀,血糖低於 200 mg/dL 併給葡萄糖;R44);升壓劑(norepinephrine)(目標 MAP ≥65 mmHg;起始劑量依院內規範;R9)
+本案規則涉及、需覆核劑量的藥物:等張晶體液快速輸注(敗血性休克:30 mL/kg 於前 3 小時內(弱建議);R9);靜脈鈣劑(calcium gluconate)(高血鉀:10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複(R10)。鈣離子通道阻斷劑過量的劑量不同:起始 30–60 mL(R44);R10);高劑量胰島素合併葡萄糖(HIE)(Regular insulin 1 U/kg 靜脈推注,之後 1–10 U/kg/h 依灌流滴定;開始前先看血糖與鉀,血糖低於 200 mg/dL 併給葡萄糖;R44);升壓劑(norepinephrine)(目標 MAP ≥65 mmHg;起始劑量依院內規範;R9)
 
 ### tox_meoh｜52 歲男・朋友陪同:昨晚喝酒,今天看東西霧霧的、喘、想吐
 
