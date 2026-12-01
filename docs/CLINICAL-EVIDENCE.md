@@ -67,6 +67,7 @@
 | R47 | 2016 | World Health Organization, Regional Office for South-East Asia. Guidelines for the management of snakebites, 2nd edition. 2016. ISBN 978-92-9022-530-0 | 世衛網站上的 PDF:摘要、6.2、6.4、6.6、6.7、6.10–6.13 節與附錄 3–4,其餘以關鍵字搜尋 |
 | R53 | 2015 | Juurlink DN, Gosselin S, Kielstein JT, et al. Extracorporeal treatment for salicylate poisoning: systematic review and recommendations from the EXTRIP workgroup. Ann Emerg Med 2015;66:165–181 | EXTRIP 官方網站的建議摘要頁,由內建瀏覽器直接讀取;期刊全文沒有讀 |
 | R54 | 2015 | Roberts DM, Yates C, Megarbane B, et al. Recommendations for the role of extracorporeal treatments in the management of acute methanol poisoning: a systematic review and consensus statement (EXTRIP). Crit Care Med 2015;43:461–472 | EXTRIP 官方網站的建議摘要頁,由內建瀏覽器直接讀取;期刊全文沒有讀 |
+| R60 | 2023 | 吳明玲(撰文)、何揚(校訂). 甲醇中毒之治療:治療流程與實驗診斷流程. 臺北榮民總醫院職業醫學及臨床毒物部, 2023 年 3 月 | 使用者提供的 2 頁 PDF 全文(治療流程與實驗診斷流程) |
 | R59 | 現行 | 衛生福利部中央健康保險署. 藥品給付規定:Fomeject(Fomepizole)康立解靜脈輸注液 1.5 克/1.5 毫升 使用規範(甲醇中毒、乙二醇中毒) | 使用規範全文(由使用者貼上的文字;沒有另外上網核對健保署網頁) |
 | R57 | 2016 | McMartin K, Jacobsen D, Hovda KE. Antidotes for poisoning by alcohols that form toxic metabolites. Br J Clin Pharmacol 2016;81:505–515 (PMC4767193) | PMC 全文的表 2 與相關段落(由 AI 代理讀取) |
 | R58 | 2025 | Fomepizole injection: FDA prescribing information (DailyMed), revised 21 November 2025 | DailyMed 仿單的適應症與用法段落(由 AI 代理讀取) |
@@ -76,7 +77,7 @@
 | R51 | 2025 | Mao YC, et al. Clinical Characteristics of Snakebite Envenomings in Taiwan. Toxins 2025;17(1):14 (PMC11769513) | PMC 全文 |
 | R21 | 2019 | Powers WJ, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke 2019;50:e344–e418 | 全文;已被 2026 年版(R34)取代,目前沒有規則引用這一份 |
 
-查證統計(共 189 條):原文有寫 112、原文有寫但來源等級較低 2、部分相符 73、出處待補 2、未能查證 0、與原文相反 0。
+查證統計(共 190 條):原文有寫 114、原文有寫但來源等級較低 2、部分相符 72、出處待補 2、未能查證 0、與原文相反 0。
 
 ## 檢傷與再評估間隔(R1)
 
@@ -593,14 +594,15 @@
 | 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
 |---|---|---|---|---|---|
 | ② 治療 | 確認代謝性酸中毒(血液氣體) | 甲酸造成高陰離子間隙代謝性酸中毒 | R45 | 計入門檻・未經醫師覆核 | 原文有寫 |
-| ② 治療 | 算陰離子間隙或滲透壓差 | 健保規範:確認服用史;或血中甲醇 >20 mg/dL;或食入達中毒劑量且滲透壓差 >10 mOsm/L;或臨床高度懷疑且 pH <7.3、bicarbonate <20 mEq/L、滲透壓差 >10 三項中至少兩項。甲醇濃度常要等很久,所以要算滲透壓差與看酸鹼 | R59 | 計入門檻・未經醫師覆核 | 原文有寫 2016 年的國外更新標準(R57)把滲透壓差門檻提高到 >25,但也強調滲透壓差正常不能排除中毒;本關以國內健保規範為準 |
-| ② 治療 | 給 fomepizole(或乙醇) | 本例符合健保規範的三項:有喝來路不明的酒、滲透壓差 38(>10),而且 pH 7.08、HCO₃ 6 也符合「至少兩項」;不必等甲醇濃度。沒有 fomepizole 時用乙醇 | R59 | 計入門檻・未經醫師覆核 | 原文有寫 FDA 仿單(R58)與 StatPearls(R45)同樣寫一懷疑就立即給,不必等濃度 |
-| ② 治療 | 聯絡腎臟科安排血液透析 | EXTRIP(1D):有昏迷、抽搐、新的視力缺損、pH ≤7.15、陰離子間隙 >24 等任何一項就建議透析;本例視力缺損、pH 7.08、陰離子間隙 34 | R54 | 計入門檻・未經醫師覆核 | 原文有寫 |
-| ② 治療 | 給葉酸 | 透析期間 fomepizole 與葉酸都要繼續 | R54 | 計入門檻・未經醫師覆核 | 部分相符:EXTRIP 寫透析期間 ADH 抑制劑與葉酸都要繼續給;沒有寫劑量,也不是針對葉酸本身的分級建議 |
+| ② 治療 | 算陰離子間隙或滲透壓差 | 開始治療(任一):血清甲醇 >20 mg/dL;食入可能中毒劑量且滲透壓差 >10 mOsm/L;強烈懷疑且 pH <7.3、bicarbonate <20、滲透壓差 >10 至少兩項。判讀:滲透壓差 >50 幾乎可確定是醇類中毒,>25 約 88% 可能;<10 也不能排除(可能是中毒晚期) | R60 | 計入門檻・未經醫師覆核 | 原文有寫 開始治療的條件與健保 Fomepizole 使用規範(R59)相同;2016 年國外更新標準(R57)把門檻提高到 >25 |
+| ② 治療 | 給 fomepizole(或乙醇) | 本例符合健保規範的三項:有喝來路不明的酒、滲透壓差 38(>10),而且 pH 7.08、HCO₃ 6 也符合「至少兩項」;不必等甲醇濃度。沒有 fomepizole 時用乙醇 | R59 | 計入門檻・未經醫師覆核 | 原文有寫 臺北榮總的治療流程(R60)、FDA 仿單(R58)與 StatPearls(R45)同樣寫符合條件就開始,不必等濃度 |
+| ② 治療 | 聯絡腎臟科安排血液透析 | 臺北榮總流程:血清甲醇 >50 mg/dL、腎衰竭、視覺障礙、生命徵象惡化、藥物治療無效的電解質不平衡、pH <7.25–7.3 任一項,優先考慮血液透析;透析時 fomepizole 改為每 4 小時。本例有視覺障礙、pH 7.08 | R60 | 計入門檻・未經醫師覆核 | 原文有寫 EXTRIP(R54,1D):昏迷、抽搐、新的視力缺損、pH ≤7.15、陰離子間隙 >24 任一項就建議透析 |
+| ② 治療 | pH <7.3:給碳酸氫鈉 | pH <7.3 時給碳酸氫鈉,維持 pH >7.3 | R60 | 計入門檻・未經醫師覆核 | 原文有寫 StatPearls(R45)沒有提碳酸氫鈉 |
+| ② 治療 | 給葉酸或 leucovorin | 開始治療時就給 folic acid 或 leucovorin,直到症狀消失 | R60 | 計入門檻・未經醫師覆核 | 原文有寫 EXTRIP(R54)也寫透析期間 ADH 抑制劑與葉酸都要繼續給 |
 | ③ 再評估 | 治療後重新評估(生命徵象、視力或血液氣體) | 酸中毒與視力的變化決定透析的急迫性 | R45 | 計入門檻・未經醫師覆核 | 部分相符:原文沒有逐字寫治療後的再評估;這一條是把「以酸鹼與症狀決定是否透析」具體化的遊戲設定 |
 | ④ 重大錯誤 | 當成宿醉或腸胃炎返家 | 最早可修正:來路不明的酒加上視力症狀與代謝性酸中毒,要當甲醇中毒處理 | R45 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
-本案規則涉及、需覆核劑量的藥物:Fomepizole(康立解 Fomeject;沒有時用乙醇)(15 mg/kg 靜脈負荷劑量,之後每 12 小時 10 mg/kg;透析期間每 4 小時給一次(R45)。健保給付條件見 R59;R45)
+本案規則涉及、需覆核劑量的藥物:Fomepizole(康立解 Fomeject;沒有時用乙醇)(15 mg/kg 靜脈負荷劑量,之後每 12 小時 10 mg/kg;透析期間每 4 小時給一次(R45)。健保給付條件見 R59;R45);靜脈碳酸氫鈉(sodium bicarbonate)(AHA 2025 表 4:成人 50–150 mEq 推注(兒童 1–3 mEq/kg),之後 150 mEq/L 溶液以 1–3 mL/kg/h 輸注。初始目標 pH 約 7.50 或低血壓與 QRS 改善;血液 pH 不超過 7.55、血鈉不超過 155 mEq/L。注意高血鈉、鹼血症、低血鉀;R33)
 
 ### tox_sal｜24 歲女・男友陪同:耳鳴、喘、嘔吐,越來越躁動
 

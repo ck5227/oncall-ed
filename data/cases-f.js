@@ -15,6 +15,7 @@
     R47: ['World Health Organization, Regional Office for South-East Asia. Guidelines for the management of snakebites, 2nd edition. 2016. ISBN 978-92-9022-530-0', '2016'],
     R53: ['Juurlink DN, Gosselin S, Kielstein JT, et al. Extracorporeal treatment for salicylate poisoning: systematic review and recommendations from the EXTRIP workgroup. Ann Emerg Med 2015;66:165–181', '2015'],
     R54: ['Roberts DM, Yates C, Megarbane B, et al. Recommendations for the role of extracorporeal treatments in the management of acute methanol poisoning: a systematic review and consensus statement (EXTRIP). Crit Care Med 2015;43:461–472', '2015'],
+    R60: ['吳明玲(撰文)、何揚(校訂). 甲醇中毒之治療:治療流程與實驗診斷流程. 臺北榮民總醫院職業醫學及臨床毒物部, 2023 年 3 月', '2023'],
     R59: ['衛生福利部中央健康保險署. 藥品給付規定:Fomeject(Fomepizole)康立解靜脈輸注液 1.5 克/1.5 毫升 使用規範(甲醇中毒、乙二醇中毒)', '現行'],
     R57: ['McMartin K, Jacobsen D, Hovda KE. Antidotes for poisoning by alcohols that form toxic metabolites. Br J Clin Pharmacol 2016;81:505–515 (PMC4767193)', '2016'],
     R58: ['Fomepizole injection: FDA prescribing information (DailyMed), revised 21 November 2025', '2025'],
@@ -203,6 +204,7 @@
     triage: { lv: 2, why: ['呼吸 30/分深快,視力模糊', 'Deep rapid breathing at 30/min with blurred vision'] },
     course: [
       { v: { sbp: 136, dbp: 82, hr: 108, rr: 30, spo2: 99, t: 36.5, gcs: 14, pain: 3 } },
+      { w: { since: { ids: ['bicarb'], m: 10 } }, v: { rr: 26, hr: 102 } },
       { w: { t: 60, notDone: ['fomepizole', 'consult:nephro'] }, v: { rr: 34, gcs: 11, hr: 116 } }
     ],
     events: [
@@ -227,7 +229,8 @@
     },
     res: {
       poc_glu: [{ r: ['血糖 118 mg/dL', 'Glucose 118 mg/dL'] }],
-      vbg: [{ r: ['pH 7.08、pCO₂ 18 mmHg、HCO₃ 6、乳酸 2.4', 'pH 7.08, pCO₂ 18 mmHg, HCO₃ 6, lactate 2.4'], abn: 1, k: 1, imp: ['嚴重代謝性酸中毒,乳酸解釋不了', 'Severe metabolic acidosis that the lactate does not explain'] }],
+      vbg: [{ r: ['pH 7.08、pCO₂ 18 mmHg、HCO₃ 6、乳酸 2.4', 'pH 7.08, pCO₂ 18 mmHg, HCO₃ 6, lactate 2.4'], abn: 1, k: 1, imp: ['嚴重代謝性酸中毒,乳酸解釋不了', 'Severe metabolic acidosis that the lactate does not explain'] },
+        { w: { since: { ids: ['bicarb'], m: 10 } }, r: ['pH 7.21、HCO₃ 11', 'pH 7.21, HCO₃ 11'], abn: 1 }],
       chem: [{ r: ['鈉 140、氯 100、HCO₃ 6(陰離子間隙 34);肌酸酐 1.2;酮體陰性', 'Sodium 140, chloride 100, HCO₃ 6 (anion gap 34); creatinine 1.2; ketones negative'], abn: 1, k: 1 }],
       osm: [{ r: ['328 mOsm/kg,計算值 290,滲透壓差 38', '328 mOsm/kg against a calculated 290: osmolar gap 38'], abn: 1, k: 1 }],
       tox: [{ r: ['乙醇未檢出;尿液藥物篩檢陰性(本院無法即時測甲醇濃度)', 'Ethanol undetectable; urine drug screen negative (methanol levels are not available in real time here)'] }],
@@ -235,7 +238,7 @@
     },
     consult: {
       nephro: [{ r: ['腎臟科:視力受損加上 pH 7.08,要緊急血液透析。我們準備機器,請先給 fomepizole。', 'Nephrology: with visual impairment and a pH of 7.08 he needs emergency hemodialysis. We will set up; give fomepizole first.'] }],
-      tox: [{ r: ['毒物科:不要等濃度,現在給 fomepizole(沒有就用乙醇),加葉酸,馬上聯絡透析。一起喝的人也要找來。', 'Toxicology: do not wait for a level. Give fomepizole now (ethanol if you have none), add folate, and call for dialysis straight away. Find the people who drank with him.'] }],
+      tox: [{ r: ['毒物科:不要等濃度,現在給 fomepizole(沒有就用乙醇),pH 低於 7.3 給碳酸氫鈉維持在 7.3 以上,加葉酸,馬上聯絡透析。一起喝的人也要找來。', 'Toxicology: do not wait for a level. Give fomepizole now (ethanol if you have none), give bicarbonate to keep the pH above 7.3, add folate, and call for dialysis straight away. Find the people who drank with him.'] }],
       icu: [{ r: ['加護病房:可以收,透析在我們這邊做。', 'ICU: We can take him and run the dialysis here.'] }]
     },
     dxOpts: ['methanol', 'alcohol', 'dka', 'sepsis', 'pancreatitis', 'stroke', 'uremia', 's_tox', 's_ams'],
@@ -245,19 +248,20 @@
       { id: 'sober', ok: 0, t: ['酒醒、不喘之後即可返家', 'He can go home once he has sobered up and the breathing settles'] }
     ],
     nextOk: ['vbg'],
-    sbar: ['52 歲男性,約 15 小時前喝了來路不明的酒,今天雙眼霧視、深快呼吸。pH 7.08、陰離子間隙 34、滲透壓差 38、乙醇未檢出,乳酸與酮體不能解釋。已給 fomepizole 與葉酸,腎臟科安排緊急透析;一起喝的兩人待追蹤。',
-      '52-year-old man who drank unlabelled alcohol about 15 hours ago and now has bilateral misty vision and deep rapid breathing. pH 7.08, anion gap 34, osmolar gap 38, ethanol undetectable, not explained by lactate or ketones. Fomepizole and folate given; nephrology arranging emergency dialysis. Two others who drank it need tracing.'],
+    sbar: ['52 歲男性,約 15 小時前喝了來路不明的酒,今天雙眼霧視、深快呼吸。pH 7.08、陰離子間隙 34、滲透壓差 38、乙醇未檢出,乳酸與酮體不能解釋。已給 fomepizole、碳酸氫鈉與葉酸,腎臟科安排緊急透析;一起喝的兩人待追蹤。',
+      '52-year-old man who drank unlabelled alcohol about 15 hours ago and now has bilateral misty vision and deep rapid breathing. pH 7.08, anion gap 34, osmolar gap 38, ethanol undetectable, not explained by lactate or ketones. Fomepizole, bicarbonate and folate given; nephrology arranging emergency dialysis. Two others who drank it need tracing.'],
     rules: {
       dx: { core: ['methanol'], syn: ['s_tox'], must: ['methanol'], confirm: { or: [{ done: 'hx:drink' }, { done: 'hx:eye' }, { done: 'vbg' }] }, verify: { any: ['ord:vbg', 'ord:osm', 'ord:chem'] } },
       tx: [
         { l: ['確認代謝性酸中毒(血液氣體)', 'Metabolic acidosis confirmed (blood gas)'], w: { any: ['ord:vbg'] }, src: 'R45', why: ['甲酸造成高陰離子間隙代謝性酸中毒', 'Formic acid causes a high anion gap metabolic acidosis'] },
-        { l: ['算陰離子間隙或滲透壓差', 'Anion gap or osmolar gap worked out'], w: { any: ['ord:chem', 'ord:osm'] }, src: 'R59', evx: ['2016 年的國外更新標準(R57)把滲透壓差門檻提高到 >25,但也強調滲透壓差正常不能排除中毒;本關以國內健保規範為準', 'A 2016 international update (R57) raised the osmolar gap threshold to above 25, while stressing that a normal gap does not exclude poisoning; this stage follows the Taiwan NHI criteria'], why: ['健保規範:確認服用史;或血中甲醇 >20 mg/dL;或食入達中毒劑量且滲透壓差 >10 mOsm/L;或臨床高度懷疑且 pH <7.3、bicarbonate <20 mEq/L、滲透壓差 >10 三項中至少兩項。甲醇濃度常要等很久,所以要算滲透壓差與看酸鹼', 'NHI criteria: a confirmed history of ingestion; or a methanol level above 20 mg/dL; or a toxic ingestion with an osmolal gap above 10 mOsm/L; or strong clinical suspicion with at least two of pH below 7.3, bicarbonate below 20 mEq/L and osmolal gap above 10. A methanol level often takes a long time, so the osmolal gap and acid–base status are needed'] },
-        { l: ['給 fomepizole(或乙醇)', 'Fomepizole (or ethanol) given'], w: { done: 'fomepizole' }, src: 'R59', evx: ['FDA 仿單(R58)與 StatPearls(R45)同樣寫一懷疑就立即給,不必等濃度', 'The FDA label (R58) and StatPearls (R45) likewise say to start on suspicion without waiting for a level'], why: ['本例符合健保規範的三項:有喝來路不明的酒、滲透壓差 38(>10),而且 pH 7.08、HCO₃ 6 也符合「至少兩項」;不必等甲醇濃度。沒有 fomepizole 時用乙醇', 'This patient meets three of the NHI criteria: he drank unlabelled spirits, his osmolal gap is 38 (above 10), and his pH of 7.08 and HCO₃ of 6 also satisfy the "at least two" criterion; there is no need to wait for a methanol level. Ethanol is used when fomepizole is unavailable'] },
-        { l: ['聯絡腎臟科安排血液透析', 'Nephrology contacted for hemodialysis'], w: { done: 'consult:nephro' }, src: 'R54', why: ['EXTRIP(1D):有昏迷、抽搐、新的視力缺損、pH ≤7.15、陰離子間隙 >24 等任何一項就建議透析;本例視力缺損、pH 7.08、陰離子間隙 34', 'EXTRIP (1D): dialysis is recommended with any of coma, seizures, new visual deficits, pH 7.15 or below, or an anion gap above 24; this patient has visual deficits, pH 7.08 and an anion gap of 34'] },
-        { l: ['給葉酸', 'Folate given'], w: { done: 'folate' }, src: 'R54', ev: 'part', evn: ['EXTRIP 寫透析期間 ADH 抑制劑與葉酸都要繼續給;沒有寫劑量,也不是針對葉酸本身的分級建議', 'EXTRIP says ADH inhibitors and folic acid are continued during dialysis; it gives no dose and no graded recommendation on folate itself'], why: ['透析期間 fomepizole 與葉酸都要繼續', 'Fomepizole and folate are both continued during dialysis'] },
+        { l: ['算陰離子間隙或滲透壓差', 'Anion gap or osmolar gap worked out'], w: { any: ['ord:chem', 'ord:osm'] }, src: 'R60', evx: ['開始治療的條件與健保 Fomepizole 使用規範(R59)相同;2016 年國外更新標準(R57)把門檻提高到 >25', 'The criteria for starting treatment are the same as the NHI fomepizole criteria (R59); a 2016 international update (R57) raised the threshold to above 25'], why: ['開始治療(任一):血清甲醇 >20 mg/dL;食入可能中毒劑量且滲透壓差 >10 mOsm/L;強烈懷疑且 pH <7.3、bicarbonate <20、滲透壓差 >10 至少兩項。判讀:滲透壓差 >50 幾乎可確定是醇類中毒,>25 約 88% 可能;<10 也不能排除(可能是中毒晚期)', 'Start treatment with any of: serum methanol above 20 mg/dL; a possibly toxic ingestion with an osmolal gap above 10 mOsm/L; strong suspicion with at least two of pH below 7.3, bicarbonate below 20 and osmolal gap above 10. Interpretation: a gap above 50 is almost certainly a toxic alcohol and above 25 about 88% likely; below 10 does not exclude it (it may be late poisoning)'] },
+        { l: ['給 fomepizole(或乙醇)', 'Fomepizole (or ethanol) given'], w: { done: 'fomepizole' }, src: 'R59', evx: ['臺北榮總的治療流程(R60)、FDA 仿單(R58)與 StatPearls(R45)同樣寫符合條件就開始,不必等濃度', 'The Taipei Veterans General Hospital protocol (R60), the FDA label (R58) and StatPearls (R45) likewise start treatment once the criteria are met, without waiting for a level'], why: ['本例符合健保規範的三項:有喝來路不明的酒、滲透壓差 38(>10),而且 pH 7.08、HCO₃ 6 也符合「至少兩項」;不必等甲醇濃度。沒有 fomepizole 時用乙醇', 'This patient meets three of the NHI criteria: he drank unlabelled spirits, his osmolal gap is 38 (above 10), and his pH of 7.08 and HCO₃ of 6 also satisfy the "at least two" criterion; there is no need to wait for a methanol level. Ethanol is used when fomepizole is unavailable'] },
+        { l: ['聯絡腎臟科安排血液透析', 'Nephrology contacted for hemodialysis'], w: { done: 'consult:nephro' }, src: 'R60', evx: ['EXTRIP(R54,1D):昏迷、抽搐、新的視力缺損、pH ≤7.15、陰離子間隙 >24 任一項就建議透析', 'EXTRIP (R54, 1D): dialysis is recommended with any of coma, seizures, new visual deficits, pH 7.15 or below, or an anion gap above 24'], why: ['臺北榮總流程:血清甲醇 >50 mg/dL、腎衰竭、視覺障礙、生命徵象惡化、藥物治療無效的電解質不平衡、pH <7.25–7.3 任一項,優先考慮血液透析;透析時 fomepizole 改為每 4 小時。本例有視覺障礙、pH 7.08', 'Taipei Veterans General Hospital protocol: with any of serum methanol above 50 mg/dL, renal failure, visual impairment, deteriorating vital signs, electrolyte imbalance refractory to drugs, or pH below 7.25–7.3, hemodialysis is the first choice, with fomepizole every 4 hours during dialysis. This patient has visual impairment and a pH of 7.08'] },
+        { l: ['pH <7.3:給碳酸氫鈉', 'pH below 7.3: sodium bicarbonate given'], w: { done: 'bicarb' }, src: 'R60', evx: ['StatPearls(R45)沒有提碳酸氫鈉', 'StatPearls (R45) does not mention bicarbonate'], why: ['pH <7.3 時給碳酸氫鈉,維持 pH >7.3', 'With a pH below 7.3, give bicarbonate to keep the pH above 7.3'] },
+        { l: ['給葉酸或 leucovorin', 'Folic acid or leucovorin given'], w: { done: 'folate' }, src: 'R60', evx: ['EXTRIP(R54)也寫透析期間 ADH 抑制劑與葉酸都要繼續給', 'EXTRIP (R54) also says ADH inhibitors and folic acid are continued during dialysis'], why: ['開始治療時就給 folic acid 或 leucovorin,直到症狀消失', 'Give folic acid or leucovorin from the start of treatment until symptoms resolve'] },
       ],
       re: [
-        { l: ['治療後重新評估(生命徵象、視力或血液氣體)', 'Reassessed after treatment (vital signs, vision or blood gas)'], w: { re: { what: ['vit', 'pe:heent', 'vbg'], after: ['fomepizole'] } }, src: 'R45', ev: 'part', evn: ['原文沒有逐字寫治療後的再評估;這一條是把「以酸鹼與症狀決定是否透析」具體化的遊戲設定', 'The source does not spell out reassessment after treatment; this item is this stage\'s way of making "acid–base status and symptoms decide on dialysis" concrete'], why: ['酸中毒與視力的變化決定透析的急迫性', 'Changes in the acidosis and vision set the urgency of dialysis'] }
+        { l: ['治療後重新評估(生命徵象、視力或血液氣體)', 'Reassessed after treatment (vital signs, vision or blood gas)'], w: { re: { what: ['vit', 'pe:heent', 'vbg'], after: ['fomepizole', 'bicarb'] } }, src: 'R45', ev: 'part', evn: ['原文沒有逐字寫治療後的再評估;這一條是把「以酸鹼與症狀決定是否透析」具體化的遊戲設定', 'The source does not spell out reassessment after treatment; this item is this stage\'s way of making "acid–base status and symptoms decide on dialysis" concrete'], why: ['酸中毒與視力的變化決定透析的急迫性', 'Changes in the acidosis and vision set the urgency of dialysis'] }
       ],
       resp: [{ ok: ['partial', 'worse'] }],
       dispo: [{ ok: ['icu', 'proc', 'transfer'] }],
