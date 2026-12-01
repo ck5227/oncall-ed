@@ -545,3 +545,6 @@ button.pri:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 20px
 .sendst.ok{color:#1b7f5a;font-weight:700}.sendst.fail,.sendst:not(.ok):not(.wait){color:#b3261e}
 .loadrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}.loadrow input{min-height:38px;border:1px solid var(--line);border-radius:10px;padding:4px 10px;max-width:220px}
 button.ghost{background:transparent;border:1px dashed #b9a6e8;color:#5b3fa8}.card.demo .btnrow{margin-bottom:6px}.card.demo button{font-size:.9rem}
+a.linkbtn{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:12px;border:1px solid #b9a6e8;background:#fff;color:#5b3fa8;text-decoration:none;font-weight:700;font-size:.92rem}
+a.linkbtn.pri{background:#5b3fa8;color:#fff;border-color:#5b3fa8}a.linkbtn.big{min-height:46px;font-size:1rem}a.linkbtn:focus-visible{outline:3px solid #ffd166}
+.twrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}

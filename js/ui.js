@@ -97,6 +97,8 @@
     sendNote: ['做完後成績單會自動傳到教師的收件表(內容只有編號、分數與作答紀錄)。', 'When you finish, the score sheet is sent automatically to your teacher (it contains only your ID, scores and action log).'], sentOk: ['✓ 已自動送出給教師', '✓ Sent to your teacher'], sentWait: ['傳送中…', 'Sending…'], sentFail: ['✗ 自動傳送沒有成功。請按「重新傳送」,或用「複製」把成績單交給教師。', '✗ Automatic sending did not succeed. Press Resend, or use Copy and hand the sheet to your teacher.'], resend: ['重新傳送', 'Resend'],
     loadL: ['教師金鑰', 'Teacher key'], loadBtn: ['從收件後端載入', 'Load from the collection backend'], loadOk: ['已載入 {n} 張成績單', '{n} score sheets loaded'], loadKey: ['金鑰不正確', 'The key is not correct'], loadFail: ['載入失敗(連不上收件後端)', 'Loading failed (could not reach the backend)'], loadNone: ['尚未設定收件後端(js/config.js 的 submitUrl 是空的);目前只能手動貼上成績單。', 'No collection backend is configured (submitUrl in js/config.js is empty); for now sheets can only be pasted by hand.'],
     demoT: ['毒物題展示', 'Toxicology demonstration'], demoD: ['教學展示或帶討論用:任選一題直接開始,有姿姊的提示與引導視窗,不計入前後測。學員做前後測之前請不要讓他們先看這裡。', 'For demonstrations or teaching: start any case directly, with the nurse\'s hints and the guide window on; nothing counts toward the tests. Do not let trainees see these before they take the tests.'], demoGo: ['教師展示單題 →', 'Demonstrate a single case →'],
+    twHome: ['📖 ToxWeb 臨床毒物學精要', '📖 ToxWeb clinical toxicology'], twTeach: ['翻轉教學檢核卡', 'Flipped-teaching checklists'], twTox: ['Toxidrome 鑑別工具', 'Toxidrome tool'], twLook: ['📖 先查 ToxWeb 再提案', '📖 Look it up on ToxWeb first'], twRead: ['📖 ToxWeb 專頁:這一題的處置重點', '📖 ToxWeb page for this case'], twAfter: ['訓練期間的查詢與複習:', 'For look-up and review during training:'], twNote: ['(另開新分頁)', '(opens in a new tab)'],
+    guideTestOpen: ['🧭 打開作答引導', '🧭 Open the answer guide'], guideTestNote: ['測驗的引導只帶你一步一步作答,不會提示該選什麼。', 'In a test the guide only walks you through the steps; it gives no hints about what to choose.'],
     contT: ['繼續', 'Continue'], contResume: ['回到進行中的班', 'Back to the shift in progress'], scoreL: ['這一班', 'This shift'], bestL: ['最佳', 'Best'], newBest: ['新紀錄', 'New best'], to3: ['再 {n} 分就三星', '{n} more for three stars'], to3fail: ['通過後才有星等', 'Stars are awarded once you pass'], nextAch: ['下一個成就', 'Next achievement'], allDone: ['每一床都完成了', 'Every bed is done'], seeReview: ['看這一班的回顧', 'See the shift review'], pts: ['分', 'pts'],
     guideOpen: ['這一步的選項在引導視窗裡。', 'The choices for this step are in the guide window.'], guideShow: ['打開引導視窗', 'Open the guide'], guideClose: ['關閉引導', 'Close guide'], guideNever: ['開班時不要自動跳出', 'Don\'t open automatically at the start of a shift'], guideTake: ['候診的新病人。要不要接手?', 'A new patient is waiting. Take them on?'], guideNextDec: ['🧭 換下一個決定', '🧭 Next decision'],
     zoomOut: ['全景', 'Whole room'], zoomIn: ['拉近', 'Zoom in'],
@@ -176,6 +178,9 @@
   const other = (f) => (f === 'A' ? 'B' : 'A');
   /* 毒物測驗的卷別:前測依編號分配;後測一律是「前測沒做過的那一卷」 */
   const toxForm = (ph) => { const T0 = tests('tox'); const pre = T0.pre ? T0.pre.form : E.toxOrder(S.ui.who); return ph === 'pre' ? (T0.pre && T0.post ? T0.pre.form : E.toxOrder(S.ui.who)) : other(pre); };
+  /* ── ToxWeb 連結(OC.CONFIG.toxweb 有填才顯示) ── */
+  const twBase = () => (OC.CONFIG && OC.CONFIG.toxweb) || '';
+  const twLink = (path, label, cls) => (twBase() ? `<a class="linkbtn ${cls || ''}" href="${esc(twBase() + (path || ''))}" target="_blank" rel="noopener">${label}</a>` : '');
   /* ── 收件後端(可選):js/config.js 的 submitUrl 有填才會傳送 ── */
   const backendOn = () => !!(OC.CONFIG && OC.CONFIG.submitUrl);
   function sendSheet(tr, ph) {
@@ -192,7 +197,7 @@
     return `<div class="card testcard ${tr}"><h3>${tr === 'tox' ? '🧪 ' + t('toxT') : t('testT')}</h3><p>${t(tr === 'tox' ? 'toxD' : 'testD')}</p>
       <label class="who">${t('whoL')}<input type="text" data-d="ui.who" data-ui="1" maxlength="40" value="${esc(S.ui.who || '')}"></label>${ord}
       <div class="tsum">${line('pre')}${line('post')}${gain}</div>
-      <div class="btnrow">${run ? `<button class="pri" data-a="resume">${t('contTest')}(${t(S.test.phase)})</button>` : busy ? '' : `<button class="${T0.pre ? '' : 'pri'}" data-a="startTest" data-tr="${tr}" data-ph="pre">${T0.pre ? t('redoPre') : t('startPre')}</button><button class="${T0.pre && !T0.post ? 'pri' : ''}" data-a="startTest" data-tr="${tr}" data-ph="post">${T0.post ? t('redoPost') : t('startPost')}</button>`}${T0.pre || T0.post ? `<button data-a="testView" data-tr="${tr}">${t('seeScores')}</button>` : ''}${tr === 'tox' && !run && !busy ? `<button class="ghost" data-a="teacher">${t('demoGo')}</button>` : ''}</div>${backendOn() ? `<p class="small">${t('sendNote')}</p>` : ''}</div>`;
+      <div class="btnrow">${run ? `<button class="pri" data-a="resume">${t('contTest')}(${t(S.test.phase)})</button>` : busy ? '' : `<button class="${T0.pre ? '' : 'pri'}" data-a="startTest" data-tr="${tr}" data-ph="pre">${T0.pre ? t('redoPre') : t('startPre')}</button><button class="${T0.pre && !T0.post ? 'pri' : ''}" data-a="startTest" data-tr="${tr}" data-ph="post">${T0.post ? t('redoPost') : t('startPost')}</button>`}${T0.pre || T0.post ? `<button data-a="testView" data-tr="${tr}">${t('seeScores')}</button>` : ''}${tr === 'tox' && !run && !busy ? `<button class="ghost" data-a="teacher">${t('demoGo')}</button>` : ''}</div>${backendOn() ? `<p class="small">${t('sendNote')}</p>` : ''}${tr === 'tox' && twBase() ? `<div class="twrow"><span class="small">${t('twAfter')}</span>${twLink('', t('twHome'))}${twLink('teach/', t('twTeach'))}${twLink('toxidrome/', t('twTox'))}</div>` : ''}</div>`;
   }
   function testScreen() {
     const tr = S.ui.ttrack === 'tox' ? 'tox' : 'gen'; const T0 = tests(tr); const off = tr === 'tox' ? 3 : 0;
@@ -202,7 +207,7 @@
     const sheet = (ph) => (T0[ph] ? `<div class="sheet"><h4>${t('sheetT')}・${t(ph)} · ${t('formL').replace('{f}', T0[ph].form || 'A')} · ${esc(T0[ph].who || '')} · ${esc(T0[ph].at)} · ${t('verCode')} <code>${T0[ph].sheet.split('.')[1]}</code></h4><textarea readonly class="sheetbox" id="sheet_${ph}">${esc(T0[ph].sheet)}</textarea><div class="btnrow"><button data-a="copySheet" data-ph="${ph}">${t('copy')}</button>${backendOn() && T0[ph].sent !== 'ok' ? `<button data-a="resend" data-ph="${ph}">${t('resend')}</button>` : ''}</div>${backendOn() ? `<p class="small sendst ${T0[ph].sent || ''}">${T0[ph].sent === 'ok' ? t('sentOk') : T0[ph].sent === 'wait' ? t('sentWait') : t('sentFail')}</p>` : ''}</div>` : '');
     return `<div class="testview"><div class="card"><h2>${tr === 'tox' ? '🧪 ' + t('toxT') : t('testT')}</h2>${T0.pre && !T0.post ? `<p class="hintbar">${t('preDone')}</p>` : ''}
       <div class="scroll"><table class="tbl ttbl"><tr><th></th><th>${t('pre')}${T0.pre ? ' · ' + t('formL').replace('{f}', T0.pre.form || 'A') : ''}</th><th>${t('post')}${T0.post ? ' · ' + t('formL').replace('{f}', T0.post.form || 'A') : ''}</th><th>${t('gain')}</th></tr>${rows}<tr class="tot"><td>${t('totalAvg')}</td><td><b>${T0.pre ? T0.pre.total : '–'}</b></td><td><b>${T0.post ? T0.post.total : '–'}</b></td><td>${d(T0.pre && T0.pre.total, T0.post && T0.post.total)}</td></tr></table></div>
-      <p class="small">${t('scoreHow')}</p><p class="small">${t('sheetD')}</p>${sheet('pre')}${sheet('post')}
+      <p class="small">${t('scoreHow')}</p>${tr === 'tox' && twBase() ? `<div class="twrow"><span class="small">${t('twAfter')}</span>${twLink('', t('twHome'))}${twLink('teach/', t('twTeach'))}</div>` : ''}<p class="small">${t('sheetD')}</p>${sheet('pre')}${sheet('post')}
       <div class="btnrow"><button class="pri" data-a="home">${t('backHome')}</button></div></div></div>`;
   }
   /* 教師頁:批次驗證與前後測統計 */
@@ -430,17 +435,18 @@
   /* ── 引導視窗:直接把這一步要選的東西跳出來。開著時,選項只放在視窗裡(床邊面板那一格會顯示提示),避免同一組欄位出現兩份 ── */
   let confPending = false;
   let gp = null, guideWas = false;   // guideWas:上一次重繪時視窗已經開著,就不要再播一次滑入動畫
-  const guideOn = () => !!S.ui.guide && !!S.shift && S.shift.kind !== 'test';
+  const guideOn = () => !!S.ui.guide && !!S.shift;
+  const inTest = () => !!S.shift && S.shift.kind === 'test';
   function guideHtml() {
     if (!gp || !guideOn()) return ''; const enc = gp.enc; const nurse = `<svg viewBox="-34 -84 68 88" class="hintimg" aria-hidden="true">${OC.chibi(0, 0, { role: 'nurse', cap: 'nurse', style: 'bun' })}</svg>`;
     const never = `<label class="ck gnever"><input type="checkbox" data-a="guideNever" ${S.guideOff ? 'checked' : ''}><span>${t('guideNever')}</span></label>`;
     if (gp.take) return `<div class="guide ${guideWas ? 'still' : ''}" data-a="guideOff"><div class="gsheet" data-a="noop" role="dialog" aria-modal="true"><div class="ghead">${nurse}<div class="gmsg"><b>${T(OC.MATE.n)}</b> ${t('guideTake')}<div class="small">${bedL(enc.bed)}</div></div><button class="vx" data-a="guideOff" aria-label="${tp('guideClose')}">✕</button></div>
       <div class="gfoot"><span></span><button class="pri big" data-a="take" data-bed="${enc.bed}">${t('take')} <small>+${E.COST.take}′</small></button></div>${never}</div></div>`;
-    const h = E.nextStep(S, enc); const msg = h.tab === gp.tab ? T(HINT[h.k]) : '';
+    const h = inTest() ? null : E.nextStep(S, enc); const msg = h && h.tab === gp.tab ? T(HINT[h.k]) : '';   /* 測驗不給提示 */
     return `<div class="guide ${guideWas ? 'still' : ''}" data-a="guideOff"><div class="gsheet" data-a="noop" role="dialog" aria-modal="true">
-      <div class="ghead">${nurse}<div class="gmsg"><div class="gstep">${bedL(enc.bed)} · ${t('stepOf').replace('{i}', gp.fi + 1).replace('{n}', gp.n)} · <b>${gp.tabLabel}</b></div>${msg ? `<div><b>${T(OC.MATE.n)}</b> ${msg}</div>` : ''}</div><button class="vx" data-a="guideOff" aria-label="${tp('guideClose')}">✕</button></div>
+      <div class="ghead">${nurse}<div class="gmsg"><div class="gstep">${bedL(enc.bed)} · ${t('stepOf').replace('{i}', gp.fi + 1).replace('{n}', gp.n)} · <b>${gp.tabLabel}</b></div>${msg ? `<div><b>${T(OC.MATE.n)}</b> ${msg}</div>` : inTest() ? `<div class="small">${t('guideTestNote')}</div>` : ''}</div><button class="vx" data-a="guideOff" aria-label="${tp('guideClose')}">✕</button></div>
       <div class="gbody">${gp.body}</div>
-      <div class="gfoot">${gp.prevTab ? `<button data-a="tab" data-tab="${gp.prevTab}">← ${t('stepPrev')}</button>` : '<span></span>'}<button data-a="autoNav">${t('guideNextDec')}</button>${gp.nextTab ? `<button class="pri" data-a="stepNext">${gp.nextLabel} →</button>` : '<span></span>'}</div>${never}</div></div>`;
+      <div class="gfoot">${gp.prevTab ? `<button data-a="tab" data-tab="${gp.prevTab}">← ${t('stepPrev')}</button>` : '<span></span>'}${inTest() ? `<button data-a="skip" ${S.shift.over ? 'disabled' : ''}>${t('skipNext')}</button>` : `<button data-a="autoNav">${t('guideNextDec')}</button>`}${gp.nextTab ? `<button class="pri" data-a="stepNext">${gp.nextLabel} →</button>` : '<span></span>'}</div>${never}</div></div>`;
   }
   function bedPanel(n) {
     const sh = S.shift; const enc = E.bed(S, n);
@@ -513,7 +519,7 @@
     const nav = [1, 2, 3, 4].map((n) => { const e = E.bed(S, n); const on = e && e.status !== 'incoming' && !e.left; return `<button class="${selv === 'bed:' + n ? 'on' : ''}" data-a="sel" data-sel="bed:${n}" ${on ? '' : 'disabled'}>${bedL(n)}</button>`; }).join('') + `<button class="${selv === 'station' ? 'on' : ''}" data-a="sel" data-sel="station">${t('station')}</button><button class="${selv === 'phone' ? 'on' : ''}" data-a="sel" data-sel="phone">${t('phone')}</button>`;
     return `<div class="shift"><div class="left"><div class="stagebar"><b>${T(st.n)}</b> ${chip(st.kind === 'test' ? t('testKind') + '・' + t(S.test ? S.test.phase : 'pre') : st.kind === 'exam' ? t('exam') : t('practice'), st.kind === 'test' ? 'exam' : st.kind)} <span class="clock">${E.fmt(sh.clock)}${lastDt > 0 ? `<i class="dt">+${lastDt}′</i>` : ''}</span> <span class="small">→ ${E.fmt(sh.end)}</span></div>
       ${timeBar()}<div class="scenewrap"><div id="scene"></div><button class="zoombtn" data-a="zoom">${S.ui.wide ? '🔍 ' + t('zoomIn') : '🗺 ' + t('zoomOut')}</button></div><div class="nav">${nav}</div>
-      <div class="btnrow">${sh.kind === 'test' ? '' : `<button class="pri" data-a="autoNav" title="${tp('navTitle')}">${t('navBtn')}</button>`}<button data-a="skip" ${sh.over ? 'disabled' : ''}>${t('skipNext')}</button>${E.canFinish(S) ? `<button class="pri" data-a="finish">${t('endShift')}</button>` : ''}</div>
+      <div class="btnrow">${sh.kind === 'test' ? `<button class="pri" data-a="guideOpen">${t('guideTestOpen')}</button>` : `<button class="pri" data-a="autoNav" title="${tp('navTitle')}">${t('navBtn')}</button>`}${st.demo ? twLink('toxidrome/', t('twLook')) : ''}<button data-a="skip" ${sh.over ? 'disabled' : ''}>${t('skipNext')}</button>${E.canFinish(S) ? `<button class="pri" data-a="finish">${t('endShift')}</button>` : ''}</div>
       <p class="small keys">${t('keys')}</p>${E.canFinish(S) ? `<div class="donebar"><b>✓ ${t('allDone')}</b><button class="pri big" data-a="finish">${t('seeReview')} →</button></div>` : ''}${sh.over ? `<div class="banner">${t('overBanner')}</div>` : ''}${sh.kind === 'test' ? '' : `<button class="navfab" data-a="autoNav" title="${tp('navTitle')}">${t('navBtn')}</button>`}</div><div class="right ${selv !== lastSel ? 'swap' : ''}" id="panel">${panel}</div>${intro === sh.stage ? '' : guideHtml()}${intro === sh.stage ? introHtml() : ''}${viewerHtml()}</div>`;
   }
 
@@ -586,6 +592,7 @@
     else if (st.id === 'pgy_day' && S.carry) btns.push(`<button class="pri big" data-a="contNight">☾ ${t('contNight')}</button>`, `<button class="big" data-a="offDuty">${t('offDuty')}</button>`);
     else if (D.promoted || (D.pass && idx + 1 < OC.stages.length && idx + 1 <= S.prog)) btns.push(`<button class="pri big" data-a="home">${t('nextStage')}</button>`);
     if (st.quick) btns.push(`<button class="pri big" data-a="quickNext">${t('quickNext')}</button>`);
+    if (st.demo && twBase()) btns.push(twLink((OC.TOXWEB || {})[st.beds[0].c] || '', t('twRead'), 'pri big'), `<button data-a="teacher">${t('demoT')}</button>`);
     if (st.kind === 'practice') { if (canNode && fail) btns.push(`<button class="pri" data-a="retryNode">${t('retryNode')}</button>`); btns.push(`<button data-a="startStage" data-id="${st.id}">${t('retryStage')}</button>`); }
     else if (fail) btns.push(`<button class="pri big" data-a="startStage" data-id="${st.id}">${t('newCase')}</button>`);
     btns.push(`<button data-a="home">${t('backHome')}</button>`);
@@ -680,7 +687,8 @@
     teacher: () => { S.ui.screen = 'teacher'; },
     reset: () => { if (confirm(tp('resetQ'))) { const o = S.overrides, l = S.lang, mu = S.music, ts = S.tests, tx = S.toxTests, who = S.ui.who, go = S.guideOff; S = E.newGame(); S.overrides = o; S.lang = l; S.music = mu; S.tests = ts; S.toxTests = tx; S.ui.who = who; S.guideOff = go; snaps = []; } },
     startStage: (d) => { const r = E.startStage(S, d.id); if (r.err) return flash(t('locked')); snaps = []; toastSeen = 0; barPrev = null; intro = d.id; snap(); const b = S.shift.beds.find((e) => e.status === 'bed'); S.ui = Object.assign(S.ui, { screen: 'shift', sel: b && S.shift.beds.length === 1 ? 'bed:' + b.bed : 'station', tab: 'hx', view: null, epi: false }); beep('shift'); },
-    introOff: () => { intro = null; if (!S.guideOff && S.shift && S.shift.kind !== 'test') H.autoNav(); },   /* 開班後直接跳出第一個要決定的事 */
+    introOff: () => { intro = null; if (S.guideOff || !S.shift) return; if (S.shift.kind !== 'test') return H.autoNav(); const b = S.shift.beds.find((e) => !e.closed); S.ui.guide = true; if (b && b.status !== 'incoming') S.ui.sel = 'bed:' + b.bed; },
+    guideOpen: () => { S.ui.guide = true; const b = S.shift && S.shift.beds.find((e) => !e.closed && e.status !== 'incoming'); if (b && !/^bed:/.test(S.ui.sel || '')) S.ui.sel = 'bed:' + b.bed; },   /* 開班後直接跳出第一個要決定的事 */
     guideOff: () => { S.ui.guide = false; }, guideNever: () => { S.guideOff = !S.guideOff; },
     zoom: () => { S.ui.wide = !S.ui.wide; },
     epi: () => { (S.stats = S.stats || {}).contNight = true; H.startStage({ id: 'first_night' }); },
@@ -741,7 +749,7 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
     // 等待時若有新病人到院、監測器警示、病況變化或檢傷升級,立刻停下來(否則 119 到院可能被「等 5 分」錯過)
     wait: (d) => { const sh = S.shift; const n0 = sh.inbox.length; let k = 0; while (k++ < +d.m) { const r = E.act(S, { type: 'wait', m: 1 }); if (r.err) { flash(t('over')); break; } if (sh.inbox.slice(n0).some((m) => ['alarm', 'event', 'arrive', 'triage', 'time'].includes(m.k))) break; } snap(); },
     take: (d) => { act({ type: 'take', bed: +d.bed }); S.ui.sel = 'bed:' + d.bed; S.ui.tab = 'hx'; },
-    ask: (d) => { const r = act({ type: 'ask', bed: curBed(), id: d.id }); if (r.ok) setTimeout(() => { if (S.ui.screen === 'shift' && S.ui.tab === 'hx' && !S.ui.view && document.querySelector('.tabbody') && !document.querySelector('.tabbody [data-a="ask"]:not(:disabled)')) { flash(t('allAsked')); run('stepNext', {}); } }, 0); }, exam: (d) => { act({ type: 'exam', bed: curBed(), id: d.id }); const enc = E.bed(S, curBed()); if (enc && E.peVis(enc, d.id) && !(enc.reads || {})['pe:' + d.id]) S.ui.view = { bed: enc.bed, pe: d.id }; },
+    ask: (d) => { const r = act({ type: 'ask', bed: curBed(), id: d.id }); if (r.ok) setTimeout(() => { if (S.ui.screen === 'shift' && S.ui.tab === 'hx' && !S.ui.view && (() => { const box = document.querySelector('.guide .gbody') || document.querySelector('.tabbody:not(.guided)'); return box && !box.querySelector('[data-a="ask"]:not(:disabled)'); })()) {   /* 引導視窗開著時,問診按鈕在視窗裡,不在床邊面板 */ flash(t('allAsked')); run('stepNext', {}); } }, 0); }, exam: (d) => { act({ type: 'exam', bed: curBed(), id: d.id }); const enc = E.bed(S, curBed()); if (enc && E.peVis(enc, d.id) && !(enc.reads || {})['pe:' + d.id]) S.ui.view = { bed: enc.bed, pe: d.id }; },
     vitals: () => act({ type: 'vitals', bed: curBed() }), order: (d) => act({ type: 'order', bed: curBed(), id: d.id }),
     see: (d) => { const r = act({ type: 'see', bed: curBed(), uid: +d.uid }); if (r.ok) autoNext(); },
     consult: () => { const enc = E.bed(S, curBed()); const c = enc.draft.co || {}; if (!c.svc) return flash(t('choose') + ':' + t('svc')); const r = act({ type: 'consult', bed: enc.bed, svc: c.svc, urg: c.urg || 'urgent', specific: c.specific !== '0' }); if (r.ok && E.nextStep(S, enc).tab === 'dp') S.ui.tab = 'dp'; },   // 會診送出後:沒有別的事要等才帶到動向,否則留在會診看回覆

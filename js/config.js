@@ -4,5 +4,9 @@
 (function () {
   const G = typeof window !== 'undefined' ? window : globalThis;
   const OC = (G.OC = G.OC || {});
-  OC.CONFIG = { submitUrl: '' };
+  OC.CONFIG = { submitUrl: '',
+    /* 臨床毒物學精要 ToxWeb:遊戲裡的延伸閱讀連結。留空就不顯示任何連結 */
+    toxweb: 'https://ck5227.github.io/toxicology/' };
+  /* 各毒物題對應的 ToxWeb 專頁(相對於 toxweb);沒有專頁的題目連到總覽 */
+  OC.TOXWEB = { tox_op: 'organophosphate/', tox_apap: 'acetaminophen/', tox_tca: 'tca/', tox_co: '', tox_bb: 'ccb-betablocker/', tox_ccb: 'ccb-betablocker/', tox_meoh: 'methanol/', tox_sal: 'salicylates/', tox_snake_h: '', tox_snake_n: '' };
 })();
