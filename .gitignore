@@ -3,3 +3,4 @@ docs/*.pdf
 # 本機工具設定
 .claude/
 *.log
+backend/.clasp.json
