@@ -56,7 +56,7 @@
 | R39 | 2023 | Dart RC, Mullins ME, Matoushek T, Ruha AM, Burns MM, Simone K, et al. Management of Acetaminophen Poisoning in the US and Canada: A Consensus Statement. JAMA Netw Open 2023;6(8):e2327739. doi:10.1001/jamanetworkopen.2023.27739 | 期刊網站的全文與圖說;流程圖與停藥條件的圖片內容沒有讀到 |
 | R40 | 2026 | Centers for Disease Control and Prevention. Clinical Guidance for Carbon Monoxide Poisoning Following Disasters and Severe Weather (for health care providers). cdc.gov/carbon-monoxide/hcp/clinical-guidance, page dated 21 August 2026 | 整頁原文,由內建瀏覽器直接讀取 |
 | R41 | 2017 | Wolf SJ, Maloney GE, Shih RD, Shy BD, Brown MD. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Acute Carbon Monoxide Poisoning. Ann Emerg Med 2017;69:98–107 | 2017 年版全文(官方網站需登入,讀的是第三方轉載的 PDF);2025 年更新版只讀到公開徵求意見稿 |
-| R52 | 2023 | 解毒劑儲備網(衛生福利部委託臺北榮民總醫院臨床毒物與職業醫學科). Atropine 1 mg/1 ml/amp 阿托平:中毒物質、劑量與注意事項. 最後更新 2023/02/06 | Atropine 條目全文(由使用者貼上的文字;沒有另外上網核對該網頁) |
+| R52 | 2023–2024 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Atropine(最後更新 2023/02/06)、Pralidoxime(2023/2/6)、Obidoxime(2024/08/31)條目. pcc-vghtpe.tw/stocking | Atropine、Pralidoxime、Obidoxime 三頁全文,由內建瀏覽器直接讀取(2026-12-01;Atropine 頁與使用者先前貼上的文字一致) |
 | R56 | 2026 | Khanal S, Poudel S. Organophosphate poisoning: a narrative review (intermediate syndrome and critical care monitoring). Acute Crit Care 2026;41:262–269 (PMC13268731) | PMC 全文(由 AI 代理讀取) |
 | R63 | 網頁 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Flumazenil、Physostigmine 條目. pcc-vghtpe.tw/stocking | Flumazenil 與 Physostigmine 兩頁全文,由內建瀏覽器直接讀取(2026-12-01) |
 | R55 | 2017 | Mathieu D, Marroni A, Kot J. Tenth European Consensus Conference on Hyperbaric Medicine: recommendations for accepted and non-accepted clinical indications and practice of hyperbaric oxygen treatment. Diving Hyperb Med 2017;47(1):24–32 (PMC6147240) | PMC 全文的一氧化碳中毒段落,由內建瀏覽器直接讀取 |
@@ -80,7 +80,7 @@
 | R51 | 2025 | Mao YC, et al. Clinical Characteristics of Snakebite Envenomings in Taiwan. Toxins 2025;17(1):14 (PMC11769513) | PMC 全文 |
 | R21 | 2019 | Powers WJ, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke 2019;50:e344–e418 | 全文;已被 2026 年版(R34)取代,目前沒有規則引用這一份 |
 
-查證統計(共 193 條):原文有寫 120、原文有寫但來源等級較低 2、部分相符 69、出處待補 2、未能查證 0、與原文相反 0。
+查證統計(共 194 條):原文有寫 121、原文有寫但來源等級較低 2、部分相符 69、出處待補 2、未能查證 0、與原文相反 0。
 
 ## 檢傷與再評估間隔(R1)
 
@@ -122,8 +122,9 @@
 | Regular insulin + 葡萄糖 | Regular insulin 5–10 U IV + 葡萄糖 25 g;之後監測血糖 | R10 | 待審 |
 | 支氣管擴張劑吸入(SABA±ipratropium) | Salbutamol 2.5–5 mg nebulized | R15 | 待審 |
 | 全身性類固醇 | Prednisolone 40–50 mg PO 或等效劑量 | R15 | 待審 |
-| Atropine 靜脈注射(滴定) | AHA 2025 表 4:成人 1–2 mg IV,每 5 分鐘加倍(兒童 0.02 mg/kg);滴定到支氣管分泌物、支氣管痙攣與心搏過緩改善。維持輸注:每小時給負荷總量的 10–20%,成人上限 2 mg/h。國內解毒劑儲備網(2023):成人 1–2 mg、每 10–15 分鐘,可持續輸注 0.004–0.016 mg/kg/h | R33 | 待審 |
-| Pralidoxime(PAM) | AHA 2025 表 4:成人 2 g 靜脈輸注 15–30 分鐘(不可推注),或 0.6 g 肌肉注射最多 3 劑;維持 1 g/h。兒童 20–50 mg/kg,維持 10–20 mg/kg/h | R33 | 待審 |
+| Atropine 靜脈注射(滴定) | 解毒劑儲備網:成人初始 1–2 mg IV,每 10–15 分鐘給予(兒童 0.05 mg/kg);維持劑量每 10–30 分鐘,依氣管分泌物密切觀察給藥,停藥時逐漸減量;也可持續靜脈輸注,成人每小時 0.004–0.016 mg/kg。監測看呼吸狀況與囉音,瞳孔大小與心跳快慢不能作為監測用途。(AHA 2025 表 4:1–2 mg、每 5 分鐘加倍,維持每小時負荷總量的 10–20%、上限 2 mg/h) | R52 | 待審 |
+| Pralidoxime(2-PAM) | 解毒劑儲備網:成人負荷劑量 2 g 靜脈滴注 30 分鐘,維持 10 mg/kg/h(最多 500 mg/h);兒童 30 mg/kg(最多 2 g)後 10 mg/kg/h。症狀改善且無症狀滿 24 小時可考慮停用;APACHE II ≥26 或用超過 72 小時仍有症狀,建議聯絡毒藥物諮詢中心。(AHA 2025 表 4:2 g 輸注 15–30 分鐘,維持 1 g/h) | R52 | 待審 |
+| Obidoxime(Toxogonin) | 解毒劑儲備網:成人負荷 250 mg 緩慢靜脈輸注,維持 750 mg/24 h 持續輸注;不建議用於胺基甲酸鹽中毒 | R52 | 待審 |
 | 靜脈碳酸氫鈉(sodium bicarbonate) | AHA 2025 表 4:成人 50–150 mEq 推注(兒童 1–3 mEq/kg),之後 150 mEq/L 溶液以 1–3 mL/kg/h 輸注。初始目標 pH 約 7.50 或低血壓與 QRS 改善;血液 pH 不超過 7.55、血鈉不超過 155 mEq/L。注意高血鈉、鹼血症、低血鉀 | R33 | 待審 |
 | Flumazenil | 解毒劑儲備網:成人 0.1–0.2 mg IV 推注 15–30 秒,可重複到清醒或總量 1 mg。合併三環抗憂鬱劑明顯中毒、易抽搐(如癲癇病史)、安眠藥成癮者最好不要使用;給藥前先看心電圖有沒有三環抗憂鬱劑中毒表現 | R63 | 待審 |
 | Physostigmine | 解毒劑儲備網:用於抗膽鹼症候群合併中樞症狀;成人 1–2 mg IV 5–10 分鐘。避免用於有機磷或三環抗憂鬱劑中毒 | R63 | 待審 |
@@ -477,15 +478,16 @@
 | 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
 |---|---|---|---|---|---|
 | ② 治療 | 除污:脫除衣物並清洗皮膚 | AHA 2025(Class 1):照護時穿適當防護裝備,外部暴露要做皮膚除污 | R33 | 計入門檻・未經醫師覆核 | 原文有寫 |
-| ② 治療 | 給予 atropine | AHA 2025(Class 1,證據等級 A):立即給 atropine;成人 1–2 mg,每 5 分鐘加倍 | R33 | 計入門檻・未經醫師覆核 | 原文有寫 國內解毒劑儲備網(R52)寫成人 1–2 mg、每 10–15 分鐘,並說心跳快慢不能作為監測依據;AHA 2025 則把心跳 >80 列為阿托平化的指標之一。本關以 AHA 2025 為準 |
+| ② 治療 | 給予 atropine | 解毒劑儲備網:atropine 主要治療毒蕈鹼作用;成人初始 1–2 mg IV,每 10–15 分鐘給予,依氣管分泌物密切觀察 | R52 | 計入門檻・未經醫師覆核 | 原文有寫 AHA 2025(R33,Class 1,證據等級 A)建議立即給 atropine,1–2 mg 每 5 分鐘加倍,並把心跳 >80 列為阿托平化的指標之一;本關以國內解毒劑儲備網為準 |
 | ② 治療 | 支持呼吸(給氧、袋瓣罩或插管) | 危及生命的有機磷中毒建議早期插管;不可用 succinylcholine | R33 | 計入門檻・未經醫師覆核 | 部分相符:AHA 2025(Class 1)建議危及生命時早期插管;本關把給氧或袋瓣罩也算達成 |
-| ② 治療 | 給予 pralidoxime | AHA 2025(Class 2a,證據等級 A):危及生命的有機磷中毒給 pralidoxime 是合理的;高劑量組存活較好。成人 2 g 輸注 15–30 分鐘,之後 1 g/h | R33 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 給予 oxime(pralidoxime 或 obidoxime) | AHA 2025(Class 2a,證據等級 A):危及生命的有機磷中毒給 pralidoxime 是合理的;atropine 不能逆轉菸鹼作用(肌肉無力、麻痺) | R33 | 計入門檻・未經醫師覆核 | 原文有寫 解毒劑儲備網(R52):pralidoxime 治療菸鹼作用,成人 2 g 滴注 30 分鐘後 10 mg/kg/h;obidoxime 為國內另一種 oxime |
+| ② 治療 | 抽全血驗 RBC 與血漿膽鹼酯酶 | 解毒劑儲備網:給 atropine 或 oxime 時收集全血 2 mL 偵測 RBC 與血漿膽鹼酯酶活性;診斷靠臨床,治療不等報告 | R52 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ② 治療 | Atropine 於到院 10 分鐘內給予 | 時間門檻為本遊戲設定,待審 | R37 | 待審・不計入門檻 | 部分相符:原文強調儘早處置,但沒有以分鐘計的門檻;10 分鐘是本關的設定,所以不計分 |
-| ③ 再評估 | Atropine 後重新評估胸部、心跳與血壓 | AHA 2025:每 5 分鐘加倍,直到完全阿托平化(胸部聽診乾淨、心跳 >80、收縮壓 >80 mmHg) | R33 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ③ 再評估 | Atropine 後重新評估呼吸狀況與囉音 | 解毒劑儲備網:治療時務必觀察呼吸狀況與囉音有無;瞳孔大小與心跳快慢不能作為監測用途 | R52 | 計入門檻・未經醫師覆核 | 原文有寫 AHA 2025(R33)以「胸部聽診乾淨、心跳 >80、收縮壓 >80」為阿托平化指標 |
 | ③ 再評估 | 連續監測 | 中毒後 24–96 小時可能出現呼吸肌無力 | R37 | 計入門檻・未經醫師覆核 | 部分相符:原文:有症狀或需要解毒劑的病人住加護病房至少 48 小時;沒有逐字寫「連續監測」 |
 | ④ 重大錯誤 | 症狀改善後返家 | 最早可修正:需要 atropine 的有機磷中毒要住加護病房,至少 48 小時(R37);中間症候群多在中毒後 24–96 小時出現,嚴重中毒建議加護病房監測 72–96 小時(R56) | R37 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
-本案規則涉及、需覆核劑量的藥物:Atropine 靜脈注射(滴定)(AHA 2025 表 4:成人 1–2 mg IV,每 5 分鐘加倍(兒童 0.02 mg/kg);滴定到支氣管分泌物、支氣管痙攣與心搏過緩改善。維持輸注:每小時給負荷總量的 10–20%,成人上限 2 mg/h。國內解毒劑儲備網(2023):成人 1–2 mg、每 10–15 分鐘,可持續輸注 0.004–0.016 mg/kg/h;R33);Pralidoxime(PAM)(AHA 2025 表 4:成人 2 g 靜脈輸注 15–30 分鐘(不可推注),或 0.6 g 肌肉注射最多 3 劑;維持 1 g/h。兒童 20–50 mg/kg,維持 10–20 mg/kg/h;R33)
+本案規則涉及、需覆核劑量的藥物:Atropine 靜脈注射(滴定)(解毒劑儲備網:成人初始 1–2 mg IV,每 10–15 分鐘給予(兒童 0.05 mg/kg);維持劑量每 10–30 分鐘,依氣管分泌物密切觀察給藥,停藥時逐漸減量;也可持續靜脈輸注,成人每小時 0.004–0.016 mg/kg。監測看呼吸狀況與囉音,瞳孔大小與心跳快慢不能作為監測用途。(AHA 2025 表 4:1–2 mg、每 5 分鐘加倍,維持每小時負荷總量的 10–20%、上限 2 mg/h);R52);Pralidoxime(2-PAM)(解毒劑儲備網:成人負荷劑量 2 g 靜脈滴注 30 分鐘,維持 10 mg/kg/h(最多 500 mg/h);兒童 30 mg/kg(最多 2 g)後 10 mg/kg/h。症狀改善且無症狀滿 24 小時可考慮停用;APACHE II ≥26 或用超過 72 小時仍有症狀,建議聯絡毒藥物諮詢中心。(AHA 2025 表 4:2 g 輸注 15–30 分鐘,維持 1 g/h);R52);Obidoxime(Toxogonin)(解毒劑儲備網:成人負荷 250 mg 緩慢靜脈輸注,維持 750 mg/24 h 持續輸注;不建議用於胺基甲酸鹽中毒;R52)
 
 本案的時間窗規則:「Atropine 於到院 10 分鐘內給予」(R37,待審・不計入門檻)
 
