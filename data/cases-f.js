@@ -15,6 +15,8 @@
     R47: ['World Health Organization, Regional Office for South-East Asia. Guidelines for the management of snakebites, 2nd edition. 2016. ISBN 978-92-9022-530-0', '2016'],
     R53: ['Juurlink DN, Gosselin S, Kielstein JT, et al. Extracorporeal treatment for salicylate poisoning: systematic review and recommendations from the EXTRIP workgroup. Ann Emerg Med 2015;66:165–181', '2015'],
     R54: ['Roberts DM, Yates C, Megarbane B, et al. Recommendations for the role of extracorporeal treatments in the management of acute methanol poisoning: a systematic review and consensus statement (EXTRIP). Crit Care Med 2015;43:461–472', '2015'],
+    R57: ['McMartin K, Jacobsen D, Hovda KE. Antidotes for poisoning by alcohols that form toxic metabolites. Br J Clin Pharmacol 2016;81:505–515 (PMC4767193)', '2016'],
+    R58: ['Fomepizole injection: FDA prescribing information (DailyMed), revised 21 November 2025', '2025'],
     R48: ['Mao YC, Liu PY, Chiang LC, et al. Bungarus multicinctus multicinctus Snakebite in Taiwan. Am J Trop Med Hyg 2017;96(6):1497–1504 (PMC5462592)', '2017'],
     R49: ['Chiang LC, Tsai WJ, Liu PY, et al. Envenomation by Trimeresurus stejnegeri stejnegeri: clinical manifestations, treatment and associated factors for wound necrosis. J Venom Anim Toxins Incl Trop Dis 2020;26:e20200043 (PMC7500479)', '2020'],
     R50: ['衛生福利部疾病管制署. 抗蛇毒血清資訊(含〈生物製劑銷售種類〉附件). cdc.gov.tw', '網頁'],
@@ -248,8 +250,8 @@
       dx: { core: ['methanol'], syn: ['s_tox'], must: ['methanol'], confirm: { or: [{ done: 'hx:drink' }, { done: 'hx:eye' }, { done: 'vbg' }] }, verify: { any: ['ord:vbg', 'ord:osm', 'ord:chem'] } },
       tx: [
         { l: ['確認代謝性酸中毒(血液氣體)', 'Metabolic acidosis confirmed (blood gas)'], w: { any: ['ord:vbg'] }, src: 'R45', why: ['甲酸造成高陰離子間隙代謝性酸中毒', 'Formic acid causes a high anion gap metabolic acidosis'] },
-        { l: ['算陰離子間隙或滲透壓差', 'Anion gap or osmolar gap worked out'], w: { any: ['ord:chem', 'ord:osm'] }, src: 'R45', why: ['甲醇濃度常要等幾小時到幾天;滲透壓差超過 25 可作為治療依據,但正常不能排除', 'A methanol level often takes hours to days; an osmolar gap above 25 can guide treatment, though a normal gap does not exclude poisoning'] },
-        { l: ['給 fomepizole(或乙醇)', 'Fomepizole (or ethanol) given'], w: { done: 'fomepizole' }, src: 'R45', why: ['病史強烈懷疑就可以立即給 fomepizole,不必等濃度;沒有 fomepizole 時用乙醇', 'A strong history alone justifies immediate fomepizole without waiting for a level; ethanol is used when fomepizole is unavailable'] },
+        { l: ['算陰離子間隙或滲透壓差', 'Anion gap or osmolar gap worked out'], w: { any: ['ord:chem', 'ord:osm'] }, src: 'R57', why: ['甲醇濃度常要等很久。2016 年更新的標準:有攝入史加上滲透壓差 >25,或 pH <7.3、HCO₃ <20、滲透壓差 >25、視力障礙其中兩項,就開始解毒劑(舊版 AACT 標準用的是 >10);滲透壓差正常不能排除中毒,不要因此延誤', 'A methanol level often takes a long time. The 2016 update: start an antidote with a history of ingestion plus an osmolar gap above 25, or with two of pH below 7.3, HCO₃ below 20, osmolar gap above 25 and visual disturbance (the older AACT criteria used above 10); a normal osmolar gap does not exclude poisoning and must not delay treatment'] },
+        { l: ['給 fomepizole(或乙醇)', 'Fomepizole (or ethanol) given'], w: { done: 'fomepizole' }, src: 'R58', evx: ['StatPearls(R45)同樣寫病史強烈懷疑就立即給', 'StatPearls (R45) likewise says to give it immediately on a strong history'], why: ['仿單:依病史、陰離子間隙酸中毒、滲透壓差上升或視力障礙,一懷疑就立即開始,不必等濃度;沒有 fomepizole 時用乙醇', 'Label: start immediately on suspicion, from the history, an anion gap acidosis, a raised osmolar gap or visual disturbance, without waiting for a level; ethanol is used when fomepizole is unavailable'] },
         { l: ['聯絡腎臟科安排血液透析', 'Nephrology contacted for hemodialysis'], w: { done: 'consult:nephro' }, src: 'R54', why: ['EXTRIP(1D):有昏迷、抽搐、新的視力缺損、pH ≤7.15、陰離子間隙 >24 等任何一項就建議透析;本例視力缺損、pH 7.08、陰離子間隙 34', 'EXTRIP (1D): dialysis is recommended with any of coma, seizures, new visual deficits, pH 7.15 or below, or an anion gap above 24; this patient has visual deficits, pH 7.08 and an anion gap of 34'] },
         { l: ['給葉酸', 'Folate given'], w: { done: 'folate' }, src: 'R54', ev: 'part', evn: ['EXTRIP 寫透析期間 ADH 抑制劑與葉酸都要繼續給;沒有寫劑量,也不是針對葉酸本身的分級建議', 'EXTRIP says ADH inhibitors and folic acid are continued during dialysis; it gives no dose and no graded recommendation on folate itself'], why: ['透析期間 fomepizole 與葉酸都要繼續', 'Fomepizole and folate are both continued during dialysis'] },
       ],
@@ -386,8 +388,8 @@
       { id: 'ice', ok: 0, t: ['腫脹加劇時冰敷並抬高、把橡皮筋綁緊一點', 'If the swelling gets worse, apply ice, elevate and tighten the band'] }
     ],
     nextOk: ['coag'],
-    sbar: ['63 歲女性,40 分鐘前右手食指被赤尾鮐咬傷(有照片),到院時腕部綁著橡皮筋。腫脹與瘀斑由手背擴大到腕部,無神經症狀,血小板與凝血功能正常。已固定患肢並標記範圍,給抗龜殼花及赤尾鮐蛇毒血清,血清開始後鬆開橡皮筋;留觀每小時追蹤腫脹並複查凝血功能。',
-      '63-year-old woman bitten on the right index finger by a green bamboo viper (photo available) 40 minutes ago, arriving with a rubber band round the wrist. Swelling and bruising spreading from the hand to the wrist; no neurological symptoms; platelets and clotting normal. Limb immobilized and marked, habu / bamboo viper antivenom given, and the band released once it was running. For observation with hourly checks of the swelling and repeat clotting tests.'],
+    sbar: ['63 歲女性,40 分鐘前右手食指被赤尾鮐咬傷(有照片),到院時腕部綁著橡皮筋。腫脹與瘀斑由手背擴大到腕部,無神經症狀,血小板與凝血功能正常。已固定患肢並標記範圍,給抗龜殼花及赤尾鮐蛇毒血清,血清開始後鬆開橡皮筋;收住院,每小時追蹤腫脹並複查凝血功能。',
+      '63-year-old woman bitten on the right index finger by a green bamboo viper (photo available) 40 minutes ago, arriving with a rubber band round the wrist. Swelling and bruising spreading from the hand to the wrist; no neurological symptoms; platelets and clotting normal. Limb immobilized and marked, habu / bamboo viper antivenom given, and the band released once it was running. Admitted, with hourly checks of the swelling and repeat clotting tests.'],
     rules: {
       dx: { core: ['snake_h'], syn: ['s_tox'], must: ['snake_h'], confirm: { or: [{ done: 'hx:snake' }, { done: 'pe:ext' }] }, verify: { any: ['ord:coag', 'ord:cbc', 'ord:av_hem'] } },
       tx: [
@@ -399,10 +401,10 @@
         { l: ['血清後重新檢查患肢(腫脹有沒有再擴大)', 'Limb re-examined after antivenom (is the swelling still spreading?)'], w: { re: { what: ['pe:ext', 'vit'], after: ['av_hem'] } }, src: 'R47', why: ['腫脹範圍要每小時追蹤', 'The extent of swelling is monitored hourly'] }
       ],
       resp: [{ ok: ['partial'] }],
-      dispo: [{ ok: ['obs', 'ward', 'icu'] }],
+      dispo: [{ ok: ['ward', 'icu'] }],
       crit: [
         { id: 'cut', l: ['切開傷口、吸吮或綁止血帶', 'Wound incised, suctioned or a tourniquet applied'], w: { done: 'incise' }, clue: ['hx:when', 'pe:ext'], fix: ['切開、吸吮、綁緊的束帶與冰敷都列在不該做的清單裡', 'Incision, suction, tight bands and ice packs are all on the list of things not to do'], src: 'R47' },
-        HOME(['打完血清就返家', 'Discharged straight after antivenom'], ['hx:snake', 'pe:ext'], ['血清開始後至少觀察 1 小時,腫脹範圍每小時追蹤;蝮蛇類的中毒表現可能在 24–48 小時再出現', 'Observe for at least 1 hour after starting antivenom and monitor the swelling hourly; signs of viper envenoming can recur at 24–48 hours'], 'R47')
+        HOME(['打完血清就返家', 'Discharged straight after antivenom'], ['hx:snake', 'pe:ext'], ['蝮蛇類的中毒表現可能在 24–48 小時再出現(R47);台灣的赤尾鮐咬傷研究中病人都住院,中位住院 2.4 天,作者建議用過血清的人都要密切觀察(R49)', 'Signs of viper envenoming can recur at 24–48 hours (R47); in the Taiwanese green bamboo viper series every patient was admitted, with a median stay of 2.4 days, and the authors advise close observation of everyone given antivenom (R49)'], 'R49')
       ]
     }
   };

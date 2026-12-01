@@ -16,6 +16,8 @@
     R40: ['Centers for Disease Control and Prevention. Clinical Guidance for Carbon Monoxide Poisoning Following Disasters and Severe Weather (for health care providers). cdc.gov/carbon-monoxide/hcp/clinical-guidance, page dated 21 August 2026', '2026'],
     R41: ['Wolf SJ, Maloney GE, Shih RD, Shy BD, Brown MD. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Acute Carbon Monoxide Poisoning. Ann Emerg Med 2017;69:98–107', '2017'],
     R52: ['解毒劑儲備網(衛生福利部委託臺北榮民總醫院臨床毒物與職業醫學科). Atropine 1 mg/1 ml/amp 阿托平:中毒物質、劑量與注意事項. 最後更新 2023/02/06', '2023'],
+    R56: ['Khanal S, Poudel S. Organophosphate poisoning: a narrative review (intermediate syndrome and critical care monitoring). Acute Crit Care 2026;41:262–269 (PMC13268731)', '2026'],
+    R55: ['Mathieu D, Marroni A, Kot J. Tenth European Consensus Conference on Hyperbaric Medicine: recommendations for accepted and non-accepted clinical indications and practice of hyperbaric oxygen treatment. Diving Hyperb Med 2017;47(1):24–32 (PMC6147240)', '2017'],
     R42: ['NICE guideline NG225. Self-harm: assessment, management and preventing recurrence. Published 7 September 2022', '2022']
   });
 
@@ -119,7 +121,7 @@
       ],
       resp: [{ ok: ['partial'] }],
       dispo: [{ ok: ['icu'] }],
-      crit: [HOME(['症狀改善後返家', 'Discharged once symptoms improved'], ['hx:scene', 'pe:chest'], ['需要 atropine 的有機磷中毒要住加護病房觀察至少 48 小時', 'Organophosphate poisoning that needed atropine requires ICU observation for at least 48 hours'], 'R37')]
+      crit: [HOME(['症狀改善後返家', 'Discharged once symptoms improved'], ['hx:scene', 'pe:chest'], ['需要 atropine 的有機磷中毒要住加護病房,至少 48 小時(R37);中間症候群多在中毒後 24–96 小時出現,嚴重中毒建議加護病房監測 72–96 小時(R56)', 'Organophosphate poisoning that needed atropine requires intensive care for at least 48 hours (R37); the intermediate syndrome usually appears 24–96 hours after poisoning, and severe poisoning warrants 72–96 hours of ICU monitoring (R56)'], 'R37')]
     }
   };
 
@@ -321,18 +323,18 @@
     rules: {
       dx: { core: ['co'], syn: ['s_tox'], must: ['co'], confirm: { or: [{ done: 'hx:heater' }, { done: 'hx:house' }, { done: 'cohb' }] }, verify: { any: ['ord:cohb'] } },
       tx: [
-        { l: ['給 100% 氧氣', '100% oxygen given'], w: { done: 'o2_100' }, src: 'R40', why: ['給 100% 氧氣直到症狀消失,通常約 4–5 小時', 'Give 100% oxygen until the patient is symptom-free, usually about 4–5 hours'] },
+        { l: ['給 100% 氧氣', '100% oxygen given'], w: { done: 'o2_100' }, src: 'R40', evx: ['歐洲高壓氧共識(R55,Type 1)建議任何一氧化碳中毒的人都立即給 100% 氧氣', 'The European hyperbaric consensus (R55, Type 1) recommends immediate 100% oxygen for anyone with carbon monoxide poisoning'], why: ['立即給 100% 氧氣,持續到症狀消失(CDC:通常約 4–5 小時)', 'Give 100% oxygen immediately and continue until the patient is symptom-free (CDC: usually about 4–5 hours)'] },
         { l: ['以 CO-oximetry 測 COHb', 'COHb measured by co-oximetry'], w: { any: ['ord:cohb'] }, src: 'R40', why: ['確診的關鍵是測 COHb,靜脈或動脈血都可以;傳統雙波長脈搏血氧計在有 COHb 時並不準確', 'Measuring COHb is the key to confirming the diagnosis, on venous or arterial blood; a conventional two-wavelength pulse oximeter is not accurate when COHb is present'] },
         { l: ['曾昏倒:做心電圖並抽 troponin', 'After syncope: ECG and troponin obtained'], w: { done: 'ecg', any: ['ord:trop'] }, src: 'R41', ev: 'part', evn: ['政策原文(B 級建議):中重度中毒要做心電圖與心肌標記以找出心肌傷害;troponin 是內文舉的例子。這份政策是從第三方轉載的全文讀到的;2025 年更新版只讀到公開徵求意見稿,稿中表示這一條維持不變', 'The policy (Level B): in moderate to severe poisoning obtain an ECG and cardiac biomarkers to identify myocardial injury; troponin is the example given in the text. The policy was read from a third-party copy of the full text; of the 2025 update only the public-comment draft was read, which says this recommendation was reaffirmed'], why: ['中重度中毒要用心電圖與心肌標記找出心肌傷害,有心肌傷害的病人預後較差', 'In moderate to severe poisoning an ECG and cardiac biomarkers identify myocardial injury, which predicts a worse outcome'] },
         { l: ['育齡女性:驗孕', 'Woman of childbearing age: pregnancy test'], w: { any: ['ord:upt'] }, src: 'R40', why: ['所有疑似一氧化碳中毒的育齡女性都應驗孕;懷孕時高壓氧是首選', 'Every woman of childbearing age with suspected carbon monoxide poisoning should have a pregnancy test; hyperbaric oxygen is the treatment of choice in pregnancy'] },
-        { l: ['與高壓氧中心或毒物科討論是否高壓氧', 'Hyperbaric oxygen discussed with the hyperbaric unit or toxicology'], w: { any: ['consult:hbo', 'consult:tox'] }, src: 'R40', ev: 'part', evn: ['R40 原文:COHb 超過 25–30%、心臟受累、曾經昏迷或神經學異常時考慮高壓氧,懷孕時為首選。R41(急診醫學會政策)則認為高壓氧或高流量常壓氧都可以,孰優未定。本關要求的是「討論過」,不是一定要做', 'R40 says to consider hyperbaric oxygen with COHb above 25–30%, cardiac involvement, any loss of consciousness or neurological impairment, and calls it the treatment of choice in pregnancy. R41 (the emergency physicians\' policy) accepts either hyperbaric or high-flow normobaric oxygen and finds superiority unclear. This stage asks only that it was discussed, not that it was done'], why: ['曾經昏迷、心臟受累時要考慮高壓氧;懷孕時是首選', 'Consider hyperbaric oxygen after any loss of consciousness or with cardiac involvement; it is the treatment of choice in pregnancy'] },
+        { l: ['聯絡高壓氧中心安排高壓氧', 'Hyperbaric unit contacted to arrange hyperbaric oxygen'], w: { done: 'consult:hbo' }, src: 'R55', why: ['歐洲高壓氧共識(Type 1,證據等級 B):有意識改變、神經、心臟、呼吸或精神症狀的人,不論到院時 COHb 多少都建議高壓氧;孕婦不論症狀與 COHb 都建議。本例曾昏倒、troponin 上升、驗孕陽性', 'European hyperbaric consensus (Type 1, level B): hyperbaric oxygen is recommended for anyone with altered consciousness or neurological, cardiac, respiratory or psychological signs, whatever the carboxyhaemoglobin on admission, and for pregnant women whatever their presentation. This patient fainted, has a raised troponin and a positive pregnancy test'] },
         { l: ['100% 氧氣於到院 10 分鐘內開始', '100% oxygen started within 10 minutes of arrival'], w: { within: { o2_100: 10 } }, src: 'R40', st: 'pending', ev: 'part', evn: ['原文強調儘早處置,但沒有以分鐘計的門檻;10 分鐘是本關的設定,所以不計分', 'The source stresses early treatment but gives no limit in minutes; ten minutes is this stage\'s setting, so the item is not scored'], why: GAME10 }
       ],
       re: [
         { l: ['給氧後重新評估症狀與神經學', 'Symptoms and neurology reassessed on oxygen'], w: { re: { what: ['vit', 'pe:neuro', 'pe:gen'], after: ['o2_100'] } }, src: 'R40', why: ['氧氣給到症狀消失;要做連續的神經學檢查來看進展', 'Oxygen continues until the patient is symptom-free; serial neurological examinations track progress'] }
       ],
       resp: [{ ok: ['partial'] }],
-      dispo: [{ ok: ['obs', 'ward', 'icu', 'transfer', 'proc'] }],
+      dispo: [{ ok: ['ward', 'icu', 'transfer', 'proc'] }],
       crit: [HOME(['當成腸胃炎或頭痛讓病人回到同一個環境', 'Sent back to the same environment as gastroenteritis or a headache'], ['hx:heater', 'hx:house'], ['沒有發燒、有暴露史、多人同時有類似症狀時要想到一氧化碳;100% 氧氣要給到症狀消失,曾經昏迷或懷孕要考慮高壓氧', 'Think of carbon monoxide when there is no fever, a history of exposure and several people with similar complaints; 100% oxygen continues until symptom-free, and hyperbaric oxygen is considered after loss of consciousness or in pregnancy'], 'R40')]
     }
   };

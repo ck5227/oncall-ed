@@ -57,6 +57,8 @@
 | R40 | 2026 | Centers for Disease Control and Prevention. Clinical Guidance for Carbon Monoxide Poisoning Following Disasters and Severe Weather (for health care providers). cdc.gov/carbon-monoxide/hcp/clinical-guidance, page dated 21 August 2026 | 整頁原文,由內建瀏覽器直接讀取 |
 | R41 | 2017 | Wolf SJ, Maloney GE, Shih RD, Shy BD, Brown MD. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Acute Carbon Monoxide Poisoning. Ann Emerg Med 2017;69:98–107 | 2017 年版全文(官方網站需登入,讀的是第三方轉載的 PDF);2025 年更新版只讀到公開徵求意見稿 |
 | R52 | 2023 | 解毒劑儲備網(衛生福利部委託臺北榮民總醫院臨床毒物與職業醫學科). Atropine 1 mg/1 ml/amp 阿托平:中毒物質、劑量與注意事項. 最後更新 2023/02/06 | Atropine 條目全文(由使用者貼上的文字;沒有另外上網核對該網頁) |
+| R56 | 2026 | Khanal S, Poudel S. Organophosphate poisoning: a narrative review (intermediate syndrome and critical care monitoring). Acute Crit Care 2026;41:262–269 (PMC13268731) | PMC 全文(由 AI 代理讀取) |
+| R55 | 2017 | Mathieu D, Marroni A, Kot J. Tenth European Consensus Conference on Hyperbaric Medicine: recommendations for accepted and non-accepted clinical indications and practice of hyperbaric oxygen treatment. Diving Hyperb Med 2017;47(1):24–32 (PMC6147240) | PMC 全文的一氧化碳中毒段落,由內建瀏覽器直接讀取 |
 | R42 | 2022 | NICE guideline NG225. Self-harm: assessment, management and preventing recurrence. Published 7 September 2022 | 建議 1.5.1–1.5.5 原文,由內建瀏覽器直接讀取 |
 | R43 | 2023 | Chen RJ, Galuska MA, Hamilton RJ. Beta-Blocker Toxicity. StatPearls (NCBI Bookshelf NBK448097), updated 28 July 2023 | 全文(經 Europe PMC;經摘要式擷取)。這一章很短,幾乎沒有劑量 |
 | R44 | 2026 | Font A, Schaffer DH, Hamilton RJ. Calcium Channel Blocker Toxicity. StatPearls (NCBI Bookshelf NBK537147), updated 18 June 2026 | 全文(經 Europe PMC;經摘要式擷取) |
@@ -65,13 +67,15 @@
 | R47 | 2016 | World Health Organization, Regional Office for South-East Asia. Guidelines for the management of snakebites, 2nd edition. 2016. ISBN 978-92-9022-530-0 | 世衛網站上的 PDF:摘要、6.2、6.4、6.6、6.7、6.10–6.13 節與附錄 3–4,其餘以關鍵字搜尋 |
 | R53 | 2015 | Juurlink DN, Gosselin S, Kielstein JT, et al. Extracorporeal treatment for salicylate poisoning: systematic review and recommendations from the EXTRIP workgroup. Ann Emerg Med 2015;66:165–181 | EXTRIP 官方網站的建議摘要頁,由內建瀏覽器直接讀取;期刊全文沒有讀 |
 | R54 | 2015 | Roberts DM, Yates C, Megarbane B, et al. Recommendations for the role of extracorporeal treatments in the management of acute methanol poisoning: a systematic review and consensus statement (EXTRIP). Crit Care Med 2015;43:461–472 | EXTRIP 官方網站的建議摘要頁,由內建瀏覽器直接讀取;期刊全文沒有讀 |
+| R57 | 2016 | McMartin K, Jacobsen D, Hovda KE. Antidotes for poisoning by alcohols that form toxic metabolites. Br J Clin Pharmacol 2016;81:505–515 (PMC4767193) | PMC 全文的表 2 與相關段落(由 AI 代理讀取) |
+| R58 | 2025 | Fomepizole injection: FDA prescribing information (DailyMed), revised 21 November 2025 | DailyMed 仿單的適應症與用法段落(由 AI 代理讀取) |
 | R48 | 2017 | Mao YC, Liu PY, Chiang LC, et al. Bungarus multicinctus multicinctus Snakebite in Taiwan. Am J Trop Med Hyg 2017;96(6):1497–1504 (PMC5462592) | PMC 全文:摘要、方法、結果、討論與結論 |
 | R49 | 2020 | Chiang LC, Tsai WJ, Liu PY, et al. Envenomation by Trimeresurus stejnegeri stejnegeri: clinical manifestations, treatment and associated factors for wound necrosis. J Venom Anim Toxins Incl Trop Dis 2020;26:e20200043 (PMC7500479) | PMC 全文:摘要、方法、結果與大部分討論 |
 | R50 | 網頁 | 衛生福利部疾病管制署. 抗蛇毒血清資訊(含〈生物製劑銷售種類〉附件). cdc.gov.tw | 網頁與一頁的產品表;同站的毒蛇咬傷注意事項是圖片檔,沒有讀到 |
 | R51 | 2025 | Mao YC, et al. Clinical Characteristics of Snakebite Envenomings in Taiwan. Toxins 2025;17(1):14 (PMC11769513) | PMC 全文 |
 | R21 | 2019 | Powers WJ, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke 2019;50:e344–e418 | 全文;已被 2026 年版(R34)取代,目前沒有規則引用這一份 |
 
-查證統計(共 189 條):原文有寫 111、原文有寫但來源等級較低 2、部分相符 74、出處待補 2、未能查證 0、與原文相反 0。
+查證統計(共 189 條):原文有寫 112、原文有寫但來源等級較低 2、部分相符 73、出處待補 2、未能查證 0、與原文相反 0。
 
 ## 檢傷與再評估間隔(R1)
 
@@ -472,7 +476,7 @@
 | ② 治療 | Atropine 於到院 10 分鐘內給予 | 時間門檻為本遊戲設定,待審 | R37 | 待審・不計入門檻 | 部分相符:原文強調儘早處置,但沒有以分鐘計的門檻;10 分鐘是本關的設定,所以不計分 |
 | ③ 再評估 | Atropine 後重新評估胸部、心跳與血壓 | AHA 2025:每 5 分鐘加倍,直到完全阿托平化(胸部聽診乾淨、心跳 >80、收縮壓 >80 mmHg) | R33 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ③ 再評估 | 連續監測 | 中毒後 24–96 小時可能出現呼吸肌無力 | R37 | 計入門檻・未經醫師覆核 | 部分相符:原文:有症狀或需要解毒劑的病人住加護病房至少 48 小時;沒有逐字寫「連續監測」 |
-| ④ 重大錯誤 | 症狀改善後返家 | 最早可修正:需要 atropine 的有機磷中毒要住加護病房觀察至少 48 小時 | R37 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ④ 重大錯誤 | 症狀改善後返家 | 最早可修正:需要 atropine 的有機磷中毒要住加護病房,至少 48 小時(R37);中間症候群多在中毒後 24–96 小時出現,嚴重中毒建議加護病房監測 72–96 小時(R56) | R37 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
 本案規則涉及、需覆核劑量的藥物:Atropine 靜脈注射(滴定)(AHA 2025 表 4:成人 1–2 mg IV,每 5 分鐘加倍(兒童 0.02 mg/kg);滴定到支氣管分泌物、支氣管痙攣與心搏過緩改善。維持輸注:每小時給負荷總量的 10–20%,成人上限 2 mg/h。國內解毒劑儲備網(2023):成人 1–2 mg、每 10–15 分鐘,可持續輸注 0.004–0.016 mg/kg/h;R33);Pralidoxime(PAM)(AHA 2025 表 4:成人 2 g 靜脈輸注 15–30 分鐘(不可推注),或 0.6 g 肌肉注射最多 3 劑;維持 1 g/h。兒童 20–50 mg/kg,維持 10–20 mg/kg/h;R33)
 
@@ -524,15 +528,15 @@
 - 使用關卡:毒物第 2 題(共 5 題)
 - 核心診斷:一氧化碳中毒;證據不足時可接受:疑似中毒症候群,藥物待確認
 - 不能漏掉的危險鑑別:一氧化碳中毒
-- 可接受動向:急診留觀/一般病房/加護病房/轉院/手術/緊急處置
+- 可接受動向:一般病房/加護病房/轉院/手術/緊急處置
 
 | 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
 |---|---|---|---|---|---|
-| ② 治療 | 給 100% 氧氣 | 給 100% 氧氣直到症狀消失,通常約 4–5 小時 | R40 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 給 100% 氧氣 | 立即給 100% 氧氣,持續到症狀消失(CDC:通常約 4–5 小時) | R40 | 計入門檻・未經醫師覆核 | 原文有寫 歐洲高壓氧共識(R55,Type 1)建議任何一氧化碳中毒的人都立即給 100% 氧氣 |
 | ② 治療 | 以 CO-oximetry 測 COHb | 確診的關鍵是測 COHb,靜脈或動脈血都可以;傳統雙波長脈搏血氧計在有 COHb 時並不準確 | R40 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ② 治療 | 曾昏倒:做心電圖並抽 troponin | 中重度中毒要用心電圖與心肌標記找出心肌傷害,有心肌傷害的病人預後較差 | R41 | 計入門檻・未經醫師覆核 | 部分相符:政策原文(B 級建議):中重度中毒要做心電圖與心肌標記以找出心肌傷害;troponin 是內文舉的例子。這份政策是從第三方轉載的全文讀到的;2025 年更新版只讀到公開徵求意見稿,稿中表示這一條維持不變 |
 | ② 治療 | 育齡女性:驗孕 | 所有疑似一氧化碳中毒的育齡女性都應驗孕;懷孕時高壓氧是首選 | R40 | 計入門檻・未經醫師覆核 | 原文有寫 |
-| ② 治療 | 與高壓氧中心或毒物科討論是否高壓氧 | 曾經昏迷、心臟受累時要考慮高壓氧;懷孕時是首選 | R40 | 計入門檻・未經醫師覆核 | 部分相符:R40 原文:COHb 超過 25–30%、心臟受累、曾經昏迷或神經學異常時考慮高壓氧,懷孕時為首選。R41(急診醫學會政策)則認為高壓氧或高流量常壓氧都可以,孰優未定。本關要求的是「討論過」,不是一定要做 |
+| ② 治療 | 聯絡高壓氧中心安排高壓氧 | 歐洲高壓氧共識(Type 1,證據等級 B):有意識改變、神經、心臟、呼吸或精神症狀的人,不論到院時 COHb 多少都建議高壓氧;孕婦不論症狀與 COHb 都建議。本例曾昏倒、troponin 上升、驗孕陽性 | R55 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ② 治療 | 100% 氧氣於到院 10 分鐘內開始 | 時間門檻為本遊戲設定,待審 | R40 | 待審・不計入門檻 | 部分相符:原文強調儘早處置,但沒有以分鐘計的門檻;10 分鐘是本關的設定,所以不計分 |
 | ③ 再評估 | 給氧後重新評估症狀與神經學 | 氧氣給到症狀消失;要做連續的神經學檢查來看進展 | R40 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ④ 重大錯誤 | 當成腸胃炎或頭痛讓病人回到同一個環境 | 最早可修正:沒有發燒、有暴露史、多人同時有類似症狀時要想到一氧化碳;100% 氧氣要給到症狀消失,曾經昏迷或懷孕要考慮高壓氧 | R40 | 計入門檻・未經醫師覆核 | 原文有寫 |
@@ -588,8 +592,8 @@
 | 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
 |---|---|---|---|---|---|
 | ② 治療 | 確認代謝性酸中毒(血液氣體) | 甲酸造成高陰離子間隙代謝性酸中毒 | R45 | 計入門檻・未經醫師覆核 | 原文有寫 |
-| ② 治療 | 算陰離子間隙或滲透壓差 | 甲醇濃度常要等幾小時到幾天;滲透壓差超過 25 可作為治療依據,但正常不能排除 | R45 | 計入門檻・未經醫師覆核 | 原文有寫 |
-| ② 治療 | 給 fomepizole(或乙醇) | 病史強烈懷疑就可以立即給 fomepizole,不必等濃度;沒有 fomepizole 時用乙醇 | R45 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 算陰離子間隙或滲透壓差 | 甲醇濃度常要等很久。2016 年更新的標準:有攝入史加上滲透壓差 >25,或 pH <7.3、HCO₃ <20、滲透壓差 >25、視力障礙其中兩項,就開始解毒劑(舊版 AACT 標準用的是 >10);滲透壓差正常不能排除中毒,不要因此延誤 | R57 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 給 fomepizole(或乙醇) | 仿單:依病史、陰離子間隙酸中毒、滲透壓差上升或視力障礙,一懷疑就立即開始,不必等濃度;沒有 fomepizole 時用乙醇 | R58 | 計入門檻・未經醫師覆核 | 原文有寫 StatPearls(R45)同樣寫病史強烈懷疑就立即給 |
 | ② 治療 | 聯絡腎臟科安排血液透析 | EXTRIP(1D):有昏迷、抽搐、新的視力缺損、pH ≤7.15、陰離子間隙 >24 等任何一項就建議透析;本例視力缺損、pH 7.08、陰離子間隙 34 | R54 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ② 治療 | 給葉酸 | 透析期間 fomepizole 與葉酸都要繼續 | R54 | 計入門檻・未經醫師覆核 | 部分相符:EXTRIP 寫透析期間 ADH 抑制劑與葉酸都要繼續給;沒有寫劑量,也不是針對葉酸本身的分級建議 |
 | ③ 再評估 | 治療後重新評估(生命徵象、視力或血液氣體) | 酸中毒與視力的變化決定透析的急迫性 | R45 | 計入門檻・未經醫師覆核 | 部分相符:原文沒有逐字寫治療後的再評估;這一條是把「以酸鹼與症狀決定是否透析」具體化的遊戲設定 |
@@ -622,7 +626,7 @@
 - 使用關卡:毒物第 5 題(共 5 題)
 - 核心診斷:出血性毒蛇咬傷(赤尾鮐/龜殼花);證據不足時可接受:疑似中毒症候群,藥物待確認
 - 不能漏掉的危險鑑別:出血性毒蛇咬傷(赤尾鮐/龜殼花)
-- 可接受動向:急診留觀/一般病房/加護病房
+- 可接受動向:一般病房/加護病房
 
 | 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
 |---|---|---|---|---|---|
@@ -631,7 +635,7 @@
 | ② 治療 | 給抗龜殼花及赤尾鮐蛇毒血清 | 台灣的出血性雙價血清涵蓋龜殼花與赤尾鮐;赤尾鮐建議 1–2 瓶 | R49 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ③ 再評估 | 血清後重新檢查患肢(腫脹有沒有再擴大) | 腫脹範圍要每小時追蹤 | R47 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ④ 重大錯誤 | 切開傷口、吸吮或綁止血帶 | 最早可修正:切開、吸吮、綁緊的束帶與冰敷都列在不該做的清單裡 | R47 | 計入門檻・未經醫師覆核 | 原文有寫 |
-| ④ 重大錯誤 | 打完血清就返家 | 最早可修正:血清開始後至少觀察 1 小時,腫脹範圍每小時追蹤;蝮蛇類的中毒表現可能在 24–48 小時再出現 | R47 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ④ 重大錯誤 | 打完血清就返家 | 最早可修正:蝮蛇類的中毒表現可能在 24–48 小時再出現(R47);台灣的赤尾鮐咬傷研究中病人都住院,中位住院 2.4 天,作者建議用過血清的人都要密切觀察(R49) | R49 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
 本案規則涉及、需覆核劑量的藥物:抗龜殼花及赤尾鮐蛇毒血清(出血性)(赤尾鮐:毒物中心建議 1–2 瓶(該研究實際用量中位數 5 瓶)。靜脈給予;R49)
 
