@@ -292,4 +292,5 @@
   Object.assign(OC.REFREAD, { R56: ['PMC 全文(由 AI 代理讀取)', 'PMC full text (read by an AI agent)'], R57: ['PMC 全文的表 2 與相關段落(由 AI 代理讀取)', 'Table 2 and related passages of the PMC full text (read by an AI agent)'], R58: ['DailyMed 仿單的適應症與用法段落(由 AI 代理讀取)', 'The indications and dosing sections of the DailyMed label (read by an AI agent)'] });
   Object.assign(OC.REFREAD, { R59: ['使用規範全文(由使用者貼上的文字;沒有另外上網核對健保署網頁)', 'The full criteria (text pasted by the user; the NHI web page itself was not checked separately)'] });
   Object.assign(OC.REFREAD, { R60: ['使用者提供的 2 頁 PDF 全文(治療流程與實驗診斷流程)', 'The full 2-page PDF supplied by the user (treatment flowchart and laboratory diagnosis flowchart)'] });
+  Object.assign(OC.REFREAD, { R61: ['〈簡介與血清使用注意事項〉〈赤尾青竹絲〉〈雨傘節〉三頁全文,由內建瀏覽器直接讀取(2026-12-01)', 'The full text of three pages (antivenom use, green bamboo viper, many-banded krait), read directly in the built-in browser (2026-12-01)'] });
 })();

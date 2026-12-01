@@ -15,6 +15,7 @@
     R47: ['World Health Organization, Regional Office for South-East Asia. Guidelines for the management of snakebites, 2nd edition. 2016. ISBN 978-92-9022-530-0', '2016'],
     R53: ['Juurlink DN, Gosselin S, Kielstein JT, et al. Extracorporeal treatment for salicylate poisoning: systematic review and recommendations from the EXTRIP workgroup. Ann Emerg Med 2015;66:165–181', '2015'],
     R54: ['Roberts DM, Yates C, Megarbane B, et al. Recommendations for the role of extracorporeal treatments in the management of acute methanol poisoning: a systematic review and consensus statement (EXTRIP). Crit Care Med 2015;43:461–472', '2015'],
+    R61: ['衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 臺灣毒蛇咬傷緊急處置要點:簡介與血清使用注意事項、赤尾青竹絲、雨傘節. pcc-vghtpe.tw/stocking', '網頁'],
     R60: ['吳明玲(撰文)、何揚(校訂). 甲醇中毒之治療:治療流程與實驗診斷流程. 臺北榮民總醫院職業醫學及臨床毒物部, 2023 年 3 月', '2023'],
     R59: ['衛生福利部中央健康保險署. 藥品給付規定:Fomeject(Fomepizole)康立解靜脈輸注液 1.5 克/1.5 毫升 使用規範(甲醇中毒、乙二醇中毒)', '現行'],
     R57: ['McMartin K, Jacobsen D, Hovda KE. Antidotes for poisoning by alcohols that form toxic metabolites. Br J Clin Pharmacol 2016;81:505–515 (PMC4767193)', '2016'],
@@ -36,11 +37,11 @@
     kcl: o(['補鉀', 'Potassium replacement'], 'tx', 5, 0),
     d5: o(['含葡萄糖輸液', 'Dextrose-containing IV fluid'], 'tx', 4, 0),
     coag: o(['凝血功能(PT/INR、aPTT、fibrinogen)', 'Coagulation panel (PT/INR, aPTT, fibrinogen)'], 'lab', 4, 40, ['PT/INR、aPTT、fibrinogen 均正常', 'PT/INR, aPTT and fibrinogen all normal']),
-    immob: o(['患肢固定並標記腫脹範圍', 'Immobilize the limb and mark the edge of the swelling'], 'tx', 3, 0),
-    av_hem: o(['抗龜殼花及赤尾鮐蛇毒血清(出血性)', 'Antivenom: Taiwan habu / green bamboo viper (hemorrhagic)'], 'tx', 8, 0, null, ['赤尾鮐:毒物中心建議 1–2 瓶(該研究實際用量中位數 5 瓶)。靜脈給予', 'Green bamboo viper: the poison center recommends 1–2 vials (the median actually given in that study was 5). Given intravenously'], 'R49'),
-    av_neuro: o(['抗雨傘節及飯匙倩蛇毒血清(神經性)', 'Antivenom: many-banded krait / Chinese cobra (neurotoxic)'], 'tx', 8, 0, null, ['雨傘節:毒物中心建議 2–4 瓶;該研究作者建議起始 4 瓶,惡化時再加 4 瓶。靜脈給予', 'Many-banded krait: the poison center recommends 2–4 vials; the study authors suggest 4 vials initially and 4 more on deterioration. Given intravenously'], 'R48'),
+    immob: o(['臥床休息、抬高並固定患肢,標記腫脹範圍', 'Bed rest, elevate and immobilize the limb, mark the edge of the swelling'], 'tx', 3, 0),
+    av_hem: o(['抗龜殼花及赤尾鮐蛇毒血清(出血性)', 'Antivenom: Taiwan habu / green bamboo viper (hemorrhagic)'], 'tx', 8, 0, null, ['解毒劑儲備網建議劑量:赤尾鮐 1–2 瓶、龜殼花 2–4 瓶;靜脈滴注 30–60 分鐘,注射前在床邊備妥 1:1000 epinephrine。持續惡化時先懷疑蛇種鑑定,確定無誤再增加劑量', 'Antidote network doses: green bamboo viper 1–2 vials, Taiwan habu 2–4 vials; IV infusion over 30–60 minutes with 1:1000 epinephrine ready at the bedside. If the patient keeps deteriorating, first question the species identification, then increase the dose if it is correct'], 'R61'),
+    av_neuro: o(['抗雨傘節及飯匙倩蛇毒血清(神經性)', 'Antivenom: many-banded krait / Chinese cobra (neurotoxic)'], 'tx', 8, 0, null, ['解毒劑儲備網:雨傘節 1–4 瓶,出現全身性神經症狀給 3–4 瓶,只有咬傷處局部神經症狀 1 瓶應足夠;眼鏡蛇 6–10 瓶。靜脈滴注 30–60 分鐘,床邊備妥 1:1000 epinephrine', 'Antidote network: many-banded krait 1–4 vials, 3–4 with systemic neurological signs and 1 if only local neurological signs; Chinese cobra 6–10 vials. IV infusion over 30–60 minutes with 1:1000 epinephrine ready at the bedside'], 'R61'),
     incise: o(['切開傷口、吸吮或綁止血帶', 'Incise the wound, apply suction or a tourniquet'], 'tx', 3, 0),
-    tetanus: o(['破傷風預防', 'Tetanus prophylaxis'], 'tx', 3, 0)
+    tetanus: o(['破傷風類毒素', 'Tetanus toxoid'], 'tx', 3, 0),
   });
   Object.assign(OC.DX, {
     bb: ['乙型阻斷劑過量', 'Beta-blocker overdose'],
@@ -383,24 +384,25 @@
       chem: [{ r: ['肌酸酐 0.8、CK 210', 'Creatinine 0.8, CK 210'] }]
     },
     consult: {
-      tox: [{ r: ['毒物科:照片是赤尾鮐,給抗龜殼花及赤尾鮐蛇毒血清;橡皮筋等血清開始後再鬆開,患肢固定,每小時看腫脹範圍。不要切開、不要冰敷。', 'Toxicology: the photo is a green bamboo viper. Give the habu / bamboo viper antivenom; release the rubber band once the antivenom is running, immobilize the limb, and check the extent of swelling every hour. No cutting and no ice.'] }],
+      tox: [{ r: ['毒物科:照片是赤尾鮐,給抗龜殼花及赤尾鮐蛇毒血清 1–2 瓶,滴注 30–60 分鐘,床邊備好 epinephrine;打破傷風類毒素、追蹤凝血功能,臥床抬高患肢;橡皮筋等血清開始後再鬆開,患肢固定,每小時看腫脹範圍。不要切開、不要冰敷。', 'Toxicology: the photo is a green bamboo viper. Give 1–2 vials of the habu / bamboo viper antivenom over 30–60 minutes with epinephrine ready; give tetanus toxoid, follow the clotting tests, and keep her in bed with the limb elevated; release the rubber band once the antivenom is running, immobilize the limb, and check the extent of swelling every hour. No cutting and no ice.'] }],
       gs: [{ r: ['外科:目前沒有腔室症候群的證據,不需要切開;腫脹有變化再叫我們。', 'Surgery: There is no evidence of compartment syndrome now, so no incision. Call us if the swelling changes.'] }]
     },
     dxOpts: ['snake_h', 'snake_n', 'cellulitis', 's_tox'],
     esc: [
       { id: 'swell', ok: 1, t: ['腫脹超過標記線、手指麻木或顏色變差 → 通知醫師', 'Swelling past the marked line, numb fingers or worsening colour → notify physician'] },
       { id: 'bleed', ok: 1, t: ['牙齦或傷口出血不止、喘或起疹子(血清反應)→ 立即通知醫師', 'Bleeding from gums or wound that will not stop, breathlessness or a rash (antivenom reaction) → notify physician at once'] },
-      { id: 'ice', ok: 0, t: ['腫脹加劇時冰敷並抬高、把橡皮筋綁緊一點', 'If the swelling gets worse, apply ice, elevate and tighten the band'] }
+      { id: 'ice', ok: 0, t: ['腫脹加劇時冰敷患肢、把橡皮筋綁緊一點', 'If the swelling gets worse, apply ice to the limb and tighten the band'] }
     ],
     nextOk: ['coag'],
-    sbar: ['63 歲女性,40 分鐘前右手食指被赤尾鮐咬傷(有照片),到院時腕部綁著橡皮筋。腫脹與瘀斑由手背擴大到腕部,無神經症狀,血小板與凝血功能正常。已固定患肢並標記範圍,給抗龜殼花及赤尾鮐蛇毒血清,血清開始後鬆開橡皮筋;收住院,每小時追蹤腫脹並複查凝血功能。',
-      '63-year-old woman bitten on the right index finger by a green bamboo viper (photo available) 40 minutes ago, arriving with a rubber band round the wrist. Swelling and bruising spreading from the hand to the wrist; no neurological symptoms; platelets and clotting normal. Limb immobilized and marked, habu / bamboo viper antivenom given, and the band released once it was running. Admitted, with hourly checks of the swelling and repeat clotting tests.'],
+    sbar: ['63 歲女性,40 分鐘前右手食指被赤尾鮐咬傷(有照片),到院時腕部綁著橡皮筋。腫脹與瘀斑由手背擴大到腕部,無神經症狀,血小板與凝血功能正常。已臥床抬高並固定患肢、標記範圍,給抗龜殼花及赤尾鮐蛇毒血清與破傷風類毒素,血清開始後鬆開橡皮筋;收住院,每小時追蹤腫脹並複查凝血功能。',
+      '63-year-old woman bitten on the right index finger by a green bamboo viper (photo available) 40 minutes ago, arriving with a rubber band round the wrist. Swelling and bruising spreading from the hand to the wrist; no neurological symptoms; platelets and clotting normal. Limb elevated, immobilized and marked; habu / bamboo viper antivenom and tetanus toxoid given, and the band released once the antivenom was running. Admitted, with hourly checks of the swelling and repeat clotting tests.'],
     rules: {
       dx: { core: ['snake_h'], syn: ['s_tox'], must: ['snake_h'], confirm: { or: [{ done: 'hx:snake' }, { done: 'pe:ext' }] }, verify: { any: ['ord:coag', 'ord:cbc', 'ord:av_hem'] } },
       tx: [
-        { l: ['固定患肢並標記腫脹範圍', 'Limb immobilized and the swelling marked'], w: { done: 'immob' }, src: 'R47', why: ['固定病人與患肢;記錄腫脹範圍並每小時追蹤', 'Immobilize the patient and the bitten limb; record the extent of swelling and monitor it hourly'] },
-        { l: ['抽血:血小板與凝血功能', 'Bloods: platelets and clotting'], w: { any: ['ord:cbc', 'ord:coag'] }, src: 'R47', why: ['PT/INR、aPTT 與血小板可看出凝血異常;台灣的做法另加 fibrinogen', 'PT/INR, aPTT and platelets show a clotting abnormality; practice in Taiwan adds fibrinogen'] },
-        { l: ['給抗龜殼花及赤尾鮐蛇毒血清', 'Habu / bamboo viper antivenom given'], w: { done: 'av_hem' }, src: 'R49', why: ['台灣的出血性雙價血清涵蓋龜殼花與赤尾鮐;赤尾鮐建議 1–2 瓶', 'Taiwan\'s bivalent hemorrhagic antivenom covers the habu and the green bamboo viper; 1–2 vials are recommended for a bamboo viper bite'] }
+        { l: ['臥床休息、抬高並固定患肢,標記腫脹範圍', 'Bed rest, limb elevated and immobilized, swelling marked'], w: { done: 'immob' }, src: 'R61', evx: ['世衛指引(R47)寫固定病人與患肢,並每小時追蹤腫脹範圍', 'The WHO guideline (R47) says to immobilize the patient and the limb and monitor the swelling hourly'], why: ['解毒劑儲備網:臥床休息並抬高受傷肢體', 'Antidote network: bed rest with the bitten limb elevated'] },
+        { l: ['監控凝血功能(血小板、PT/INR、fibrinogen)', 'Clotting monitored (platelets, PT/INR, fibrinogen)'], w: { any: ['ord:cbc', 'ord:coag'] }, src: 'R61', why: ['解毒劑儲備網:監控病人凝血機能。赤尾鮐雖屬出血性毒,對血小板與凝血因子影響小,全身性出血少見', 'Antidote network: monitor coagulation. Although the green bamboo viper is hemorrhagic, its effect on platelets and clotting factors is small and systemic bleeding is rare'] },
+        { l: ['給抗龜殼花及赤尾鮐蛇毒血清', 'Habu / bamboo viper antivenom given'], w: { done: 'av_hem' }, src: 'R61', evx: ['台灣研究(R49)實際用量中位數是 5 瓶', 'In the Taiwanese series (R49) the median dose actually given was 5 vials'], why: ['解毒劑儲備網:使用抗出血性血清(抗龜殼花及赤尾鮐蛇毒血清)是最好的治療方式,劑量 1–2 瓶', 'Antidote network: the hemorrhagic antivenom (habu / bamboo viper) is the best treatment, 1–2 vials'] },
+        { l: ['給破傷風類毒素', 'Tetanus toxoid given'], w: { done: 'tetanus' }, src: 'R61', why: ['解毒劑儲備網:消毒傷口、給予破傷風類毒素;本例上次破傷風疫苗超過十年', 'Antidote network: clean the wound and give tetanus toxoid; this patient\'s last tetanus vaccine was more than ten years ago'] },
       ],
       re: [
         { l: ['血清後重新檢查患肢(腫脹有沒有再擴大)', 'Limb re-examined after antivenom (is the swelling still spreading?)'], w: { re: { what: ['pe:ext', 'vit'], after: ['av_hem'] } }, src: 'R47', why: ['腫脹範圍要每小時追蹤', 'The extent of swelling is monitored hourly'] }
@@ -452,7 +454,7 @@
       poc_glu: [{ r: ['血糖 102 mg/dL', 'Glucose 102 mg/dL'] }]
     },
     consult: {
-      tox: [{ r: ['毒物科:雨傘節,給抗雨傘節及飯匙倩蛇毒血清。重點是呼吸道:吞不下口水、二氧化碳在升就插管,不要等。', 'Toxicology: a krait. Give the krait / cobra antivenom. The airway is the priority: if he cannot swallow his saliva and the CO₂ is rising, intubate. Do not wait.'] }],
+      tox: [{ r: ['毒物科:雨傘節,已經有全身性神經症狀,給抗雨傘節及飯匙倩蛇毒血清 3–4 瓶。重點是呼吸道:吞不下口水、二氧化碳在升就插管,不要等。', 'Toxicology: a krait, with systemic neurological signs already. Give 3–4 vials of the krait / cobra antivenom. The airway is the priority: if he cannot swallow his saliva and the CO₂ is rising, intubate. Do not wait.'] }],
       icu: [{ r: ['加護病房:可以收,呼吸器準備好了。', 'ICU: We can take him; a ventilator is ready.'] }],
       neuro: [{ r: ['神經內科:有蛇咬病史加上下行性麻痺,先當蛇毒處理,不是中風。', 'Neurology: with a snakebite and a descending paralysis, treat this as envenoming, not a stroke.'] }]
     },
@@ -468,13 +470,13 @@
     rules: {
       dx: { core: ['snake_n'], syn: ['s_tox'], must: ['snake_n'], confirm: { or: [{ done: 'hx:snake' }, { done: 'pe:heent' }] }, verify: { any: ['ord:av_neuro', 'ord:vbg'] } },
       tx: [
-        { l: ['給抗雨傘節及飯匙倩蛇毒血清', 'Krait / cobra antivenom given'], w: { done: 'av_neuro' }, src: 'R48', why: ['毒物中心建議 2–4 瓶;作者建議起始 4 瓶,惡化時再加 4 瓶', 'The poison center recommends 2–4 vials; the authors suggest 4 initially and 4 more on deterioration'] },
-        { l: ['確保呼吸道與通氣(插管)', 'Airway and ventilation secured (intubation)'], w: { done: 'intubate' }, src: 'R48', why: ['該研究約四分之一的病人在咬後 1.5–6.5 小時呼吸衰竭,全部需要插管與呼吸器', 'In that series about a quarter of patients developed respiratory failure 1.5–6.5 hours after the bite, and all needed intubation and ventilation'] },
+        { l: ['給抗雨傘節及飯匙倩蛇毒血清', 'Krait / cobra antivenom given'], w: { done: 'av_neuro' }, src: 'R61', evx: ['台灣研究(R48)作者建議起始 4 瓶,惡化時再加 4 瓶', 'The authors of the Taiwanese series (R48) suggest 4 vials initially and 4 more on deterioration'], why: ['解毒劑儲備網:儘快給神經性抗蛇毒血清;出現全身性神經症狀給 3–4 瓶', 'Antidote network: give the neurotoxic antivenom as soon as possible; 3–4 vials with systemic neurological signs'] },
+        { l: ['確保呼吸道與通氣(插管)', 'Airway and ventilation secured (intubation)'], w: { done: 'intubate' }, src: 'R61', evx: ['台灣研究(R48):約四分之一的病人在咬後 1.5–6.5 小時呼吸衰竭,全部需要插管與呼吸器', 'Taiwanese series (R48): about a quarter of patients developed respiratory failure 1.5–6.5 hours after the bite, and all needed intubation and ventilation'], why: ['解毒劑儲備網:隨時監控呼吸,必要時儘早(可提前)插氣管內管,以呼吸器輔助並預防吸入性肺炎', 'Antidote network: monitor breathing at all times and intubate early (even pre-emptively) when needed, with ventilator support and prevention of aspiration pneumonia'] },
         { l: ['評估通氣(血液氣體)', 'Ventilation assessed (blood gas)'], w: { any: ['ord:vbg'] }, src: 'R47', ev: 'part', evn: ['原文要求每小時監測;以血液氣體評估通氣是本關的作法', 'The source asks for hourly monitoring; using a blood gas to assess ventilation is this stage\'s approach'], why: ['二氧化碳上升代表通氣不足', 'A rising CO₂ means hypoventilation'] }
       ],
       re: [
         { l: ['處置後重新評估呼吸與神經學', 'Breathing and neurology reassessed after treatment'], w: { re: { what: ['vit', 'pe:neuro', 'pe:chest', 'pe:heent'], after: ['av_neuro', 'intubate'] } }, src: 'R47', why: ['要每小時監測;血清開始後至少觀察 1 小時', 'Monitor hourly; observe for at least 1 hour after starting antivenom'] },
-        { l: ['連續監測', 'Continuous monitoring in place'], w: { done: 'monitor' }, src: 'R47', ev: 'part', evn: ['原文要求密切觀察;沒有逐字寫連續監測', 'The source asks for close observation; it does not use the words continuous monitoring'], why: ['呼吸衰竭可能很快發生', 'Respiratory failure can come on fast'] }
+        { l: ['連續監測(血氧與呼吸)', 'Continuous monitoring (oxygen saturation and breathing)'], w: { done: 'monitor' }, src: 'R61', why: ['解毒劑儲備網:監看血氧飽和濃度,病人隨時可能呼吸衰竭', 'Antidote network: watch the oxygen saturation; the patient can go into respiratory failure at any time'] },
       ],
       resp: [{ ok: ['partial', 'worse'] }],
       dispo: [{ ok: ['icu'] }],

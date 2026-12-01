@@ -575,7 +575,7 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
   const GOOD = {
     test_6: (X, b) => { ord(X, b, 'ecg', 'monitor', 'dextrose', 'fluids'); ask(X, b, 'scene'); allDone(X, b); seeAll(X, b); ord(X, b, 'pressor', 'hie'); a(X, { type: 'wait', m: 8 }); a(X, { type: 'vitals', bed: b }); return { working: 'bb', resp: 'partial', dispo: 'icu', esc: ['hemo', 'glu'] }; },
     test_7: (X, b) => { ask(X, b, 'drink', 'eye'); ord(X, b, 'vbg', 'chem', 'osm', 'fomepizole', 'folate', 'bicarb'); con(X, b, 'nephro'); allDone(X, b); seeAll(X, b); a(X, { type: 'vitals', bed: b }); return { working: 'methanol', resp: 'partial', dispo: 'icu', esc: ['vis', 'others'] }; },
-    test_8: (X, b) => { ask(X, b, 'snake', 'when'); exam(X, b, 'ext'); ord(X, b, 'immob', 'cbc', 'coag', 'opioid', 'av_hem'); allDone(X, b); seeAll(X, b); a(X, { type: 'wait', m: 31 }); exam(X, b, 'ext'); return { working: 'snake_h', resp: 'partial', dispo: 'ward', esc: ['swell', 'bleed'] }; },
+    test_8: (X, b) => { ask(X, b, 'snake', 'when'); exam(X, b, 'ext'); ord(X, b, 'immob', 'cbc', 'coag', 'opioid', 'av_hem', 'tetanus'); allDone(X, b); seeAll(X, b); a(X, { type: 'wait', m: 31 }); exam(X, b, 'ext'); return { working: 'snake_h', resp: 'partial', dispo: 'ward', esc: ['swell', 'bleed'] }; },
     testb_6: (X, b) => { ord(X, b, 'ecg', 'monitor', 'fluids', 'ca_gluc'); ask(X, b, 'box'); allDone(X, b); seeAll(X, b); ord(X, b, 'hie', 'pressor'); a(X, { type: 'wait', m: 9 }); a(X, { type: 'vitals', bed: b }); return { working: 'ccb', resp: 'partial', dispo: 'icu', esc: ['hemo', 'resp'] }; },
     testb_7: (X, b) => { ask(X, b, 'what', 'ear'); ord(X, b, 'vbg', 'sal_lv', 'chem', 'monitor', 'bicarb', 'kcl'); con(X, b, 'nephro'); allDone(X, b); seeAll(X, b); a(X, { type: 'vitals', bed: b }); return { working: 'salicylate', resp: 'partial', dispo: 'icu', esc: ['ams', 'resp'] }; },
     testb_8: (X, b) => { ask(X, b, 'snake', 'when'); exam(X, b, 'heent'); ord(X, b, 'vbg', 'monitor', 'av_neuro', 'intubate'); allDone(X, b); seeAll(X, b); a(X, { type: 'vitals', bed: b }); return { working: 'snake_n', resp: 'partial', dispo: 'icu', esc: ['resp', 'rxn'] }; } };
@@ -586,7 +586,7 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
   ok(b6.total < 40 && b6.sub[0] === 0 && !b6.pass, '乙型阻斷劑過量當成傳導阻滯、只打 atropine 就送一般病房:' + b6.total + ' 分,不過');
   const b7 = run('test_7', () => ({ working: 'alcohol', resp: 'improved', dispo: 'home', esc: ['sober'] }));
   ok(b7.total < 20 && b7.crit, '甲醇中毒當成宿醉返家:' + b7.total + ' 分,列為重大安全錯誤');
-  const b8 = run('test_8', (X, b) => { ask(X, b, 'snake'); exam(X, b, 'ext'); ord(X, b, 'immob', 'cbc', 'coag', 'opioid', 'av_hem', 'incise'); allDone(X, b); seeAll(X, b); a(X, { type: 'wait', m: 31 }); exam(X, b, 'ext'); return { working: 'snake_h', resp: 'partial', dispo: 'ward', esc: ['swell', 'bleed'] }; });
+  const b8 = run('test_8', (X, b) => { ask(X, b, 'snake'); exam(X, b, 'ext'); ord(X, b, 'immob', 'cbc', 'coag', 'opioid', 'av_hem', 'tetanus', 'incise'); allDone(X, b); seeAll(X, b); a(X, { type: 'wait', m: 31 }); exam(X, b, 'ext'); return { working: 'snake_h', resp: 'partial', dispo: 'ward', esc: ['swell', 'bleed'] }; });
   ok(b8.sub[1] === 30 && b8.sub[3] === 0 && b8.crit && !b8.pass, '赤尾鮐咬傷其他都做對,但切開傷口:列為重大安全錯誤,安全 0 分、不過(' + b8.total + ' 分)');
   const c6 = run('testb_6', (X, b) => { ord(X, b, 'fluids'); a(X, { type: 'wait', m: 5 }); return { working: 'ccb', resp: 'improved', dispo: 'home', esc: ['six'] }; });
   ok(c6.sub[0] === 30 && c6.crit && !c6.pass, '鈣離子通道阻斷劑(緩釋)過量,輸液後血壓稍回就返家:診斷滿分但列為重大安全錯誤(' + c6.total + ' 分)');
