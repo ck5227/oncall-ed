@@ -13,6 +13,8 @@
     R45: ['Ashurst JV, Schaffer DH, Nappe TM. Methanol Toxicity. StatPearls (NCBI Bookshelf NBK482121), updated 6 February 2025', '2025'],
     R46: ['Runde TJ, Nappe TM. Salicylates Toxicity. StatPearls (NCBI Bookshelf NBK499879), updated 10 July 2023', '2023'],
     R47: ['World Health Organization, Regional Office for South-East Asia. Guidelines for the management of snakebites, 2nd edition. 2016. ISBN 978-92-9022-530-0', '2016'],
+    R53: ['Juurlink DN, Gosselin S, Kielstein JT, et al. Extracorporeal treatment for salicylate poisoning: systematic review and recommendations from the EXTRIP workgroup. Ann Emerg Med 2015;66:165–181', '2015'],
+    R54: ['Roberts DM, Yates C, Megarbane B, et al. Recommendations for the role of extracorporeal treatments in the management of acute methanol poisoning: a systematic review and consensus statement (EXTRIP). Crit Care Med 2015;43:461–472', '2015'],
     R48: ['Mao YC, Liu PY, Chiang LC, et al. Bungarus multicinctus multicinctus Snakebite in Taiwan. Am J Trop Med Hyg 2017;96(6):1497–1504 (PMC5462592)', '2017'],
     R49: ['Chiang LC, Tsai WJ, Liu PY, et al. Envenomation by Trimeresurus stejnegeri stejnegeri: clinical manifestations, treatment and associated factors for wound necrosis. J Venom Anim Toxins Incl Trop Dis 2020;26:e20200043 (PMC7500479)', '2020'],
     R50: ['衛生福利部疾病管制署. 抗蛇毒血清資訊(含〈生物製劑銷售種類〉附件). cdc.gov.tw', '網頁'],
@@ -20,8 +22,8 @@
   });
 
   Object.assign(OC.ORD, {
-    glucagon_iv: o(['靜脈 glucagon', 'IV glucagon'], 'tx', 3, 0),
-    hie: o(['高劑量胰島素合併葡萄糖(HIE)', 'High-dose insulin with dextrose (HIE)'], 'tx', 6, 0, null, ['Regular insulin 1 U/kg 靜脈推注,之後 1–10 U/kg/h 依灌流滴定;開始前先看血糖與鉀,血糖低於 200 mg/dL 併給葡萄糖', 'Regular insulin 1 unit/kg IV bolus, then 1–10 units/kg/h titrated to perfusion; check glucose and potassium first and give dextrose if glucose is under 200 mg/dL'], 'R44'),
+    glucagon_iv: o(['靜脈 glucagon', 'IV glucagon'], 'tx', 3, 0, null, ['AHA 2025 表 4:成人 2–10 mg 推注(兒童 0.05–0.15 mg/kg),之後 1–15 mg/h;預期會嘔吐', 'AHA 2025 Table 4: adults 2–10 mg bolus (children 0.05–0.15 mg/kg), then 1–15 mg/h; anticipate vomiting'], 'R33'),
+    hie: o(['高劑量胰島素合併葡萄糖(HIE)', 'High-dose insulin with dextrose (HIE)'], 'tx', 6, 0, null, ['AHA 2025 表 4:Regular insulin 1 U/kg 推注,之後 1–10 U/kg/h(兒童同);監測低血糖、低血鉀與輸液過量,併給葡萄糖維持正常血糖', 'AHA 2025 Table 4: regular insulin 1 unit/kg bolus, then 1–10 units/kg/h (same in children); monitor for hypoglycemia, hypokalemia and volume overload, giving dextrose to keep euglycemia'], 'R33'),
     lipid: o(['靜脈脂肪乳劑', 'IV lipid emulsion'], 'tx', 6, 0),
     osm: o(['血清滲透壓(算滲透壓差)', 'Serum osmolality (for the osmolar gap)'], 'lab', 4, 30, ['288 mOsm/kg,滲透壓差 6', '288 mOsm/kg, osmolar gap 6']),
     sal_lv: o(['血中水楊酸濃度', 'Serum salicylate concentration'], 'lab', 4, 40, ['未檢出', 'Not detected']),
@@ -58,7 +60,7 @@
       { v: { sbp: 78, dbp: 44, hr: 38, rr: 16, spo2: 96, t: 36.1, gcs: 13, pain: 0 } },
       { w: { any: ['fluids'] }, v: { sbp: 84, dbp: 48 } },
       { w: { since: { ids: ['atropine'], m: 2 } }, v: { hr: 42 } },
-      { w: { since: { ids: ['glucagon_iv', 'hie'], m: 6 } }, v: { hr: 58, sbp: 98, dbp: 58, gcs: 14 } },
+      { w: { since: { ids: ['glucagon_iv', 'hie', 'pressor'], m: 6 } }, v: { hr: 58, sbp: 98, dbp: 58, gcs: 14 } },
       { w: { t: 25, notDone: ['glucagon_iv', 'hie', 'pressor'] }, v: { hr: 30, sbp: 64, dbp: 36, gcs: 9 } }
     ],
     events: [
@@ -89,7 +91,7 @@
     },
     consult: {
       icu: [{ r: ['加護病房:可以收。請持續監測,升壓藥與胰島素輸注我們接手。', 'ICU: We can take him. Keep him monitored; we will take over the vasopressor and insulin infusions.'] }],
-      tox: [{ r: ['毒物科:輸液和 atropine 反應不好就給 glucagon;還是不穩就上高劑量胰島素合併葡萄糖,每小時追蹤血糖和鉀。', 'Toxicology: if fluids and atropine do little, give glucagon; if he is still unstable start high-dose insulin with dextrose and follow glucose and potassium.'] }],
+      tox: [{ r: ['毒物科:低血壓先上升壓藥;升壓藥還壓不住就加高劑量胰島素合併葡萄糖,追蹤血糖和鉀。心跳慢或血壓低也可以給 glucagon 推注再接輸注。', 'Toxicology: start a vasopressor for the hypotension; if that does not hold it, add high-dose insulin with dextrose and follow glucose and potassium. A glucagon bolus and infusion is also reasonable for the bradycardia or hypotension.'] }],
       cv: [{ r: ['心臟內科:這是藥物造成的,先用解毒治療;真的撐不住再談暫時性節律器。', 'Cardiology: This is drug-induced; treat the poisoning first. We can talk about temporary pacing if he does not hold.'] }]
     },
     dxOpts: ['bb', 'ccb', 'avb', 'stemi', 'hyperk', 'hypo', 'sepsis', 's_tox', 's_ams'],
@@ -99,18 +101,19 @@
       { id: 'awake', ok: 0, t: ['血糖矯正、人清醒後即可轉一般病房', 'Once the glucose is corrected and he is awake he can go to a general ward'] }
     ],
     nextOk: ['ecg'],
-    sbar: ['46 歲男性,約 2 小時前吞服 propranolol 最多 3.4 g。到院心搏 38、血壓 78/44、血糖 52,心電圖 PR 延長、QRS 118 ms。已補糖、輸液,給 glucagon(或高劑量胰島素)後心搏與血壓回升;需加護病房連續監測。',
-      '46-year-old man who took up to 3.4 g of propranolol about 2 hours ago. On arrival HR 38, BP 78/44, glucose 52; ECG with a long PR and QRS 118 ms. Glucose corrected, fluids given; heart rate and pressure improved after glucagon (or high-dose insulin). Needs ICU with continuous monitoring.'],
+    sbar: ['46 歲男性,約 2 小時前吞服 propranolol 最多 3.4 g。到院心搏 38、血壓 78/44、血糖 52,心電圖 PR 延長、QRS 118 ms。已補糖、輸液,上升壓藥並加高劑量胰島素(或 glucagon)後心搏與血壓回升;需加護病房連續監測。',
+      '46-year-old man who took up to 3.4 g of propranolol about 2 hours ago. On arrival HR 38, BP 78/44, glucose 52; ECG with a long PR and QRS 118 ms. Glucose corrected, fluids given; heart rate and pressure improved after a vasopressor plus high-dose insulin (or glucagon). Needs ICU with continuous monitoring.'],
     rules: {
       dx: { core: ['bb'], syn: ['s_tox'], must: ['bb'], confirm: { or: [{ done: 'hx:scene' }, { done: 'ecg' }] }, verify: { any: ['ord:ecg', 'ord:glucagon_iv', 'ord:hie'] } },
       tx: [
         { l: ['做心電圖', 'ECG obtained'], w: { done: 'ecg' }, src: 'R43', why: ['要頻繁做 12 導程心電圖並連續監測生命徵象', 'Twelve-lead ECGs at frequent intervals and continuous monitoring of vital signs are needed'] },
         { l: ['矯正低血糖', 'Hypoglycemia corrected'], w: { any: ['dextrose', 'hie', 'd5'] }, src: 'R43', ev: 'part', evn: ['原文寫乙型阻斷劑過量可能出現低血糖;沒有另外寫怎麼矯正', 'The source says hypoglycemia may occur in beta-blocker overdose; it does not separately describe correcting it'], why: ['乙型阻斷劑過量可能合併低血糖', 'Beta-blocker overdose can be accompanied by hypoglycemia'] },
         { l: ['低血壓:給靜脈輸液', 'Hypotension: IV fluid given'], w: { done: 'fluids' }, src: 'R43', ev: 'part', evn: ['原文只間接提到:對輸液、atropine、glucagon 反應不佳的病人改用高劑量胰島素;沒有寫輸液量', 'The source mentions this only indirectly: patients refractory to fluids, atropine and glucagon go on to high-dose insulin; no volume is given'], why: ['輸液是第一步', 'Fluids are the first step'] },
-        { l: ['給 glucagon 或高劑量胰島素', 'Glucagon or high-dose insulin given'], w: { any: ['glucagon_iv', 'hie'] }, src: 'R43', why: ['Glucagon 是常用的首選治療;對輸液、atropine、glucagon 反應不佳者用高劑量胰島素(1 U/kg 推注合併葡萄糖)', 'Glucagon is the usual treatment of choice; patients refractory to fluids, atropine and glucagon are given high-dose insulin (a 1 unit/kg bolus with dextrose)'] }
+        { l: ['低血壓:給升壓藥', 'Hypotension: vasopressor given'], w: { done: 'pressor' }, src: 'R33', why: ['AHA 2025(Class 1):危及生命的乙型阻斷劑中毒,低血壓要給升壓藥', 'AHA 2025 (Class 1): vasopressors should be given for hypotension in life-threatening beta-blocker poisoning'] },
+        { l: ['升壓藥之外:高劑量胰島素或 glucagon', 'Beyond the vasopressor: high-dose insulin or glucagon'], w: { any: ['hie', 'glucagon_iv'] }, src: 'R33', why: ['AHA 2025:升壓藥壓不住的低血壓給高劑量胰島素(Class 1);glucagon 推注加輸注治療有症狀的心搏過緩或低血壓是合理的(Class 2a)', 'AHA 2025: high-dose insulin for hypotension refractory to vasopressors (Class 1); a glucagon bolus and infusion is reasonable for symptomatic bradycardia or hypotension (Class 2a)'] },
       ],
       re: [
-        { l: ['解毒治療後重新評估生命徵象', 'Vital signs reassessed after antidotal therapy'], w: { re: { what: ['vit'], after: ['glucagon_iv', 'hie'] } }, src: 'R43', ev: 'part', evn: ['原文要求連續監測;「給藥後回頭重新評估」是由此延伸', 'The source calls for continuous monitoring; going back to reassess after the antidote is an extension of that'], why: ['決定要不要加上下一線治療', 'Decides whether the next line of therapy is needed'] },
+        { l: ['解毒治療後重新評估生命徵象', 'Vital signs reassessed after antidotal therapy'], w: { re: { what: ['vit'], after: ['glucagon_iv', 'hie', 'pressor'] } }, src: 'R43', ev: 'part', evn: ['原文要求連續監測;「給藥後回頭重新評估」是由此延伸', 'The source calls for continuous monitoring; going back to reassess after the antidote is an extension of that'], why: ['決定要不要加上下一線治療', 'Decides whether the next line of therapy is needed'] },
         { l: ['連續監測', 'Continuous monitoring in place'], w: { done: 'monitor' }, src: 'R43', why: ['原文要求連續監測生命徵象', 'The source calls for continuous monitoring of vital signs'] }
       ],
       resp: [{ ok: ['partial'] }],
@@ -161,7 +164,7 @@
     },
     consult: {
       icu: [{ r: ['加護病房:可以收。緩釋劑型會拖很久,我們準備好升壓藥和胰島素輸注。', 'ICU: We can take her. A sustained-release preparation will run long; we will have vasopressor and insulin infusions ready.'] }],
-      tox: [{ r: ['毒物科:先給靜脈鈣,血壓還是低就上高劑量胰島素合併葡萄糖和升壓藥;緩釋劑型至少觀察 24 小時。', 'Toxicology: IV calcium first; if she stays hypotensive start high-dose insulin with dextrose and a vasopressor. With a sustained-release preparation, observe for at least 24 hours.'] }],
+      tox: [{ r: ['毒物科:低血壓要上高劑量胰島素合併葡萄糖,也要上升壓藥,胰島素不用等升壓藥失敗;靜脈鈣可以給,但不是主角。緩釋劑型至少觀察 24 小時。', 'Toxicology: the hypotension needs high-dose insulin with dextrose and a vasopressor, and the insulin need not wait for the vasopressor to fail; IV calcium is reasonable but not the mainstay. With a sustained-release preparation, observe for at least 24 hours.'] }],
       cv: [{ r: ['心臟內科:藥物造成的,先解毒治療。', 'Cardiology: Drug-induced; treat the poisoning first.'] }]
     },
     dxOpts: ['ccb', 'bb', 'avb', 'stemi', 'hyperk', 'sepsis', 'dka', 's_tox', 's_ams'],
@@ -171,15 +174,15 @@
       { id: 'six', ok: 0, t: ['血壓回到 100 以上,觀察 6 小時即可返家', 'Once the pressure is back above 100 she can go home after 6 hours of observation'] }
     ],
     nextOk: ['ecg'],
-    sbar: ['71 歲女性,今早誤服多顆 verapamil 緩釋錠 240 毫克。到院血壓 72/40、心搏 44(交界性心律)、血糖 292、乳酸 4.2。輸液與靜脈鈣後血壓略升,已上高劑量胰島素(或升壓藥);緩釋劑型,需加護病房長時間監測。',
-      '71-year-old woman who took several verapamil sustained-release 240 mg tablets by mistake this morning. On arrival BP 72/40, HR 44 (junctional), glucose 292, lactate 4.2. Pressure rose a little after fluids and IV calcium; high-dose insulin (or a vasopressor) started. Sustained-release preparation: needs ICU and prolonged monitoring.'],
+    sbar: ['71 歲女性,今早誤服多顆 verapamil 緩釋錠 240 毫克。到院血壓 72/40、心搏 44(交界性心律)、血糖 292、乳酸 4.2。輸液與靜脈鈣後血壓略升,已上高劑量胰島素與升壓藥;緩釋劑型,需加護病房長時間監測。',
+      '71-year-old woman who took several verapamil sustained-release 240 mg tablets by mistake this morning. On arrival BP 72/40, HR 44 (junctional), glucose 292, lactate 4.2. Pressure rose a little after fluids and IV calcium; high-dose insulin and a vasopressor started. Sustained-release preparation: needs ICU and prolonged monitoring.'],
     rules: {
       dx: { core: ['ccb'], syn: ['s_tox'], must: ['ccb'], confirm: { or: [{ done: 'hx:box' }, { done: 'hx:pt' }] }, verify: { any: ['ord:ecg', 'ord:ca_gluc', 'ord:hie'] } },
       tx: [
         { l: ['做心電圖', 'ECG obtained'], w: { done: 'ecg' }, src: 'R44', ev: 'part', evn: ['原文描述 verapamil 與 diltiazem 常造成心搏過緩與房室傳導阻滯;沒有逐字寫「要做心電圖」', 'The source describes bradycardia and AV block with verapamil and diltiazem; it does not say in so many words to obtain an ECG'], why: ['Verapamil 常造成心搏過緩與房室傳導阻滯', 'Verapamil commonly causes bradycardia and AV block'] },
         { l: ['低血壓:給靜脈輸液', 'Hypotension: IV fluid given'], w: { done: 'fluids' }, src: 'R44', why: ['給晶體輸液,但要小心輸液過量', 'Give crystalloid, with caution about fluid overload'] },
-        { l: ['給靜脈鈣劑', 'IV calcium given'], w: { done: 'ca_gluc' }, src: 'R44', why: ['起始 10% calcium gluconate 30–60 mL(或 calcium chloride 10–20 mL),可重複;對血壓與收縮力的幫助大於對心跳,效果短暫', 'Initially 30–60 mL of 10% calcium gluconate (or 10–20 mL of calcium chloride), repeated as needed; it helps pressure and contractility more than heart rate, and the effect is short-lived'] },
-        { l: ['仍低血壓:高劑量胰島素或升壓藥', 'Still hypotensive: high-dose insulin or a vasopressor'], w: { any: ['hie', 'pressor'] }, src: 'R44', why: ['高劑量胰島素建議及早開始,是心因性休克的第一線治療;升壓藥用 epinephrine 或 norepinephrine', 'High-dose insulin should be started early and is first-line for cardiogenic shock; epinephrine or norepinephrine are the vasopressors'] }
+        { l: ['低血壓:給高劑量胰島素', 'Hypotension: high-dose insulin given'], w: { done: 'hie' }, src: 'R33', why: ['AHA 2025(Class 1,B-NR):危及生命的鈣離子通道阻斷劑中毒,低血壓要給高劑量胰島素', 'AHA 2025 (Class 1, B-NR): high-dose insulin should be given for hypotension in life-threatening calcium channel blocker poisoning'] },
+        { l: ['低血壓:給升壓藥', 'Hypotension: vasopressor given'], w: { done: 'pressor' }, src: 'R33', why: ['AHA 2025(Class 1):低血壓要給升壓藥;靜脈鈣是合理的輔助(Class 2a)', 'AHA 2025 (Class 1): vasopressors should be given for hypotension; IV calcium is a reasonable adjunct (Class 2a)'] },
       ],
       re: [
         { l: ['處置後重新評估生命徵象', 'Vital signs reassessed after treatment'], w: { re: { what: ['vit'], after: ['ca_gluc', 'hie', 'pressor'] } }, src: 'R44', ev: 'part', evn: ['原文要求連續監測;「處置後回頭重新評估」是由此延伸', 'The source calls for continuous monitoring; going back to reassess after treatment is an extension of that'], why: ['決定要不要加上下一線治療', 'Decides whether the next line of therapy is needed'] },
@@ -229,7 +232,7 @@
     },
     consult: {
       nephro: [{ r: ['腎臟科:視力受損加上 pH 7.08,要緊急血液透析。我們準備機器,請先給 fomepizole。', 'Nephrology: with visual impairment and a pH of 7.08 he needs emergency hemodialysis. We will set up; give fomepizole first.'] }],
-      tox: [{ r: ['毒物科:不要等濃度,現在給 fomepizole(沒有就用乙醇),可以加葉酸,馬上聯絡透析。一起喝的人也要找來。', 'Toxicology: do not wait for a level. Give fomepizole now (ethanol if you have none), folate can be added, and call for dialysis straight away. Find the people who drank with him.'] }],
+      tox: [{ r: ['毒物科:不要等濃度,現在給 fomepizole(沒有就用乙醇),加葉酸,馬上聯絡透析。一起喝的人也要找來。', 'Toxicology: do not wait for a level. Give fomepizole now (ethanol if you have none), add folate, and call for dialysis straight away. Find the people who drank with him.'] }],
       icu: [{ r: ['加護病房:可以收,透析在我們這邊做。', 'ICU: We can take him and run the dialysis here.'] }]
     },
     dxOpts: ['methanol', 'alcohol', 'dka', 'sepsis', 'pancreatitis', 'stroke', 'uremia', 's_tox', 's_ams'],
@@ -247,7 +250,8 @@
         { l: ['確認代謝性酸中毒(血液氣體)', 'Metabolic acidosis confirmed (blood gas)'], w: { any: ['ord:vbg'] }, src: 'R45', why: ['甲酸造成高陰離子間隙代謝性酸中毒', 'Formic acid causes a high anion gap metabolic acidosis'] },
         { l: ['算陰離子間隙或滲透壓差', 'Anion gap or osmolar gap worked out'], w: { any: ['ord:chem', 'ord:osm'] }, src: 'R45', why: ['甲醇濃度常要等幾小時到幾天;滲透壓差超過 25 可作為治療依據,但正常不能排除', 'A methanol level often takes hours to days; an osmolar gap above 25 can guide treatment, though a normal gap does not exclude poisoning'] },
         { l: ['給 fomepizole(或乙醇)', 'Fomepizole (or ethanol) given'], w: { done: 'fomepizole' }, src: 'R45', why: ['病史強烈懷疑就可以立即給 fomepizole,不必等濃度;沒有 fomepizole 時用乙醇', 'A strong history alone justifies immediate fomepizole without waiting for a level; ethanol is used when fomepizole is unavailable'] },
-        { l: ['聯絡腎臟科安排血液透析', 'Nephrology contacted for hemodialysis'], w: { done: 'consult:nephro' }, src: 'R45', why: ['嚴重酸中毒、昏迷、抽搐或新出現的視力缺損要考慮血液透析', 'Hemodialysis is considered for severe acidosis, coma, seizures or a new visual deficit'] }
+        { l: ['聯絡腎臟科安排血液透析', 'Nephrology contacted for hemodialysis'], w: { done: 'consult:nephro' }, src: 'R54', why: ['EXTRIP(1D):有昏迷、抽搐、新的視力缺損、pH ≤7.15、陰離子間隙 >24 等任何一項就建議透析;本例視力缺損、pH 7.08、陰離子間隙 34', 'EXTRIP (1D): dialysis is recommended with any of coma, seizures, new visual deficits, pH 7.15 or below, or an anion gap above 24; this patient has visual deficits, pH 7.08 and an anion gap of 34'] },
+        { l: ['給葉酸', 'Folate given'], w: { done: 'folate' }, src: 'R54', ev: 'part', evn: ['EXTRIP 寫透析期間 ADH 抑制劑與葉酸都要繼續給;沒有寫劑量,也不是針對葉酸本身的分級建議', 'EXTRIP says ADH inhibitors and folic acid are continued during dialysis; it gives no dose and no graded recommendation on folate itself'], why: ['透析期間 fomepizole 與葉酸都要繼續', 'Fomepizole and folate are both continued during dialysis'] },
       ],
       re: [
         { l: ['治療後重新評估(生命徵象、視力或血液氣體)', 'Reassessed after treatment (vital signs, vision or blood gas)'], w: { re: { what: ['vit', 'pe:heent', 'vbg'], after: ['fomepizole'] } }, src: 'R45', ev: 'part', evn: ['原文沒有逐字寫治療後的再評估;這一條是把「以酸鹼與症狀決定是否透析」具體化的遊戲設定', 'The source does not spell out reassessment after treatment; this item is this stage\'s way of making "acid–base status and symptoms decide on dialysis" concrete'], why: ['酸中毒與視力的變化決定透析的急迫性', 'Changes in the acidosis and vision set the urgency of dialysis'] }
@@ -294,7 +298,7 @@
       poc_glu: [{ r: ['血糖 84 mg/dL', 'Glucose 84 mg/dL'] }],
       vbg: [{ r: ['pH 7.46、pCO₂ 18 mmHg、HCO₃ 13、乳酸 2.8', 'pH 7.46, pCO₂ 18 mmHg, HCO₃ 13, lactate 2.8'], abn: 1, k: 1, imp: ['呼吸性鹼中毒合併代謝性酸中毒', 'Respiratory alkalosis together with a metabolic acidosis'] }],
       chem: [{ r: ['鈉 141、氯 104、HCO₃ 13(陰離子間隙 24);鉀 3.1;肌酸酐 1.0', 'Sodium 141, chloride 104, HCO₃ 13 (anion gap 24); potassium 3.1; creatinine 1.0'], abn: 1, k: 1 }],
-      sal_lv: [{ r: ['104 mg/dL', '104 mg/dL'], abn: 1, k: 1, imp: ['超過 100 mg/dL:透析的適應症', 'Above 100 mg/dL: an indication for dialysis'] }],
+      sal_lv: [{ r: ['104 mg/dL', '104 mg/dL'], abn: 1, k: 1, imp: ['超過 100 mg/dL,又有意識改變:兩項都是透析適應症', 'Above 100 mg/dL with altered mental status: both are indications for dialysis'] }],
       apap_lv: [{ r: ['未檢出', 'Not detected'] }],
       cxr: [{ r: ['肺野清晰', 'Clear lung fields'] }],
       ecg: [{ r: ['竇性心搏過速 122/分', 'Sinus tachycardia 122/min'], v: 'e_stach' }]
@@ -320,7 +324,7 @@
         { l: ['確認酸鹼狀態(血液氣體)', 'Acid–base status confirmed (blood gas)'], w: { any: ['ord:vbg'] }, src: 'R46', why: ['酸鹼變化由呼吸性鹼中毒,進展到合併代謝性酸中毒,再到陰離子間隙酸中毒惡化', 'The acid–base picture moves from respiratory alkalosis, to a mixed picture with metabolic acidosis, to a worsening anion gap acidosis'] },
         { l: ['抽水楊酸濃度', 'Salicylate concentration drawn'], w: { any: ['ord:sal_lv'] }, src: 'R46', why: ['吸收快慢不一,濃度與血液氣體要連續追到確定下降', 'Absorption is variable, so levels and blood gases are repeated until they are clearly falling'] },
         { l: ['給含碳酸氫鈉的輸液(鹼化血液)', 'Bicarbonate-containing fluids given (serum alkalinization)'], w: { done: 'bicarb' }, src: 'R46', why: ['含葡萄糖的輸液加碳酸氫鈉;鹼化血液可增加排除', 'Dextrose-containing fluid with bicarbonate added; alkalinizing the serum increases elimination'] },
-        { l: ['聯絡腎臟科評估血液透析', 'Nephrology contacted about hemodialysis'], w: { done: 'consult:nephro' }, src: 'R46', why: ['濃度超過 100 mg/dL、嚴重酸中毒、需要呼吸器或器官受損是透析的適應症', 'A level above 100 mg/dL, severe acidosis, mechanical ventilation or end-organ damage are indications for dialysis'] },
+        { l: ['聯絡腎臟科評估血液透析', 'Nephrology contacted about hemodialysis'], w: { done: 'consult:nephro' }, src: 'R53', why: ['EXTRIP(1D):濃度 >100 mg/dL、腎功能不全時 >90、意識改變、新的低血氧需給氧、標準治療無效,任何一項就建議透析;pH ≤7.20 時也建議。本例濃度 104 且躁動', 'EXTRIP (1D): dialysis is recommended with any of a level above 100 mg/dL (above 90 with impaired kidney function), altered mental status, new hypoxemia needing oxygen, or failure of standard therapy; it is also suggested at pH 7.20 or below. This patient has a level of 104 and is agitated'] },
         { l: ['低血鉀:補鉀', 'Low potassium: replaced'], w: { done: 'kcl' }, src: 'R46', why: ['有低血鉀時補鉀', 'Potassium is supplemented when hypokalemia is present'] }
       ],
       re: [

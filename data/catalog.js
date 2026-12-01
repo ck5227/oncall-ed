@@ -36,7 +36,7 @@
     R30: ['Lotfollahzadeh S, Lopez RA, Deppen JG. Appendicitis. StatPearls (NCBI Bookshelf NBK493193), updated 12 February 2024', '2024'],
     R31: ['Gorter RR, et al. Diagnosis and management of acute appendicitis. EAES consensus development conference 2015. Surg Endosc 2016;30:4668–4690. doi:10.1007/s00464-016-5245-7', '2016'],
     R32: ['Joint British Diabetes Societies for Inpatient Care. JBDS 01: The Hospital Management of Hypoglycaemia in Adults with Diabetes Mellitus. Revised January 2023', '2023'],
-    R33: ['2025 American Heart Association Guidelines for CPR and ECC. Part 10: Adult and Pediatric Special Circumstances of Resuscitation (opioid overdose sections). Circulation 2025;152(suppl 2):S578–S672', '2025'],
+    R33: ['2025 American Heart Association Guidelines for CPR and ECC. Part 10: Adult and Pediatric Special Circumstances of Resuscitation (toxicology sections and Table 4). Circulation 2025;152(suppl 2):S578–S672', '2025'],
     R34: ['Prabhakaran S, Gonzalez NR, Zachrison KS, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: a guideline from the American Heart Association/American Stroke Association. Stroke 2026;57:e316–e436. doi:10.1161/STR.0000000000000513', '2026'],
     R35: ['台灣腦中風學會 TNK 共識小組(宋碧姍、孫穆乾、陳柏霖 等). 急性缺血性腦中風 Tenecteplase (TNK) 靜脈血栓溶解治療共識. 2026. DOI: 10.6318/FJS.2026(依文件所載)', '2026'],
     R36: ['王淳民、謝孟倉、陳志昊 等;急性缺血性腦中風靜脈血栓溶解治療指引共識小組. 2025 台灣腦中風學會急性缺血性腦中風靜脈血栓溶解治療指引更新. 第 7 卷第 1 期,頁 1–57. DOI: 10.6318/FJS.202503_7(1).0001', '2025']
@@ -93,7 +93,7 @@
     naloxone: o(['Naloxone', 'Naloxone'], 'tx', 2, 0, null, ['0.04–0.4 mg IV 起始,滴定至呼吸恢復', '0.04–0.4 mg IV initially, titrate to adequate ventilation'], 'R8'),
     naloxone_inf: o(['Naloxone 持續輸注', 'Naloxone infusion'], 'tx', 6, 0, null, ['每小時約為有效喚醒劑量的 2/3', 'About two-thirds of the effective reversal dose per hour'], 'R18'),
     remove_patch: o(['移除皮膚貼片並清潔皮膚', 'Remove transdermal patches and clean skin'], 'tx', 1, 0),
-    ca_gluc: o(['靜脈鈣劑(calcium gluconate)', 'IV calcium (calcium gluconate)'], 'tx', 3, 0, null, ['高血鉀:10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複(R10)。鈣離子通道阻斷劑過量的劑量不同:起始 30–60 mL(R44)', 'Hyperkalemia: 10% calcium gluconate 10 mL IV, may repeat in 5–10 min (R10). The dose in calcium channel blocker overdose is different: 30–60 mL initially (R44)'], 'R10'),
+    ca_gluc: o(['靜脈鈣劑(calcium gluconate)', 'IV calcium (calcium gluconate)'], 'tx', 3, 0, null, ['高血鉀:10% calcium gluconate 10 mL IV,可於 5–10 分鐘後重複(R10)。乙型阻斷劑/鈣離子通道阻斷劑中毒(AHA 2025 表 4,R33):calcium gluconate 6000 mg(10% 溶液 60 mL)或 calcium chloride 2000 mg(20 mL),之後 calcium gluconate 60–120 mg/kg/h;游離鈣不超過正常上限 1.5–2 倍', 'Hyperkalemia: 10% calcium gluconate 10 mL IV, may repeat in 5–10 min (R10). Beta-blocker or calcium channel blocker poisoning (AHA 2025 Table 4, R33): calcium gluconate 6000 mg (60 mL of 10%) or calcium chloride 2000 mg (20 mL), then calcium gluconate 60–120 mg/kg/h; keep ionized calcium below 1.5–2 times the upper limit of normal'], 'R10'),
     insulin_glu: o(['Regular insulin + 葡萄糖', 'Regular insulin + dextrose'], 'tx', 4, 0, null, ['Regular insulin 5–10 U IV + 葡萄糖 25 g;之後監測血糖', 'Regular insulin 5–10 U IV + dextrose 25 g; monitor glucose'], 'R10'),
     neb: o(['支氣管擴張劑吸入(SABA±ipratropium)', 'Nebulized bronchodilator (SABA±ipratropium)'], 'tx', 3, 0, null, ['Salbutamol 2.5–5 mg nebulized', 'Salbutamol 2.5–5 mg nebulized'], 'R15'),
     steroid: o(['全身性類固醇', 'Systemic corticosteroid'], 'tx', 3, 0, null, ['Prednisolone 40–50 mg PO 或等效劑量', 'Prednisolone 40–50 mg PO or equivalent'], 'R15')

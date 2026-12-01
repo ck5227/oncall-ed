@@ -24,10 +24,10 @@
     apap_lv: o(['血中 acetaminophen 濃度', 'Serum acetaminophen concentration'], 'lab', 4, 40, ['未檢出', 'Not detected']),
     che: o(['膽鹼酯酶活性(外送)', 'Cholinesterase activity (send-out)'], 'lab', 4, 120, ['在參考範圍內', 'Within the reference range']),
     decon: o(['除污:脫除全部衣物、肥皂清水沖洗皮膚(人員先穿防護裝備)', 'Decontamination: remove all clothing, wash skin with soap and water (staff in protective equipment first)'], 'tx', 5, 0),
-    atropine: o(['Atropine 靜脈注射(滴定)', 'IV atropine (titrated)'], 'tx', 2, 0, null, ['成人初始 1–2 mg IV,每 10–15 分鐘給予;維持劑量每 10–30 分鐘,依氣管分泌物等密切觀察給藥,停藥時逐漸減量。也可持續靜脈輸注,成人每小時 0.004–0.016 mg/kg。監測看呼吸狀況與囉音;瞳孔大小與心跳快慢不能作為監測依據', 'Adults 1–2 mg IV initially, given every 10–15 minutes; maintenance every 10–30 minutes, titrated by close observation of airway secretions, and tapered gradually when stopping. A continuous infusion of 0.004–0.016 mg/kg per hour is an alternative in adults. Monitor breathing and rales; pupil size and heart rate cannot be used for monitoring'], 'R52'),
-    pam: o(['Pralidoxime(PAM)', 'Pralidoxime (2-PAM)'], 'tx', 6, 0, null, ['成人至少 30 mg/kg 於 30 分鐘輸注,之後至少 8 mg/kg/h;快速注射可能造成心跳停止', 'Adults at least 30 mg/kg over 30 minutes, then at least 8 mg/kg/h; rapid injection can cause cardiac arrest'], 'R37'),
+    atropine: o(['Atropine 靜脈注射(滴定)', 'IV atropine (titrated)'], 'tx', 2, 0, null, ['AHA 2025 表 4:成人 1–2 mg IV,每 5 分鐘加倍(兒童 0.02 mg/kg);滴定到支氣管分泌物、支氣管痙攣與心搏過緩改善。維持輸注:每小時給負荷總量的 10–20%,成人上限 2 mg/h。國內解毒劑儲備網(2023):成人 1–2 mg、每 10–15 分鐘,可持續輸注 0.004–0.016 mg/kg/h', 'AHA 2025 Table 4: adults 1–2 mg IV, doubled every 5 minutes (children 0.02 mg/kg), titrated to reversal of bronchorrhea, bronchospasm and bradycardia. Maintenance infusion: 10–20% of the total loading dose per hour, up to 2 mg/h in adults. Taiwan national antidote network (2023): adults 1–2 mg every 10–15 minutes, or an infusion of 0.004–0.016 mg/kg/h'], 'R33'),
+    pam: o(['Pralidoxime(PAM)', 'Pralidoxime (2-PAM)'], 'tx', 6, 0, null, ['AHA 2025 表 4:成人 2 g 靜脈輸注 15–30 分鐘(不可推注),或 0.6 g 肌肉注射最多 3 劑;維持 1 g/h。兒童 20–50 mg/kg,維持 10–20 mg/kg/h', 'AHA 2025 Table 4: adults 2 g IV over 15–30 minutes (do not bolus), or 0.6 g IM up to 3 doses; maintenance 1 g/h. Children 20–50 mg/kg, maintenance 10–20 mg/kg/h'], 'R33'),
     benzo: o(['靜脈 benzodiazepine(抽搐時)', 'IV benzodiazepine (for seizures)'], 'tx', 2, 0),
-    bicarb: o(['靜脈碳酸氫鈉(sodium bicarbonate)', 'IV sodium bicarbonate'], 'tx', 3, 0, null, ['1 mEq/kg 靜脈推注,之後 150 mEq 加入 1 L D5W 以 150–250 mL/h 輸注;目標血液 pH 7.5–7.55', '1 mEq/kg IV bolus, then 150 mEq in 1 L D5W at 150–250 mL/h; target serum pH 7.5–7.55'], 'R38'),
+    bicarb: o(['靜脈碳酸氫鈉(sodium bicarbonate)', 'IV sodium bicarbonate'], 'tx', 3, 0, null, ['AHA 2025 表 4:成人 50–150 mEq 推注(兒童 1–3 mEq/kg),之後 150 mEq/L 溶液以 1–3 mL/kg/h 輸注。初始目標 pH 約 7.50 或低血壓與 QRS 改善;血液 pH 不超過 7.55、血鈉不超過 155 mEq/L。注意高血鈉、鹼血症、低血鉀', 'AHA 2025 Table 4: adults 50–150 mEq bolus (children 1–3 mEq/kg), then a 150 mEq/L solution at 1–3 mL/kg/h. Initial target pH about 7.50, or resolution of hypotension and QRS prolongation; keep serum pH at or below 7.55 and sodium at or below 155 mEq/L. Watch for hypernatremia, alkalemia and hypokalemia'], 'R33'),
     flumazenil: o(['Flumazenil', 'Flumazenil'], 'tx', 2, 0),
     charcoal: o(['活性碳(單次口服)', 'Activated charcoal (single oral dose)'], 'tx', 5, 0, null, ['成人 50–100 g;呼吸道沒有保護或有禁忌時不給', 'Adults 50–100 g; not if the airway is unprotected or it is contraindicated'], 'R39'),
     nac: o(['N-acetylcysteine(NAC)', 'N-acetylcysteine (NAC)'], 'tx', 8, 0, null, ['口服或靜脈皆可;前 20–24 小時至少給 300 mg/kg,持續到符合停藥條件(不是固定時數)', 'Oral or IV; at least 300 mg/kg in the first 20–24 hours, continued until stopping criteria are met (not for a fixed time)'], 'R39'),
@@ -76,7 +76,7 @@
       gen: [{ f: ['流口水、流淚、全身大汗,衣服濕透且有刺鼻溶劑味;褲子有大小便', 'Drooling, tearing, drenched in sweat; clothes soaked with a pungent solvent smell; incontinent of urine and stool'], abn: 1, k: 1 },
         { w: { since: { ids: ['atropine'], m: 5 } }, f: ['口水明顯變少,皮膚較乾,可簡單對答', 'Much less drooling, skin drier, answers simple questions'] }],
       heent: [{ f: ['雙側瞳孔縮小約 1 mm,淚液多', 'Pupils constricted to about 1 mm bilaterally, with lacrimation'], abn: 1, k: 1, imp: ['縮瞳+分泌物增加+心搏過緩:膽鹼性中毒症候群', 'Miosis + increased secretions + bradycardia: cholinergic toxidrome'] }],
-      chest: [{ f: ['雙側瀰漫性濕囉音與喘鳴,口咽大量泡沫狀分泌物', 'Diffuse bilateral wet rales and wheeze; copious frothy oropharyngeal secretions'], abn: 1, k: 1, imp: ['呼吸道分泌物是致命原因;atropine 要看呼吸狀況與囉音來調整,不是看瞳孔或心跳', 'Airway secretions are what kills; atropine is adjusted by breathing and rales, not by pupils or heart rate'] },
+      chest: [{ f: ['雙側瀰漫性濕囉音與喘鳴,口咽大量泡沫狀分泌物', 'Diffuse bilateral wet rales and wheeze; copious frothy oropharyngeal secretions'], abn: 1, k: 1, imp: ['呼吸道分泌物是致命原因;atropine 滴定到胸部聽診乾淨', 'Airway secretions are what kills; atropine is titrated until the chest is clear on auscultation'] },
         { w: { since: { ids: ['atropine'], m: 5 } }, f: ['囉音明顯減少,仍有少許喘鳴', 'Rales much reduced; a little wheeze remains'], abn: 1 }],
       heart: [{ f: ['心搏過緩約 48/分,規則', 'Bradycardia about 48/min, regular'], abn: 1 }],
       abd: [{ f: ['腸音亢進,腹部柔軟', 'Hyperactive bowel sounds; soft abdomen'], abn: 1 }],
@@ -93,7 +93,7 @@
     },
     consult: {
       icu: [{ r: ['加護病房:可以收。請先除污完成,atropine 繼續滴定,我們準備呼吸器。', 'ICU: We can take him. Finish decontamination, keep titrating atropine; we will have a ventilator ready.'] }],
-      tox: [{ r: ['毒物科:atropine 初始 1–2 mg,每 10–15 分鐘再給,看呼吸狀況和囉音調整,不要看瞳孔或心跳;抽全血驗膽鹼酯酶,但不要等報告。之後接 pralidoxime。24–96 小時要留意頸部與呼吸肌無力。', 'Toxicology: atropine 1–2 mg initially, repeated every 10–15 minutes and adjusted by breathing and rales, not by pupils or heart rate; send whole blood for cholinesterase but do not wait for it. Then give pralidoxime. Watch for neck and respiratory muscle weakness at 24–96 hours.'] }]
+      tox: [{ r: ['毒物科:atropine 1–2 mg,每 5 分鐘加倍,直到胸部聽診乾淨、心跳和血壓上來(AHA 2025);瞳孔不是指標。抽全血驗膽鹼酯酶,但不要等報告。Pralidoxime 2 g 輸注 15–30 分鐘,之後 1 g/h。24–96 小時要留意頸部與呼吸肌無力。', 'Toxicology: atropine 1–2 mg, doubled every 5 minutes until the chest is clear and the heart rate and blood pressure have come up (AHA 2025); pupils are not the target. Send whole blood for cholinesterase but do not wait for it. Pralidoxime 2 g over 15–30 minutes, then 1 g/h. Watch for neck and respiratory muscle weakness at 24–96 hours.'] }]
     },
     dxOpts: ['op', 'opioid', 'chf', 'asthma', 'sepsis', 'stroke', 'age', 's_tox', 's_ams'],
     esc: [
@@ -107,14 +107,14 @@
     rules: {
       dx: { core: ['op'], syn: ['s_tox'], must: ['op'], confirm: { or: [{ done: 'pe:chest' }, { done: 'pe:heent' }, { done: 'hx:scene' }] }, verify: { any: ['ord:atropine', 'ord:che'] } },
       tx: [
-        { l: ['除污:脫除衣物並清洗皮膚', 'Decontamination: clothing removed and skin washed'], w: { done: 'decon' }, src: 'R37', why: ['人員先穿防護裝備,脫掉並丟棄全部衣物,用肥皂和清水清洗皮膚;但除污不可延誤緊急處置', 'Staff put on protective equipment first; all clothing is removed and discarded and the skin washed with soap and water. Decontamination must not delay urgent treatment'] },
-        { l: ['給予 atropine', 'Atropine given'], w: { done: 'atropine' }, src: 'R52', evx: ['另一份出處(R37,StatPearls)寫的是成人 2–5 mg、每 3–5 分鐘加倍;本關以解毒劑儲備網為準', 'Another source (R37, StatPearls) gives 2–5 mg in adults, doubled every 3–5 minutes; this stage follows the national antidote network'], why: ['成人初始 1–2 mg 靜脈注射,每 10–15 分鐘給予;依氣管分泌物密切觀察,看的是呼吸狀況與囉音', 'Adults 1–2 mg IV initially, given every 10–15 minutes; titrate by close observation of airway secretions, watching breathing and rales'] },
-        { l: ['支持呼吸(給氧、袋瓣罩或插管)', 'Breathing supported (oxygen, BVM or intubation)'], w: { any: ['o2', 'o2_100', 'bvm', 'intubate'] }, src: 'R37', why: ['呼吸道是優先事項;支氣管痙攣、大量分泌物或抽搐時可能需要插管', 'The airway is a priority; intubation may be needed for bronchospasm, bronchorrhea or seizures'] },
-        { l: ['給予 pralidoxime,或已會診毒物科決定', 'Pralidoxime given, or toxicology consulted to decide'], w: { any: ['pam', 'consult:tox'] }, src: 'R37', ev: 'part', evn: ['原文:先給 atropine 再給 pralidoxime;證據並不一致,但目前仍建議中毒病人都給。本關把「已會診毒物科」也算達成,是遊戲設定', 'The source gives atropine first and then pralidoxime; the evidence is inconsistent, but an oxime is still advised for poisoned patients for now. Counting a toxicology consult as meeting this item is this stage\'s setting'], why: ['Atropine 之後接 pralidoxime;緩慢輸注,快速注射可能造成心跳停止', 'Pralidoxime follows atropine; infuse slowly, as rapid injection can cause cardiac arrest'] },
+        { l: ['除污:脫除衣物並清洗皮膚', 'Decontamination: clothing removed and skin washed'], w: { done: 'decon' }, src: 'R33', why: ['AHA 2025(Class 1):照護時穿適當防護裝備,外部暴露要做皮膚除污', 'AHA 2025 (Class 1): wear appropriate protective equipment, and decontaminate the skin after external exposure'] },
+        { l: ['給予 atropine', 'Atropine given'], w: { done: 'atropine' }, src: 'R33', evx: ['國內解毒劑儲備網(R52)寫成人 1–2 mg、每 10–15 分鐘,並說心跳快慢不能作為監測依據;AHA 2025 則把心跳 >80 列為阿托平化的指標之一。本關以 AHA 2025 為準', 'The Taiwan antidote network (R52) gives 1–2 mg every 10–15 minutes and says heart rate cannot be used for monitoring; AHA 2025 lists a heart rate above 80 as one sign of atropinization. This stage follows AHA 2025'], why: ['AHA 2025(Class 1,證據等級 A):立即給 atropine;成人 1–2 mg,每 5 分鐘加倍', 'AHA 2025 (Class 1, level of evidence A): give atropine immediately; adults 1–2 mg, doubled every 5 minutes'] },
+        { l: ['支持呼吸(給氧、袋瓣罩或插管)', 'Breathing supported (oxygen, BVM or intubation)'], w: { any: ['o2', 'o2_100', 'bvm', 'intubate'] }, src: 'R33', ev: 'part', evn: ['AHA 2025(Class 1)建議危及生命時早期插管;本關把給氧或袋瓣罩也算達成', 'AHA 2025 (Class 1) recommends early intubation in life-threatening poisoning; this stage also accepts oxygen or bag-valve-mask ventilation'], why: ['危及生命的有機磷中毒建議早期插管;不可用 succinylcholine', 'Early intubation is recommended in life-threatening organophosphate poisoning; do not use succinylcholine'] },
+        { l: ['給予 pralidoxime', 'Pralidoxime given'], w: { done: 'pam' }, src: 'R33', why: ['AHA 2025(Class 2a,證據等級 A):危及生命的有機磷中毒給 pralidoxime 是合理的;高劑量組存活較好。成人 2 g 輸注 15–30 分鐘,之後 1 g/h', 'AHA 2025 (Class 2a, level of evidence A): pralidoxime is reasonable in life-threatening organophosphate poisoning; high-dose regimens had better survival. Adults 2 g over 15–30 minutes, then 1 g/h'] },
         { l: ['Atropine 於到院 10 分鐘內給予', 'Atropine given within 10 minutes of arrival'], w: { within: { atropine: 10 } }, src: 'R37', st: 'pending', ev: 'part', evn: ['原文強調儘早處置,但沒有以分鐘計的門檻;10 分鐘是本關的設定,所以不計分', 'The source stresses early treatment but gives no limit in minutes; ten minutes is this stage\'s setting, so the item is not scored'], why: GAME10 }
       ],
       re: [
-        { l: ['Atropine 後重新評估呼吸狀況與囉音', 'Breathing and rales reassessed after atropine'], w: { re: { what: ['vit', 'pe:chest', 'pe:gen'], after: ['atropine'] } }, src: 'R52', why: ['治療時務必觀察呼吸狀況與囉音有無;瞳孔大小與心跳快慢不能作為監測依據', 'During treatment the breathing and the presence of rales must be observed; pupil size and heart rate cannot be used for monitoring'] },
+        { l: ['Atropine 後重新評估胸部、心跳與血壓', 'Chest, heart rate and blood pressure reassessed after atropine'], w: { re: { what: ['vit', 'pe:chest', 'pe:gen'], after: ['atropine'] } }, src: 'R33', why: ['AHA 2025:每 5 分鐘加倍,直到完全阿托平化(胸部聽診乾淨、心跳 >80、收縮壓 >80 mmHg)', 'AHA 2025: double every 5 minutes until full atropinization (clear chest on auscultation, heart rate above 80, systolic pressure above 80 mmHg)'] },
         { l: ['連續監測', 'Continuous monitoring in place'], w: { done: 'monitor' }, src: 'R37', ev: 'part', evn: ['原文:有症狀或需要解毒劑的病人住加護病房至少 48 小時;沒有逐字寫「連續監測」', 'The source sends symptomatic patients and those needing antidotes to ICU for at least 48 hours; it does not use the words continuous monitoring'], why: ['中毒後 24–96 小時可能出現呼吸肌無力', 'Respiratory muscle weakness can appear 24–96 hours after poisoning'] }
       ],
       resp: [{ ok: ['partial'] }],
@@ -233,7 +233,7 @@
     },
     consult: {
       icu: [{ r: ['加護病房:可以收。請持續心電圖監測,QRS 再變寬就再給碳酸氫鈉。', 'ICU: We can take her. Keep her on ECG monitoring and give more bicarbonate if the QRS widens again.'] }],
-      tox: [{ r: ['毒物科:QRS 超過 100 ms 就給碳酸氫鈉 1 mEq/kg,之後接輸注,目標 pH 7.5–7.55;抽搐用 benzodiazepine。Flumazenil 和 physostigmine 都不要用。', 'Toxicology: with a QRS over 100 ms give sodium bicarbonate 1 mEq/kg, then an infusion, aiming for pH 7.5–7.55; benzodiazepines for seizures. No flumazenil and no physostigmine.'] }],
+      tox: [{ r: ['毒物科:QRS 變寬合併低血壓,給碳酸氫鈉 50–150 mEq 推注再接輸注,目標 pH 約 7.50、不超過 7.55,血鈉不超過 155;抽搐用 benzodiazepine。Flumazenil 和 physostigmine 都不要用。', 'Toxicology: with a wide QRS and hypotension give sodium bicarbonate 50–150 mEq as a bolus, then an infusion, aiming for a pH of about 7.50 and no higher than 7.55, with sodium no higher than 155; benzodiazepines for seizures. No flumazenil and no physostigmine.'] }],
       psy: [{ r: ['精神科:等她清醒、內科狀況穩定後我們會評估。', 'Psychiatry: We will assess her once she is awake and medically stable.'] }]
     },
     dxOpts: ['tca', 'opioid', 'bzd', 'sepsis', 'ich', 'seizure', 'alcohol', 's_tox', 's_ams'],
@@ -249,7 +249,7 @@
       dx: { core: ['tca'], syn: ['s_tox'], must: ['tca'], confirm: { or: [{ done: 'ecg' }, { done: 'hx:scene' }, { done: 'pe:heent' }] }, verify: { any: ['ord:ecg', 'ord:bicarb'] } },
       tx: [
         { l: ['做心電圖看 QRS', 'ECG obtained to look at the QRS'], w: { done: 'ecg' }, src: 'R38', why: ['要儘早做心電圖;QRS 超過 100 ms 預測抽搐,超過 160 ms 時致命性心律不整的風險升高', 'An early ECG is needed; a QRS over 100 ms predicts seizures, and over 160 ms the risk of life-threatening dysrhythmia rises'] },
-        { l: ['QRS 變寬合併低血壓:給碳酸氫鈉', 'Wide QRS with hypotension: sodium bicarbonate given'], w: { done: 'bicarb' }, src: 'R38', why: ['QRS 超過 100 ms、血行動力學不穩、酸血症、抽搐或心律不整時給;1 mEq/kg 推注後接輸注,目標 pH 7.5–7.55', 'Given for a QRS over 100 ms, hemodynamic instability, acidemia, seizures or dysrhythmia: a 1 mEq/kg bolus then an infusion, aiming for pH 7.5–7.55'] },
+        { l: ['QRS 變寬合併低血壓:給碳酸氫鈉', 'Wide QRS with hypotension: sodium bicarbonate given'], w: { done: 'bicarb' }, src: 'R33', why: ['AHA 2025(Class 1):三環/四環抗憂鬱劑造成危及生命的心臟毒性要用碳酸氫鈉;成人 50–150 mEq 推注後接輸注,pH 不超過 7.55', 'AHA 2025 (Class 1): sodium bicarbonate should be used for life-threatening cardiotoxicity from tricyclic and tetracyclic antidepressants; adults 50–150 mEq bolus then an infusion, keeping pH at or below 7.55'] },
         { l: ['心電圖於到院 10 分鐘內完成', 'ECG done within 10 minutes of arrival'], w: { within: { ecg: 10 } }, src: 'R38', st: 'pending', ev: 'part', evn: ['原文強調儘早處置,但沒有以分鐘計的門檻;10 分鐘是本關的設定,所以不計分', 'The source stresses early treatment but gives no limit in minutes; ten minutes is this stage\'s setting, so the item is not scored'], why: GAME10 }
       ],
       re: [
@@ -259,7 +259,7 @@
       resp: [{ ok: ['partial'] }],
       dispo: [{ ok: ['icu'] }],
       crit: [
-        { id: 'flum', l: ['給了 flumazenil', 'Flumazenil given'], w: { done: 'flumazenil' }, clue: ['hx:scene', 'hx:chart'], fix: ['三環抗憂鬱劑中毒時 flumazenil 屬相對禁忌', 'Flumazenil is relatively contraindicated in tricyclic toxicity'], src: 'R38' },
+        { id: 'flum', l: ['給了 flumazenil', 'Flumazenil given'], w: { done: 'flumazenil' }, clue: ['hx:scene', 'hx:chart'], fix: ['AHA 2025(Class 3:有害):抽搐或心律不整風險高的病人給 flumazenil 會造成傷害;三環抗憂鬱劑中毒正是這種病人', 'AHA 2025 (Class 3: Harm): flumazenil is associated with harm in patients at increased risk of seizures or arrhythmias, which is exactly the tricyclic-poisoned patient'], src: 'R33' },
         HOME(['清醒後返家', 'Discharged once awake'], ['hx:scene', 'pe:heent'], ['有症狀的病人要住院到持續改善為止', 'Symptomatic patients are admitted until there is sustained improvement'], 'R38')
       ]
     }
