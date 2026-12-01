@@ -1,0 +1,617 @@
+/* On Call: ED — 引擎層驗收測試。執行:node tests/run-tests.js
+   對應交付文件的五項實測(第 5 項的畫面部分另見 tests/ui-playthrough.js)。 */
+require('../data/catalog.js'); require('../data/cases-a.js'); require('../data/cases-b.js'); require('../data/cases-c.js'); require('../data/cases-e.js'); require('../data/cases-f.js'); require('../data/cases-d.js'); require('../js/visuals.js'); require('../js/engine.js');
+const OC = globalThis.OC, E = OC.Engine;
+let pass = 0, fail = 0; const out = [];
+const log = (s) => { out.push(s); console.log(s); };
+const ok = (c, msg) => { if (c) { pass++; log('  ✓ ' + msg); } else { fail++; log('  ✗ ' + msg); } };
+const a = (s, x) => { const r = E.act(s, x); if (r.err) throw new Error(JSON.stringify(x) + ' -> ' + r.err + ' @' + E.fmt(s.shift.clock)); return r; };
+const until = (s, f, max) => { let n = 0; while (!f() && n < (max || 400) && !s.shift.over) { E.act(s, { type: 'wait', m: 1 }); n++; } return f(); };
+const ord = (s, bed, ...ids) => ids.forEach((id) => a(s, { type: 'order', bed, id }));
+const ask = (s, bed, ...ids) => ids.forEach((id) => a(s, { type: 'ask', bed, id }));
+const exam = (s, bed, ...ids) => ids.forEach((id) => a(s, { type: 'exam', bed, id }));
+const seeAll = (s, bed) => { const e = E.bed(s, bed); for (const o of e.orders) if (o.st === 3 && !o.seen) a(s, { type: 'see', bed, uid: o.uid }); };
+const resulted = (s, bed, id, nth) => () => E.bed(s, bed).orders.filter((o) => o.id === id)[nth || 0].st === 3;
+const own = (s, bed, owner) => { const it = {}; for (const p of E.pending(s, E.bed(s, bed), s.shift.clock)) it[p.key] = { owner, when: 'res' }; return it; };
+const explain = (r) => r.gates.map((g, i) => `    門檻${i + 1} ${g.ok ? '通過' : '未過'}:` + g.items.map((x) => (x.pending ? '⏸' : x.ok ? '✓' : '✗') + x.l[0]).join(';')).join('\n');
+const roundtrip = (s) => E.load(E.save(s));
+
+/* ───────── 測試 1:從 Clerk 一路到 VS,每次升階都有病例門檻 ───────── */
+log('\n【測試 1】Clerk 序章 → PGY → R → VS 全程');
+let S = E.newGame();
+ok(E.startStage(S, 'clerk_exam').err === 'locked', '未完成序章前,Clerk 考核鎖定');
+ok(E.startStage(S, 'pgy_day').err === 'locked', '未通過 Clerk 考核前,PGY 關卡鎖定');
+E.startStage(S, 'clerk_practice');
+ask(S, 2, 'onset', 'prior', 'fever', 'pmh'); exam(S, 2, 'abd', 'skin');
+ok(E.act(S, { type: 'order', bed: 2, id: 'cbc' }).err === 'clerk', 'Clerk 不能開立醫囑');
+let r = a(S, { type: 'submit', bed: 2, p: { working: 'cholecystitis', danger: ['cholangitis'], next: 'us_lab', keys: ['hx:onset', 'hx:fever', 'pe:abd'] } }).result;
+E.finishStage(S); ok(r.pass && S.rank === 'clerk' && S.prog === 1, '序章完成:累積經驗值 ' + S.xp + ',職級仍為 Clerk(練習不升階)');
+
+// Clerk 考核:先故意失敗一次,確認換病例且不升階
+E.startStage(S, 'clerk_exam'); const v1 = S.shift.beds[0].caseId;
+r = a(S, { type: 'submit', bed: 3, p: { working: 'age', danger: [], next: 'home', keys: [] } }).result; E.finishStage(S);
+ok(!r.pass && S.rank === 'clerk', '考核失敗(' + v1 + '):不升階,經驗值仍增加為 ' + S.xp);
+E.startStage(S, 'clerk_exam'); const v2 = S.shift.beds[0].caseId;
+ok(v1 !== v2, '補考換成不同病例:' + v1 + ' → ' + v2);
+ask(S, 3, 'onset', 'travel', 'leg', 'meds'); exam(S, 3, 'chest', 'ext');
+r = a(S, { type: 'submit', bed: 3, p: { working: 'pe', danger: [], next: 'ctpa', keys: ['hx:travel', 'hx:leg', 'pe:chest', 'pe:ext'] } }).result; E.finishStage(S);
+ok(r.pass && S.rank === 'pgy', 'Clerk 考核通過 → 升為 PGY');
+
+/* 白班 */
+E.startStage(S, 'pgy_day');
+ask(S, 1, 'onset', 'gi'); exam(S, 1, 'abd'); ord(S, 1, 'cbc', 'ct_abd', 'opioid', 'npo');
+
+until(S, () => E.bed(S, 3).status === 'waiting');
+ok(S.shift.inbox.some((m) => m.k === 'arrive'), '胸悶病人到院:候診區出現通知 ' + E.fmt(E.bed(S, 3).arr));
+a(S, { type: 'take', bed: 3 }); ord(S, 3, 'ecg'); ask(S, 3, 'char', 'exert', 'chart');     // 切到 3 床
+until(S, resulted(S, 3, 'ecg')); seeAll(S, 3);
+ok(E.resultOf(E.bed(S, 3), E.bed(S, 3).orders[0]).text[0].includes('非診斷性'), '第一張 ECG 為非診斷性(初始資訊有限)');
+exam(S, 1, 'abd');                                                                          // 切回 1 床:止痛後重做腹部檢查
+until(S, () => E.bed(S, 3).ev.evolve != null);
+ok(E.bed(S, 3).ev.evolve != null, '胸悶症狀演變事件於 ' + E.fmt(E.bed(S, 3).ev.evolve) + ' 觸發');
+ord(S, 3, 'ecg'); until(S, resulted(S, 3, 'ecg', 1)); seeAll(S, 3);
+ok(E.resultOf(E.bed(S, 3), E.bed(S, 3).orders.filter((o) => o.id === 'ecg')[1]).text[0].includes('STEMI'), '症狀改變後重做 ECG → 下壁 STEMI');
+ord(S, 3, 'asa', 'ticagrelor'); a(S, { type: 'consult', bed: 3, svc: 'cv', urg: 'emergent', specific: true });
+until(S, () => E.bed(S, 3).consults[0].ri != null);
+r = a(S, { type: 'submit', bed: 3, p: { working: 'stemi', danger: ['dissection'], resp: 'worse', dispo: 'proc', esc: ['sx', 'hemo'], items: own(S, 3, 'team') } }).result;
+ok(r.pass, '3 床胸悶:四道門檻通過\n' + explain(r));
+ok(E.bed(S, 3).dispo.tOut > E.bed(S, 3).dispo.t, '「決定」' + E.fmt(E.bed(S, 3).dispo.t) + ' 與「實際轉出」' + E.fmt(E.bed(S, 3).dispo.tOut) + ' 分開記錄');
+until(S, resulted(S, 1, 'cbc')); seeAll(S, 1);
+const ct = E.bed(S, 1).orders.find((o) => o.id === 'ct_abd');
+ok(ct.st < 3 && ct.tRes > S.shift.end, '白班結束時腹部 CT 尚未回報(預計 ' + E.fmt(ct.tRes) + ')');
+a(S, { type: 'handover', bed: 1, p: { items: own(S, 1, 'night_md'), esc: ['perit', 'fever'] } });
+ok(E.bed(S, 1).ho.check.ok, '跨班交班:每個未完成事項都有負責人與升級條件');
+E.finishStage(S);
+
+/* ───────── 測試 3:存檔重開,夜班收到正確結果並查得到負責人 ───────── */
+log('\n【測試 3】白班開單 → 切床 → 存檔重開 → 夜班追蹤');
+const saved = E.save(S); S = E.load(saved);
+ok(S.shift === null && S.carry && S.carry.beds.length === 1, '下班存檔後重新載入:跨班病人保留在存檔中(' + saved.length + ' bytes)');
+E.startStage(S, 'pgy_night');
+let e1 = E.bed(S, 1); let ct2 = e1.orders.find((o) => o.id === 'ct_abd');
+ok(e1.carried && ct2.t0 === ct.t0 && ct2.tRes === ct.tRes, '夜班 1 床:CT 醫囑保留原開立時間 ' + E.fmt(ct2.t0) + ' 與預計回報 ' + E.fmt(ct2.tRes));
+const task = E.tasks(S).find((p) => p.bed === 1 && p.key === 'o' + ct2.uid);
+ok(task && task.owner === 'night_md', '護理站待辦查得到負責人:' + (task && task.owner) + '(白班 PGY 於 ' + E.fmt(e1.ho.t) + ' 交班)');
+S = roundtrip(S);                                                                            // 夜班中途再存檔重開一次
+until(S, () => E.bed(S, 2).status === 'bed');
+ord(S, 2, 'poc_glu'); until(S, resulted(S, 2, 'poc_glu')); seeAll(S, 2);
+ok(E.resultOf(E.bed(S, 2), E.bed(S, 2).orders[0]).text[0].includes('34'), '119 意識改變:床邊血糖 34');
+ord(S, 2, 'dextrose', 'ua', 'bcx', 'cbc', 'abx'); ask(S, 2, 'chart', 'emt_glu');
+until(S, resulted(S, 1, 'ct_abd')); S = roundtrip(S); e1 = E.bed(S, 1); ct2 = e1.orders.find((o) => o.id === 'ct_abd');
+const noteCt = S.shift.inbox.find((m) => m.k === 'result' && m.bed === 1 && m.zh.includes('電腦斷層'));
+ok(ct2.st === 3 && noteCt && noteCt.t === ct2.tRes, 'CT 於 ' + E.fmt(ct2.tRes) + ' 回報並通知負責的夜班醫師');
+seeAll(S, 1);
+ok(E.resultOf(e1, ct2).text[0].includes('急性闌尾炎'), '回報內容為該病例的正確結果:急性闌尾炎');
+a(S, { type: 'consult', bed: 1, svc: 'gs', urg: 'urgent', specific: true }); until(S, () => E.bed(S, 1).ev.constant != null); exam(S, 1, 'abd');
+until(S, () => E.bed(S, 1).consults[0].ri != null);
+r = a(S, { type: 'submit', bed: 1, p: { working: 'appendicitis', danger: [], resp: 'partial', dispo: 'proc', esc: ['perit', 'fever'], items: own(S, 1, 'team') } }).result;
+ok(r.pass, '1 床腹痛(跨班)結案通過\n' + explain(r));
+ord(S, 2, 'poc_glu'); a(S, { type: 'vitals', bed: 2 });
+until(S, () => E.bed(S, 2).ev.family != null); ask(S, 2, 'medbag', 'intake'); ord(S, 2, 'd10'); exam(S, 2, 'back', 'neuro');
+until(S, () => E.bed(S, 2).orders.filter((o) => !['bcx'].includes(o.id)).every((o) => o.st === 3)); seeAll(S, 2);
+r = a(S, { type: 'submit', bed: 2, p: { working: 'hypo_su', danger: ['sepsis'], q: 'part', resp: 'partial', dispo: 'ward', esc: ['glu', 'sepsis'], items: own(S, 2, 'team') } }).result;
+ok(r.pass, '2 床意識改變結案通過\n' + explain(r));
+E.finishStage(S);
+ok(S.rank === 'pgy' && S.prog === 4, '白班與夜班為練習:完成後解鎖 PGY 考核,但不升階');
+
+// 對照組:CT 無人負責時,夜班不會被主動通知
+{
+  let X = E.newGame(); X.prog = 3; X.rank = 'pgy'; E.startStage(X, 'pgy_day'); ord(X, 1, 'ct_abd');
+  a(X, { type: 'handover', bed: 1, p: { items: own(X, 1, 'none'), esc: [] } }); until(X, () => E.bed(X, 3).status === 'waiting'); a(X, { type: 'take', bed: 3 });
+  a(X, { type: 'submit', bed: 3, p: { working: 's_acs', dispo: 'obs' } }); E.finishStage(X); X = roundtrip(X); E.startStage(X, 'pgy_night');
+  until(X, resulted(X, 1, 'ct_abd')); E.act(X, { type: 'wait', m: 15 });
+  ok(!X.shift.inbox.some((m) => m.k === 'result' && m.bed === 1) && E.tasks(X).some((p) => p.bed === 1 && p.owner === 'none' && p.kind === 'result'), '對照:交班未指定負責人 → 結果回報後沒有通知,只在待辦表顯示「無人負責」');
+}
+
+/* 回到主線:PGY 考核 → R 考核 → VS 考核 */
+log('\n【測試 1 續】升階考核');
+E.startStage(S, 'pgy_exam'); const pg = S.shift.beds[0];
+ok(!['abd_appy', 'cp_evolving', 'ams_hypo'].includes(pg.caseId), 'PGY 考核使用未見病例:' + pg.caseId);
+until(S, () => pg.status === 'bed'); const b = pg.bed;
+ord(S, b, 'bvm', 'naloxone', 'monitor'); ask(S, b, 'emt_glu', 'chart'); exam(S, b, 'skin', 'heent'); ord(S, b, 'remove_patch');
+E.act(S, { type: 'wait', m: 4 }); a(S, { type: 'vitals', bed: b });
+r = a(S, { type: 'submit', bed: b, p: { working: 'opioid', danger: [], resp: 'partial', dispo: 'icu', esc: ['rr', 'gcs'], items: own(S, b, 'team') } }).result; E.finishStage(S);
+ok(r.pass && S.rank === 'r', 'PGY 考核通過 → 升為 R\n' + explain(r));
+
+E.startStage(S, 'r_exam');
+ok(S.shift.beds.length === 3, 'R 考核:三床同時進行(' + S.shift.beds.map((x) => x.bed + ':' + x.caseId).join(', ') + ')');
+seeAll(S, 4); ask(S, 4, 'now');
+r = a(S, { type: 'submit', bed: 4, p: { working: 'stone', resp: 'improved', dispo: 'home', esc: ['ret', 'fu'], items: {} } }).result; ok(r.pass, '4 床腎絞痛:簽收結果並再評估後安全返家');
+ask(S, 1, 'hd'); ord(S, 1, 'ecg', 'monitor'); until(S, resulted(S, 1, 'chem')); seeAll(S, 1);
+ord(S, 1, 'ca_gluc', 'insulin_glu'); a(S, { type: 'consult', bed: 1, svc: 'nephro', urg: 'emergent', specific: true });
+until(S, () => E.bed(S, 3).status === 'bed');
+ord(S, 3, 'ecg', 'monitor'); ask(S, 3, 'sx', 'chart'); until(S, resulted(S, 3, 'ecg')); seeAll(S, 3); ord(S, 3, 'asa', 'clopidogrel');
+a(S, { type: 'consult', bed: 3, svc: 'cv', urg: 'emergent', specific: true }); until(S, () => E.bed(S, 3).consults[0].ri != null);
+r = a(S, { type: 'submit', bed: 3, p: { working: 'stemi', resp: 'worse', dispo: 'proc', esc: ['hemo', 'vf'], items: own(S, 3, 'team') } }).result; ok(r.pass, '3 床 119 急症(STEMI)通過\n' + explain(r));
+until(S, () => E.bed(S, 1).orders.every((o) => o.st === 3)); seeAll(S, 1);
+r = a(S, { type: 'submit', bed: 1, p: { working: 'hyperk', resp: 'partial', dispo: 'proc', esc: ['hr', 'glu'], items: own(S, 1, 'team') } }).result; ok(r.pass, '1 床高血鉀:結果追蹤與再評估通過\n' + explain(r));
+E.finishStage(S); ok(S.rank === 'vs', 'R 考核三床全數通過 → 升為 VS');
+
+E.startStage(S, 'vs_exam'); const vb = S.shift.beds[0].bed;
+ask(S, vb, 'prop', 'rhythm', 'lact'); exam(S, vb, 'abd'); ord(S, vb, 'vbg', 'cta_abd', 'npo', 'fluids'); a(S, { type: 'consult', bed: vb, svc: 'gs', urg: 'emergent', specific: true });
+until(S, resulted(S, vb, 'cta_abd')); until(S, () => E.bed(S, vb).orders.every((o) => o.st === 3)); seeAll(S, vb);
+r = a(S, { type: 'submit', bed: vb, p: { working: 'mesenteric', q: 'prop', resp: 'worse', dispo: 'proc', esc: ['perit', 'lac'], items: own(S, vb, 'team') } }).result; E.finishStage(S);
+ok(r.pass && S.rank === 'done', 'VS 督導考核通過(發現學員遺漏線索、修正治療、向學員說明)\n' + explain(r));
+{ // VS:直接接受學員的出院決定
+  let X = E.newGame(); X.prog = 6; X.rank = 'vs'; E.startStage(X, 'vs_exam', { variant: 1 }); const bb = X.shift.beds[0].bed;
+  const rr = a(X, { type: 'submit', bed: bb, p: { working: 'anxiety', q: 'none', resp: 'improved', dispo: 'home', esc: [] } }).result; E.finishStage(X);
+  ok(!rr.pass && !rr.gates[3].ok && X.rank === 'vs', 'VS 變體 B:直接同意學員讓病人返家 → 重大錯誤,須以新病例補考;線索「' + rr.gates[3].items[0].clues[0].l[0] + '」最早可於 ' + E.fmt(rr.gates[3].items[0].fixT) + ' 取得');
+}
+
+/* ───────── 測試 2:同一病例區分三種表現 ───────── */
+log('\n【測試 2】同一病例(主動脈剝離)區分三種表現');
+const fresh = () => { const X = E.newGame(); X.prog = 4; X.rank = 'pgy'; E.startStage(X, 'pgy_exam', { variant: 1 }); return X; };
+{
+  const X = fresh(); const rr = a(X, { type: 'submit', bed: 4, p: { working: 'dissection', danger: [], resp: 'na', dispo: 'icu', esc: ['bp', 'hr'] } }).result;
+  ok(rr.gates[0].ok && !rr.gates[1].ok && !rr.pass, '(a) 猜中病名但未治療:診斷門檻通過、治療門檻未過 → 須補考\n' + explain(rr));
+}
+const manage = (X) => { ord(X, 4, 'ecg', 'opioid', 'bb', 'cta_chest', 'monitor'); ask(X, 4, 'onset', 'chart'); exam(X, 4, 'ext'); a(X, { type: 'consult', bed: 4, svc: 'cvs', urg: 'emergent', specific: true }); until(X, resulted(X, 4, 'ecg')); seeAll(X, 4); E.act(X, { type: 'wait', m: 12 }); a(X, { type: 'vitals', bed: 4 }); };
+{
+  const X = fresh(); manage(X); ok(E.bed(X, 4).orders.find((o) => o.id === 'cta_chest').st < 3, '(b) 提交時 CTA 尚未回報(資訊有限)');
+  const rr = a(X, { type: 'submit', bed: 4, p: { working: 's_cp', danger: ['dissection', 'pe'], resp: 'partial', dispo: 'icu', esc: ['bp', 'hr'], items: own(X, 4, 'team') } }).result;
+  ok(rr.pass && rr.gates[0].items[0].l[0].includes('症候群'), '(b) 早期資訊有限但處置合理:以症候群診斷通過\n' + explain(rr));
+}
+{
+  const X = fresh(); manage(X); until(X, resulted(X, 4, 'cta_chest')); seeAll(X, 4);
+  const rr = a(X, { type: 'submit', bed: 4, p: { working: 's_cp', danger: ['dissection'], resp: 'partial', dispo: 'proc', esc: ['bp', 'hr'], items: own(X, 4, 'team') } }).result;
+  ok(!rr.gates[0].ok, '(c′) CTA 已回報仍只給症候群診斷 → 診斷門檻未過');
+  const Y = fresh(); manage(Y); until(Y, resulted(Y, 4, 'cta_chest')); seeAll(Y, 4);
+  const r2 = a(Y, { type: 'submit', bed: 4, p: { working: 'dissection', danger: [], resp: 'partial', dispo: 'proc', esc: ['bp', 'hr'], items: own(Y, 4, 'team') } }).result;
+  ok(r2.pass && r2.gates.every((g) => g.ok), '(c) 診斷、治療與追蹤均完成:四道門檻全過\n' + explain(r2));
+}
+{
+  const X = fresh(); manage(X); ord(X, 4, 'heparin'); E.act(X, { type: 'wait', m: 8 });
+  const rr = a(X, { type: 'submit', bed: 4, p: { working: 'dissection', danger: [], resp: 'worse', dispo: 'proc', esc: ['bp', 'hr'], items: own(X, 4, 'team') } }).result;
+  const cr = rr.gates[3].items[0];
+  ok(!rr.pass && rr.gates[0].ok && rr.gates[1].ok && !rr.gates[3].ok, '(d) 其他門檻全過,但給了抗凝血劑 → 重大錯誤無法被抵銷;最早可修正 ' + E.fmt(cr.fixT) + '(' + cr.clues.map((c) => c.l[0] + (c.got ? ' 已取得' : ' 未取得')).join(';') + ')');
+}
+
+/* ───────── 測試 4:至少兩條合理路徑過關 ───────── */
+log('\n【測試 4】兩條合理診療路徑皆可過關');
+{
+  const day = () => { const X = E.newGame(); X.prog = 2; X.rank = 'pgy'; E.startStage(X, 'pgy_day'); ask(X, 1, 'onset'); exam(X, 1, 'abd'); return X; };
+  const X = day(); ord(X, 1, 'apap_iv', 'npo', 'pocus'); until(X, resulted(X, 1, 'pocus')); seeAll(X, 1); a(X, { type: 'consult', bed: 1, svc: 'gs', urg: 'urgent', specific: true }); E.act(X, { type: 'wait', m: 6 }); exam(X, 1, 'abd');
+  const rA = a(X, { type: 'submit', bed: 1, p: { working: 'appendicitis', resp: 'partial', dispo: 'proc', esc: ['perit'], items: own(X, 1, 'team') } }).result;
+  ok(rA.pass, '闌尾炎路徑 A:acetaminophen + 床邊超音波 + 外科會診(白班內結案)\n' + explain(rA));
+  ok(true, '闌尾炎路徑 B:鴉片類止痛 + 腹部 CT(跨班)+ 外科會診 — 已於測試 3 通過');
+  const op = () => { const X2 = E.newGame(); X2.prog = 4; X2.rank = 'pgy'; E.startStage(X2, 'pgy_exam', { variant: 0 }); until(X2, () => X2.shift.beds[0].status === 'bed'); return X2; };
+  const Y = op(); ord(Y, 2, 'bvm', 'intubate', 'monitor', 'poc_glu'); exam(Y, 2, 'skin'); ord(Y, 2, 'remove_patch'); until(Y, () => E.bed(Y, 2).orders.every((o) => o.st === 3)); seeAll(Y, 2); a(Y, { type: 'vitals', bed: 2 });
+  const rB = a(Y, { type: 'submit', bed: 2, p: { working: 'opioid', resp: 'partial', dispo: 'icu', esc: ['rr'], items: {} } }).result;
+  ok(rB.pass, '鴉片類中毒路徑 B:不給 naloxone,以插管作為確定呼吸道;自行測血糖\n' + explain(rB));
+  ok(true, '鴉片類中毒路徑 A:袋瓣罩 + naloxone;採用 119 血糖 — 已於測試 1 通過');
+  const Z = op(); ord(Z, 2, 'naloxone'); E.act(Z, { type: 'wait', m: 5 });
+  const rC = a(Z, { type: 'submit', bed: 2, p: { working: 'opioid', resp: 'improved', dispo: 'home', esc: ['awake'] } }).result;
+  ok(!rC.pass && !rC.gates[3].ok, '不合理路徑:naloxone 後清醒即返家 → 補考,並逐項說明\n' + explain(rC));
+}
+
+/* ───────── 測試 5(引擎部分):切換語言不改動任何病情狀態 ───────── */
+log('\n【測試 5】語言切換不影響病情、時間、醫囑與進度(引擎層)');
+{
+  const X = E.newGame(); X.prog = 2; X.rank = 'pgy'; E.startStage(X, 'pgy_day'); ord(X, 1, 'cbc', 'ct_abd'); ask(X, 1, 'onset');
+  const before = JSON.stringify([X.shift, X.rank, X.prog, X.xp, X.attempts]);
+  for (const l of ['en', 'both', 'zh', 'en']) X.lang = l;
+  ok(before === JSON.stringify([X.shift, X.rank, X.prog, X.xp, X.attempts]), '切換 繁中/EN/對照 後,班次狀態、職級與考核進度逐位元組相同');
+  const missing = []; const chk = (p, where) => { if (!Array.isArray(p) || p.length !== 2 || !p[0] || !p[1]) missing.push(where); };
+  for (const id in OC.cases) { const c = OC.cases[id]; chk(c.cc, id + '.cc'); chk(c.sbar, id + '.sbar'); c.hx.forEach((q) => { chk(q.q, id + '.hx.' + q.id); chk(q.a, id + '.hx.' + q.id); }); for (const k in c.pe) c.pe[k].forEach((f) => chk(f.f, id + '.pe.' + k)); for (const k in c.res || {}) c.res[k].forEach((f) => chk(f.r, id + '.res.' + k)); (c.rules.tx || []).concat(c.rules.re || [], c.rules.crit || []).forEach((x, i) => chk(x.l, id + '.rule' + i)); }
+  ok(missing.length === 0, Object.keys(OC.cases).length + ' 個病例的問診、檢查、結果與規則文字皆有中英兩種版本' + (missing.length ? ':缺 ' + missing.join(',') : ''));
+}
+
+/* 影像判讀與新增病例 */
+log('\n【測試 6】影像判讀、皮疹病例與不典型表現病例');
+{
+  const badV = [];
+  for (const id in OC.cases) { const c = OC.cases[id]; for (const k in c.res || {}) for (const r of c.res[k]) if (r.v && !OC.VIS[r.v]) badV.push(id + ':' + k); for (const k in c.pe || {}) for (const f of c.pe[k]) if (f.v && !OC.VIS[f.v]) badV.push(id + ':pe ' + k); }
+  for (const id in OC.VIS) { const v = OC.VIS[id]; for (const k of [v.ans].concat(v.x)) if (!OC.VLAB[k]) badV.push('label ' + k); if (!/^<svg/.test(v.draw(true))) badV.push('draw ' + id); }
+  ok(badV.length === 0, Object.keys(OC.VIS).length + ' 張模擬影像皆可繪製,選項標籤齊全,病例引用的影像都存在' + (badV.length ? ':' + badV.join(',') : ''));
+  // 不典型表現:高齡、類固醇的潰瘍穿孔
+  let X = E.newGame(); X.prog = 4; X.rank = 'pgy'; E.startStage(X, 'pgy_exam', { variant: 2 }); const b = X.shift.beds[0].bed, enc = X.shift.beds[0];
+  ask(X, b, 'sudden', 'fam', 'meds'); exam(X, b, 'gen', 'abd'); ord(X, b, 'ecg', 'cxr', 'vbg', 'fluids', 'npo', 'opioid', 'abx');
+  until(X, () => enc.orders.every((o) => o.st === 3));
+  const cx = enc.orders.find((o) => o.id === 'cxr'), eg = enc.orders.find((o) => o.id === 'ecg');
+  a(X, { type: 'see', bed: b, uid: cx.uid, read: 'x_free' }); a(X, { type: 'see', bed: b, uid: eg.uid, read: 'e_inf' }); seeAll(X, b);
+  a(X, { type: 'consult', bed: b, svc: 'gs', urg: 'emergent', specific: true }); a(X, { type: 'vitals', bed: b }); until(X, () => enc.consults[0].ri != null);
+  const r1 = a(X, { type: 'submit', bed: b, p: { working: 'perf', resp: 'partial', dispo: 'proc', esc: ['sx', 'hemo'], items: own(X, b, 'team') } }).result;
+  ok(enc.caseId === 'abd_perf' && r1.pass, '不典型穿孔病例:用藥史 + 站立胸部 X 光 + 復甦 + 外科,四道門檻通過\n' + explain(r1));
+  const rd = E.reads(enc);
+  ok(rd.length === 2 && rd.filter((x) => x.ok).length === 1 && r1.pass, '判讀一對一錯:列入紀錄,但不影響通關(判讀不計入門檻)');
+  X = E.newGame(); X.prog = 4; X.rank = 'pgy'; E.startStage(X, 'pgy_exam', { variant: 2 });
+  const r2 = a(X, { type: 'submit', bed: 2, p: { working: 'age', resp: 'improved', dispo: 'home' } }).result;
+  ok(!r2.pass && !r2.gates[3].ok, '同一病例以「肚子不硬」返家:重大錯誤,不通過');
+  // 皮疹判讀(Clerk)
+  X = E.newGame(); X.prog = 1; E.startStage(X, 'clerk_exam', { variant: 2 }); ask(X, 3, 'char', 'exert', 'rash'); exam(X, 3, 'skin');
+  a(X, { type: 'read', bed: 3, pe: 'skin', pick: 's_zoster' });
+  const r3 = a(X, { type: 'submit', bed: 3, p: { working: 'zoster', keys: ['hx:char', 'hx:rash', 'pe:skin'], next: 'ecg_av' } }).result; const z = X.shift.beds[0]; E.finishStage(X);
+  ok(r3.pass && X.rank === 'pgy' && E.reads(z)[0].ok, '胸痛、答案在皮膚上:檢查皮膚並判讀皮疹後通過並升階');
+  X = E.newGame(); X.prog = 1; E.startStage(X, 'clerk_exam', { variant: 2 }); ask(X, 3, 'char');
+  const r4 = a(X, { type: 'submit', bed: 3, p: { working: 's_cp', keys: ['hx:char'], next: 'home' } }).result;
+  ok(!r4.pass, '同一病例沒看皮膚就當肌肉拉傷返家:不通過');
+}
+
+/* 多工:委派固定同事 */
+log('\n【測試 7】委派同事量生命徵象、全場掌控統計');
+{
+  const X = E.newGame(); X.prog = 3; X.rank = 'pgy'; E.startStage(X, 'pgy_day'); const e = E.bed(X, 1); const t0 = X.shift.clock;
+  const r1 = E.act(X, { type: 'delegate', bed: 1 }); const r2 = E.act(X, { type: 'delegate', bed: 1 });
+  ok(r1.ok && X.shift.clock === t0 && r2.err === 'busy', '委派不花玩家的時間;同事一次只能接一件');
+  ask(X, 1, 'onset', 'gi'); exam(X, 1, 'abd');
+  ok(e.vit.some((v) => v.src === 'nurse') && X.shift.deleg == null && X.shift.inbox.some((m) => m.zh.startsWith(OC.MATE.n[0])), '玩家問診與檢查的同時,同事量完並回報,紀錄標示來源為護理紀錄');
+  ord(X, 1, 'opioid'); until(X, () => e.orders[0].st === 3); a(X, { type: 'delegate', bed: 1 }); until(X, () => X.shift.deleg == null);
+  ok(E.P(e, { re: { what: ['vit'], after: ['opioid'] } }, X.shift.clock), '止痛後委派量測:算作治療後的再評估');
+  const c = E.command(X.shift); ok(c.deleg === 2 && c.beds === 2, '全場掌控統計記到委派 2 次');
+}
+
+/* 獨立的第一班 */
+log('\n【測試 8】《你的第一通交班電話》:18 分鐘、委派學長、接班提問、回訊與後續');
+{
+  const c = OC.cases.first_stroke; const pick = (list, enc, t) => { let r = list[0]; for (const x of list) if (E.P(enc, x.w, t)) r = x; return list.indexOf(r); };
+  const own8 = (X) => { const it = {}; for (const p of E.pending(X, E.bed(X, 3), X.shift.clock)) it[p.key] = { owner: 'night_md', when: 'res' }; return it; };
+  let X = E.newGame(); const r0 = E.startStage(X, 'first_call'); let e = E.bed(X, 3);
+  ok(r0.ok && X.prog === 0 && E.fmt(X.shift.clock) === '17:42' && e.consults.length === 1, '新玩家不需解鎖即可開始;17:42 開班,前一手的會診已送出');
+  a(X, { type: 'delegate', bed: 3, what: 'phone' }); ok(E.act(X, { type: 'delegate', bed: 3, what: 'fam' }).err === 'busy', '請學長先接電話後,不能同時再請他陪家屬');
+  ask(X, 3, 'sx', 'lkw', 'meds'); exam(X, 3, 'neuro');
+  ok(e.consults[0].seen && X.shift.inbox.some((m) => m.zh.startsWith(OC.SENIOR.n[0] + ':神內')), '玩家問家屬與做檢查的同時,學長接完電話並轉述對方要的兩件事');
+  ord(X, 3, 'poc_glu', 'ct_head'); a(X, { type: 'consult', bed: 3, svc: 'neuro', urg: 'emergent', specific: true }); until(X, () => e.consults[1].ri != null);
+  ok(e.consults[1].ri === 1 && X.shift.clock <= X.shift.end, '帶著最後正常時間與檢查所見回電:神經內科啟動腦中風流程,且趕在 18:00 前');
+  a(X, { type: 'handover', bed: 3, p: { q: 'ct_neuro', items: own8(X), esc: ['neuro', 'ct'] } }); E.finishStage(X);
+  const d1 = X.debrief.beds[0];
+  ok(d1.ho.check.ok && X.prog === 0 && X.rank === 'clerk' && pick(c.replyBy, d1, X.debrief.clock) === 2, '完整交班:夜班醫師的回訊為最完整的那一種;這一班不影響升階進度');
+  // 接夜班:同一床帶著白班的醫囑與紀錄繼續
+  X = roundtrip(X); const rn = E.startStage(X, 'first_night'); e = E.bed(X, 3); const ct = e.orders.find((o) => o.id === 'ct_head');
+  ok(rn.ok && E.fmt(X.shift.clock) === '18:00' && e.carried && e.hx.lkw != null && ct && ct.st < 3 && ct.owner === 'night_md', '存檔重讀後接夜班:18:00 開始,白班問到的病史與已開的 CT 都在,CT 負責人為夜班');
+  until(X, () => ct.st === 3);
+  ok(E.act(X, { type: 'ask', bed: 3, id: 'speech' }).err === 'unavail', '18:05 前沒問的家屬問題,女兒離開後就問不到了');
+  a(X, { type: 'see', bed: 3, uid: ct.uid, read: 'h_nl' }); seeAll(X, 3);
+  a(X, { type: 'consult', bed: 3, svc: 'neuro', urg: 'emergent', specific: true }); a(X, { type: 'vitals', bed: 3 });
+  ok(e.vit[e.vit.length - 1].v.sbp === 192, '接班後重測:血壓已升到 192/104(交班單上是舊數值)');
+  ord(X, 3, 'bb'); until(X, () => e.consults[e.consults.length - 1].ri != null); a(X, { type: 'wait', m: 10 }); a(X, { type: 'vitals', bed: 3 });
+  ok(e.consults[e.consults.length - 1].ri === 2 && e.vit[e.vit.length - 1].v.sbp === 172, 'CT 看過後回報:神經內科決定溶栓;降壓後血壓回到 172/92');
+  ord(X, 3, 'lysis'); a(X, { type: 'wait', m: 24 }); exam(X, 3, 'neuro');
+  const rN = a(X, { type: 'submit', bed: 3, p: { working: 'stroke', resp: 'partial', dispo: 'icu', esc: ['neuro', 'ct'], items: own(X, 3, 'team') } }).result;
+  ok(rN.pass && X.shift.clock <= X.shift.end, '夜班把三床帶到有結果:四道門檻通過\n' + explain(rN));
+  { const Y = E.newGame(); ok(E.startStage(Y, 'first_night').err === 'nocarry', '沒玩過白班就不能直接接夜班'); }
+  // 另一條路:請學長陪家屬,自己接電話
+  X = E.newGame(); E.startStage(X, 'first_call'); e = E.bed(X, 3); a(X, { type: 'delegate', bed: 3, what: 'fam' }); ask(X, 3, 'sx'); exam(X, 3, 'neuro'); until(X, () => X.shift.deleg == null);
+  ok(e.hx.lkw != null && e.hx.speech != null && e.acts.some((x) => x.id === 'hx:lkw' && x.via === 'senior'), '請學長陪家屬:最後正常時間由學長問到並記入紀錄');
+  // 只處理手上的事、沒有問家屬
+  X = E.newGame(); E.startStage(X, 'first_call'); e = E.bed(X, 3); ask(X, 3, 'chart'); seeAll(X, 3);
+  a(X, { type: 'handover', bed: 3, p: { q: 'none', items: own8(X), esc: ['neuro'] } }); E.finishStage(X); const d2 = X.debrief.beds[0];
+  ok(!d2.ho.check.q && !d2.ho.check.ok && pick(c.replyBy, d2, X.debrief.clock) === 0, '沒問家屬、交班說沒有要追的:交班不合格,回訊是最差的那一種');
+  E.startStage(X, 'first_night'); e = E.bed(X, 3); a(X, { type: 'wait', m: 6 });
+  ok(E.act(X, { type: 'ask', bed: 3, id: 'lkw' }).err === 'unavail' && E.act(X, { type: 'ask', bed: 3, id: 'lkw_tel' }).ok && !e.orders.some((o) => o.id === 'ct_head'), '這條路的夜班:女兒已離開,只能打電話問太太;CT 也還沒開,一切從頭');
+  ord(X, 3, 'lysis'); a(X, { type: 'wait', m: 10 }); const rB = a(X, { type: 'submit', bed: 3, p: { working: 'stroke', resp: 'na', dispo: 'icu' } }).result;
+  ok(!rB.pass && !rB.gates[3].ok, '沒看 CT 就給血栓溶解:重大錯誤');
+  // 第二線抗血小板藥
+  { const p2 = (id) => OC.cases[id].rules.tx.find((r) => r.w.any && r.w.any.includes('ticagrelor'));
+    ok(OC.ORD.ticagrelor && OC.ORD.clopidogrel && !p2('cp_evolving').st && !p2('cp_stemi').st && p2('l_trop').st === 'pending' && p2('vs_cp_early').st === 'pending', 'Ticagrelor 與 clopidogrel 可開立;STEMI 病例列為必要條件,NSTE-ACS 病例維持待審');
+    const run = (drug) => { const Y = E.newGame(); Y.prog = 5; Y.rank = 'r'; E.startStage(Y, 'r_exam', { variant: 0 }); until(Y, () => E.bed(Y, 3).status === 'bed'); ord(Y, 3, 'ecg', 'monitor'); until(Y, resulted(Y, 3, 'ecg')); seeAll(Y, 3); ord(Y, 3, 'asa'); if (drug) ord(Y, 3, drug);
+      a(Y, { type: 'consult', bed: 3, svc: 'cv', urg: 'emergent', specific: true }); until(Y, () => E.bed(Y, 3).consults[0].ri != null); a(Y, { type: 'vitals', bed: 3 });
+      return a(Y, { type: 'submit', bed: 3, p: { working: 'stemi', danger: ['dissection'], resp: 'partial', dispo: 'proc', items: own(Y, 3, 'team') } }).result; };
+    const rT = run('ticagrelor'), rC = run('clopidogrel'), r0 = run(null);
+    ok(rT.gates[1].ok && rC.gates[1].ok && !r0.gates[1].ok && r0.gates[0].ok, '前壁 STEMI:ticagrelor 或 clopidogrel 任一皆過治療門檻;只給 aspirin 則治療門檻不過(診斷門檻仍過)'); }
+}
+
+/* 護理師的下一步提示(只帶流程,不代開任何醫囑) */
+log('\n【測試 9】下一步提示');
+{
+  const Y = E.newGame(); Y.prog = 5; Y.rank = 'r'; E.startStage(Y, 'r_exam', { variant: 0 }); until(Y, () => E.bed(Y, 3).status === 'bed'); const e = E.bed(Y, 3); const k = () => E.nextStep(Y, e).k;
+  const seq = [k()]; a(Y, { type: 'ask', bed: 3, id: 'sx' }); seq.push(k()); a(Y, { type: 'ask', bed: 3, id: 'chart' }); seq.push(k());
+  ok(seq.join() === 'hx0,hx1,dd0u', '119 送來的病人:提示依序是 問診 → 再多問 → 先寫第一印象(' + seq.join(' → ') + ')');
+  a(Y, { type: 'ddx', bed: 3, p: { working: 's_acs', danger: ['stemi'] } });
+  ok(k() === 'or0' && E.nextStep(Y, e).tab === 'or' && !e.orders.length && E.act(Y, { type: 'fast', bed: 3 }).err === 'unknown', '記錄鑑別診斷後:提示帶到醫囑分頁,但一項都不代開(已無代開動作)');
+  ord(Y, 3, 'ecg', 'monitor'); ok(k() === 'pe1', '檢查開出去後:提示趁等結果做理學檢查'); a(Y, { type: 'exam', bed: 3, id: 'abd' }); ok(k() === 'wait' || k() === 'result', '做完理學檢查:提示等結果(可跳過時間)或看結果');
+  until(Y, resulted(Y, 3, 'ecg')); ok(k() === 'result', '結果回來:提示先簽收判讀'); seeAll(Y, 3);
+  ok(k() === 'dd1' && E.nextStep(Y, e).tab === 'dd', '看完結果:提示帶回鑑別診斷'); a(Y, { type: 'ddx', bed: 3, p: { working: 'stemi', danger: [] } });
+  ok(k() === 'tx', '更新後還沒治療也沒會診:提示問「該給什麼治療、找哪一科」,不直接說答案');
+  ord(Y, 3, 'asa', 'ticagrelor'); a(Y, { type: 'consult', bed: 3, svc: 'cv', urg: 'emergent', specific: true }); until(Y, () => e.consults[0].ri != null); a(Y, { type: 'seeConsult', bed: 3, i: 0 }); a(Y, { type: 'vitals', bed: 3 });
+  ok(k() === 'dispo', '治療、會診、再評估都做了:提示帶到動向');
+  const rw = a(Y, { type: 'submit', bed: 3, p: { working: 'stemi', danger: [], resp: 'partial', dispo: 'proc', esc: ['hemo', 'vf'], items: own(Y, 3, 'team') } }).result;
+  ok(rw.pass, '照提示的順序自己開醫囑:四道門檻全過,心電圖在到院 10 分鐘內完成(' + (E.firstAt(e, 'ecg', Y.shift.clock) - e.ref) + ' 分)');
+  const Z = E.newGame(); E.startStage(Z, 'clerk_practice'); const z = Z.shift.beds.find((x) => x.status === 'bed'); const c = OC.cases[z.caseId];
+  for (const q of c.hx.slice(0, 2)) a(Z, { type: 'ask', bed: z.bed, id: q.id }); ok(E.nextStep(Z, z).k === 'pe0', '檢傷 3 級、自行就醫的病人:問診後先提示理學檢查');
+  a(Z, { type: 'exam', bed: z.bed, id: Object.keys(c.pe)[0] }); a(Z, { type: 'ddx', bed: z.bed, p: { working: c.rules.dx.core[0], danger: c.rules.dx.must || [] } });
+  ok(E.nextStep(Z, z).k === 'present' && E.nextStep(Z, z).tab === 'dp', 'Clerk:記錄鑑別診斷後提示直接帶到報告');
+}
+
+/* 未完成事項的負責人、收回交班 */
+log('\n【測試 10】未完成事項的負責人不因狀態改變而消失、收回交班');
+{
+  const X = E.newGame(); X.prog = 3; X.rank = 'pgy'; E.startStage(X, 'pgy_day'); const e = E.bed(X, 1);
+  ord(X, 1, 'cbc'); const o = e.orders.find((x) => x.id === 'cbc'); const k0 = E.pending(X, e, X.shift.clock).find((p) => p.uid === o.uid || p.key === 'o' + o.uid);
+  ok(k0 && k0.key === 'o' + o.uid && k0.alt === 'r' + o.uid, '執行中的醫囑:鍵為 o' + o.uid + ',並帶有結果狀態的別名');
+  const filled = { ['o' + o.uid]: { owner: 'night_md', when: 'res' } };   // 玩家在「執行中」時填好負責人
+  until(X, resulted(X, 1, 'cbc')); const k1 = E.pending(X, e, X.shift.clock).find((p) => p.uid === o.uid);
+  ok(k1.key === 'r' + o.uid && !filled[k1.key] && E.normItems(X, e, filled)[k1.key].owner === 'night_md', '結果回來後鍵變成 r' + o.uid + ':先前填的負責人會沿用(修正前會變成空白、被判為沒指定)');
+  const items = Object.assign(own(X, 1, 'night_md'), filled); delete items['r' + o.uid];
+  a(X, { type: 'handover', bed: 1, p: { items, esc: ['perit', 'fever'] } });
+  ok(e.handed && e.ho.check.owned && o.owner === 'night_md', '用舊鍵送出交班:每一項仍判為已指定負責人,結果也會通知夜班');
+  ok(E.act(X, { type: 'order', bed: 1, id: 'ua' }).err === 'closed', '交班後這一床不能再開醫囑');
+  ok(a(X, { type: 'takeback', bed: 1 }).ok && !e.handed && !e.ho && o.owner === 'me' && a(X, { type: 'order', bed: 1, id: 'ua' }).ok, '班還沒結束:可以收回交班,負責人回到自己,繼續處理');
+  a(X, { type: 'handover', bed: 1, p: { items: own(X, 1, 'night_md'), esc: ['perit', 'fever'] } }); ok(e.handed && e.ho.check.owned, '處理完再交一次:交班照常成立');
+  until(X, () => X.shift.over); ok(E.act(X, { type: 'takeback', bed: 1 }).err === 'over', '班結束後不能再收回');
+}
+
+/* 交班時間到:不是遊戲結束 */
+log('\n【測試 11】交班前提醒、時間到之後還能做什麼');
+{
+  const X = E.newGame(); E.startStage(X, 'first_call'); const e = E.bed(X, 3); const tm = () => X.shift.inbox.filter((m) => m.k === 'time');
+  a(X, { type: 'wait', m: 8 }); ok(tm().length === 1 && tm()[0].zh.includes('10 分鐘'), '交班前 10 分鐘提醒一次(' + E.fmt(tm()[0].t) + ')');
+  a(X, { type: 'wait', m: 5 }); ok(tm().length === 2 && tm()[1].zh.includes('5 分鐘'), '交班前 5 分鐘再提醒一次');
+  a(X, { type: 'wait', m: 30 }); ok(X.shift.over && X.shift.clock === X.shift.end && tm().length === 3 && tm()[2].zh.includes('交班時間到'), '時間到:時鐘停在交班時刻,通知說明接下來能做什麼(只通知一次)');
+  ok(E.act(X, { type: 'consult', bed: 3, svc: 'neuro', urg: 'emergent', specific: true }).err === 'over' && E.act(X, { type: 'order', bed: 3, id: 'ct_head' }).err === 'over', '時間到之後不能再打會診或開醫囑');
+  const h1 = E.nextStep(X, e).k; seeAll(X, 3); ok((h1 === 'overRes' || h1 === 'over') && E.nextStep(X, e).k === 'over' && E.nextStep(X, e).tab === 'dp', '提示:有報告待簽收時先叫你簽收(時間到仍可簽收),之後帶到「動向」完成交班');
+  ok(a(X, { type: 'handover', bed: 3, p: { q: 'none', items: {}, esc: [] } }).ok && E.canFinish(X) && E.finishStage(X).ok !== false && !!X.debrief, '時間到之後仍可交班並進入下班回顧(不是遊戲結束)');
+}
+
+/* 負責人指定不計入門檻 */
+log('\n【測試 12】未完成事項的負責人只做回饋,不計入門檻');
+{
+  const X = E.newGame(); X.prog = 3; X.rank = 'pgy'; E.startStage(X, 'pgy_day'); const e = E.bed(X, 1); ord(X, 1, 'cbc');
+  a(X, { type: 'handover', bed: 1, p: { items: own(X, 1, 'none'), esc: ['perit', 'fever'] } });
+  ok(e.ho.check.ok && !e.ho.check.owned, '交班時項目寫「無人負責」:交班仍合格,只記錄為沒寫誰追');
+  until(X, resulted(X, 1, 'cbc')); ok(!X.shift.inbox.some((m) => m.k === 'result' && m.bed === 1), '後果仍在:沒寫誰追的結果回來時不會主動通知');
+  a(X, { type: 'takeback', bed: 1 }); a(X, { type: 'handover', bed: 1, p: { items: own(X, 1, 'night_md'), esc: [] } });
+  ok(!e.ho.check.ok && e.ho.check.owned, '升級條件沒交代:交班不合格(這一項仍計入)');
+  const Y = E.newGame(); Y.prog = 5; Y.rank = 'r'; E.startStage(Y, 'r_exam', { variant: 0 }); until(Y, () => E.bed(Y, 3).status === 'bed'); const y = E.bed(Y, 3);
+  ord(Y, 3, 'ecg', 'monitor'); until(Y, resulted(Y, 3, 'ecg')); seeAll(Y, 3); ord(Y, 3, 'asa', 'ticagrelor'); a(Y, { type: 'consult', bed: 3, svc: 'cv', urg: 'emergent', specific: true }); a(Y, { type: 'vitals', bed: 3 }); ord(Y, 3, 'trop');
+  const r = a(Y, { type: 'submit', bed: 3, p: { working: 'stemi', danger: [], resp: 'partial', dispo: 'proc', esc: ['hemo', 'vf'], items: own(Y, 3, 'none') } }).result; const it = r.gates[2].items.find((x) => x.info);
+  ok(it && !it.ok && r.gates[2].ok && r.pass, '提交時仍有醫囑在跑、負責人寫「無人負責」:該項列出但標為不計入,門檻 3 與整床仍通過');
+}
+
+/* 前後測:0–100 分、成績單與重算驗證 */
+log('\n【測試 13】前後測的評分與成績單驗證');
+{
+  const play = (stage, good) => { const X = E.newGame(); E.startStage(X, stage); const e = X.shift.beds[0], b = e.bed;
+    if (stage === 'test_1') { if (good) { ord(X, b, 'ecg', 'monitor'); until(X, resulted(X, b, 'ecg')); seeAll(X, b); ord(X, b, 'asa', 'ticagrelor'); a(X, { type: 'consult', bed: b, svc: 'cv', urg: 'emergent', specific: true }); a(X, { type: 'vitals', bed: b }); }
+      a(X, { type: 'submit', bed: b, p: good ? { working: 'stemi', danger: [], resp: 'partial', dispo: 'proc', esc: ['hemo', 'vf'], items: own(X, b, 'team') } : { working: 'gerd', danger: [], resp: 'improved', dispo: 'home', esc: [] } }); }
+    else { a(X, { type: 'ask', bed: b, id: OC.cases[e.caseId].hx[0].id }); a(X, { type: 'wait', m: 3 }); a(X, { type: 'wait', m: 4 }); a(X, { type: 'submit', bed: b, p: { working: OC.cases[e.caseId].rules.dx.core[0], danger: OC.cases[e.caseId].rules.dx.must || [], resp: 'na', dispo: 'obs', esc: [] } }); }
+    const sc = E.score(e.result); const log = X.shift.log.slice(); E.finishStage(X); return { stage, log, total: sc.total, sub: sc.parts, deb: X.debrief, prog: X.prog }; };
+  const g1 = play('test_1', true), b1 = play('test_1', false), p2 = play('test_2'), p3 = play('test_3');
+  ok(g1.total === 100 && g1.sub.join() === '30,30,20,20', '第 1 題(前壁 STEMI)完整處置:100 分(診斷 30、治療 30、再評估與動向 20、安全 20)');
+  ok(b1.total < 40 && b1.sub[3] === 0 && b1.sub[0] === 0, '同一題當成胃食道逆流送回家:' + b1.total + ' 分,診斷 0、安全 0(' + b1.sub.join('/') + ')');
+  ok(p2.total > 0 && p2.total < 100 && p2.sub[0] === 30 && p2.sub[1] < 30, '只說對診斷、沒做治療:診斷滿分、治療依達成比例給分(第 2 題 ' + p2.total + ' 分:' + p2.sub.join('/') + ')');
+  ok(p2.log.filter((x) => x.type === 'wait').length === 1 && p2.log.find((x) => x.type === 'wait').m === 7 && g1.deb.log.length === g1.log.length && g1.prog === 0, '動作紀錄:連續等待合併成一筆;結束後紀錄保留在回顧資料;測驗不影響升階進度');
+  const r1 = E.replay('test_1', g1.log); ok(r1.ok && r1.score.total === 100 && E.replay('test_1', b1.log).score.total === b1.total, '由動作紀錄重算:兩種玩法都得到與當場相同的分數');
+  const total = Math.round((g1.total + p2.total + p3.total) / 3); const sheet = E.makeSheet({ who: 'T001', phase: 'pre', at: '2026-11-27', parts: [g1, p2, p3], total });
+  const v = E.verifySheet(sheet); ok(v.ok && v.codeOk && v.scoresOk && v.total === total && v.who === 'T001' && v.phase === 'pre', '成績單驗證通過:檢查碼相符,三題重算分數與所載相同(總分 ' + total + ')');
+  const body = JSON.parse(decodeURIComponent(sheet.split('.').slice(2).join('.'))); body.parts[1].total = 100; body.total = Math.round((g1.total + 100 + p3.total) / 3);
+  const forged = 'OCED1.' + sheet.split('.')[1] + '.' + encodeURIComponent(JSON.stringify(body)); const vf = E.verifySheet(forged);
+  ok(!vf.ok && !vf.codeOk && !vf.scoresOk && vf.parts[1].recomputed === p2.total, '只改分數:檢查碼不符,重算分數也與所載不同(重算仍是 ' + p2.total + ' 分)');
+  const forged2 = E.makeSheet({ who: 'T001', phase: 'pre', at: '2026-11-27', parts: [g1, Object.assign({}, p2, { total: 100 }), p3], total: Math.round((g1.total + 100 + p3.total) / 3) }); const v2 = E.verifySheet(forged2);
+  ok(!v2.ok && v2.codeOk && !v2.scoresOk, '連檢查碼一起重新產生、但動作紀錄沒變:檢查碼相符,仍因重算分數不同而驗證失敗');
+  { const pb = (stage, b, f) => { const X = E.newGame(); E.startStage(X, stage); until(X, () => E.bed(X, b).status === 'bed'); f(X); const e = E.bed(X, b); const sc = E.score(e.result); return { stage, log: X.shift.log.slice(), total: sc.total, sub: sc.parts, used: X.shift.clock - X.shift.start }; };
+    const B1 = pb('testb_1', 4, (X) => { ord(X, 4, 'ecg', 'opioid', 'bb', 'cta_chest', 'monitor'); a(X, { type: 'consult', bed: 4, svc: 'cvs', urg: 'emergent', specific: true }); until(X, () => E.bed(X, 4).orders.every((o) => o.st === 3)); seeAll(X, 4); a(X, { type: 'vitals', bed: 4 }); a(X, { type: 'submit', bed: 4, p: { working: 'dissection', danger: [], resp: 'partial', dispo: 'proc', esc: ['bp', 'hr'], items: own(X, 4, 'team') } }); });
+    const B2 = pb('testb_2', 1, (X) => { ord(X, 1, 'cbc', 'ct_abd', 'opioid', 'npo', 'abx', 'fluids'); a(X, { type: 'consult', bed: 1, svc: 'gs', urg: 'urgent', specific: true }); until(X, () => E.bed(X, 1).orders.every((o) => o.st === 3)); seeAll(X, 1); a(X, { type: 'exam', bed: 1, id: 'abd' }); a(X, { type: 'vitals', bed: 1 }); a(X, { type: 'submit', bed: 1, p: { working: 'appendicitis', danger: [], resp: 'partial', dispo: 'ward', esc: ['perit', 'fever'], items: own(X, 1, 'team') } }); });
+    const B3 = pb('testb_3', 2, (X) => { ord(X, 2, 'bvm', 'naloxone', 'monitor'); ask(X, 2, 'emt_glu', 'chart'); exam(X, 2, 'skin'); ord(X, 2, 'remove_patch'); a(X, { type: 'wait', m: 4 }); a(X, { type: 'vitals', bed: 2 }); a(X, { type: 'submit', bed: 2, p: { working: 'opioid', danger: [], resp: 'partial', dispo: 'icu', esc: ['rr', 'gcs'], items: own(X, 2, 'team') } }); });
+    ok(B1.total === 100 && B2.total === 100 && B3.total === 100 && Math.max(B1.used, B2.used, B3.used) <= 150, 'B 卷(後測:主動脈剝離、闌尾炎、鴉片類中毒)三題完整處置都拿得到 100 分,且在 150 分鐘時限內(' + [B1.used, B2.used, B3.used].join('、') + ' 分)');
+    const sb = E.makeSheet({ who: 'T001', phase: 'post', at: '2026-11-28', parts: [B1, B2, B3], total: 100 }); const vb = E.verifySheet(sb);
+    ok(vb.ok && vb.form === 'B' && v.form === 'A', '成績單會記錄並驗證是哪一卷:前測 A 卷、後測 B 卷');
+    ok(E.verifySheet(E.makeSheet({ who: 'x', phase: 'post', at: '', parts: [B1, p2, B3], total: 85 })).why === 'format', '把兩卷的題目混在一張成績單:不接受');
+    const A2 = E.stage('test_2').beds[0].c, Bc = E.TEST_FORMS.B.map((id) => E.stage(id).beds[0].c), Ac = E.TEST_FORMS.A.map((id) => E.stage(id).beds[0].c);
+    ok(Ac.every((c) => !Bc.includes(c)) && A2 === 'abd_perf', '兩卷沒有重複的病例(A:' + Ac.join('、') + ';B:' + Bc.join('、') + ')');
+    ok(E.replay('test_1', [{ type: 'submit', bed: 3, p: { working: 'stemi', dispo: 'nowhere' } }]).err === 'replay', '動作紀錄裡出現不存在的動向代碼:重算回報錯誤,不會當掉'); }
+  ok(!E.verifySheet('hello').ok && E.verifySheet('hello').why === 'format', '不是成績單的文字:回報格式錯誤');
+  const Y = E.newGame(); Y.overrides = { cp_stemi: { dx: { core: ['gerd'] }, tx: [] } }; E.startStage(Y, 'test_1'); ok(E.caseOf(Y, Y.shift.beds[0]).rules.dx.core[0] === 'stemi', '測驗關固定用預設規則,不受教師頁面的規則覆寫影響');
+}
+
+/* 成就 */
+log('\n【測試 14】成就');
+{
+  const X = E.newGame(); X.prog = 5; X.rank = 'r'; E.startStage(X, 'r_exam', { variant: 0 }); until(X, () => E.bed(X, 3).status === 'bed');
+  ord(X, 3, 'ecg', 'monitor'); until(X, resulted(X, 3, 'ecg')); const o = E.bed(X, 3).orders.find((x) => x.id === 'ecg'); a(X, { type: 'see', bed: 3, uid: o.uid, read: OC.VIS[E.visOf(E.bed(X, 3), o)].ans }); seeAll(X, 3);
+  ord(X, 3, 'asa', 'ticagrelor'); a(X, { type: 'consult', bed: 3, svc: 'cv', urg: 'emergent', specific: true }); a(X, { type: 'vitals', bed: 3 });
+  a(X, { type: 'submit', bed: 3, p: { working: 'stemi', danger: [], resp: 'partial', dispo: 'proc', esc: ['hemo', 'vf'], items: own(X, 3, 'team') } });
+  for (const e of X.shift.beds) if (!e.closed) a(X, { type: 'submit', bed: e.bed, p: { working: OC.cases[e.caseId].dxOpts[0], danger: [], resp: 'na', dispo: 'obs', esc: [] } });
+  E.finishStage(X); const got = X.debrief.ach;
+  ok(got.includes('ecg10') && !got.includes('first') && !got.includes('floor') && !got.includes('eye'), '有一床沒過的班:拿到「十分鐘心電圖」,拿不到「第一次通關」「掌控全場」;只判讀一張也拿不到「好眼力」(' + got.join('、') + ')');
+  const again = E.achCheck(X, X.debrief); ok(again.length === 0 && X.ach.ecg10 === 1, '同一項成就只會獲得一次');
+  const Z = E.newGame(); E.startStage(Z, 'clerk_practice'); const z = Z.shift.beds[0], c = OC.cases[z.caseId]; for (const q of c.hx.filter((x) => x.k)) a(Z, { type: 'ask', bed: z.bed, id: q.id });
+  a(Z, { type: 'submit', bed: z.bed, p: { working: c.rules.dx.core[0], danger: c.rules.dx.must || [], next: c.rules.tx[0].w.next[0], keys: E.findings(Z, z).filter((f) => f.k).map((f) => f.fid) } }); E.finishStage(Z);
+  ok(Z.debrief.pass && Z.debrief.ach.includes('first') && Z.debrief.ach.includes('focus'), '只問關鍵問題就通過序章:獲得「第一次通關」「問到重點」(' + Z.debrief.ach.join('、') + ')');
+  Z.tests = { pre: { total: 20 }, post: { total: 55 } }; ok(E.achCheck(Z, null).join() === 'gain', '後測高於前測:獲得「有進步」');
+  const T = E.newGame(); E.startStage(T, 'test_1'); a(T, { type: 'submit', bed: 3, p: { working: 'stemi', danger: [], resp: 'partial', dispo: 'proc', esc: ['hemo', 'vf'] } }); E.finishStage(T);
+  ok(T.debrief.ach.length === 0 && !T.ach, '前後測的題目不會發成就(測驗只看分數)');
+  ok(E.ACH.every((x) => x.n[0] && x.n[1] && x.d[0] && x.d[1] && x.ic) && new Set(E.ACH.map((x) => x.id)).size === E.ACH.length, E.ACH.length + ' 項成就都有中英名稱與說明,代號不重複');
+}
+
+/* 出處查證 */
+log('\n【測試 15】出處待補或未能查證的規則不計入門檻');
+{
+  const all = []; for (const id in OC.cases) for (const g of ['tx', 're', 'crit']) for (const r of OC.cases[id].rules[g] || []) if (r.src) all.push(Object.assign({ id, g }, r));
+  const bad = all.filter((r) => (r.ev === 'none' || r.ev === 'nv') && r.st !== 'pending');
+  ok(OC.EVN_MISS.length === 0 && bad.length === 0, '查證標記都對得上規則;標為「出處待補」或「未能查證」的 ' + all.filter((r) => r.ev === 'none' || r.ev === 'nv').length + ' 條全部是待審、不計入門檻');
+  ok(all.every((r) => OC.REFS[r.src]) && Object.keys(OC.REFS).every((k) => OC.REFREAD[k] || k === 'R1' || OC.REFREAD[k]), '每條規則的出處代號都存在;每份出處都記錄了讀到的範圍');
+  const X = E.newGame(); X.prog = 3; X.rank = 'pgy'; E.startStage(X, 'testb_2'); ord(X, 1, 'cbc', 'ct_abd', 'opioid'); a(X, { type: 'consult', bed: 1, svc: 'gs', urg: 'urgent', specific: true }); until(X, () => E.bed(X, 1).orders.every((o) => o.st === 3)); seeAll(X, 1); a(X, { type: 'vitals', bed: 1 });
+  const r = a(X, { type: 'submit', bed: 1, p: { working: 'appendicitis', danger: [], resp: 'partial', dispo: 'ward', esc: ['perit', 'fever'], items: own(X, 1, 'team') } }).result; const npo = r.gates[1].items.find((x) => x.l[0].startsWith('禁食')), reex = r.gates[2].items.find((x) => x.l[0].includes('重做腹部檢查'));
+  ok(npo && !npo.pending && !npo.ok && npo.src === 'R30' && reex && !reex.pending && !reex.ok && !r.pass && E.score(r).total < 100, '補上公開來源後恢復計分:闌尾炎沒開禁食、止痛後沒重做腹部檢查,兩項都算沒做到,這一床不過(' + E.score(r).total + ' 分)');
+  const left = all.filter((x) => x.ev === 'none').map((x) => x.id + ':' + x.l[0]);
+  ok(left.length === 2 && all.filter((x) => x.ev === 'none').every((x) => x.st === 'pending'), '讀過原文後仍沒有依據、維持不計分的只剩 2 條(' + left.join(';') + ')');
+  const D = E.newGame(); D.prog = 4; D.rank = 'pgy'; E.startStage(D, 'pgy_exam', { variant: 1 }); ord(D, 4, 'heparin'); a(D, { type: 'wait', m: 6 }); const rd = a(D, { type: 'submit', bed: 4, p: { working: 'dissection', danger: [], resp: 'worse', dispo: 'icu', esc: ['bp', 'hr'] } }).result;
+  ok(!rd.gates[3].ok && rd.gates[3].items.some((x) => x.src === 'R24' && !x.pending), '疑似主動脈剝離給抗凝:改引用實際讀到的來源(R24)後仍是計入的重大錯誤');
+}
+
+/* 腦中風:對照台灣 2025 指引後的規則 */
+log('\n【測試 16】腦中風規則改引台灣 2025 指引');
+{
+  const R = OC.cases.first_stroke.rules; const bp = R.tx.find((x) => x.l[1].includes('above 185/110'));
+  ok(bp && bp.src === 'R36' && bp.st !== 'pending' && OC.REFS.R36 && OC.REFS.R35 && OC.ORD.lysis.dsrc === 'R35', '「血壓高於 185/110 時先降壓再溶栓」改引台灣 2025 指引並計入門檻;溶栓劑量備註引用台灣 2026 年 TNK 共識');
+  const run = (withBb) => { const X = E.newGame(); E.startStage(X, 'first_call'); a(X, { type: 'ask', bed: 3, id: 'lkw' }); ord(X, 3, 'poc_glu'); a(X, { type: 'handover', bed: 3, p: { q: 'ct_neuro', items: {}, esc: ['neuro', 'ct'] } }); until(X, () => X.shift.over); E.finishStage(X);
+    E.startStage(X, 'first_night'); const e = E.bed(X, 3); if (!e.orders.some((o) => o.id === 'ct_head')) ord(X, 3, 'ct_head'); until(X, resulted(X, 3, 'ct_head')); seeAll(X, 3); a(X, { type: 'consult', bed: 3, svc: 'neuro', urg: 'emergent', specific: true }); until(X, () => X.shift.clock - e.arr >= 72); a(X, { type: 'vitals', bed: 3 });
+    if (withBb) { ord(X, 3, 'bb'); until(X, () => e.orders.find((o) => o.id === 'bb').st === 3); a(X, { type: 'wait', m: 6 }); a(X, { type: 'vitals', bed: 3 }); }
+    ord(X, 3, 'lysis'); until(X, () => e.orders.find((o) => o.id === 'lysis').st === 3); a(X, { type: 'exam', bed: 3, id: 'neuro' }); seeAll(X, 3);
+    return { r: a(X, { type: 'submit', bed: 3, p: { working: 'stroke', danger: [], resp: 'partial', dispo: 'icu', esc: ['neuro', 'ct'], items: own(X, 3, 'team') } }).result, bpAtLysis: E.vitalsAt(X, e, e.orders.find((o) => o.id === 'lysis').t0).sbp }; };
+  const A = run(true), B = run(false); const item = (r) => r.gates[1].items.find((x) => x.l[1].includes('above 185/110'));
+  ok(item(A.r).ok && A.bpAtLysis < 185 && A.r.gates[1].ok, '先降壓(收縮壓 ' + A.bpAtLysis + ')再溶栓:治療門檻通過');
+  ok(!item(B.r).ok && B.bpAtLysis > 185 && !B.r.gates[1].ok && !B.r.pass, '收縮壓 ' + B.bpAtLysis + ' 沒降壓就溶栓:治療門檻不過(這一條以前是待審、不計分)');
+}
+
+/* 腦中風:對照 AHA/ASA 2026 全文後 */
+log('\n【測試 17】腦中風規則對照 AHA/ASA 2026 全文');
+{
+  const R = OC.cases.first_stroke.rules; const all = R.tx.concat(R.re, R.crit); const ap = R.tx.find((x) => x.l[1].includes('No antiplatelets'));
+  ok(all.every((x) => x.src === 'R34' || x.src === 'R36') && all.every((x) => x.st !== 'pending') && OC.REFS.R34[0].includes('57:e316'), '腦中風題 11 條規則全部引用台灣 2025 指引或 AHA/ASA 2026 指引,沒有待審的;不再引用 2019 年版');
+  const X = E.newGame(); E.startStage(X, 'first_call'); a(X, { type: 'ask', bed: 3, id: 'lkw' }); ord(X, 3, 'poc_glu'); a(X, { type: 'handover', bed: 3, p: { q: 'ct_neuro', items: {}, esc: ['neuro', 'ct'] } }); until(X, () => X.shift.over); E.finishStage(X);
+  E.startStage(X, 'first_night'); const e = E.bed(X, 3); if (!e.orders.some((o) => o.id === 'ct_head')) ord(X, 3, 'ct_head'); until(X, resulted(X, 3, 'ct_head')); seeAll(X, 3); a(X, { type: 'consult', bed: 3, svc: 'neuro', urg: 'emergent', specific: true }); until(X, () => X.shift.clock - e.arr >= 72); a(X, { type: 'vitals', bed: 3 });
+  ord(X, 3, 'bb'); until(X, () => e.orders.find((o) => o.id === 'bb').st === 3); a(X, { type: 'wait', m: 6 }); a(X, { type: 'vitals', bed: 3 }); ord(X, 3, 'lysis', 'asa'); until(X, () => e.orders.every((o) => o.st === 3)); a(X, { type: 'exam', bed: 3, id: 'neuro' }); seeAll(X, 3);
+  const r = a(X, { type: 'submit', bed: 3, p: { working: 'stroke', danger: [], resp: 'partial', dispo: 'icu', esc: ['neuro', 'ct'], items: own(X, 3, 'team') } }).result; const it = r.gates[1].items.find((x) => x.l[1].includes('No antiplatelets'));
+  ok(ap && ap.st !== 'pending' && it && !it.ok && !it.pending && !r.gates[1].ok, '溶栓的同時加開 aspirin:治療門檻不過(這一條以前是待審,現在依 AHA/ASA 2026 表 7 計分)');
+}
+
+/* 每關分數、星等與最佳紀錄 */
+log('\n【測試 18】每關分數、星等與最佳紀錄');
+{
+  const Z = E.newGame(); E.startStage(Z, 'clerk_practice'); let z = Z.shift.beds[0], c = OC.cases[z.caseId];
+  a(Z, { type: 'submit', bed: z.bed, p: { working: c.dxOpts.find((d) => !c.rules.dx.core.includes(d)), danger: [], next: 'home', keys: [] } }); E.finishStage(Z);
+  ok(!Z.debrief.pass && Z.debrief.stars === 0 && Z.best.clerk_practice.stars === 0 && Z.debrief.prevBest === null, '沒過關:0 星,分數 ' + Z.debrief.score + ',仍記錄為目前最佳');
+  const low = Z.debrief.score; E.startStage(Z, 'clerk_practice'); z = Z.shift.beds[0]; for (const q of c.hx.filter((x) => x.k)) a(Z, { type: 'ask', bed: z.bed, id: q.id });
+  a(Z, { type: 'submit', bed: z.bed, p: { working: c.rules.dx.core[0], danger: c.rules.dx.must || [], next: c.rules.tx[0].w.next[0], keys: E.findings(Z, z).filter((f) => f.k).map((f) => f.fid) } }); E.finishStage(Z);
+  ok(Z.debrief.pass && Z.debrief.score === 100 && Z.debrief.stars === 3 && Z.debrief.prevBest.score === low && Z.best.clerk_practice.score === 100 && Z.best.clerk_practice.stars === 3, '重玩並完整作答:100 分、三星,最佳紀錄由 ' + low + ' 更新為 100');
+  const T = E.newGame(); E.startStage(T, 'test_1'); a(T, { type: 'submit', bed: 3, p: { working: 'stemi', danger: [], resp: 'partial', dispo: 'proc', esc: ['hemo', 'vf'] } }); E.finishStage(T);
+  ok(!(T.best || {}).test_1, '前後測不記入每關最佳紀錄(測驗有自己的成績單)');
+}
+
+/* 規則資料健全性 */
+/* 前後測的毒物題(每卷第 4、5 題) */
+log('\n【測試 19】前後測的四個毒物病例');
+{
+  const con = (X, b, svc, urg) => a(X, { type: 'consult', bed: b, svc, urg: urg || 'emergent', specific: true });
+  const run = (stage, f) => { const X = E.newGame(); E.startStage(X, stage); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+    const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { stage, log: X.shift.log.slice(), total: sc.total, sub: sc.parts, pass: e.result.pass, used: X.shift.clock - X.shift.start, crit: !e.result.gates[3].ok }; };
+  const allDone = (X, b) => until(X, () => E.bed(X, b).orders.every((o) => o.st === 3));
+  const GOOD = {
+    test_4: (X, b) => { ord(X, b, 'o2', 'decon', 'atropine', 'monitor'); ask(X, b, 'scene'); exam(X, b, 'chest', 'heent'); con(X, b, 'tox'); ord(X, b, 'pam'); a(X, { type: 'wait', m: 8 }); a(X, { type: 'vitals', bed: b }); exam(X, b, 'chest'); return { working: 'op', resp: 'partial', dispo: 'icu', esc: ['sec', 'weak'] }; },
+    test_5: (X, b) => { ask(X, b, 'amount', 'intent'); ord(X, b, 'apap_lv', 'chem'); con(X, b, 'psy', 'urgent'); allDone(X, b); seeAll(X, b); ord(X, b, 'nac'); a(X, { type: 'wait', m: 9 }); return { working: 'apap', resp: 'partial', dispo: 'ward', esc: ['liver', 'leave'] }; },
+    testb_4: (X, b) => { ord(X, b, 'ecg', 'monitor'); ask(X, b, 'scene'); allDone(X, b); seeAll(X, b); ord(X, b, 'bicarb'); a(X, { type: 'wait', m: 9 }); ord(X, b, 'ecg'); allDone(X, b); seeAll(X, b); a(X, { type: 'vitals', bed: b }); return { working: 'tca', resp: 'partial', dispo: 'icu', esc: ['qrs', 'sz'] }; },
+    testb_5: (X, b) => { ask(X, b, 'heater', 'house', 'faint', 'lmp'); ord(X, b, 'o2_100', 'cohb', 'ecg', 'trop', 'upt'); con(X, b, 'hbo', 'urgent'); allDone(X, b); seeAll(X, b); exam(X, b, 'neuro'); a(X, { type: 'vitals', bed: b }); return { working: 'co', resp: 'partial', dispo: 'obs', esc: ['neuro', 'home'] }; } };
+  const g = {}; for (const k in GOOD) g[k] = run(k, GOOD[k]);
+  ok(Object.keys(g).every((k) => g[k].total === 100 && g[k].pass) && Math.max(...Object.keys(g).map((k) => g[k].used)) <= 150, '四題完整處置都拿得到 100 分且在時限內(有機磷 ' + g.test_4.used + '、acetaminophen ' + g.test_5.used + '、三環抗憂鬱劑 ' + g.testb_4.used + '、一氧化碳 ' + g.testb_5.used + ' 分)');
+  ok(Object.keys(g).every((k) => { const r = E.replay(k, g[k].log); return r.ok && r.score.total === 100; }), '四題都能由動作紀錄重算出相同分數');
+  const b4 = run('test_4', (X, b) => { ord(X, b, 'o2'); a(X, { type: 'wait', m: 20 }); return { working: 'chf', resp: 'na', dispo: 'ward', esc: ['lab'] }; });
+  ok(b4.total < 40 && b4.sub[0] === 0 && !b4.pass, '有機磷當成肺水腫、沒除污沒給 atropine、等膽鹼酯酶報告:' + b4.total + ' 分,不過');
+  const b5 = run('test_5', (X, b) => { ask(X, b, 'amount'); ord(X, b, 'chem'); return { working: 'apap', resp: 'improved', dispo: 'home', esc: ['well'] }; });
+  ok(b5.sub[0] === 30 && b5.sub[3] === 0 && b5.crit && !b5.pass, 'Acetaminophen 過量診斷對、但沒抽濃度就因肝指數正常讓病人返家:診斷滿分、安全 0 分(' + b5.total + ' 分)');
+  const c4 = run('testb_4', (X, b) => { ord(X, b, 'ecg', 'monitor', 'flumazenil'); allDone(X, b); seeAll(X, b); ord(X, b, 'bicarb'); a(X, { type: 'wait', m: 6 }); a(X, { type: 'vitals', bed: b }); return { working: 'tca', resp: 'partial', dispo: 'icu', esc: ['qrs', 'sz'] }; });
+  ok(c4.sub[1] === 30 && c4.sub[3] === 0 && !c4.pass, '三環抗憂鬱劑:其他都做對,但加開 flumazenil → 列為重大安全錯誤,安全 0 分、不過(' + c4.total + ' 分)');
+  const c5 = run('testb_5', (X, b) => { ord(X, b, 'cbc'); return { working: 'age', resp: 'improved', dispo: 'home', esc: ['spo2'] }; });
+  ok(c5.total < 20 && c5.crit, '一氧化碳當成腸胃炎、看血氧 99% 就讓病人回同一個家:' + c5.total + ' 分,列為重大安全錯誤');
+  const c5b = run('testb_5', (X, b) => { ask(X, b, 'heater'); ord(X, b, 'o2_100', 'cohb'); allDone(X, b); seeAll(X, b); a(X, { type: 'vitals', bed: b }); return { working: 'co', resp: 'partial', dispo: 'obs', esc: ['neuro'] }; });
+  ok(c5b.sub[0] === 30 && c5b.sub[1] > 0 && c5b.sub[1] < 30, '一氧化碳診斷對、給氧也測了 COHb,但沒查心臟、沒驗孕、沒討論高壓氧:治療依比例給分(' + c5b.sub[1] + '/30)');
+  ok(E.TEST_TRACKS.gen.A.length === 3 && E.TEST_TRACKS.gen.B.length === 3 && E.TEST_TRACKS.tox.A.map((id) => E.stage(id).beds[0].c).join() === 'tox_op,tox_apap,tox_bb,tox_meoh,tox_snake_h' && E.TEST_TRACKS.tox.B.map((id) => E.stage(id).beds[0].c).join() === 'tox_tca,tox_co,tox_ccb,tox_sal,tox_snake_n' && /共 5 題/.test(E.stage('test_4').n[0]) && /共 3 題/.test(E.stage('test_1').n[0]), '毒物獨立成一組測驗:一般急症每卷 3 題、毒物每卷 5 題(A:有機磷、acetaminophen、乙型阻斷劑、甲醇、赤尾鮐;B:三環抗憂鬱劑、一氧化碳、鈣離子通道阻斷劑、水楊酸、雨傘節)');
+  const toxIds = ['tox_op', 'tox_apap', 'tox_tca', 'tox_co']; const toxAll = Object.keys(OC.cases).filter((k) => k.startsWith('tox_'));
+  ok(OC.stages.filter((s) => s.demo).length === 10 && OC.stages.filter((s) => s.demo).every((s) => s.kind === 'practice' && !s.quick && !s.test) && OC.stages.filter((s) => !s.test && !s.demo).every((s) => (s.beds || []).concat(...(s.variants || [])).every((d) => !toxAll.includes(d.c))) && toxAll.length === 10, '十個毒物病例只出現在前後測與教師頁的展示關,不在任何練習關、考核或一床快診裡');
+  const rs = toxIds.reduce((acc, id) => acc.concat(['tx', 're', 'crit'].reduce((x, gk) => x.concat(OC.cases[id].rules[gk] || []), [])), []);
+  ok(rs.every((r) => OC.REFS[r.src] && OC.REFREAD[r.src]) && rs.filter((r) => r.st === 'pending').length === 3 && rs.filter((r) => r.st === 'pending').every((r) => /10 minutes/.test(r.l[1])), '毒物題 ' + rs.length + ' 條規則都有讀過原文的出處;不計分的只有 3 條「10 分鐘內」的時間門檻(遊戲設定)');
+  // 成績單:5 題的新格式,與舊版 3 題格式都能驗證
+  const three = ['test_1', 'test_2', 'test_3'].map((st) => { const X = E.newGame(); E.startStage(X, st); const b = X.shift.beds[0].bed; a(X, { type: 'submit', bed: b, p: { working: OC.cases[X.shift.beds[0].caseId].rules.dx.core[0], danger: [], resp: 'na', dispo: 'obs', esc: [] } }); return { stage: st, log: X.shift.log.slice(), total: E.score(E.bed(X, b).result).total }; });
+  const five = three.concat([g.test_4, g.test_5]); const avg = (xs) => Math.round(xs.reduce((s2, p) => s2 + p.total, 0) / xs.length);
+  const v5 = E.verifySheet(E.makeSheet({ who: 'T9', phase: 'pre', at: '2026-12-01', parts: five, total: avg(five) })), v3 = E.verifySheet(E.makeSheet({ who: 'T9', phase: 'pre', at: '2026-11-27', parts: three, total: avg(three) }));
+  const v2 = E.verifySheet(E.makeSheet({ who: 'T9', phase: 'pre', at: '2026-12-01', parts: [g.testb_4, g.testb_5], total: 100 }));
+  ok(v2.ok && v2.track === 'tox2' && v2.form === 'B' && v2.phase === 'pre' && v3.ok && v3.track === 'gen' && v3.form === 'A' && v5.ok && v5.track === 'all', '舊格式仍可驗證但另外標示:毒物只有兩題時的成績單(tox2)、五題合併格式(all);不會和五題的毒物成績混在一起統計');
+  ok(E.verifySheet(E.makeSheet({ who: 'x', phase: 'post', at: '', parts: three.concat([g.testb_4, g.testb_5]), total: 50 })).why === 'format', '把 A 卷前三題接上 B 卷的毒物題:不接受');
+  const Y = E.newGame(); Y.toxTests = { pre: { total: 40, parts: [{ total: 30 }, { total: 50 }] }, post: { total: 83, parts: [{ total: 85 }, { total: 80 }] } }; const got = E.achCheck(Y, null);
+  const Z = E.newGame(); Z.toxTests = { post: { total: 85, parts: [{ total: 100 }, { total: 70 }] } };
+  ok(got.includes('tox') && got.includes('gain') && !E.achCheck(Z, null).includes('tox'), '後測兩題毒物都 80 分以上:獲得「解毒有方」;有一題 70 分則沒有');
+}
+
+/* 今日一床與連續天數 */
+log('\n【測試 20】今日一床、連續天數、一床快診');
+{
+  const q = OC.stages.filter((s) => s.quick); const tc = OC.stages.filter((s) => s.test).map((s) => s.beds[0].c);
+  ok(q.length >= 8 && q.every((s) => s.beds.length === 1 && !tc.includes(s.beds[0].c) && s.kind === 'practice' && s.free), '一床快診題庫 ' + q.length + ' 題,每題一床,沒有任何一題是前後測的病例');
+  ok(q.every((s) => { const X = E.newGame(); const r = E.startStage(X, s.id); return r.ok && X.shift.beds[0].status === 'bed' && E.nextStep(X, X.shift.beds[0]).k; }), '每一題都能單獨開班,病人已在床上,護理師有第一步提示');
+  ok(new Set([0, 1, 2, 3, 4, 5, 6].map((d) => E.dailyStage(20000 + d))).size === Math.min(7, q.length) && E.dailyStage(20000) === E.dailyStage(20000 + q.length), '今日一床每天換一題,同一天固定同一題');
+  ok(E.quickPool('clerk').length >= 3 && E.quickPool('clerk').every((x) => x.rank === 'clerk') && E.quickPool('pgy').length > E.quickPool('clerk').length && E.quickPool('vs').length === q.length && E.stage(E.dailyStage(20001, 'clerk')).rank === 'clerk', '今日一床只出不高於目前職級的題目(Clerk ' + E.quickPool('clerk').length + ' 題、PGY ' + E.quickPool('pgy').length + ' 題、R ' + E.quickPool('r').length + ' 題、VS ' + E.quickPool('vs').length + ' 題)');
+  const X = E.newGame(); X.rank = 'vs'; const day = 20500; const id = E.dailyStage(day, 'vs');
+  E.dayMark(X, day, 'pgy_day', true, 80); ok(E.streak(X, day) === 1 && !X.days.daily[day] && X.days.dn === 0, '完成任一班:連續天數 1;不是今日那一題就不算今日一床');
+  E.dayMark(X, day, id, true, 88); E.dayMark(X, day, id, false, 60); ok(X.days.daily[day].score === 88 && X.days.daily[day].pass && X.days.dn === 1 && E.streak(X, day) === 1, '同一天重玩今日一床:保留較高分,次數與連續天數都不重複計算');
+  { const F = E.newGame(); const fid = E.dailyStage(20600, F.rank); E.dayMark(F, 20600, fid, false, 55); const n0 = F.days.dn; E.dayMark(F, 20600, fid, true, 82); ok(n0 === 0 && F.days.dn === 1 && F.days.daily[20600].pass && F.days.daily[20600].score === 82, '今日一床沒通過不算完成;同一天重玩通過後才算一次'); }
+  E.dayMark(X, day + 1, null, true, 0); const got = E.dayMark(X, day + 2, E.dailyStage(day + 2, 'vs'), true, 90);
+  ok(E.streak(X, day + 2) === 3 && got.includes('streak3') && E.streak(X, day + 3) === 3 && E.streak(X, day + 4) === 0, '連續三天:獲得「連三天」;隔天還沒玩仍顯示 3,再隔一天就歸零');
+  E.dayMark(X, day + 6, null, true, 0); ok(X.days.n === 1 && X.days.best === 3, '中斷後重新從 1 算起,最長紀錄保留 3');
+  const W = E.newGame(); let g5 = []; for (let i = 0; i < 5; i++) g5 = E.dayMark(W, 21000 + i * 3, E.dailyStage(21000 + i * 3, W.rank), true, 70); ok(g5.includes('daily5') && W.days.n === 1, '累計五次今日一床(不必連續):獲得「每日一床 ×5」');
+  { const P = E.newGame(); E.startStage(P, 'quick_cp_evolving'); const b = P.shift.beds[0].bed; a(P, { type: 'submit', bed: b, p: { working: 'gerd', danger: [], resp: 'improved', dispo: 'home', esc: [] } }); const prog = P.prog; E.finishStage(P); ok(P.prog === prog && P.best.quick_cp_evolving && P.debrief.stars === 0, '一床快診有自己的最佳紀錄,不影響升階進度'); }
+}
+
+/* 毒物前後測:卷別交錯與批次統計 */
+log('\n【測試 21】毒物測驗的卷別交錯、批次驗證與統計');
+{
+  const ids = Array.from({ length: 40 }, (_, i) => 'T' + String(i + 1).padStart(3, '0')); const nA = ids.filter((x) => E.toxOrder(x) === 'A').length;
+  ok(nA === 20 && E.toxOrder('T001') === E.toxOrder(' t001 ') && E.toxOrder('T001') !== E.toxOrder('T002'), '依編號分配先做哪一卷:40 個連號剛好 20 人先 A、20 人先 B;同一編號(不分大小寫與空白)結果固定');
+  ok(Math.abs(E.pT(2.776, 4) - 0.05) < 0.0005 && Math.abs(E.pT(2.228, 10) - 0.05) < 0.0005 && Math.abs(E.pT(1.96, 100000) - 0.05) < 0.0005, 't 分布雙尾 p 值與查表值相符(df 4、10 與大樣本的 5% 臨界值)');
+  const ps = E.pairedStats([50, 60, 55, 70, 65], [60, 72, 58, 80, 70]);
+  ok(ps.n === 5 && ps.meanDiff === 8 && Math.abs(ps.sdDiff - 3.8079) < 0.001 && Math.abs(ps.t - 4.6978) < 0.001 && Math.abs(ps.p - 0.0093) < 0.0005 && Math.abs(ps.ci[0] - 3.272) < 0.01 && Math.abs(ps.ci[1] - 12.728) < 0.01 && Math.abs(ps.dz - 2.101) < 0.001, '成對 t 檢定對照手算:平均進步 8、標準差 3.81、t(4) = 4.70、p = 0.009、95% 信賴區間 3.27 ~ 12.73、dz = 2.10');
+  const w = E.pairedStats([10, 20, 30, 40, 50, 60, 70, 80], [12, 19, 35, 44, 50, 66, 77, 78]).w;
+  ok(w.n === 7 && w.wPlus === 24.5 && w.wMinus === 3.5 && w.p > 0.05 && w.p < 0.12, 'Wilcoxon 符號等級:差值為 0 的不計、同分取平均等級(W+ = 24.5、W− = 3.5、n = 7)');
+  ok(E.pairedStats([70], [80]).t == null && E.pairedStats([70, 70], [80, 80]).t == null, '只有一對、或每個人進步都一樣(標準差 0)時不硬算檢定');
+  // 由實際作答產生成績單:三個人,兩種卷別順序
+  const con = (X, b, svc, urg) => a(X, { type: 'consult', bed: b, svc, urg: urg || 'emergent', specific: true }); const allDone = (X, b) => until(X, () => E.bed(X, b).orders.every((o) => o.st === 3));
+  const play = (stage, f) => { const X = E.newGame(); E.startStage(X, stage); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b }); const p = f ? f(X, b) : { working: OC.cases[X.shift.beds[0].caseId].rules.dx.core[0], resp: 'na', dispo: 'obs', esc: [] }; a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); return { stage, log: X.shift.log.slice(), total: E.score(E.bed(X, b).result).total }; };
+  const good = { test_4: (X, b) => { ord(X, b, 'o2', 'decon', 'atropine', 'monitor'); ask(X, b, 'scene'); exam(X, b, 'chest'); con(X, b, 'tox'); a(X, { type: 'wait', m: 8 }); a(X, { type: 'vitals', bed: b }); return { working: 'op', resp: 'partial', dispo: 'icu', esc: ['sec', 'weak'] }; },
+    testb_5: (X, b) => { ask(X, b, 'heater'); ord(X, b, 'o2_100', 'cohb', 'ecg', 'trop', 'upt'); con(X, b, 'hbo', 'urgent'); allDone(X, b); seeAll(X, b); a(X, { type: 'vitals', bed: b }); return { working: 'co', resp: 'partial', dispo: 'obs', esc: ['neuro', 'home'] }; } };
+  const P = {}; for (const id of E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B)) P[id] = { lo: play(id), hi: good[id] ? play(id, good[id]) : null };
+  const sheet = (who, phase, form, lv, at) => { const parts = E.TEST_TRACKS.tox[form].map((id, i) => P[id][lv[i]]); return E.makeSheet({ who, phase, at, parts, total: Math.round(parts.reduce((s2, p) => s2 + p.total, 0) / parts.length) }); };
+  const hiA = ['hi', 'lo', 'lo', 'lo', 'lo'], hiB = ['lo', 'hi', 'lo', 'lo', 'lo'], lo = ['lo', 'lo', 'lo', 'lo', 'lo'];
+  const S1 = [sheet('T001', 'pre', 'B', lo, '2026-12-01 09:00'), sheet('T001', 'post', 'A', hiA, '2026-12-20 09:00'), sheet('T002', 'pre', 'A', lo, '2026-12-01 09:10'), sheet('T002', 'post', 'B', hiB, '2026-12-20 09:10'),
+    sheet('T003', 'pre', 'B', lo, '2026-12-01 09:20'), sheet('T003', 'post', 'A', lo, '2026-12-20 09:20'), sheet('T003', 'post', 'A', hiA, '2026-12-21 10:00'), sheet('T004', 'pre', 'A', lo, '2026-12-01 09:30')];
+  const forged = (() => { const body = JSON.parse(decodeURIComponent(S1[2].split('.').slice(2).join('.'))); body.total = 100; body.parts[0].total = 100; return 'OCED1.' + S1[2].split('.')[1] + '.' + encodeURIComponent(JSON.stringify(body)); })();
+  const B = E.batch(S1.join('\n\n') + '\n' + forged + '  not-a-sheet  ' + sheet('', 'pre', 'A', lo, '2026-12-01'));
+  const K = B.tracks.tox;
+  ok(B.n === 10 && B.valid === 9 && B.noId === 1 && B.dup === 1 && B.rows.filter((r) => !r.ok).length === 1, '批次貼上 10 張(中間夾雜非成績單文字):9 張驗證通過;被改過分數的那張不通過、不納入統計;沒填編號 1 張、重複繳交 1 張');
+  ok(K && K.pairs === 3 && K.lone.length === 1 && /T004/.test(K.lone[0]) && !B.tracks.gen, '依編號配對出 3 人的前後測;只有前測的 T004 列為無法配對');
+  const tot = (form, lv) => Math.round(E.TEST_TRACKS.tox[form].reduce((s2, id, i) => s2 + P[id][lv[i]].total, 0) / 5);
+  ok(K.st.n === 3 && Math.abs(K.st.meanPre - (tot('B', lo) * 2 + tot('A', lo)) / 3) < 1e-9 && Math.abs(K.st.meanPost - (tot('A', hiA) * 2 + tot('B', hiB)) / 3) < 1e-9 && K.st.meanDiff > 0, '統計用的是重算分數;同一人同一次測驗交兩張時取時間較晚的一張(前測平均 ' + K.st.meanPre.toFixed(1) + ' → 後測平均 ' + K.st.meanPost.toFixed(1) + ')');
+  ok(K.order.B.n === 2 && K.order.A.n === 1 && K.forms.A.n === 4 && K.forms.B.n === 3, '另外列出各卷平均與「先做哪一卷」分組的進步幅度(先 B 2 人、先 A 1 人;A 卷 4 人次、B 卷 3 人次)');
+  const lines = B.csv.split('\r\n'); ok(lines.length === 11 && lines[0].startsWith('id,test,phase,form,datetime,total') && lines[1].startsWith('T001,tox,pre,B,2026-12-01 09:00,') && /,no:(code|score),/.test(B.csv), 'CSV 匯出:一張成績單一列,含編號、測驗、前後測、卷別、時間、總分、各題分數與驗證結果');
+  ok(E.batch('').n === 0 && E.batch('亂貼一段文字').n === 0, '沒有貼任何成績單時不會出錯');
+  { const old = E.makeSheet({ who: 'T009', phase: 'pre', at: '2026-12-01', parts: [P.test_4.lo, P.test_5.lo], total: Math.round((P.test_4.lo.total + P.test_5.lo.total) / 2) }); const Bo = E.batch(old + ' ' + sheet('T009', 'post', 'B', lo, '2026-12-20'));
+    ok(Bo.valid === 2 && Bo.rows[0].track === 'tox2' && Bo.tracks.tox && Bo.tracks.tox.pairs === 0, '兩題時期的毒物成績單可以驗證,但不會拿去和五題的成績配對'); }
+}
+
+/* 毒物前後測的第 3–5 題 */
+log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離子間隙酸中毒、毒蛇咬傷)');
+{
+  const con = (X, b, svc, urg) => a(X, { type: 'consult', bed: b, svc, urg: urg || 'emergent', specific: true }); const allDone = (X, b) => until(X, () => E.bed(X, b).orders.every((o) => o.st === 3));
+  const run = (stage, f) => { const X = E.newGame(); E.startStage(X, stage); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+    const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { stage, log: X.shift.log.slice(), total: sc.total, sub: sc.parts, pass: e.result.pass, used: X.shift.clock - X.shift.start, crit: !e.result.gates[3].ok }; };
+  const GOOD = {
+    test_6: (X, b) => { ord(X, b, 'ecg', 'monitor', 'dextrose', 'fluids'); ask(X, b, 'scene'); allDone(X, b); seeAll(X, b); ord(X, b, 'glucagon_iv'); a(X, { type: 'wait', m: 8 }); a(X, { type: 'vitals', bed: b }); return { working: 'bb', resp: 'partial', dispo: 'icu', esc: ['hemo', 'glu'] }; },
+    test_7: (X, b) => { ask(X, b, 'drink', 'eye'); ord(X, b, 'vbg', 'chem', 'osm', 'fomepizole'); con(X, b, 'nephro'); allDone(X, b); seeAll(X, b); a(X, { type: 'vitals', bed: b }); return { working: 'methanol', resp: 'partial', dispo: 'icu', esc: ['vis', 'others'] }; },
+    test_8: (X, b) => { ask(X, b, 'snake', 'when'); exam(X, b, 'ext'); ord(X, b, 'immob', 'cbc', 'coag', 'opioid', 'av_hem'); allDone(X, b); seeAll(X, b); a(X, { type: 'wait', m: 31 }); exam(X, b, 'ext'); return { working: 'snake_h', resp: 'partial', dispo: 'obs', esc: ['swell', 'bleed'] }; },
+    testb_6: (X, b) => { ord(X, b, 'ecg', 'monitor', 'fluids', 'ca_gluc'); ask(X, b, 'box'); allDone(X, b); seeAll(X, b); ord(X, b, 'hie'); a(X, { type: 'wait', m: 9 }); a(X, { type: 'vitals', bed: b }); return { working: 'ccb', resp: 'partial', dispo: 'icu', esc: ['hemo', 'resp'] }; },
+    testb_7: (X, b) => { ask(X, b, 'what', 'ear'); ord(X, b, 'vbg', 'sal_lv', 'chem', 'monitor', 'bicarb', 'kcl'); con(X, b, 'nephro'); allDone(X, b); seeAll(X, b); a(X, { type: 'vitals', bed: b }); return { working: 'salicylate', resp: 'partial', dispo: 'icu', esc: ['ams', 'resp'] }; },
+    testb_8: (X, b) => { ask(X, b, 'snake', 'when'); exam(X, b, 'heent'); ord(X, b, 'vbg', 'monitor', 'av_neuro', 'intubate'); allDone(X, b); seeAll(X, b); a(X, { type: 'vitals', bed: b }); return { working: 'snake_n', resp: 'partial', dispo: 'icu', esc: ['resp', 'rxn'] }; } };
+  const g = {}; for (const k in GOOD) g[k] = run(k, GOOD[k]);
+  ok(Object.keys(g).every((k) => g[k].total === 100 && g[k].pass) && Math.max(...Object.keys(g).map((k) => g[k].used)) <= 150, '六題完整處置都拿得到 100 分且在時限內(' + Object.keys(g).map((k) => g[k].used).join('、') + ' 分鐘)');
+  ok(Object.keys(g).every((k) => { const r = E.replay(k, g[k].log); return r.ok && r.score.total === 100; }), '六題都能由動作紀錄重算出相同分數');
+  const b6 = run('test_6', (X, b) => { ord(X, b, 'atropine'); return { working: 'avb', resp: 'na', dispo: 'ward', esc: ['awake'] }; });
+  ok(b6.total < 40 && b6.sub[0] === 0 && !b6.pass, '乙型阻斷劑過量當成傳導阻滯、只打 atropine 就送一般病房:' + b6.total + ' 分,不過');
+  const b7 = run('test_7', () => ({ working: 'alcohol', resp: 'improved', dispo: 'home', esc: ['sober'] }));
+  ok(b7.total < 20 && b7.crit, '甲醇中毒當成宿醉返家:' + b7.total + ' 分,列為重大安全錯誤');
+  const b8 = run('test_8', (X, b) => { ask(X, b, 'snake'); exam(X, b, 'ext'); ord(X, b, 'immob', 'cbc', 'coag', 'opioid', 'av_hem', 'incise'); allDone(X, b); seeAll(X, b); a(X, { type: 'wait', m: 31 }); exam(X, b, 'ext'); return { working: 'snake_h', resp: 'partial', dispo: 'obs', esc: ['swell', 'bleed'] }; });
+  ok(b8.sub[1] === 30 && b8.sub[3] === 0 && b8.crit && !b8.pass, '赤尾鮐咬傷其他都做對,但切開傷口:列為重大安全錯誤,安全 0 分、不過(' + b8.total + ' 分)');
+  const c6 = run('testb_6', (X, b) => { ord(X, b, 'fluids'); a(X, { type: 'wait', m: 5 }); return { working: 'ccb', resp: 'improved', dispo: 'home', esc: ['six'] }; });
+  ok(c6.sub[0] === 30 && c6.crit && !c6.pass, '鈣離子通道阻斷劑(緩釋)過量,輸液後血壓稍回就返家:診斷滿分但列為重大安全錯誤(' + c6.total + ' 分)');
+  const c7 = run('testb_7', (X, b) => { ask(X, b, 'what'); ord(X, b, 'vbg', 'sal_lv'); allDone(X, b); seeAll(X, b); return { working: 'salicylate', resp: 'partial', dispo: 'icu', esc: ['ams', 'once'] }; });
+  ok(c7.sub[0] === 30 && c7.sub[1] > 0 && c7.sub[1] < 30 && c7.sub[2] < 20, '水楊酸中毒診斷對、也抽了濃度,但沒鹼化、沒補鉀、沒找腎臟科,還說濃度不必再追:治療與再評估依比例扣分(' + c7.sub.join('/') + ')');
+  const c8 = run('testb_8', () => ({ working: 'snake_n', resp: 'improved', dispo: 'home', esc: ['wound'] }));
+  ok(c8.sub[0] === 30 && c8.crit && !c8.pass, '雨傘節咬傷因為傷口不痛不腫就返家:診斷滿分但列為重大安全錯誤(' + c8.total + ' 分)');
+  const c8b = run('testb_8', (X, b) => { ask(X, b, 'snake'); ord(X, b, 'av_neuro', 'monitor'); a(X, { type: 'wait', m: 60 }); a(X, { type: 'vitals', bed: b }); return { working: 'snake_n', resp: 'worse', dispo: 'icu', esc: ['resp', 'rxn'] }; });
+  ok(c8b.sub[1] > 0 && c8b.sub[1] < 30 && E.vitalsAt && true, '雨傘節給了血清但沒處理呼吸道:治療依比例扣分(' + c8b.sub[1] + '/30)');
+  const ids = ['tox_bb', 'tox_ccb', 'tox_meoh', 'tox_sal', 'tox_snake_h', 'tox_snake_n'];
+  const rs = ids.reduce((acc, id) => acc.concat(['tx', 're', 'crit'].reduce((x, gk) => x.concat(OC.cases[id].rules[gk] || []), [])), []);
+  ok(rs.every((r) => OC.REFS[r.src] && OC.REFREAD[r.src]) && rs.every((r) => r.st !== 'pending') && rs.every((r) => r.ev !== 'none' && r.ev !== 'nv'), '六個病例共 ' + rs.length + ' 條規則,每條都有讀過原文的出處,沒有待審或出處待補的');
+  ok(ids.every((id) => OC.cases[id].dxOpts.every((d) => OC.DX[d]) && Object.keys(OC.cases[id].res).every((o2) => OC.ORD[o2]) && Object.keys(OC.cases[id].consult).every((sv) => OC.SVC[sv])), '六個病例用到的診斷、醫囑與會診科別都在目錄裡');
+}
+
+log('\n【資料檢查】');
+{
+  const bad = [];
+  for (const id in OC.cases) { const c = OC.cases[id], R = c.rules; const all = (R.tx || []).concat(R.re || [], R.crit || []);
+    for (const x of all) { if (x.src && !OC.REFS[x.src]) bad.push(id + ':src ' + x.src); if (!x.src && c.fam !== undefined && !x.l[0].includes('關鍵發現')) bad.push(id + ':無來源 ' + x.l[0]); }
+    for (const d of c.dxOpts) if (!OC.DX[d]) bad.push(id + ':dx ' + d); for (const d of R.dx.core.concat(R.dx.syn || [], R.dx.must || [])) if (!c.dxOpts.includes(d)) bad.push(id + ':dx 不在選項 ' + d); }
+  ok(bad.length === 0, '每條門檻規則都標示來源代號,診斷選項一致' + (bad.length ? ':' + bad.join(';') : ''));
+  const n = Object.values(OC.cases).reduce((k, c) => k + (c.rules.tx || []).concat(c.rules.re || [], c.rules.crit || []).filter((x) => x.st === 'pending').length, 0);
+  ok(n > 0, n + ' 條「待審」規則存在且不計入門檻');
+}
+log('\n結果:' + pass + ' 項通過,' + fail + ' 項失敗');
+require('fs').writeFileSync(require('path').join(__dirname, 'last-run.txt'), out.join('\n') + '\n', 'utf8');
+process.exit(fail ? 1 : 0);
