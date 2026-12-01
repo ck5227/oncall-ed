@@ -58,6 +58,7 @@
 | R41 | 2017 | Wolf SJ, Maloney GE, Shih RD, Shy BD, Brown MD. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Acute Carbon Monoxide Poisoning. Ann Emerg Med 2017;69:98–107 | 2017 年版全文(官方網站需登入,讀的是第三方轉載的 PDF);2025 年更新版只讀到公開徵求意見稿 |
 | R52 | 2023 | 解毒劑儲備網(衛生福利部委託臺北榮民總醫院臨床毒物與職業醫學科). Atropine 1 mg/1 ml/amp 阿托平:中毒物質、劑量與注意事項. 最後更新 2023/02/06 | Atropine 條目全文(由使用者貼上的文字;沒有另外上網核對該網頁) |
 | R56 | 2026 | Khanal S, Poudel S. Organophosphate poisoning: a narrative review (intermediate syndrome and critical care monitoring). Acute Crit Care 2026;41:262–269 (PMC13268731) | PMC 全文(由 AI 代理讀取) |
+| R63 | 網頁 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Flumazenil、Physostigmine 條目. pcc-vghtpe.tw/stocking | Flumazenil 與 Physostigmine 兩頁全文,由內建瀏覽器直接讀取(2026-12-01) |
 | R55 | 2017 | Mathieu D, Marroni A, Kot J. Tenth European Consensus Conference on Hyperbaric Medicine: recommendations for accepted and non-accepted clinical indications and practice of hyperbaric oxygen treatment. Diving Hyperb Med 2017;47(1):24–32 (PMC6147240) | PMC 全文的一氧化碳中毒段落,由內建瀏覽器直接讀取 |
 | R42 | 2022 | NICE guideline NG225. Self-harm: assessment, management and preventing recurrence. Published 7 September 2022 | 建議 1.5.1–1.5.5 原文,由內建瀏覽器直接讀取 |
 | R43 | 2023 | Chen RJ, Galuska MA, Hamilton RJ. Beta-Blocker Toxicity. StatPearls (NCBI Bookshelf NBK448097), updated 28 July 2023 | 全文(經 Europe PMC;經摘要式擷取)。這一章很短,幾乎沒有劑量 |
@@ -79,7 +80,7 @@
 | R51 | 2025 | Mao YC, et al. Clinical Characteristics of Snakebite Envenomings in Taiwan. Toxins 2025;17(1):14 (PMC11769513) | PMC 全文 |
 | R21 | 2019 | Powers WJ, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke 2019;50:e344–e418 | 全文;已被 2026 年版(R34)取代,目前沒有規則引用這一份 |
 
-查證統計(共 192 條):原文有寫 119、原文有寫但來源等級較低 2、部分相符 69、出處待補 2、未能查證 0、與原文相反 0。
+查證統計(共 193 條):原文有寫 120、原文有寫但來源等級較低 2、部分相符 69、出處待補 2、未能查證 0、與原文相反 0。
 
 ## 檢傷與再評估間隔(R1)
 
@@ -124,6 +125,8 @@
 | Atropine 靜脈注射(滴定) | AHA 2025 表 4:成人 1–2 mg IV,每 5 分鐘加倍(兒童 0.02 mg/kg);滴定到支氣管分泌物、支氣管痙攣與心搏過緩改善。維持輸注:每小時給負荷總量的 10–20%,成人上限 2 mg/h。國內解毒劑儲備網(2023):成人 1–2 mg、每 10–15 分鐘,可持續輸注 0.004–0.016 mg/kg/h | R33 | 待審 |
 | Pralidoxime(PAM) | AHA 2025 表 4:成人 2 g 靜脈輸注 15–30 分鐘(不可推注),或 0.6 g 肌肉注射最多 3 劑;維持 1 g/h。兒童 20–50 mg/kg,維持 10–20 mg/kg/h | R33 | 待審 |
 | 靜脈碳酸氫鈉(sodium bicarbonate) | AHA 2025 表 4:成人 50–150 mEq 推注(兒童 1–3 mEq/kg),之後 150 mEq/L 溶液以 1–3 mL/kg/h 輸注。初始目標 pH 約 7.50 或低血壓與 QRS 改善;血液 pH 不超過 7.55、血鈉不超過 155 mEq/L。注意高血鈉、鹼血症、低血鉀 | R33 | 待審 |
+| Flumazenil | 解毒劑儲備網:成人 0.1–0.2 mg IV 推注 15–30 秒,可重複到清醒或總量 1 mg。合併三環抗憂鬱劑明顯中毒、易抽搐(如癲癇病史)、安眠藥成癮者最好不要使用;給藥前先看心電圖有沒有三環抗憂鬱劑中毒表現 | R63 | 待審 |
+| Physostigmine | 解毒劑儲備網:用於抗膽鹼症候群合併中樞症狀;成人 1–2 mg IV 5–10 分鐘。避免用於有機磷或三環抗憂鬱劑中毒 | R63 | 待審 |
 | 活性碳(單次口服) | 成人 50–100 g;呼吸道沒有保護或有禁忌時不給 | R39 | 待審 |
 | N-acetylcysteine(NAC) | 口服或靜脈皆可;前 20–24 小時至少給 300 mg/kg,持續到符合停藥條件(不是固定時數) | R39 | 待審 |
 | 靜脈 glucagon | AHA 2025 表 4:成人 2–10 mg 推注(兒童 0.05–0.15 mg/kg),之後 1–15 mg/h;預期會嘔吐 | R33 | 待審 |
@@ -520,10 +523,11 @@
 | ② 治療 | 心電圖於到院 10 分鐘內完成 | 時間門檻為本遊戲設定,待審 | R38 | 待審・不計入門檻 | 部分相符:原文強調儘早處置,但沒有以分鐘計的門檻;10 分鐘是本關的設定,所以不計分 |
 | ③ 再評估 | 碳酸氫鈉後重做心電圖或重新評估生命徵象 | 確認 QRS 有沒有變窄、血壓有沒有回來,決定要不要再給 | R38 | 計入門檻・未經醫師覆核 | 部分相符:原文寫的是:沒有症狀的病人要連續追蹤生命徵象與心電圖至少 6 小時。治療後重做心電圖是由此延伸 |
 | ③ 再評估 | 連續監測 | 心律不整與抽搐可能突然發生 | R38 | 計入門檻・未經醫師覆核 | 部分相符:原文寫連續追蹤心電圖與生命徵象;沒有逐字寫「連續心電圖監測」 |
-| ④ 重大錯誤 | 給了 flumazenil | 最早可修正:AHA 2025(Class 3:有害):抽搐或心律不整風險高的病人給 flumazenil 會造成傷害;三環抗憂鬱劑中毒正是這種病人 | R33 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ④ 重大錯誤 | 給了 flumazenil | 最早可修正:解毒劑儲備網:合併三環抗憂鬱劑明顯中毒時最好不要使用 flumazenil,給藥前先確認心電圖;AHA 2025 列為 Class 3(有害) | R33 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ④ 重大錯誤 | 給了 physostigmine | 最早可修正:病人雖然是抗膽鹼症候群合併譫妄,但解毒劑儲備網明寫 physostigmine 要避免用於三環抗憂鬱劑中毒;心電圖 QRS 已變寬 | R63 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ④ 重大錯誤 | 清醒後返家 | 最早可修正:有症狀的病人要住院到持續改善為止 | R38 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
-本案規則涉及、需覆核劑量的藥物:靜脈碳酸氫鈉(sodium bicarbonate)(AHA 2025 表 4:成人 50–150 mEq 推注(兒童 1–3 mEq/kg),之後 150 mEq/L 溶液以 1–3 mL/kg/h 輸注。初始目標 pH 約 7.50 或低血壓與 QRS 改善;血液 pH 不超過 7.55、血鈉不超過 155 mEq/L。注意高血鈉、鹼血症、低血鉀;R33)
+本案規則涉及、需覆核劑量的藥物:靜脈碳酸氫鈉(sodium bicarbonate)(AHA 2025 表 4:成人 50–150 mEq 推注(兒童 1–3 mEq/kg),之後 150 mEq/L 溶液以 1–3 mL/kg/h 輸注。初始目標 pH 約 7.50 或低血壓與 QRS 改善;血液 pH 不超過 7.55、血鈉不超過 155 mEq/L。注意高血鈉、鹼血症、低血鉀;R33);Flumazenil(解毒劑儲備網:成人 0.1–0.2 mg IV 推注 15–30 秒,可重複到清醒或總量 1 mg。合併三環抗憂鬱劑明顯中毒、易抽搐(如癲癇病史)、安眠藥成癮者最好不要使用;給藥前先看心電圖有沒有三環抗憂鬱劑中毒表現;R63);Physostigmine(解毒劑儲備網:用於抗膽鹼症候群合併中樞症狀;成人 1–2 mg IV 5–10 分鐘。避免用於有機磷或三環抗憂鬱劑中毒;R63)
 
 本案的時間窗規則:「心電圖於到院 10 分鐘內完成」(R38,待審・不計入門檻)
 

@@ -491,6 +491,8 @@ log('\n【測試 19】前後測的四個毒物病例');
   ok(b5.sub[0] === 30 && b5.sub[3] === 0 && b5.crit && !b5.pass, 'Acetaminophen 過量診斷對、但沒抽濃度就因肝指數正常讓病人返家:診斷滿分、安全 0 分(' + b5.total + ' 分)');
   const c4 = run('testb_4', (X, b) => { ord(X, b, 'ecg', 'monitor', 'flumazenil'); allDone(X, b); seeAll(X, b); ord(X, b, 'bicarb'); a(X, { type: 'wait', m: 6 }); a(X, { type: 'vitals', bed: b }); return { working: 'tca', resp: 'partial', dispo: 'icu', esc: ['qrs', 'sz'] }; });
   ok(c4.sub[1] === 30 && c4.sub[3] === 0 && !c4.pass, '三環抗憂鬱劑:其他都做對,但加開 flumazenil → 列為重大安全錯誤,安全 0 分、不過(' + c4.total + ' 分)');
+  const c4p = run('testb_4', (X, b) => { ord(X, b, 'ecg', 'monitor'); allDone(X, b); seeAll(X, b); ord(X, b, 'bicarb', 'physo'); a(X, { type: 'wait', m: 8 }); a(X, { type: 'vitals', bed: b }); return { working: 'tca', resp: 'partial', dispo: 'icu', esc: ['qrs', 'sz'] }; });
+  ok(c4p.sub[1] === 30 && c4p.sub[3] === 0 && !c4p.pass, '三環抗憂鬱劑:看到抗膽鹼症候群合併譫妄就給 physostigmine → 依解毒劑儲備網列為重大安全錯誤(' + c4p.total + ' 分)');
   const c5 = run('testb_5', (X, b) => { ord(X, b, 'cbc'); return { working: 'age', resp: 'improved', dispo: 'home', esc: ['spo2'] }; });
   ok(c5.total < 20 && c5.crit, '一氧化碳當成腸胃炎、看血氧 99% 就讓病人回同一個家:' + c5.total + ' 分,列為重大安全錯誤');
   const c5b = run('testb_5', (X, b) => { ask(X, b, 'heater'); ord(X, b, 'o2_100', 'cohb'); allDone(X, b); seeAll(X, b); a(X, { type: 'vitals', bed: b }); return { working: 'co', resp: 'partial', dispo: 'obs', esc: ['neuro'] }; });

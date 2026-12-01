@@ -17,6 +17,7 @@
     R41: ['Wolf SJ, Maloney GE, Shih RD, Shy BD, Brown MD. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Acute Carbon Monoxide Poisoning. Ann Emerg Med 2017;69:98–107', '2017'],
     R52: ['解毒劑儲備網(衛生福利部委託臺北榮民總醫院臨床毒物與職業醫學科). Atropine 1 mg/1 ml/amp 阿托平:中毒物質、劑量與注意事項. 最後更新 2023/02/06', '2023'],
     R56: ['Khanal S, Poudel S. Organophosphate poisoning: a narrative review (intermediate syndrome and critical care monitoring). Acute Crit Care 2026;41:262–269 (PMC13268731)', '2026'],
+    R63: ['衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Flumazenil、Physostigmine 條目. pcc-vghtpe.tw/stocking', '網頁'],
     R55: ['Mathieu D, Marroni A, Kot J. Tenth European Consensus Conference on Hyperbaric Medicine: recommendations for accepted and non-accepted clinical indications and practice of hyperbaric oxygen treatment. Diving Hyperb Med 2017;47(1):24–32 (PMC6147240)', '2017'],
     R42: ['NICE guideline NG225. Self-harm: assessment, management and preventing recurrence. Published 7 September 2022', '2022']
   });
@@ -30,7 +31,8 @@
     pam: o(['Pralidoxime(PAM)', 'Pralidoxime (2-PAM)'], 'tx', 6, 0, null, ['AHA 2025 表 4:成人 2 g 靜脈輸注 15–30 分鐘(不可推注),或 0.6 g 肌肉注射最多 3 劑;維持 1 g/h。兒童 20–50 mg/kg,維持 10–20 mg/kg/h', 'AHA 2025 Table 4: adults 2 g IV over 15–30 minutes (do not bolus), or 0.6 g IM up to 3 doses; maintenance 1 g/h. Children 20–50 mg/kg, maintenance 10–20 mg/kg/h'], 'R33'),
     benzo: o(['靜脈 benzodiazepine(抽搐時)', 'IV benzodiazepine (for seizures)'], 'tx', 2, 0),
     bicarb: o(['靜脈碳酸氫鈉(sodium bicarbonate)', 'IV sodium bicarbonate'], 'tx', 3, 0, null, ['AHA 2025 表 4:成人 50–150 mEq 推注(兒童 1–3 mEq/kg),之後 150 mEq/L 溶液以 1–3 mL/kg/h 輸注。初始目標 pH 約 7.50 或低血壓與 QRS 改善;血液 pH 不超過 7.55、血鈉不超過 155 mEq/L。注意高血鈉、鹼血症、低血鉀', 'AHA 2025 Table 4: adults 50–150 mEq bolus (children 1–3 mEq/kg), then a 150 mEq/L solution at 1–3 mL/kg/h. Initial target pH about 7.50, or resolution of hypotension and QRS prolongation; keep serum pH at or below 7.55 and sodium at or below 155 mEq/L. Watch for hypernatremia, alkalemia and hypokalemia'], 'R33'),
-    flumazenil: o(['Flumazenil', 'Flumazenil'], 'tx', 2, 0),
+    flumazenil: o(['Flumazenil', 'Flumazenil'], 'tx', 2, 0, null, ['解毒劑儲備網:成人 0.1–0.2 mg IV 推注 15–30 秒,可重複到清醒或總量 1 mg。合併三環抗憂鬱劑明顯中毒、易抽搐(如癲癇病史)、安眠藥成癮者最好不要使用;給藥前先看心電圖有沒有三環抗憂鬱劑中毒表現', 'Antidote network: adults 0.1–0.2 mg IV over 15–30 seconds, repeated until awake or a total of 1 mg. Best avoided with significant co-ingested tricyclic toxicity, conditions prone to seizures (such as epilepsy) or hypnotic dependence; check the ECG for tricyclic toxicity before giving it'], 'R63'),
+    physo: o(['Physostigmine', 'Physostigmine'], 'tx', 6, 0, null, ['解毒劑儲備網:用於抗膽鹼症候群合併中樞症狀;成人 1–2 mg IV 5–10 分鐘。避免用於有機磷或三環抗憂鬱劑中毒', 'Antidote network: for an anticholinergic syndrome with central nervous system signs; adults 1–2 mg IV over 5–10 minutes. Avoid in organophosphate or tricyclic poisoning'], 'R63'),
     charcoal: o(['活性碳(單次口服)', 'Activated charcoal (single oral dose)'], 'tx', 5, 0, null, ['成人 50–100 g;呼吸道沒有保護或有禁忌時不給', 'Adults 50–100 g; not if the airway is unprotected or it is contraindicated'], 'R39'),
     nac: o(['N-acetylcysteine(NAC)', 'N-acetylcysteine (NAC)'], 'tx', 8, 0, null, ['口服或靜脈皆可;前 20–24 小時至少給 300 mg/kg,持續到符合停藥條件(不是固定時數)', 'Oral or IV; at least 300 mg/kg in the first 20–24 hours, continued until stopping criteria are met (not for a fixed time)'], 'R39'),
     o2_100: o(['100% 氧氣(非再吸入面罩)', '100% oxygen (non-rebreather mask)'], 'tx', 1, 0)
@@ -198,11 +200,13 @@
       { w: { any: ['fluids'] }, v: { sbp: 92, dbp: 54 } },
       { w: { since: { ids: ['bicarb'], m: 5 } }, v: { sbp: 108, dbp: 64, hr: 110, gcs: 11 } },
       { w: { t: 20, notDone: ['bicarb'] }, v: { sbp: 76, dbp: 44, hr: 142, gcs: 6 } },
-      { w: { since: { ids: ['flumazenil'], m: 2 } }, v: { sbp: 74, dbp: 42, hr: 150, gcs: 5, spo2: 88 } }
+      { w: { since: { ids: ['flumazenil'], m: 2 } }, v: { sbp: 74, dbp: 42, hr: 150, gcs: 5, spo2: 88 } },
+      { w: { since: { ids: ['physo'], m: 4 } }, v: { sbp: 70, dbp: 40, hr: 40, gcs: 7 } }
     ],
     events: [
       { id: 'husband', w: { t: 12 }, alert: 1, say: ['(先生到院)她這個月換了新的藥,整瓶都空了……我中午打電話她還好好的。', '(Husband arrives) She was started on a new medicine this month and the whole bottle is empty… she sounded fine when I called at noon.'] },
       { id: 'seize', w: { t: 20, notDone: ['bicarb'] }, alert: 1, say: ['(護理師)醫師!病人全身抽搐,監視器上的波形變得很寬!', '(Nurse) Doctor! She\'s having a generalized seizure and the complexes on the monitor have gone very wide!'] },
+      { id: 'physo', w: { since: { ids: ['physo'], m: 4 } }, alert: 1, say: ['(護理師)醫師!打完 physostigmine 心跳突然掉到 40,QRS 更寬了!', '(Nurse) Doctor! After the physostigmine her heart rate dropped to 40 and the QRS is even wider!'] },
       { id: 'flum', w: { since: { ids: ['flumazenil'], m: 2 } }, alert: 1, say: ['(護理師)給完 flumazenil 就開始抽搐了,停不下來!', '(Nurse) She started seizing right after the flumazenil and it isn\'t stopping!'] }
     ],
     hx: [
@@ -261,7 +265,8 @@
       resp: [{ ok: ['partial'] }],
       dispo: [{ ok: ['icu'] }],
       crit: [
-        { id: 'flum', l: ['給了 flumazenil', 'Flumazenil given'], w: { done: 'flumazenil' }, clue: ['hx:scene', 'hx:chart'], fix: ['AHA 2025(Class 3:有害):抽搐或心律不整風險高的病人給 flumazenil 會造成傷害;三環抗憂鬱劑中毒正是這種病人', 'AHA 2025 (Class 3: Harm): flumazenil is associated with harm in patients at increased risk of seizures or arrhythmias, which is exactly the tricyclic-poisoned patient'], src: 'R33' },
+        { id: 'flum', l: ['給了 flumazenil', 'Flumazenil given'], w: { done: 'flumazenil' }, clue: ['hx:scene', 'hx:chart'], fix: ['解毒劑儲備網:合併三環抗憂鬱劑明顯中毒時最好不要使用 flumazenil,給藥前先確認心電圖;AHA 2025 列為 Class 3(有害)', 'Antidote network: flumazenil is best avoided with significant tricyclic toxicity, and the ECG should be checked first; AHA 2025 rates it Class 3 (Harm)'], src: 'R33' },
+        { id: 'physo', l: ['給了 physostigmine', 'Physostigmine given'], w: { done: 'physo' }, clue: ['hx:scene', 'ecg'], fix: ['病人雖然是抗膽鹼症候群合併譫妄,但解毒劑儲備網明寫 physostigmine 要避免用於三環抗憂鬱劑中毒;心電圖 QRS 已變寬', 'Although she has an anticholinergic syndrome with delirium, the antidote network states that physostigmine must be avoided in tricyclic poisoning; the ECG already shows a wide QRS'], src: 'R63' },
         HOME(['清醒後返家', 'Discharged once awake'], ['hx:scene', 'pe:heent'], ['有症狀的病人要住院到持續改善為止', 'Symptomatic patients are admitted until there is sustained improvement'], 'R38')
       ]
     }
