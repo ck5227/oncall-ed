@@ -59,6 +59,7 @@
 | R52 | 2023–2024 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Atropine(最後更新 2023/02/06)、Pralidoxime(2023/2/6)、Obidoxime(2024/08/31)、N-Acetylcysteine 條目. pcc-vghtpe.tw/stocking | Atropine、Pralidoxime、Obidoxime、N-Acetylcysteine 四頁全文,由內建瀏覽器直接讀取(2026-12-01;Atropine 頁與使用者先前貼上的文字一致) |
 | R56 | 2026 | Khanal S, Poudel S. Organophosphate poisoning: a narrative review (intermediate syndrome and critical care monitoring). Acute Crit Care 2026;41:262–269 (PMC13268731) | PMC 全文(由 AI 代理讀取) |
 | R63 | 網頁 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Flumazenil、Physostigmine 條目. pcc-vghtpe.tw/stocking | Flumazenil 與 Physostigmine 兩頁全文,由內建瀏覽器直接讀取(2026-12-01) |
+| R64 | 手冊 | 衛生署暨臺北榮總毒藥物防治諮詢中心. 預防中毒手冊:居家中毒怎麼辦?洗衣間(陽台)熱水器、瓦斯爐(第 66–69 頁). pcc-vghtpe.tw | 手冊第 66–69 頁全文(由中心網站取得的 PDF);儲備網本身沒有一氧化碳的臨床處置內容 |
 | R55 | 2017 | Mathieu D, Marroni A, Kot J. Tenth European Consensus Conference on Hyperbaric Medicine: recommendations for accepted and non-accepted clinical indications and practice of hyperbaric oxygen treatment. Diving Hyperb Med 2017;47(1):24–32 (PMC6147240) | PMC 全文的一氧化碳中毒段落,由內建瀏覽器直接讀取 |
 | R42 | 2022 | NICE guideline NG225. Self-harm: assessment, management and preventing recurrence. Published 7 September 2022 | 建議 1.5.1–1.5.5 原文,由內建瀏覽器直接讀取 |
 | R43 | 2023 | Chen RJ, Galuska MA, Hamilton RJ. Beta-Blocker Toxicity. StatPearls (NCBI Bookshelf NBK448097), updated 28 July 2023 | 全文(經 Europe PMC;經摘要式擷取)。這一章很短,幾乎沒有劑量 |
@@ -549,7 +550,7 @@
 | ② 治療 | 聯絡高壓氧中心安排高壓氧 | 歐洲高壓氧共識(Type 1,證據等級 B):有意識改變、神經、心臟、呼吸或精神症狀的人,不論到院時 COHb 多少都建議高壓氧;孕婦不論症狀與 COHb 都建議。本例曾昏倒、troponin 上升、驗孕陽性 | R55 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ② 治療 | 100% 氧氣於到院 10 分鐘內開始 | 時間門檻為本遊戲設定,待審 | R40 | 待審・不計入門檻 | 部分相符:原文強調儘早處置,但沒有以分鐘計的門檻;10 分鐘是本關的設定,所以不計分 |
 | ③ 再評估 | 給氧後重新評估症狀與神經學 | 氧氣給到症狀消失;要做連續的神經學檢查來看進展 | R40 | 計入門檻・未經醫師覆核 | 原文有寫 |
-| ④ 重大錯誤 | 當成腸胃炎或頭痛讓病人回到同一個環境 | 最早可修正:沒有發燒、有暴露史、多人同時有類似症狀時要想到一氧化碳;100% 氧氣要給到症狀消失,曾經昏迷或懷孕要考慮高壓氧 | R40 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ④ 重大錯誤 | 當成腸胃炎或頭痛讓病人回到同一個環境 | 最早可修正:沒有發燒、有暴露史、多人同時有類似症狀時要想到一氧化碳;100% 氧氣要給到症狀消失,曾經昏迷或懷孕要考慮高壓氧 | R40 | 計入門檻・未經醫師覆核 | 原文有寫 毒藥物防治諮詢中心手冊(R64):洗澡時突然頭痛、想吐、全身無力要立即離開並停用熱水器;中毒太嚴重或太久,治療後仍可能留下失憶、失禁、走路不穩、巴金森氏症等後遺症 |
 
 本案的時間窗規則:「100% 氧氣於到院 10 分鐘內開始」(R40,待審・不計入門檻)
 

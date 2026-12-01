@@ -295,4 +295,5 @@
   Object.assign(OC.REFREAD, { R61: ['〈簡介與血清使用注意事項〉〈赤尾青竹絲〉〈雨傘節〉三頁全文,由內建瀏覽器直接讀取(2026-12-01)', 'The full text of three pages (antivenom use, green bamboo viper, many-banded krait), read directly in the built-in browser (2026-12-01)'] });
   Object.assign(OC.REFREAD, { R62: ['2 頁 PDF 全文(由儲備網網站取得)', 'The full 2-page PDF (obtained from the antidote network website)'] });
   Object.assign(OC.REFREAD, { R63: ['Flumazenil 與 Physostigmine 兩頁全文,由內建瀏覽器直接讀取(2026-12-01)', 'The full Flumazenil and Physostigmine pages, read directly in the built-in browser (2026-12-01)'] });
+  Object.assign(OC.REFREAD, { R64: ['手冊第 66–69 頁全文(由中心網站取得的 PDF);儲備網本身沒有一氧化碳的臨床處置內容', 'The full text of handbook pages 66–69 (PDF obtained from the center website); the antidote network itself has no clinical content on carbon monoxide'] });
 })();

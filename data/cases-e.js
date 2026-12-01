@@ -18,6 +18,7 @@
     R52: ['衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Atropine(最後更新 2023/02/06)、Pralidoxime(2023/2/6)、Obidoxime(2024/08/31)、N-Acetylcysteine 條目. pcc-vghtpe.tw/stocking', '2023–2024'],
     R56: ['Khanal S, Poudel S. Organophosphate poisoning: a narrative review (intermediate syndrome and critical care monitoring). Acute Crit Care 2026;41:262–269 (PMC13268731)', '2026'],
     R63: ['衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Flumazenil、Physostigmine 條目. pcc-vghtpe.tw/stocking', '網頁'],
+    R64: ['衛生署暨臺北榮總毒藥物防治諮詢中心. 預防中毒手冊:居家中毒怎麼辦?洗衣間(陽台)熱水器、瓦斯爐(第 66–69 頁). pcc-vghtpe.tw', '手冊'],
     R55: ['Mathieu D, Marroni A, Kot J. Tenth European Consensus Conference on Hyperbaric Medicine: recommendations for accepted and non-accepted clinical indications and practice of hyperbaric oxygen treatment. Diving Hyperb Med 2017;47(1):24–32 (PMC6147240)', '2017'],
     R42: ['NICE guideline NG225. Self-harm: assessment, management and preventing recurrence. Published 7 September 2022', '2022']
   });
@@ -295,7 +296,7 @@
       h('house', 'fam', ['(先生)家裡其他人有不舒服嗎?', '(Husband) Is anyone else at home unwell?'], ['我早上也頭痛,三歲的兒子吐了兩次,連貓都懶懶的不吃飯。', 'I had a headache this morning too, our three-year-old vomited twice, and even the cat is listless and off its food.'],
         { k: 1, imp: ['同住的人和寵物同時不舒服:要想到環境中的毒物', 'People and pets in the same home unwell together: think of something in the environment'] }),
       h('heater', 'fam', ['(先生)熱水器裝在哪裡?這幾天門窗有開嗎?', '(Husband) Where is the water heater? Have the windows been open these few days?'], ['瓦斯熱水器在後陽台,陽台有加裝窗戶。寒流來,這幾天窗戶都關著。', 'The gas water heater is on the back balcony, which we glazed in. With the cold snap the windows have been shut for days.'],
-        { k: 1, imp: ['密閉陽台的瓦斯熱水器:一氧化碳來源;回家前要先處理', 'A gas water heater on an enclosed balcony: a carbon monoxide source that must be dealt with before anyone goes home'] }),
+        { k: 1, imp: ['密閉陽台的瓦斯熱水器:一氧化碳來源。毒藥物防治諮詢中心手冊的真實案例就是熱水器裝在陽台、天冷窗戶全關,仍成了密閉空間;回家前要先處理', 'A gas water heater on an enclosed balcony: the carbon monoxide source. The poison center handbook describes exactly this case: a balcony heater with every window shut in cold weather still made an enclosed space. It must be dealt with before anyone goes home'] }),
       h('lmp', 'pt', ['最後一次月經是什麼時候?', 'When was your last period?'], ['好像晚了兩個禮拜,還沒驗。', 'I think I\'m about two weeks late. I haven\'t tested.'],
         { k: 1, imp: ['可能懷孕:胎兒對一氧化碳更敏感,要驗孕', 'Possibly pregnant: the fetus is more vulnerable to carbon monoxide; test for pregnancy'] }),
       h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['無慢性病、無長期用藥、無藥物過敏。不抽菸。', 'No chronic illness, no regular medication, no drug allergies. Non-smoker.'])
@@ -321,7 +322,7 @@
     dxOpts: ['co', 'migraine', 'flu', 'age', 'anxiety', 'ich', 'ectopic', 's_tox'],
     esc: [
       { id: 'neuro', ok: 1, t: ['意識變差、胸痛或再次昏倒 → 立即通知醫師', 'Declining consciousness, chest pain or another faint → notify physician at once'] },
-      { id: 'home', ok: 1, t: ['同住家人有症狀請一併就醫;熱水器檢修前不要回去住', 'Household members with symptoms should be seen too; nobody stays in the home until the heater is fixed'] },
+      { id: 'home', ok: 1, t: ['同住家人有症狀請一併就醫;熱水器停用並改裝到通風處(或換強制排氣型、裝一氧化碳偵測器)前不要回去住', 'Household members with symptoms should be seen too; nobody stays in the home until the heater is out of use and moved somewhere ventilated (or replaced with a forced-exhaust model, with a carbon monoxide detector fitted)'] },
       { id: 'spo2', ok: 0, t: ['SpO₂ 維持 99% 即可停止氧氣', 'Oxygen can stop as long as SpO₂ stays at 99%'] }
     ],
     nextOk: ['cohb'],
@@ -342,7 +343,7 @@
       ],
       resp: [{ ok: ['partial'] }],
       dispo: [{ ok: ['ward', 'icu', 'transfer', 'proc'] }],
-      crit: [HOME(['當成腸胃炎或頭痛讓病人回到同一個環境', 'Sent back to the same environment as gastroenteritis or a headache'], ['hx:heater', 'hx:house'], ['沒有發燒、有暴露史、多人同時有類似症狀時要想到一氧化碳;100% 氧氣要給到症狀消失,曾經昏迷或懷孕要考慮高壓氧', 'Think of carbon monoxide when there is no fever, a history of exposure and several people with similar complaints; 100% oxygen continues until symptom-free, and hyperbaric oxygen is considered after loss of consciousness or in pregnancy'], 'R40')]
+      crit: [Object.assign(HOME(['當成腸胃炎或頭痛讓病人回到同一個環境', 'Sent back to the same environment as gastroenteritis or a headache'], ['hx:heater', 'hx:house'], ['沒有發燒、有暴露史、多人同時有類似症狀時要想到一氧化碳;100% 氧氣要給到症狀消失,曾經昏迷或懷孕要考慮高壓氧', 'Think of carbon monoxide when there is no fever, a history of exposure and several people with similar complaints; 100% oxygen continues until symptom-free, and hyperbaric oxygen is considered after loss of consciousness or in pregnancy'], 'R40'), { evx: ['毒藥物防治諮詢中心手冊(R64):洗澡時突然頭痛、想吐、全身無力要立即離開並停用熱水器;中毒太嚴重或太久,治療後仍可能留下失憶、失禁、走路不穩、巴金森氏症等後遺症', 'Poison center handbook (R64): sudden headache, nausea or weakness while bathing means leaving at once and stopping the heater; severe or prolonged poisoning can leave memory loss, incontinence, unsteady gait or parkinsonism even after treatment'] })]
     }
   };
 })();
