@@ -637,6 +637,7 @@
   /* ── 繪製 ── */
   function render() {
     const scr = S.ui.screen === 'shift' && !S.shift ? (S.debrief ? 'debrief' : 'home') : S.ui.screen; S.ui.screen = scr;
+    if (S.shift && S.shift !== preShift) { preShift = S.shift; preloadShift(); }
     document.documentElement.lang = S.lang === 'en' ? 'en' : 'zh-Hant';
     const T1 = (p) => esc(S.lang === 'en' ? p[1] : p[0]);
     $('#top').innerHTML = `<button class="brand" data-a="home">${T1(U.title)}</button><span class="rk">${T1(OC.RANKS[S.rank])} · ${T1(U.xp)} ${S.xp}</span><span class="sp"></span>
@@ -819,11 +820,17 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
     else if (el.type === 'radio') setPath(root, path, el.dataset.v); else setPath(root, path, el.value);
     if (el.dataset.rr) render(); else save();
   }
-  function preload() {
-    const get = (src) => { const im = new Image(); im.decoding = 'async'; im.src = src; };
-    ['assets/bg_day.jpg', 'assets/bg_night.jpg'].concat(Object.keys(OC.CAST || {}).map((k) => 'assets/cast/' + k + '.webp')).forEach(get);
-    const later = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
-    later(() => (OC.VIS_RASTER || []).forEach((id) => get('assets/vis/' + id + '.jpg')));
+  /* 預先載入:首頁只載白天背景與人物;影像判讀圖等開班時才載這一班病例會用到的(手機省流量) */
+  const preloaded = {}; let preShift = null;
+  const getImg = (src) => { if (preloaded[src]) return; preloaded[src] = 1; const im = new Image(); im.decoding = 'async'; im.src = src; };
+  function preload() { ['assets/bg_day.jpg'].concat(Object.keys(OC.CAST || {}).map((k) => 'assets/cast/' + k + '.webp')).forEach(getImg); }
+  function preloadShift() {
+    const sh = S.shift; if (!sh) return; const conn = navigator.connection; if (conn && conn.saveData) return;
+    if (sh.light === 'night') getImg('assets/bg_night.jpg');
+    const ras = new Set(OC.VIS_RASTER || []); const ids = new Set();
+    for (const e of sh.beds) JSON.stringify(OC.cases[e.caseId] || {}).replace(/"v":"([a-z_0-9]+)"/g, (m, id) => { if (ras.has(id)) ids.add(id); return m; });
+    const later = (f) => (window.requestIdleCallback ? window.requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 800));   /* 畫面一直有動畫時不一定等得到閒置,所以設最長等待 */
+    later(() => ids.forEach((id) => getImg('assets/vis/' + id + '.jpg')));
   }
   function boot() {
     preload(); loadSave(); document.addEventListener('click', onClick); document.addEventListener('change', onChange);
