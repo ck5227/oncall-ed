@@ -808,7 +808,7 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
     if (!S.shift || S.ui.screen !== 'shift' || S.ui.view || ev.ctrlKey || ev.metaKey || ev.altKey) return; const tg = ev.target; if (tg && tg.matches && tg.matches('input,select,textarea')) return;
     const k = ev.key.toLowerCase(); const press = (sel) => { const el = document.querySelector(sel); if (el && !el.disabled) { ev.preventDefault(); el.click(); } };
     if (ev.key.toLowerCase() === 'a') return press('.left .btnrow [data-a="autoNav"]');
-    if (ev.key === 'ArrowRight') return press('.stepnav [data-a="stepNext"]'); if (ev.key === 'ArrowLeft') return press('.stepnav [data-a="tab"]');
+    if (ev.key === 'ArrowRight') return press(S.ui.guide ? '.guide .gfoot [data-a="stepNext"]' : '.stepnav [data-a="stepNext"]'); if (ev.key === 'ArrowLeft') return press(S.ui.guide ? '.guide .gfoot [data-a="tab"]' : '.stepnav [data-a="tab"]');   /* 引導視窗開著時步驟按鈕在視窗裡 */
     if ('1234'.includes(k) && k.length === 1) press(`.nav [data-sel="bed:${k}"]`); else if (k === 's') press('.nav [data-sel="station"]'); else if (k === 'p') press('.nav [data-sel="phone"]');
     else if (k === 'n') press('.btnrow > [data-a="skip"]'); else if ('qwer'.includes(k) && k.length === 1) { const tabs = document.querySelectorAll('.tabs [data-a="tab"]'); const el = tabs['qwer'.indexOf(k)]; if (el) { ev.preventDefault(); el.click(); } }
   }

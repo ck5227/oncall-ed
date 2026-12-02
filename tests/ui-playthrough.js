@@ -249,6 +249,8 @@
       while (hxLeft() > 0 && k++ < 12) { const left = hxLeft(); click('.guide .gbody [data-a="ask"]:not(:disabled)'); await tick(); if (left > 1 && S.ui.tab !== 'hx') { bad('還有 ' + (left - 1) + ' 題沒問就跳離問診'); break; } }
       if (n0 > 0 && S.ui.tab !== 'pe') bad('問完全部問題後沒有自動進到理學檢查(目前 ' + S.ui.tab + ')'); else ok.push('hx-complete');
       if (document.querySelector('.guide .gfoot [data-a="stepNext"]')) { const t0 = S.ui.tab; click('.guide .gfoot [data-a="stepNext"]'); await tick(); if (S.ui.tab === t0) bad('「下一步」沒有前進'); else ok.push('step-next'); }
+      { const t1 = S.ui.tab; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); await tick(); if (S.ui.tab === t1) bad('引導開著時按 → 沒有前進'); else ok.push('key-right');
+        const t2 = S.ui.tab; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })); await tick(); if (S.ui.tab === t2) bad('引導開著時按 ← 沒有後退'); else ok.push('key-left'); }
       click('.guide .vx'); await tick();
       if (document.querySelector('.guide')) bad('按 ✕ 沒有關閉'); else if (!document.querySelector('.tabbody:not(.guided)')) bad('關閉後床邊面板沒有恢復選項'); else ok.push('close');
       click('.left .btnrow [data-a="autoNav"]'); await tick();
