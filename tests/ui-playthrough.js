@@ -230,30 +230,76 @@
   };
   /* 整套:指定語言(zh/en/both),逐一把存檔設到各關卡與變體後,以畫面點擊跑過關與不過關路徑。
      which: 'pass'、'fail' 或 'all'。回傳每一項的精簡結果。 */
-  UIT.suite = function (lang, which) {
+
+  /* 引導視窗:練習關(有提示、可換下一個決定)與測驗關(只帶步驟、不給提示)。
+     特別檢查:問診問題要全部問完才自動進到理學檢查(2026-12-01 修正過的錯誤) */
+  UIT.guide = async function () {
+    issues = []; clicks = 0; const S = st(); const tick = () => new Promise((r) => setTimeout(r, 30)); const ok = []; const bad = (m) => issues.push('引導:' + m);
+    const hxLeft = () => document.querySelectorAll('.guide .gbody [data-a="ask"]:not(:disabled)').length;
+    S.guideOff = false;
+    try {
+      // 練習關
+      click('[data-a="startStage"][data-id="clerk_practice"]'); click('[data-a="introOff"]'); await tick();
+      if (!document.querySelector('.guide')) bad('練習關開班後沒有自動跳出'); else ok.push('practice-open');
+      const msg = (document.querySelector('.guide .gmsg') || {}).textContent || '';
+      if (!msg.includes(OC.MATE.n[0]) && !msg.includes(OC.MATE.n[1])) bad('練習關沒有護理師提示');
+      if (!document.querySelector('.guide .gfoot [data-a="autoNav"]')) bad('練習關沒有「換下一個決定」');
+      if (document.querySelector('.tabbody:not(.guided) [data-a="ask"]')) bad('視窗開著時床邊面板仍有同一組問診按鈕');
+      let n0 = hxLeft(), k = 0;
+      while (hxLeft() > 0 && k++ < 12) { const left = hxLeft(); click('.guide .gbody [data-a="ask"]:not(:disabled)'); await tick(); if (left > 1 && S.ui.tab !== 'hx') { bad('還有 ' + (left - 1) + ' 題沒問就跳離問診'); break; } }
+      if (n0 > 0 && S.ui.tab !== 'pe') bad('問完全部問題後沒有自動進到理學檢查(目前 ' + S.ui.tab + ')'); else ok.push('hx-complete');
+      if (document.querySelector('.guide .gfoot [data-a="stepNext"]')) { const t0 = S.ui.tab; click('.guide .gfoot [data-a="stepNext"]'); await tick(); if (S.ui.tab === t0) bad('「下一步」沒有前進'); else ok.push('step-next'); }
+      click('.guide .vx'); await tick();
+      if (document.querySelector('.guide')) bad('按 ✕ 沒有關閉'); else if (!document.querySelector('.tabbody:not(.guided)')) bad('關閉後床邊面板沒有恢復選項'); else ok.push('close');
+      click('.left .btnrow [data-a="autoNav"]'); await tick();
+      if (!document.querySelector('.guide')) bad('自動導航沒有重新叫出引導視窗'); else ok.push('reopen');
+      check('練習關引導');
+      // 測驗關
+      S.shift = null; S.debrief = null; S.ui.screen = 'home'; S.ui.guide = false; OC.ui.render();
+      set('.testcard.tox input[data-d="ui.who"]', 'UIT-GUIDE'); click('.testcard.tox [data-a="startTest"][data-ph="pre"]'); click('[data-a="introOff"]'); await tick();
+      if (!document.querySelector('.guide')) bad('測驗開班後沒有自動跳出'); else ok.push('test-open');
+      const tmsg = (document.querySelector('.guide .gmsg') || {}).textContent || '';
+      if (tmsg.includes(OC.MATE.n[0]) || tmsg.includes(OC.MATE.n[1])) bad('測驗的引導出現了護理師提示');
+      if (document.querySelector('.guide .gfoot [data-a="autoNav"]')) bad('測驗的引導出現「換下一個決定」');
+      if (!document.querySelector('.guide .gfoot [data-a="skip"]')) bad('測驗的引導沒有「跳到下一件事」');
+      if (document.querySelector('.navfab') || document.querySelector('.shift a.linkbtn')) bad('測驗畫面出現自動導航或外部連結');
+      n0 = hxLeft(); k = 0;
+      while (hxLeft() > 0 && k++ < 12) { const left = hxLeft(); click('.guide .gbody [data-a="ask"]:not(:disabled)'); await tick(); if (left > 1 && S.ui.tab !== 'hx') { bad('測驗:還有 ' + (left - 1) + ' 題沒問就跳離問診'); break; } }
+      if (n0 > 0 && S.ui.tab !== 'pe') bad('測驗:問完全部問題後沒有自動進到理學檢查'); else ok.push('test-hx');
+      click('.guide .vx'); await tick(); click('.left .btnrow [data-a="guideOpen"]'); await tick();
+      if (!document.querySelector('.guide')) bad('測驗:「打開作答引導」沒有效果'); else ok.push('test-reopen');
+      check('測驗引導');
+    } finally {
+      const T = st(); T.test = null; T.shift = null; T.debrief = null; T.toxTests = {}; T.ui.guide = false; T.guideOff = true; T.ui.screen = 'home'; OC.ui.render();
+    }
+    return { test: 'guide', viewport: window.innerWidth + '×' + window.innerHeight, clicks, issues: issues.slice(), pass: issues.length === 0, gates: [ok.join(',')], rank: st().rank };
+  };
+
+  UIT.suite = async function (lang, which) {
     const rows = []; const S0 = () => OC.ui.state;
     const setup = (stage, v, prog, rank) => { const S = S0(); S.prog = prog; S.rank = rank; if (stage) S.attempts[stage] = v; S.shift = null; S.debrief = null; S.carries = {}; S.ui.screen = 'home'; S.ui.view = null; OC.ui.render(); click(`[data-a="lang"][data-l="${lang}"]`); };
-    const run = (label, stage, v, prog, rank, fn, kind) => {
+    const run = async (label, stage, v, prog, rank, fn, kind) => {
       setup(stage, v, prog, rank);
-      try { const r = fn(); const list = Array.isArray(r) ? r : [r];
+      try { const r = await fn(); const list = Array.isArray(r) ? r : [r];
         for (const x of list) rows.push({ k: kind, t: label + (list.length > 1 ? ' / ' + x.test : ''), lang: S0().lang, vp: x.viewport, pass: x.pass, gates: x.gates, issues: x.issues, rank: x.rank, ow: document.documentElement.scrollWidth + '/' + window.innerWidth,
           extra: kind === 'fail' ? { failed: x.failedBeds, expectOk: x.expectOk, clues: x.cluesShown, retake: x.retakeBtn, promoted: x.promoted, newCase: x.newCase, next: x.nextCase, first: x.backInShift != null ? [x.pass, x.retryBtn, x.backInShift, x.clockEnd, x.clockAfterRetry] : undefined } : (x.caseId || x.beds || x.bp || x.handoverAt) });
       } catch (e) { rows.push({ k: kind, t: label, ERR: e.message, at: S0().shift ? E.fmt(S0().shift.clock) : '' }); }
     };
     const V = 'ABC';
     if (which !== 'fail') {
-      for (const v of [0, 1, 2]) run('Clerk 考核 ' + V[v], 'clerk_exam', v, 1, 'clerk', UIT.clerkExam, 'pass');
-      for (const v of [0, 1, 2]) run('PGY 考核 ' + V[v], 'pgy_exam', v, 4, 'pgy', UIT.pgy, 'pass');
-      for (const v of [0, 1]) run('R 考核 ' + V[v], 'r_exam', v, 5, 'r', () => UIT.r(), 'pass');
-      for (const v of [0, 1]) run('VS 考核 ' + V[v], 'vs_exam', v, 6, 'vs', UIT.vs, 'pass');
-      run('第一班+夜班', null, 0, 0, 'clerk', UIT.first, 'pass');
+      for (const v of [0, 1, 2]) await run('Clerk 考核 ' + V[v], 'clerk_exam', v, 1, 'clerk', UIT.clerkExam, 'pass');
+      for (const v of [0, 1, 2]) await run('PGY 考核 ' + V[v], 'pgy_exam', v, 4, 'pgy', UIT.pgy, 'pass');
+      for (const v of [0, 1]) await run('R 考核 ' + V[v], 'r_exam', v, 5, 'r', () => UIT.r(), 'pass');
+      for (const v of [0, 1]) await run('VS 考核 ' + V[v], 'vs_exam', v, 6, 'vs', UIT.vs, 'pass');
+      await run('第一班+夜班', null, 0, 0, 'clerk', UIT.first, 'pass');
+      await run('引導視窗(練習與測驗)', null, 0, 0, 'clerk', UIT.guide, 'pass');
     }
     if (which !== 'pass') {
-      for (const v of [0, 1, 2]) run('Clerk 考核 ' + V[v] + ' 不過關', 'clerk_exam', v, 1, 'clerk', UIT.fail.clerk, 'fail');
-      for (const v of [0, 1, 2]) run('PGY 考核 ' + V[v] + ' 不過關', 'pgy_exam', v, 4, 'pgy', UIT.fail.pgy, 'fail');
-      for (const v of [0, 1]) run('R 考核 ' + V[v] + ' 不過關', 'r_exam', v, 5, 'r', UIT.fail.r, 'fail');
-      for (const v of [0, 1]) run('VS 考核 ' + V[v] + ' 不過關', 'vs_exam', v, 6, 'vs', UIT.fail.vs, 'fail');
-      run('序章不過關→節點重試', null, 0, 0, 'clerk', UIT.fail.practice, 'fail');
+      for (const v of [0, 1, 2]) await run('Clerk 考核 ' + V[v] + ' 不過關', 'clerk_exam', v, 1, 'clerk', UIT.fail.clerk, 'fail');
+      for (const v of [0, 1, 2]) await run('PGY 考核 ' + V[v] + ' 不過關', 'pgy_exam', v, 4, 'pgy', UIT.fail.pgy, 'fail');
+      for (const v of [0, 1]) await run('R 考核 ' + V[v] + ' 不過關', 'r_exam', v, 5, 'r', UIT.fail.r, 'fail');
+      for (const v of [0, 1]) await run('VS 考核 ' + V[v] + ' 不過關', 'vs_exam', v, 6, 'vs', UIT.fail.vs, 'fail');
+      await run('序章不過關→節點重試', null, 0, 0, 'clerk', UIT.fail.practice, 'fail');
     }
     return rows;
   };
