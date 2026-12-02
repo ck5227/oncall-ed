@@ -4,3 +4,6 @@ docs/*.pdf
 .claude/
 *.log
 backend/.clasp.json
+
+# 使用者放在資料夾裡的參考文件(版權屬原出版者,不公開;任何位置的 PDF 都不上傳)
+*.pdf
