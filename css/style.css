@@ -548,3 +548,13 @@ button.ghost{background:transparent;border:1px dashed #b9a6e8;color:#5b3fa8}.car
 a.linkbtn{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:12px;border:1px solid #b9a6e8;background:#fff;color:#5b3fa8;text-decoration:none;font-weight:700;font-size:.92rem}
 a.linkbtn.pri{background:#5b3fa8;color:#fff;border-color:#5b3fa8}a.linkbtn.big{min-height:46px;font-size:1rem}a.linkbtn:focus-visible{outline:3px solid #ffd166}
 .twrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+/* Grok 自由問診 */
+.grok{background:var(--soft,#f6f8f8);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.grok h4{margin:0 0 6px}
+.grow{display:flex;gap:8px;margin:6px 0}
+.grow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px;background:#fff}
+.grow button{flex:none}
+.gchat{margin:6px 0}.gchat .gq{text-align:right;color:var(--mute);font-size:.92rem}
+.gchat .ga{background:#fff;border-radius:12px;padding:8px 12px;margin-top:3px;font-weight:600}
+button.link{border:none;background:none;min-height:0;padding:2px 4px;color:var(--pri);text-decoration:underline}
+.grokoff{margin:0 0 8px}

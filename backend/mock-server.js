@@ -10,6 +10,14 @@ http.createServer((req, res) => {
   req.on('end', () => {
     let d; try { d = JSON.parse(body); } catch (e) { return send(res, { ok: false, why: 'error' }); }
     if (d.action === 'list') return send(res, d.key === KEY ? { ok: true, sheets: store.map((r) => r.sheet) } : { ok: false, why: 'key' });
+    /* 假的 Grok 代理:用字面重疊挑題目,只供本機畫面測試(不呼叫 xAI) */
+    if (d.action === 'grok') {
+      const m = d.body && d.body.messages; const sys = String(m && m[0] && m[0].content || ''); let items = []; try { items = JSON.parse(sys.slice(sys.indexOf('Items:\n') + 7)); } catch (e) { /* ignore */ }
+      const q = String(m && m[1] && m[1].content || ''); const grams = (s) => { const g = new Set(); for (let i = 0; i < s.length - 1; i++) g.add(s.slice(i, i + 2).toLowerCase()); return g; };
+      const gq = grams(q); let best = null, bs = 0; for (const it of items) { let n = 0; for (const g of grams(it.question_zh + ' ' + it.question_en)) if (gq.has(g)) n++; if (n > bs) { bs = n; best = it; } }
+      const out = { id: bs >= 2 ? best.id : null };
+      return send(res, { choices: [{ message: { content: JSON.stringify(out) } }] });
+    }
     if (d.action === 'reset' && d.key === KEY) { store.length = 0; return send(res, { ok: true }); }
     const sheet = String(d.sheet || ''); if (!/^OCED1\.[0-9A-Z-]+\..+/.test(sheet) || sheet.length > 400000) return send(res, { ok: false, why: 'format' });
     store.push({ received: new Date().toISOString(), who: String(d.who || '').slice(0, 40), track: d.track, phase: d.phase, form: d.form, total: d.total, sheet });

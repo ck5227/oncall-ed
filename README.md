@@ -1,5 +1,13 @@
 # 急診室小醫師｜On Call: ED
 
+## About (English)
+
+On Call: ED is a bilingual (Traditional Chinese / English) emergency-medicine clinical-reasoning game set in a Taiwanese academic emergency department. One chapter follows a career from Clerk to PGY, resident (R), and attending (VS). At each bed you take a history, examine the patient, record a differential, order tests and treatment, call a consult, and choose a disposition or hand over. Scoring rules are mapped to cited clinical sources. GitHub Actions runs the engine tests, an evidence-based-medicine audit, and content checks on every push. Optional pre-tests and post-tests write a score sheet a teacher can verify, and an optional intake backend can collect those sheets. It is a web page: playable on a phone, with nothing to install. Try it at https://ck5227.github.io/oncall-ed/.
+
+Ask in your own words (Grok) lets the player type a history question. Grok only decides which of the history questions still available for that bed the player is asking (or that none fits); the game then shows the answer already written in the case, so the model cannot add facts or reveal other answers. The game engine still runs the clock and the score, and the feature is off in pre/post-tests. The player's xAI API key stays only in their browser and is sent only to api.x.ai. `grok.proxy` in `js/config.js` can point to a backend of your own instead; the repo ships only a local mock (`backend/mock-server.js`).
+
+Every case is fictional. This game is not a clinical guideline.
+
 繁體中文／英文雙語、以台灣醫學中心急診為背景的臨床推理養成遊戲。首章可從 Clerk 序章一路玩到 VS 督導考核。
 全部病例為虛構;本遊戲不是臨床指引,規則尚待急診醫師覆核(見 `docs/CLINICAL-EVIDENCE.md`)。
 

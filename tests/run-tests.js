@@ -1,6 +1,6 @@
 /* On Call: ED — 引擎層驗收測試。執行:node tests/run-tests.js
    對應交付文件的五項實測(第 5 項的畫面部分另見 tests/ui-playthrough.js)。 */
-require('../data/catalog.js'); require('../data/cases-a.js'); require('../data/cases-b.js'); require('../data/cases-c.js'); require('../data/cases-e.js'); require('../data/cases-f.js'); require('../data/cases-d.js'); require('../js/visuals.js'); require('../js/engine.js');
+require('../data/catalog.js'); require('../data/cases-a.js'); require('../data/cases-b.js'); require('../data/cases-c.js'); require('../data/cases-e.js'); require('../data/cases-f.js'); require('../data/cases-d.js'); require('../js/visuals.js'); require('../js/engine.js'); require('../js/grok.js');
 const OC = globalThis.OC, E = OC.Engine;
 let pass = 0, fail = 0; const out = [];
 const log = (s) => { out.push(s); console.log(s); };
@@ -614,6 +614,38 @@ log('\n【資料檢查】');
   const n = Object.values(OC.cases).reduce((k, c) => k + (c.rules.tx || []).concat(c.rules.re || [], c.rules.crit || []).filter((x) => x.st === 'pending').length, 0);
   ok(n > 0, n + ' 條「待審」規則存在且不計入門檻');
 }
-log('\n結果:' + pass + ' 項通過,' + fail + ' 項失敗');
-require('fs').writeFileSync(require('path').join(__dirname, 'last-run.txt'), out.join('\n') + '\n', 'utf8');
-process.exit(fail ? 1 : 0);
+/* ───────── Grok 自由問診:只能對應到此刻可取得的題目,不能編出新事實 ───────── */
+log('\n【Grok 自由問診】');
+const grokDone = (() => {
+  const Gk = OC.Grok; const S9 = E.newGame(); E.startStage(S9, 'clerk_practice'); const enc = E.bed(S9, 2); const c = OC.cases[enc.caseId];
+  const its = Gk.items(c, enc, S9.shift.clock, E.P); const ids = its.map((x) => x.id);
+  ok(its.length > 0 && its.every((x) => Gk.TALK.includes(x.who)), '只列出會說話的來源(病歷由按鈕查閱):' + ids.join(','));
+  const m = Gk.messages({ question: 'x'.repeat(500), items: its, age: c.age, sex: c.sex, cc: c.cc[0] });
+  const txt = JSON.stringify(m);
+  ok(!txt.includes('"rules"') && !txt.includes(OC.DX[c.rules.dx.core[0]][1]) && !txt.includes(OC.DX[c.rules.dx.core[0]][0]), '送給 Grok 的內容不含規則與正確診斷');
+  ok(c.hx.filter((q) => ids.includes(q.id)).every((q) => !txt.includes(JSON.stringify(q.a[0]).slice(1, -1))), '送給 Grok 的內容不含任何答案(模型無從洩漏)');
+  ok(m[1].role === 'user' && m[1].content === 'x'.repeat(Gk.MAXQ), '玩家的問句單獨一則、截在 ' + Gk.MAXQ + ' 字');
+  ok(Gk.parse('{"id":"fever"}', ids).id === 'fever', '解析正常回覆');
+  ok(Gk.parse('{"id":"made_up"}', ids).id === null, '模型編出不存在的題目 → 視為沒有對應');
+  ok(Gk.parse('{"id":null}', ids).id === null, '模型判定沒有對應');
+  let fmt = ''; try { Gk.parse('不是 JSON', ids); } catch (e) { fmt = e.message; }
+  ok(fmt === 'format', '回覆格式錯誤 → 當成錯誤(不扣時間),不是「沒有對應」');
+  ok(Gk.parse('好的 {"id":"onset"} 另外 {x}', ids).id === 'onset', '前後有多餘文字時取第一個完整 JSON');
+  const S8 = E.newGame(); E.startStage(S8, 'clerk_practice'); a(S8, { type: 'ask', bed: 2, id: 'fever' });
+  ok(!Gk.items(c, E.bed(S8, 2), S8.shift.clock, E.P).some((x) => x.id === 'fever'), '已問過的題目不再列入(不會重複扣時間)');
+  const cfg0 = OC.CONFIG; OC.CONFIG = Object.assign({}, cfg0, { grok: { proxy: 'http://proxy.test' } }); let sent = null;
+  const spy = async (url, o) => { sent = { url, o }; return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: JSON.stringify({ id: 'fever' }) } }] }) }; };
+  return Gk.ask({ question: '有發燒嗎', items: its, age: c.age, sex: c.sex, cc: c.cc[0] }, spy).then((r) => {
+    ok(r.id === 'fever' && sent.url === 'http://proxy.test' && !JSON.stringify(sent.o.headers).includes('Authorization'), '走後端代理時不帶金鑰');
+    const before = S9.shift.clock; a(S9, { type: 'ask', bed: 2, id: r.id });
+    ok(E.bed(S9, 2).hx.fever != null && S9.shift.clock === before + E.COST.ask, '對應到的題目走原本的 ask:記錄問診並花 ' + E.COST.ask + ' 分鐘');
+    OC.CONFIG = Object.assign({}, cfg0, { grok: { proxy: '', endpoint: 'https://evil.test/' } }); const st = {}; globalThis.localStorage = { getItem: () => 'xai-fake', setItem: () => {}, removeItem: () => {} };
+    return Gk.ask({ question: 'q', items: its, age: c.age, sex: c.sex, cc: c.cc[0] }, async (url, o) => { st.url = url; return spy(url, o); });
+  }).then(() => { ok(sent.url === 'https://api.x.ai/v1/chat/completions', '直接呼叫時金鑰只送到 api.x.ai(設定檔改 endpoint 也無效)'); })
+    .catch((e) => ok(false, 'Grok 測試出錯:' + e.message)).then(() => { OC.CONFIG = cfg0; delete globalThis.localStorage; });
+})();
+grokDone.then(() => {
+  log('\n結果:' + pass + ' 項通過,' + fail + ' 項失敗');
+  require('fs').writeFileSync(require('path').join(__dirname, 'last-run.txt'), out.join('\n') + '\n', 'utf8');
+  process.exit(fail ? 1 : 0);
+});

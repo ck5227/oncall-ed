@@ -15,7 +15,7 @@
     start: ['開始', 'Start'], resume: ['繼續這一班', 'Resume shift'], replay: ['重玩練習', 'Replay for practice'], locked: ['尚未解鎖', 'Locked'], cleared: ['已完成', 'Cleared'],
     exam: ['升階考核', 'Promotion assessment'], practice: ['練習', 'Practice'], xp: ['經驗值', 'XP'], rank: ['職級', 'Rank'],
     examNote: ['考核使用未見病例;未通過時下一次會換成另一個病例。經驗值不影響升階。', 'Assessments use unseen cases; after a fail, the next attempt is a different case. XP does not affect promotion.'],
-    teacher: ['教師模式:編輯通關規則', 'Teacher mode: edit pass rules'], reset: ['清除進度', 'Reset progress'], resetQ: ['確定清除所有進度?', 'Erase all progress?'],
+    teacher: ['教師模式:編輯通關規則', 'Teacher mode: edit pass rules'], reset: ['清除進度', 'Reset progress'], resetQ: ['確定清除所有進度?(這台裝置上的 Grok 金鑰也會一併清除)', 'Erase all progress? (The Grok key on this device is removed too.)'],
     bed: ['床', 'Bed'], yrs: ['歲', 'y/o'], M: ['男', 'M'], F: ['女', 'F'], walk: ['自行就醫', 'Walk-in'], '119': ['119 送醫', 'EMS (119)'], transfer: ['外院轉入', 'Transfer in'],
     cc: ['主訴', 'Chief complaint'], triageAt: ['檢傷時間', 'Triaged at'], triageWhy: ['分級理由', 'Triage rationale'], ttas: ['檢傷', 'TTAS'], reassessIn: ['候診再評估間隔', 'Reassessment interval while waiting'], min: ['分', 'min'],
     measured: ['量測', 'Measured'], srcL: ['來源', 'Source'], triage: ['檢傷', 'Triage'], emt: ['救護技術員', 'EMT'], recheck: ['床邊重測', 'Bedside recheck'], nurse: ['護理紀錄', 'Nursing record'], monitorLive: ['監測器(即時)', 'Monitor (live)'],
@@ -74,7 +74,13 @@
     skipNext: ['⏩ 跳到下一件事', '⏩ Skip to next event'], how1: ['點一張床', 'Tap a bed'], how2: ['照 ① 到 ⑥ 一步一步做,不知道下一步就看姿姊的提示', 'Work through steps ① to ⑥; if you\'re stuck, read Hook\'s hint'], how3: ['提交後看回顧:每一項對錯都附理由與出處', 'Submit and read the review: every item comes with its reason and source'], howT: ['三步上手', 'How to play'], skipRes: ['⏩ 跳到結果', '⏩ Skip to result'], skipReply: ['⏩ 跳到回覆', '⏩ Skip to reply'],
     keys: ['鍵盤:A 下一個決定 · 1–4 床 · S 護理站 · P 電話 · Q W E R 分頁 · ← → 上一步/下一步 · N 跳到下一件事', 'Keys: A next decision · 1–4 beds · S station · P phone · Q W E R tabs · ← → previous/next step · N skip to next event'],
     stepPrev: ['上一步', 'Back'], stepOf: ['第 {i} / {n} 步', 'Step {i} of {n}'],
-    nx_hx: ['問完了,下一步', 'Done asking, next'], nx_pe: ['檢查完了,下一步', 'Done examining, next'], nx_dd: ['想好了,下一步', 'Thinking done, next'], nx_or: ['醫囑開好了,下一步', 'Orders placed, next'], nx_co: ['下一步', 'Next'], allAsked: ['能問的都問了,進到下一步。', 'Nothing left to ask. Moving to the next step.'], shiftEnd: ['交班', 'Handover'],
+    nx_hx: ['問完了,下一步', 'Done asking, next'], nx_pe: ['檢查完了,下一步', 'Done examining, next'], nx_dd: ['想好了,下一步', 'Thinking done, next'], nx_or: ['醫囑開好了,下一步', 'Orders placed, next'], nx_co: ['下一步', 'Next'], allAsked: ['能問的都問了,進到下一步。', 'Nothing left to ask. Moving to the next step.'],
+    gkTitle: ['用自己的話問(Grok)', 'Ask in your own words (Grok)'], gkPh: ['例如:痛多久了?有沒有吃什麼藥?', 'e.g. How long has it hurt? Any medications?'], gkSend: ['問', 'Ask'], gkBusy: ['對方想一下……', 'Thinking…'],
+    gkNote: ['Grok 只判斷你問的是哪一題,回答一律是病例裡寫好的內容。對應到題目照常計時、計分;對應不到不扣時間。病歷與報告請用下方按鈕查。', 'Grok only decides which history question you are asking; the answer is always the one written in the case. A match costs time and counts as usual; no match costs nothing. Use the buttons below for the chart and reports.'],
+    gkNoMatch: ['沒有對應到還能問的題目,未扣時間', 'No match among the questions still available; no time used'], gkUnsure: ['嗯……我不太確定你的意思。', 'Hmm… I\'m not sure what you mean.'], gkStale: ['等回覆時情況變了,這一題沒有算;請再問一次。', 'Things changed while waiting, so this question was not counted. Please ask again.'], gkNone: ['這一床現在沒有還能問的問題了。', 'Nothing left to ask this patient right now.'], gk_timeout: ['Grok 太久沒回應,請再問一次或改用下方按鈕', 'Grok took too long; ask again or use the buttons below'], gk_format: ['Grok 的回覆看不懂,這一題沒有算;請再問一次', 'Could not read Grok\'s reply; nothing was counted. Please ask again'], gkSet: ['設定', 'Settings'],
+    gkKeyL: ['xAI API 金鑰', 'xAI API key'], gkKeyNote: ['金鑰只存在這台裝置的瀏覽器,不會放進進度或成績單;每次發問直接送到 xAI。不想用可以略過,下方按鈕照常可問。', 'The key stays in this device\'s browser only, never in your progress or score sheet; each question goes straight to xAI. Skip this if you like: the buttons below still work.'],
+    gkSave: ['儲存金鑰', 'Save key'], gkClear: ['清除金鑰', 'Remove key'], gkSaved: ['已儲存金鑰', 'Key saved'], gkCleared: ['已清除金鑰', 'Key removed'],
+    gk_nokey: ['請先輸入 xAI API 金鑰', 'Enter an xAI API key first'], gk_auth: ['金鑰無效或沒有權限', 'The key was rejected'], gk_limit: ['Grok 用量已達上限,請稍後再試', 'Grok rate limit reached; try again later'], gk_http: ['連不上 Grok,請改用下方按鈕', 'Could not reach Grok; use the buttons below'], shiftEnd: ['交班', 'Handover'],
     hintGo: ['去做', 'Go'], vzoom: ['點圖放大/縮小,放大後可左右拖曳', 'Tap the image to zoom in or out; drag sideways when zoomed'], skipBed: ['⏩ 跳到這床的結果', '⏩ Skip to this bed\'s result'],
     testT: ['前測與後測', 'Pre-test and post-test'], testD: ['一般急症:前測(A 卷)與後測(B 卷)各三題,題型一一對應(胸痛、腹痛、意識改變)但病例不同,每題 0–100 分。訓練前做前測、訓練後做後測,比較進步。測驗中沒有提示;成績單可交給教師驗證。', 'General emergencies: the pre-test (form A) and post-test (form B) each have three cases of matching types (chest pain, abdominal pain, altered mental status) but different patients, each scored 0–100. Take the pre-test before training and the post-test after, then compare. No hints during the test; the score sheet can be verified by your teacher.'],
     formL: ['{f} 卷', 'Form {f}'], cat0: ['胸痛', 'Chest pain'], cat1: ['腹痛', 'Abdominal pain'], cat2: ['意識改變', 'Altered mental status'], cat3: ['毒物:症候群與解毒劑', 'Toxicology: toxidrome and antidote'], cat4: ['毒物:病史與特定檢驗', 'Toxicology: history and a specific test'], cat5: ['毒物:心血管藥物過量', 'Toxicology: cardiovascular drug overdose'], cat6: ['毒物:陰離子間隙酸中毒', 'Toxicology: anion gap acidosis'], cat7: ['毒物:毒蛇咬傷', 'Toxicology: snakebite'],
@@ -330,10 +336,26 @@
       ${ev ? `<h4>${t('timeline')}</h4><ul class="plain">${ev}</ul>` : ''}
       <h4>${t('data')}</h4>${fs.length ? fs.map((f) => `<div class="find ${f.abn ? 'abn' : ''}"><b>${T(f.label)}</b>:${T(f.text)}${metaLine(f)}</div>`).join('') : `<p class="small">${t('noData')}</p>`}`;
   }
+  /* Grok 自由問診(js/grok.js):有金鑰或後端代理才出現輸入框;沒有時只顯示一行設定入口。前後測不提供 */
+  let grokBusy = null;
+  function grokBox(enc, c) {
+    const Gk = OC.Grok; if (!Gk || S.shift.kind === 'test') return '';
+    const SPK = { pt: '🧑', fam: '👪', emt: '🚑' };
+    const log = (enc.draft.chat || []).slice(-6).map((m) => { const q = m.id && c.hx.find((x) => x.id === m.id);
+      return `<div class="gchat"><div class="gq">${esc(m.q)}</div>${q ? `<div class="ga">${SPK[q.s] || '🧑'} ${T(q.a)}</div>` : `<div class="ga">🧑 ${t('gkUnsure')} <small class="na">(${t('gkNoMatch')})</small></div>`}</div>`; }).join('')
+      + (grokBusy && grokBusy.bed === enc.bed ? `<div class="gchat"><div class="gq">${esc(grokBusy.q)}</div><div class="ga na">${t('gkBusy')}</div></div>` : '');
+    const proxy = !!Gk.cfg().proxy;
+    if (!proxy && (!Gk.ready() || S.ui.grokSet)) {
+      if (!S.ui.grokSet) return `<p class="small grokoff"><button class="link" data-a="grokSet">🤖 ${t('gkTitle')}</button></p>`;
+      return `<div class="grok"><h4>${t('gkTitle')}</h4><label for="grokkey">${t('gkKeyL')}</label><div class="grow"><input id="grokkey" type="password" autocomplete="off" spellcheck="false" placeholder="xai-…"><button class="pri" data-a="grokKey">${t('gkSave')}</button>${Gk.getKey() ? `<button data-a="grokKey" data-clear="1">${t('gkClear')}</button>` : ''}</div><p class="small">${t('gkKeyNote')}</p></div>`;
+    }
+    const dis = grokBusy ? 'disabled' : '';
+    return `<div class="grok"><h4>${t('gkTitle')}</h4>${log}<div class="grow"><input id="grokq" maxlength="${Gk.MAXQ}" autocomplete="off" placeholder="${tp('gkPh')}" value="${esc(S.ui.grokDraft || '')}" ${dis}><button class="pri" data-a="grokAsk" ${dis}>${grokBusy ? t('gkBusy') : t('gkSend')} <small>+${E.COST.ask}′</small></button></div><p class="small">${t('gkNote')}${proxy ? '' : ` <button class="link" data-a="grokSet">${t('gkSet')}</button>`}</p></div>`;
+  }
   function tabHx(enc, c) {
     const now = S.shift.clock; const groups = {};
     for (const q of c.hx) (groups[q.s] = groups[q.s] || []).push(q);
-    return Object.keys(groups).map((s) => {
+    return grokBox(enc, c) + Object.keys(groups).map((s) => {
       const qs = groups[s]; const avail = qs.filter((q) => enc.hx[q.id] != null || E.P(enc, q.w, now)); const hidden = qs.length - avail.length;
       return `<h4>${T(OC.SRC[s])}</h4>` + avail.map((q) => enc.hx[q.id] != null
         ? `<div class="qa ${enc.hx[q.id] >= tPrev ? 'fresh' : ''}"><div class="q">${T(q.q)} ${keyTag(q.k)}</div><div class="a">${T(q.a)}</div>${metaLine({ src: q.s, t: enc.hx[q.id], imp: q.imp })}</div>`
@@ -687,7 +709,7 @@
     lang: (d) => { S.lang = d.l; sceneSig = ''; }, sound: () => { S.sound = !S.sound; if (S.sound) beep('result'); }, music: () => { S.music = !S.music; },
     home: () => { S.ui.screen = S.shift ? 'home' : 'home'; }, resume: () => { S.ui.screen = 'shift'; },
     teacher: () => { S.ui.screen = 'teacher'; },
-    reset: () => { if (confirm(tp('resetQ'))) { const o = S.overrides, l = S.lang, mu = S.music, ts = S.tests, tx = S.toxTests, who = S.ui.who, go = S.guideOff; S = E.newGame(); S.overrides = o; S.lang = l; S.music = mu; S.tests = ts; S.toxTests = tx; S.ui.who = who; S.guideOff = go; snaps = []; } },
+    reset: () => { if (confirm(tp('resetQ'))) { if (OC.Grok) OC.Grok.setKey('');   /* 共用電腦:清除進度時連 Grok 金鑰一起清掉 */ const o = S.overrides, l = S.lang, mu = S.music, ts = S.tests, tx = S.toxTests, who = S.ui.who, go = S.guideOff; S = E.newGame(); S.overrides = o; S.lang = l; S.music = mu; S.tests = ts; S.toxTests = tx; S.ui.who = who; S.guideOff = go; snaps = []; } },
     startStage: (d) => { const r = E.startStage(S, d.id); if (r.err) return flash(t('locked')); snaps = []; toastSeen = 0; barPrev = null; intro = d.id; snap(); const b = S.shift.beds.find((e) => e.status === 'bed'); S.ui = Object.assign(S.ui, { screen: 'shift', sel: b && S.shift.beds.length === 1 ? 'bed:' + b.bed : 'station', tab: 'hx', view: null, epi: false }); beep('shift'); },
     introOff: () => { intro = null; if (S.guideOff || !S.shift) return; if (S.shift.kind !== 'test') return H.autoNav(); const b = S.shift.beds.find((e) => !e.closed); S.ui.guide = true; if (b && b.status !== 'incoming') S.ui.sel = 'bed:' + b.bed; },
     guideOpen: () => { S.ui.guide = true; const b = S.shift && S.shift.beds.find((e) => !e.closed && e.status !== 'incoming'); if (b && !/^bed:/.test(S.ui.sel || '')) S.ui.sel = 'bed:' + b.bed; },   /* 開班後直接跳出第一個要決定的事 */
@@ -751,6 +773,25 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
     // 等待時若有新病人到院、監測器警示、病況變化或檢傷升級,立刻停下來(否則 119 到院可能被「等 5 分」錯過)
     wait: (d) => { const sh = S.shift; const n0 = sh.inbox.length; let k = 0; while (k++ < +d.m) { const r = E.act(S, { type: 'wait', m: 1 }); if (r.err) { flash(t('over')); break; } if (sh.inbox.slice(n0).some((m) => ['alarm', 'event', 'arrive', 'triage', 'time'].includes(m.k))) break; } snap(); },
     take: (d) => { act({ type: 'take', bed: +d.bed }); S.ui.sel = 'bed:' + d.bed; S.ui.tab = 'hx'; },
+    /* Grok 自由問診:Grok 只回題目代號。對應到就走引擎的 ask(計時、計分、可取得條件都不變),對應不到不扣時間。
+       等回覆期間若時鐘、選取的床或班次變了,這次回覆作廢,避免把結果算到另一個時間點 */
+    grokAsk: () => {
+      const el = $('#grokq'); const q = el ? el.value.trim().slice(0, OC.Grok.MAXQ) : ''; if (!q || grokBusy || !S.shift || S.shift.kind === 'test') return 'norender';
+      const bed = curBed(); const enc = E.bed(S, bed); if (!enc) return 'norender'; const c = OC.cases[enc.caseId];
+      const its = OC.Grok.items(c, enc, S.shift.clock, E.P); if (!its.length) { flash(t('gkNone')); return 'norender'; }
+      const en = S.lang === 'en'; const job = grokBusy = { q, bed, sh: S.shift, clock: S.shift.clock }; S.ui.grokDraft = '';
+      const back = () => { const f = $('#grokq'); if (f) f.focus(); };
+      OC.Grok.ask({ question: q, items: its, age: c.age, sex: c.sex, cc: en ? c.cc[1] : c.cc[0] })
+        .then((res) => { grokBusy = null; const e2 = S.shift === job.sh && !job.sh.over && S.shift.clock === job.clock && curBed() === bed && E.bed(S, bed);
+          if (!e2) { S.ui.grokDraft = q; flash(t('gkStale')); render(); return back(); }
+          run('grokDone', { q, id: res.id || '' }); setTimeout(back, 0); })
+        .catch((err) => { grokBusy = null; const k = ['nokey', 'auth', 'limit', 'timeout', 'format'].includes(err.message) ? err.message : 'http'; flash(t('gk_' + k)); if (k === 'nokey' || k === 'auth') S.ui.grokSet = true; S.ui.grokDraft = q; render(); setTimeout(back, 0); });
+    },
+    grokDone: (d) => { const enc = E.bed(S, curBed()); if (!enc) return; const chat = (enc.draft.chat = enc.draft.chat || []);
+      if (!d.id) { chat.push({ q: d.q, id: null }); return; }
+      const r = act({ type: 'ask', bed: enc.bed, id: d.id }); if (r.ok) chat.push({ q: d.q, id: d.id }); },   /* 不像按鈕那樣自動跳下一步:剛問到的回答要留在畫面上 */
+    grokSet: () => { S.ui.grokSet = !S.ui.grokSet; },
+    grokKey: (d) => { if (d.clear) { OC.Grok.setKey(''); flash(t('gkCleared')); S.ui.grokSet = true; return; } const el = $('#grokkey'); const k = el ? el.value.trim() : ''; if (!k) return 'norender'; OC.Grok.setKey(k); S.ui.grokSet = false; flash(t('gkSaved')); },
     ask: (d) => { const r = act({ type: 'ask', bed: curBed(), id: d.id }); if (r.ok) setTimeout(() => { if (S.ui.screen === 'shift' && S.ui.tab === 'hx' && !S.ui.view && (() => { const box = document.querySelector('.guide .gbody') || document.querySelector('.tabbody:not(.guided)'); return box && !box.querySelector('[data-a="ask"]:not(:disabled)'); })()) {   /* 引導視窗開著時,問診按鈕在視窗裡,不在床邊面板 */ flash(t('allAsked')); run('stepNext', {}); } }, 0); }, exam: (d) => { act({ type: 'exam', bed: curBed(), id: d.id }); const enc = E.bed(S, curBed()); if (enc && E.peVis(enc, d.id) && !(enc.reads || {})['pe:' + d.id]) S.ui.view = { bed: enc.bed, pe: d.id }; },
     vitals: () => act({ type: 'vitals', bed: curBed() }), order: (d) => act({ type: 'order', bed: curBed(), id: d.id }),
     see: (d) => { const r = act({ type: 'see', bed: curBed(), uid: +d.uid }); if (r.ok) autoNext(); },
@@ -835,6 +876,7 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
   function boot() {
     preload(); loadSave(); document.addEventListener('click', onClick); document.addEventListener('change', onChange);
     document.addEventListener('keydown', onKey);
+    document.addEventListener('keydown', (ev) => { if (ev.key !== 'Enter' || ev.isComposing || ev.keyCode === 229 || !ev.target || !ev.target.id) return; if (ev.target.disabled) return; if (ev.target.id === 'grokq') { ev.preventDefault(); run('grokAsk', {}); } else if (ev.target.id === 'grokkey') { ev.preventDefault(); run('grokKey', {}); } });   /* 中文輸入法選字時的 Enter 不送出 */
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !S.ui.view && S.ui.guide && S.ui.screen === 'shift') { S.ui.guide = false; render(); } });
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && S.ui.view) { S.ui.view = null; render(); return; } if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('g[data-a]')) { ev.preventDefault(); onClick(ev); } });
     render();
