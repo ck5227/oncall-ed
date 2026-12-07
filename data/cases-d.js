@@ -161,6 +161,11 @@
           n: ['一床快診', 'One-bed quick round'], d: ['只有一位病人。把這一床從接手看到動向,通常三到五分鐘。', 'One patient only. Take this bed from first contact to disposition; usually three to five minutes.'],
           beds: [Object.assign({}, def, { at: Math.min(def.at || 0, 0), wait: 0, carry: 0 })] }); } } }
 
+  /* 只做成一床快診的病例(不屬於任何一班):carbamazepine 緩釋錠過量,重點是活性碳的時機 */
+  OC.stages.push({ id: 'quick_od_cbz', free: 1, quick: 1, rank: 'pgy', kind: 'practice', mode: 'full', light: 'night', start: 1290, end: 1380, role: ['夜班 PGY', 'Night PGY'],
+    n: ['一床快診', 'One-bed quick round'], d: ['只有一位病人。把這一床從接手看到動向,通常三到五分鐘。', 'One patient only. Take this bed from first contact to disposition; usually three to five minutes.'],
+    beds: [{ c: 'od_cbz', bed: 2, at: 0, wait: 0, carry: 0 }] });
+
   /* 第二種抗血小板藥:STEMI 為過關必要條件(ticagrelor 或 clopidogrel 皆可);NSTE-ACS 的給藥時機各院不同,維持待審 */
   const P2 = { l: ['給予第二種抗血小板藥(ticagrelor、prasugrel 或 clopidogrel)', 'Second antiplatelet given (ticagrelor, prasugrel or clopidogrel)'], w: { any: ['ticagrelor', 'prasugrel', 'clopidogrel'] }, src: 'R3' };
   for (const id of ['cp_evolving', 'cp_stemi']) OC.cases[id].rules.tx.push(Object.assign({}, P2, { why: ['STEMI 走 primary PCI:aspirin 之外再加一種 P2Y12 抑制劑。指引優先建議 ticagrelor 或 prasugrel;clopidogrel 用於前兩者不可得、不耐受或禁忌時', 'STEMI going to primary PCI: add a P2Y12 inhibitor to aspirin. The guideline prefers ticagrelor or prasugrel; clopidogrel is for when those are unavailable, not tolerated or contraindicated'] }));
@@ -296,4 +301,5 @@
   Object.assign(OC.REFREAD, { R62: ['2 頁 PDF 全文(由儲備網網站取得)', 'The full 2-page PDF (obtained from the antidote network website)'] });
   Object.assign(OC.REFREAD, { R63: ['Flumazenil 與 Physostigmine 兩頁全文,由內建瀏覽器直接讀取(2026-12-01)', 'The full Flumazenil and Physostigmine pages, read directly in the built-in browser (2026-12-01)'] });
   Object.assign(OC.REFREAD, { R64: ['手冊第 66–69 頁全文(由中心網站取得的 PDF);儲備網本身沒有一氧化碳的臨床處置內容', 'The full text of handbook pages 66–69 (PDF obtained from the center website); the antidote network itself has no clinical content on carbon monoxide'] });
+  Object.assign(OC.REFREAD, { R65: ['全文(開放取用的期刊 PDF):摘要、通則與禁忌、活性碳劑量、carbamazepine 與 benzodiazepine 兩節逐字讀過;其餘各藥物章節與附錄只查閱', 'Full text (open-access journal PDF): the abstract, general statements and contraindications, charcoal dosing, and the carbamazepine and benzodiazepine sections were read word for word; the other poison sections and appendices were only consulted'] });
 })();

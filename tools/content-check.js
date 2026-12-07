@@ -1,7 +1,7 @@
 /* 內容一致性自動檢查:找出中英文不同步、引用不存在的出處、待審規則沒寫理由等「寫錯」型問題。
    執行:node tools/content-check.js       → 有錯誤時結束碼為 1
    檢查的是文字資料本身,不判斷臨床內容對不對。 */
-require('../data/catalog.js'); require('../data/cases-a.js'); require('../data/cases-b.js'); require('../data/cases-c.js'); require('../data/cases-e.js'); require('../data/cases-f.js'); require('../data/cases-d.js');
+require('../data/catalog.js'); require('../data/cases-a.js'); require('../data/cases-b.js'); require('../data/cases-c.js'); require('../data/cases-e.js'); require('../data/cases-f.js'); require('../data/cases-g.js'); require('../data/cases-d.js');
 const OC = globalThis.OC;
 const errors = [], warns = [];
 const CJK = /[㐀-鿿豈-﫿]/;

@@ -1,5 +1,5 @@
 /* 由病例資料自動產生 docs/CLINICAL-EVIDENCE.md,確保文件與遊戲內規則一致。執行:node tools/gen-evidence.js */
-require('../data/catalog.js'); require('../data/cases-a.js'); require('../data/cases-b.js'); require('../data/cases-c.js'); require('../data/cases-e.js'); require('../data/cases-f.js'); require('../data/cases-d.js');
+require('../data/catalog.js'); require('../data/cases-a.js'); require('../data/cases-b.js'); require('../data/cases-c.js'); require('../data/cases-e.js'); require('../data/cases-f.js'); require('../data/cases-g.js'); require('../data/cases-d.js');
 const OC = globalThis.OC; const fs = require('fs'), path = require('path');
 const L = [];
 const st = (x) => (x.st === 'pending' ? '待審・不計入門檻' : '計入門檻・未經醫師覆核');

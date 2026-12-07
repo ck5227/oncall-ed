@@ -1,6 +1,6 @@
 /* On Call: ED — 引擎層驗收測試。執行:node tests/run-tests.js
    對應交付文件的五項實測(第 5 項的畫面部分另見 tests/ui-playthrough.js)。 */
-require('../data/catalog.js'); require('../data/cases-a.js'); require('../data/cases-b.js'); require('../data/cases-c.js'); require('../data/cases-e.js'); require('../data/cases-f.js'); require('../data/cases-d.js'); require('../js/visuals.js'); require('../js/engine.js'); require('../js/grok.js');
+require('../data/catalog.js'); require('../data/cases-a.js'); require('../data/cases-b.js'); require('../data/cases-c.js'); require('../data/cases-e.js'); require('../data/cases-f.js'); require('../data/cases-g.js'); require('../data/cases-d.js'); require('../js/visuals.js'); require('../js/engine.js'); require('../js/grok.js');
 const OC = globalThis.OC, E = OC.Engine;
 let pass = 0, fail = 0; const out = [];
 const log = (s) => { out.push(s); console.log(s); };
@@ -602,6 +602,21 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
   const rs = ids.reduce((acc, id) => acc.concat(['tx', 're', 'crit'].reduce((x, gk) => x.concat(OC.cases[id].rules[gk] || []), [])), []);
   ok(rs.every((r) => OC.REFS[r.src] && OC.REFREAD[r.src]) && rs.every((r) => r.st !== 'pending') && rs.every((r) => r.ev !== 'none' && r.ev !== 'nv'), '六個病例共 ' + rs.length + ' 條規則,每條都有讀過原文的出處,沒有待審或出處待補的');
   ok(ids.every((id) => OC.cases[id].dxOpts.every((d) => OC.DX[d]) && Object.keys(OC.cases[id].res).every((o2) => OC.ORD[o2]) && Object.keys(OC.cases[id].consult).every((sv) => OC.SVC[sv])), '六個病例用到的診斷、醫囑與會診科別都在目錄裡');
+  log('\n【測試 23】新增練習病例:carbamazepine 緩釋錠過量(活性碳的時機)');
+  const gv = (X, b) => E.vitalsAt(X, E.bed(X, b), X.shift.clock);
+  let vEarly, vNone, vLate, vTube;
+  const zrun = (stage, f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, stage); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+    const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, sub: sc.parts, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+  const z1 = zrun('quick_od_cbz', (X, b) => { ask(X, b, 'scene', 'swallow'); ord(X, b, 'charcoal', 'cbz_lv', 'ecg'); con(X, b, 'psy'); con(X, b, 'tox'); a(X, { type: 'wait', m: 6 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); vEarly = gv(X, b); return { working: 'cbz', resp: 'partial', dispo: 'icu', esc: ['gcs'] }; });
+  ok(z1.pass && !z1.crit && z1.total >= 85 && vEarly.gcs === 14, '問清楚藥物與時間、清醒時給活性碳、會診毒物科與精神科、住加護:過關(' + z1.total + ' 分),意識維持 GCS 14');
+  const z2 = zrun('quick_od_cbz', (X, b) => { ask(X, b, 'scene'); a(X, { type: 'wait', m: 45 }); vNone = gv(X, b); ord(X, b, 'charcoal'); a(X, { type: 'wait', m: 12 }); vLate = gv(X, b); return { working: 'cbz', resp: 'worse', dispo: 'icu', esc: ['gcs'] }; });
+  ok(vNone.gcs === 9 && vLate.spo2 === 86 && z2.crit && !z2.pass, '拖到意識變差(GCS 9)才灌活性碳又沒插管:嗆入、血氧 86%,列為重大安全錯誤');
+  const z3 = zrun('quick_od_cbz', (X, b) => { ask(X, b, 'scene'); a(X, { type: 'wait', m: 45 }); ord(X, b, 'intubate'); a(X, { type: 'wait', m: 10 }); ord(X, b, 'charcoal'); a(X, { type: 'wait', m: 8 }); vTube = gv(X, b); a(X, { type: 'vitals', bed: b }); return { working: 'cbz', resp: 'partial', dispo: 'icu', esc: ['gcs'] }; });
+  ok(!z3.crit && vTube.spo2 >= 97 && z3.sub[1] > 0, '意識變差後先插管再給活性碳:不算錯,活性碳照樣給分');
+  const z4 = zrun('quick_od_cbz', (X, b) => { ask(X, b, 'scene'); ord(X, b, 'charcoal'); return { working: 'cbz', resp: 'na', dispo: 'home', esc: [] }; });
+  ok(z4.crit && !z4.pass, '給完活性碳就讓她回家:重大安全錯誤');
+  { const c = OC.cases.od_cbz, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.every((r) => OC.REFS[r.src] && OC.REFREAD[r.src]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_od_cbz') && !E.quickPool('clerk').some((s) => s.id === 'quick_od_cbz') && !OC.stages.some((s) => s.test && s.beds.some((d) => d.c === 'od_cbz')), '新病例 ' + rz.length + ' 條規則都有讀過原文的出處;放在一床快診(PGY 以上),不在前後測裡'); }
 }
 
 log('\n【資料檢查】');
