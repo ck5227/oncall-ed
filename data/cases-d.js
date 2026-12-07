@@ -194,6 +194,10 @@
     n: ['一床快診', 'One-bed quick round'], d: ['只有一位病人。把這一床從接手看到動向,通常三到五分鐘。', 'One patient only. Take this bed from first contact to disposition; usually three to five minutes.'],
     beds: [{ c: 'bzd_mixed', bed: 2, at: 0, wait: 0, carry: 0 }] });
 
+  OC.stages.push({ id: 'quick_ana_shrimp', free: 1, quick: 1, rank: 'pgy', kind: 'practice', mode: 'full', light: 'night', start: 1170, end: 1260, role: ['小夜 PGY', 'Evening PGY'],
+    n: ['一床快診', 'One-bed quick round'], d: ['只有一位病人。把這一床從接手看到動向,通常三到五分鐘。', 'One patient only. Take this bed from first contact to disposition; usually three to five minutes.'],
+    beds: [{ c: 'ana_shrimp', bed: 1, at: 0, wait: 0, carry: 0 }] });
+
   /* 第二種抗血小板藥:STEMI 為過關必要條件(ticagrelor 或 clopidogrel 皆可);NSTE-ACS 的給藥時機各院不同,維持待審 */
   const P2 = { l: ['給予第二種抗血小板藥(ticagrelor、prasugrel 或 clopidogrel)', 'Second antiplatelet given (ticagrelor, prasugrel or clopidogrel)'], w: { any: ['ticagrelor', 'prasugrel', 'clopidogrel'] }, src: 'R3' };
   for (const id of ['cp_evolving', 'cp_stemi']) OC.cases[id].rules.tx.push(Object.assign({}, P2, { why: ['STEMI 走 primary PCI:aspirin 之外再加一種 P2Y12 抑制劑。指引優先建議 ticagrelor 或 prasugrel;clopidogrel 用於前兩者不可得、不耐受或禁忌時', 'STEMI going to primary PCI: add a P2Y12 inhibitor to aspirin. The guideline prefers ticagrelor or prasugrel; clopidogrel is for when those are unavailable, not tolerated or contraindicated'] }));
@@ -344,5 +348,6 @@
   OC.REFREAD.R63 = [OC.REFREAD.R63[0] + ';Physostigmine 一頁於 2026-12-07 重讀', OC.REFREAD.R63[1] + '; the Physostigmine page was re-read on 2026-12-07'];
   Object.assign(OC.REFREAD, { R75: ['期刊網站上的病例經過逐字讀過;前言、討論與補充資料沒有讀。只用來當病例情境的藍本,不作計分依據', 'The case presentation on the journal site was read word for word; the introduction, discussion and supplementary material were not read. Used only as the basis for the scenario, not for scoring'] });
   OC.REFREAD.R63 = [OC.REFREAD.R63[0] + ';Flumazenil 一頁於 2026-12-07 重讀', OC.REFREAD.R63[1] + '; the Flumazenil page was re-read on 2026-12-07'];
+  Object.assign(OC.REFREAD, { R76: ['Europe PMC 全文中的「定義與臨床診斷標準」開頭與「急性處置」一節逐字讀過(2026-12-08);圖 4、其餘章節與表格沒有讀', 'The opening of "Definition and clinical diagnostic criteria" and the "Acute treatment of anaphylaxis" section of the Europe PMC full text were read word for word (2026-12-08); Figure 4 and the other sections and tables were not read'] });
   OC.REFREAD.R33 = [OC.REFREAD.R33[0] + ';苯二氮平類一節的概要、成人推薦表與支持文字於 2026-12-07 重讀', OC.REFREAD.R33[1] + '; the synopsis, adult recommendation table and supporting text of the benzodiazepines section were re-read on 2026-12-07'];
 })();

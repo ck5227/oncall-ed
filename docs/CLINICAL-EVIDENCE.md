@@ -90,9 +90,10 @@
 | R73 | 2025 | Frey CG, Wilson B, Hoffmann HP, Zatarain JR, Ubani C, Paul KK, Jehle DV. Methamphetamine Overdose and Hyperthermia in a 41-Year-Old Man Found Unresponsive. Cureus 2025;17(11):e95950. doi:10.7759/cureus.95950 (PMC12672951; CC BY 4.0) | 期刊網站上的病例經過與時間表逐字讀過;前言與討論沒有讀。只用來當病例情境的藍本,不作計分依據 |
 | R74 | 2019 | Jayawickreme KP, Janaka KVC, Subasinghe SASP. Unknowing ingestion of Brugmansia suaveolens leaves presenting with signs of anticholinergic toxicity: a case report. J Med Case Rep 2019;13:322. doi:10.1186/s13256-019-2250-1 (PMC6819485; CC BY 4.0) | 期刊網站上的摘要、前言與病例經過逐字讀過;討論沒有讀。只用來當病例情境的藍本,不作計分依據 |
 | R75 | 2025 | Zhang W, Wang MS, Zhang J, Gao C. Mixed drug overdose involving clonazepam, alprazolam, and olanzapine in a 72-year-old male with Parkinson's disease: a case report. Front Neurosci 2025;19:1570726. doi:10.3389/fnins.2025.1570726 (PMC12174427; CC BY) | 期刊網站上的病例經過逐字讀過;前言、討論與補充資料沒有讀。只用來當病例情境的藍本,不作計分依據 |
+| R76 | 2020 | Cardona V, Ansotegui IJ, Ebisawa M, et al. World Allergy Organization anaphylaxis guidance 2020. World Allergy Organ J 2020;13(10):100472. doi:10.1016/j.waojou.2020.100472 (PMC7607509) | Europe PMC 全文中的「定義與臨床診斷標準」開頭與「急性處置」一節逐字讀過(2026-12-08);圖 4、其餘章節與表格沒有讀 |
 | R21 | 2019 | Powers WJ, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke 2019;50:e344–e418 | 全文;已被 2026 年版(R34)取代,目前沒有規則引用這一份 |
 
-查證統計(共 238 條):原文有寫 153、原文有寫但來源等級較低 2、部分相符 81、出處待補 2、未能查證 0、與原文相反 0。
+查證統計(共 245 條):原文有寫 157、原文有寫但來源等級較低 2、部分相符 84、出處待補 2、未能查證 0、與原文相反 0。
 
 ## 檢傷與再評估間隔(R1)
 
@@ -151,6 +152,7 @@
 | 甲烯藍(methylene blue)靜脈注射 | 解毒劑儲備網(R68):成人 1–2 mg/kg(1% 注射液 5–10 mL),靜脈注射 5–30 分鐘;給藥後 1 小時內重新評估,必要時 30–60 分鐘內可重複,總量不超過 7 mg/kg。治療前後都要測變性血紅素濃度。尿液、唾液會變藍綠色。AHA 2025(R33):G6PD 缺乏的病人可能無效並造成溶血 | R68 | 待審 |
 | Hydroxocobalamin 5 g 靜脈輸注(Cyanokit) | 解毒劑儲備網(R70):成人 5 g 以 200 mL 生理食鹽水泡製,靜脈輸注 15 分鐘;症狀沒有明顯緩解可再給第二劑 5 g,總量 10 g。兒童 70 mg/kg,不超過 5 g。給藥前先抽好血(含動脈與靜脈血液氣體)並留檢體,因為藥物是深紅色,會干擾多項檢驗;皮膚與尿液會變紅;給藥後追蹤腎功能到第 7 天 | R70 | 待審 |
 | 25% 硫代硫酸鈉(sodium thiosulfate)靜脈注射 | 解毒劑儲備網(R70):沒有 hydroxocobalamin 時可用;成人 50 mL(12.5 g)靜脈注射 10–30 分鐘,必要時追加一半劑量 | R70 | 待審 |
+| Epinephrine 肌肉注射(大腿前外側) | WAO 2020:0.01 mg/kg,最多 0.5 mg(1 mg/mL 取 0.5 mL),注射在大腿前外側;症狀沒有改善時每 5–15 分鐘重複 | R76 | 待審 |
 
 ## 逐案規則
 
@@ -822,6 +824,25 @@
 | ④ 重大錯誤 | 給了 flumazenil | 最早可修正:AHA 2025(Class 3:有害):抽搐或心律不整風險較高的成人使用 flumazenil 和傷害有關;只有排除長期 benzodiazepine 依賴與其他危險藥物的共同服用之後才安全。解毒劑儲備網也寫:安眠藥物成癮、易引起抽搐的狀況最好不要使用。本例每天吃 clonazepam 五年,又混了不明藥物 | R33 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
 本案規則涉及、需覆核劑量的藥物:Flumazenil(解毒劑儲備網:成人 0.1–0.2 mg IV 推注 15–30 秒,可重複到清醒或總量 1 mg。合併三環抗憂鬱劑明顯中毒、易抽搐(如癲癇病史)、安眠藥成癮者最好不要使用;給藥前先看心電圖有沒有三環抗憂鬱劑中毒表現;R63)
+
+### ana_shrimp｜34 歲女・吃完蝦子全身起疹、喘、頭暈
+
+- 使用關卡:一床快診
+- 核心診斷:過敏性休克(anaphylaxis)
+- 不能漏掉的危險鑑別:過敏性休克(anaphylaxis)
+- 可接受動向:急診留觀/一般病房/加護病房
+
+| 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
+|---|---|---|---|---|---|
+| ② 治療 | 大腿肌肉注射 epinephrine | 肌肉注射 epinephrine 是過敏性休克的第一線藥物,其他藥都不能取代 | R76 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 循環不穩:晶體液快速輸注 | 血壓 82/48:血管擴張又滲漏,需要補充容積(原文 20 mL/kg) | R76 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 呼吸窘迫:給氧 | SpO₂ 91%、喘鳴音:原文建議高流量氧,最好用非再吸入型面罩給 100% | R76 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ③ 再評估 | 打完 epinephrine 後重測生命徵象 | 症狀沒有改善時每 5–15 分鐘要再打一次,要重測才知道 | R76 | 計入門檻・未經醫師覆核 | 部分相符:原文是「以頻繁而規律的間隔評估血壓、心搏、灌流、呼吸與意識」,沒有寫間隔;本關只要求打完之後至少重測一次 |
+| ④ 重大錯誤 | 一開始就靜脈直接推注 epinephrine 1 mg | 最早可修正:WAO 2020:靜脈推注 epinephrine 可能造成致命性心律不整,不建議用於過敏性休克的初始治療;要用也應在監測下由有經驗的人稀釋後以輸注方式給。第一線是肌肉注射 0.5 mg | R76 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ④ 重大錯誤 | 只給抗組織胺或類固醇,沒有打 epinephrine | 最早可修正:WAO 2020:抗組織胺與類固醇是第二線,抗組織胺只對皮膚症狀有幫助,而且可能耽誤 epinephrine;所有過敏性休克都要用肌肉注射 epinephrine 治療 | R76 | 計入門檻・未經醫師覆核 | 部分相符:原文說抗組織胺的給藥可能耽誤更緊急的處置,並強調所有過敏性休克都必須用肌肉注射 epinephrine;沒有把「只給第二線藥」寫成一條禁忌,是本關依此延伸 |
+| ④ 重大錯誤 | 症狀一緩解就讓病人返家 | 最早可修正:WAO 2020:過敏性休克的病人需要留觀,嚴重反應尤其如此;約一半的雙相反應發生在最初 6–12 小時內 | R76 | 計入門檻・未經醫師覆核 | 部分相符:原文沒有寫留觀要多久;本關只要求不要直接返家 |
+
+本案規則涉及、需覆核劑量的藥物:Epinephrine 肌肉注射(大腿前外側)(WAO 2020:0.01 mg/kg,最多 0.5 mg(1 mg/mL 取 0.5 mL),注射在大腿前外側;症狀沒有改善時每 5–15 分鐘重複;R76);等張晶體液快速輸注(敗血性休克:30 mL/kg 於前 3 小時內(弱建議);R9);全身性類固醇(Prednisolone 40–50 mg PO 或等效劑量;R15)
 
 ### first_stroke｜74 歲男・頭暈、走路不穩 2 小時
 

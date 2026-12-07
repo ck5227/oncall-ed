@@ -714,6 +714,27 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     const c = OC.cases.bzd_mixed, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
     ok(rz.length === 4 && rz.every((r) => (r.src === 'R33' || r.src === 'R63') && OC.REFREAD[r.src]) && /苯二氮平類一節.*重讀/.test(OC.REFREAD.R33[0]) && c.basis === 'R75' && /CC BY/.test(OC.REFS.R75[0]) && OC.REFREAD.R75 && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_bzd_mixed') && OC.stages.filter((s) => s.quick).length >= 19, '情境改編自開放授權的病例報告(R75),' + rz.length + ' 條計分規則引用 AHA 2025 與解毒劑儲備網;放在一床快診(PGY 以上),題庫共 ' + OC.stages.filter((s) => s.quick).length + ' 題'); }
 
+  log('\n【測試 32】新增急診常見病例:吃蝦後的過敏性休克(先打肌肉注射 epinephrine;計分依 WAO 2020)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_ana_shrimp'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let q1, q2, q3, q4;
+    const d1 = zr((X, b) => { ask(X, b, 'pt', 'allergy'); exam(X, b, 'skin', 'heent', 'chest'); ord(X, b, 'epi_im', 'o2_100', 'fluids', 'monitor', 'ecg'); a(X, { type: 'wait', m: 8 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); q1 = gv(X, b); return { working: 'anaphylaxis', resp: 'improved', dispo: 'obs', esc: ['bp', 'biph'] }; });
+    ok(d1.pass && !d1.crit && d1.total >= 85 && q1.sbp === 112 && q1.spo2 === 98, '肌肉注射 epinephrine、給氧、輸液、重測、留觀:過關(' + d1.total + ' 分),血壓 112、SpO₂ 98');
+    const d2 = zr((X, b) => { ask(X, b, 'pt'); exam(X, b, 'skin'); ord(X, b, 'antihist', 'steroid', 'o2', 'fluids'); a(X, { type: 'wait', m: 14 }); q2 = gv(X, b); return { working: 'urticaria', resp: 'worse', dispo: 'obs', esc: ['bp'] }; });
+    ok(d2.crit && !d2.pass && q2.sbp === 68 && q2.spo2 === 86, '只給抗組織胺和類固醇、沒打 epinephrine:12 分鐘後血壓 68、SpO₂ 86,列為重大安全錯誤');
+    const d3 = zr((X, b) => { ask(X, b, 'pt'); exam(X, b, 'skin'); ord(X, b, 'epi_iv', 'o2', 'fluids'); a(X, { type: 'wait', m: 3 }); q3 = gv(X, b); return { working: 'anaphylaxis', resp: 'worse', dispo: 'icu', esc: ['bp'] }; });
+    ok(d3.crit && !d3.pass && q3.hr === 186, '一開始就靜脈推注 epinephrine 1 mg:心室頻脈 186,列為重大安全錯誤');
+    const d4 = zr((X, b) => { ask(X, b, 'pt', 'allergy'); exam(X, b, 'skin', 'heent', 'chest'); ord(X, b, 'epi_im', 'o2_100', 'fluids', 'antihist', 'steroid'); a(X, { type: 'wait', m: 8 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); q4 = gv(X, b); return { working: 'anaphylaxis', resp: 'improved', dispo: 'home', esc: ['bp', 'biph'] }; });
+    ok(d4.crit && !d4.pass && q4.sbp === 112, '處置都對(加開第二線藥不扣分)但症狀緩解就讓她返家:列為重大安全錯誤');
+    const d5 = zr((X, b) => { ask(X, b, 'pt', 'allergy'); exam(X, b, 'skin', 'heent', 'chest'); ord(X, b, 'epi_im', 'o2_100', 'fluids', 'antihist', 'steroid'); a(X, { type: 'wait', m: 8 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'anaphylaxis', resp: 'improved', dispo: 'ward', esc: ['bp', 'biph'] }; });
+    ok(d5.pass && !d5.crit, '先打 epinephrine 再加抗組織胺與類固醇、住院觀察:過關(' + d5.total + ' 分)');
+    const c = OC.cases.ana_shrimp, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.length === 7 && rz.every((r) => r.src === 'R76') && OC.REFREAD.R76 && /World Allergy Organization/.test(OC.REFS.R76[0]) && !c.basis && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_ana_shrimp') && !E.quickPool('clerk').some((s) => s.id === 'quick_ana_shrimp') && OC.stages.filter((s) => s.quick).length >= 20, rz.length + ' 條計分規則全部引用 WAO 2020(R76)並記錄讀了哪些部分;放在一床快診(PGY 以上),不在前後測裡');
+    const P1 = E.newGame(); P1.rank = 'pgy'; E.startStage(P1, 'quick_ana_shrimp'); const pe = E.paperOn(P1); pe.paper = { dx: 'anaphylaxis', ords: ['antihist', 'steroid'], hx: [] }; const pr = E.paperReview(P1, pe, P1.shift.clock);
+    ok(E.paperOpts(c).ords.includes('epi_im') && E.paperOpts(c).ords.includes('epi_iv') && pr.crit.length === 1 && /抗組織胺/.test(pr.crit[0].l[0]), '紙上演練:選項含肌肉注射與靜脈推注兩種 epinephrine;紙上只寫抗組織胺與類固醇時提醒這會是重大錯誤');
+    ok(!E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => E.stage(sid).beds.some((bd) => bd.c === 'ana_shrimp')), '毒物前後測兩卷都不含這一題');
+  }
+
   log('\n【測試 31】紙上演練:進診間前先寫打算,回顧時和實際處置對照(不計分)');
   { const start = (id, rank) => { const X = E.newGame(); X.rank = rank; E.startStage(X, id); return X; };
     const X = start('quick_sym_meth', 'r'), enc = E.paperOn(X), c = OC.cases.sym_meth, o = E.paperOpts(c);

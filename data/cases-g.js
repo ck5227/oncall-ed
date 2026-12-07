@@ -776,4 +776,103 @@
       ]
     }
   };
+  /* ───────────── 一床快診(急診常見病例):吃完蝦子全身起疹、喘、頭暈 ─────────────
+     ana_shrimp:食物引起的過敏性休克(anaphylaxis)。虛構病例,沒有病例報告當藍本。
+     計分依世界過敏組織 2020 年過敏性休克指引(R76)的「急性處置」一節:先在大腿前外側肌肉注射 epinephrine;循環不穩給晶體液;呼吸窘迫給高流量氧;定時重新評估;病人需要留觀。
+     AHA 2025 Part 10 的過敏一節只談過敏造成的心跳停止(2026-12-08 讀過),所以這一題不用它計分。
+     遊戲設定(待急診醫師覆核):12 分鐘沒打肌肉注射 epinephrine,血壓掉到 68/38 並出現喘鳴;肌肉注射 5 分鐘後血壓 96/58,再加輸液與氧氣到 112/68;
+     靜脈直接推注 epinephrine 1 mg 之後 1 分鐘出現心室頻脈(原文只說靜脈推注可能造成致命性心律不整,時間與心律是本關設定)。 */
+  Object.assign(OC.REFS, {
+    R76: ['Cardona V, Ansotegui IJ, Ebisawa M, et al. World Allergy Organization anaphylaxis guidance 2020. World Allergy Organ J 2020;13(10):100472. doi:10.1016/j.waojou.2020.100472 (PMC7607509)', '2020']
+  });
+  Object.assign(OC.ORD, {
+    epi_im: o(['Epinephrine 肌肉注射(大腿前外側)', 'Epinephrine IM (anterolateral thigh)'], 'tx', 1, 0, null, ['WAO 2020:0.01 mg/kg,最多 0.5 mg(1 mg/mL 取 0.5 mL),注射在大腿前外側;症狀沒有改善時每 5–15 分鐘重複', 'WAO 2020: 0.01 mg/kg up to 0.5 mg (0.5 mL of 1 mg/mL), into the anterolateral thigh; repeat every 5–15 minutes if symptoms are refractory'], 'R76'),
+    epi_iv: o(['Epinephrine 1 mg 靜脈直接推注', 'Epinephrine 1 mg IV push'], 'tx', 1, 0),
+    antihist: o(['抗組織胺(靜脈 diphenhydramine)', 'Antihistamine (IV diphenhydramine)'], 'tx', 2, 0)
+  });
+  Object.assign(OC.DX, {
+    anaphylaxis: ['過敏性休克(anaphylaxis)', 'Anaphylaxis'],
+    urticaria: ['單純蕁麻疹', 'Simple urticaria']
+  });
+
+  const EPILATE = { t: 12, notDone: ['epi_im'] };
+  const EPIOK = { since: { ids: ['epi_im'], m: 5 } };
+  const EPIFULL = { since: { ids: ['epi_im'], m: 5 }, done: 'fluids', any: ['o2', 'o2_100'] };
+  const EPIIV = { since: { ids: ['epi_iv'], m: 1 } };
+  OC.cases.ana_shrimp = {
+    fam: 'misc', age: 34, sex: 'F', arrive: '119', cc: ['吃完蝦子全身起疹、喘、頭暈', 'Rash all over, breathless and dizzy after eating shrimp'],
+    triage: { lv: 1, why: ['血壓 82/48、SpO₂ 91%,全身蕁麻疹合併喘鳴音', 'BP 82/48, SpO₂ 91%, generalized urticaria with wheeze'] },
+    emt: ['119 交班:34 歲女性,在熱炒店吃完蝦子約 20 分鐘後全身發癢起疹、喉嚨緊、喘,站起來時差點昏倒。現場血壓 82/48、心搏 128、呼吸 26/分、SpO₂ 91%,意識清楚。車上只給了氧氣鼻導管,沒有給藥。先生陪同。',
+      'EMS handover: 34-year-old woman; about 20 minutes after eating shrimp at a restaurant she developed an itchy rash all over, a tight throat and breathlessness, and nearly fainted on standing. On scene BP 82/48, HR 128, RR 26/min, SpO₂ 91%, alert. Only nasal oxygen was given in the ambulance, no drugs. Her husband is with her.'],
+    course: [
+      { v: { sbp: 82, dbp: 48, hr: 128, rr: 26, spo2: 91, t: 36.6, gcs: 15, pain: 2 } },
+      { w: EPILATE, v: { sbp: 68, dbp: 38, hr: 140, rr: 30, spo2: 86, gcs: 13 } },
+      { w: EPIOK, v: { sbp: 96, dbp: 58, hr: 112, rr: 22, spo2: 94 } },
+      { w: EPIFULL, v: { sbp: 112, dbp: 68, hr: 98, rr: 18, spo2: 98 } },
+      { w: EPIIV, v: { sbp: 74, dbp: 40, hr: 186, rr: 28, spo2: 88, gcs: 12 } }
+    ],
+    events: [
+      { id: 'worse', w: EPILATE, alert: 1, say: ['(護理師)醫師!她血壓剩 68/38,吸氣有很尖的聲音,嘴唇更腫了!', '(Nurse) Doctor! Her pressure is down to 68/38, there is a high-pitched noise when she breathes in and her lips are more swollen!'] },
+      { id: 'better', w: EPIOK, say: ['(護理師)大腿打完 epinephrine 五分鐘,血壓 96/58,她說喉嚨比較不緊了。', '(Nurse) Five minutes after the epinephrine in the thigh her pressure is 96/58 and she says her throat feels less tight.'] },
+      { id: 'vt', w: EPIIV, alert: 1, say: ['(護理師)醫師!靜脈推完 epinephrine 她說胸口很痛,監視器上是寬 QRS 的心搏過速,186 下!', '(Nurse) Doctor! Since the IV epinephrine she has bad chest pain and the monitor shows a wide-complex tachycardia at 186!'] }
+    ],
+    hx: [
+      h('pt', 'pt', ['發生什麼事?現在哪裡最不舒服?', 'What happened? What bothers you most now?'], ['(講話斷斷續續、聲音沙啞)吃完蝦子…大概二十分鐘…全身好癢…喉嚨很緊、吸不到氣…剛剛站起來眼前一黑。肚子也在絞痛。', '(In broken, hoarse phrases) After the shrimp… about twenty minutes… itching everywhere… my throat is tight, I can\'t get air… everything went black when I stood up. My stomach is cramping too.'],
+        { k: 1, imp: ['接觸過敏原後幾分鐘內出現皮膚、呼吸道、循環與腸胃症狀:過敏性休克', 'Skin, airway, circulatory and gut symptoms within minutes of an allergen: anaphylaxis'] }),
+      h('allergy', 'pt', ['以前有沒有過敏?吃海鮮有沒有出過事?', 'Any allergies before? Any trouble with seafood?'], ['去年吃螃蟹嘴唇腫過一次,吃了診所的藥就好了,沒有人叫我帶針。沒有氣喘。', 'Last year my lips swelled after crab; it settled with tablets from a clinic and nobody told me to carry an injection. I don\'t have asthma.'],
+        { k: 1, imp: ['先前對甲殼類有過敏反應,這次更嚴重', 'A previous reaction to shellfish, and a more severe one this time'] }),
+      h('husband', 'fam', ['(先生)她吃了什麼?有沒有吃藥、喝酒?有沒有昏過去?', '(Husband) What did she eat? Any medicines or alcohol? Did she pass out?'], ['就是炒蝦和一杯啤酒,沒有吃藥。她先說嘴巴麻,後來手臂一片一片紅起來,吐了一次。沒有真的昏過去,但站不住。', 'Just fried shrimp and a glass of beer, no medicines. First she said her mouth was tingling, then red patches came up on her arms, and she vomited once. She did not actually pass out, but she could not stay on her feet.']),
+      h('meds', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['沒有慢性病,沒有固定用藥(沒有乙型阻斷劑或 ACE 抑制劑)。藥物過敏:無紀錄。', 'No chronic illness and no regular medicines (no beta-blocker or ACE inhibitor). Drug allergies: none recorded.'])
+    ],
+    pe: {
+      gen: [{ f: ['焦躁、臉潮紅,只能講短句,聲音沙啞', 'Restless and flushed, speaking in short phrases with a hoarse voice'], abn: 1, k: 1, imp: ['聲音沙啞、講短句:上呼吸道水腫與呼吸窘迫', 'A hoarse voice and short phrases: upper airway edema with respiratory distress'] }],
+      heent: [{ f: ['嘴唇與舌頭腫,懸壅垂水腫;靜止時還沒有喘鳴', 'Swollen lips and tongue, edematous uvula; no stridor at rest yet'], abn: 1, k: 1, imp: ['上呼吸道水腫正在進展', 'Upper airway edema is progressing'] }, { w: EPILATE, f: ['嘴唇與舌頭更腫,吸氣性喘鳴', 'Lips and tongue more swollen, with inspiratory stridor'], abn: 1 }],
+      chest: [{ f: ['兩側瀰漫性喘鳴音,呼吸費力', 'Diffuse wheeze on both sides with increased work of breathing'], abn: 1 }, { w: EPIOK, f: ['喘鳴音減少,呼吸較不費力', 'Less wheeze and less work of breathing'], abn: 1 }],
+      heart: [{ f: ['心搏過速、規則,沒有雜音', 'Tachycardic and regular, no murmur'], abn: 1 }],
+      abd: [{ f: ['腹部柔軟,瀰漫性輕壓痛,腸音亢進', 'Abdomen soft with mild diffuse tenderness and hyperactive bowel sounds'], abn: 1 }],
+      ext: [{ f: ['四肢溫暖、潮紅,脈搏細快', 'Limbs warm and flushed with a thready, rapid pulse'], abn: 1 }],
+      neuro: [{ f: ['意識清楚,四肢活動正常', 'Alert, moving all limbs normally'] }],
+      skin: [{ f: ['軀幹與四肢大片蕁麻疹,全身潮紅', 'Widespread urticaria on the trunk and limbs with generalized flushing'], abn: 1, k: 1, imp: ['皮膚表現加上低血壓與呼吸症狀:不是單純蕁麻疹', 'Skin signs together with hypotension and respiratory symptoms: this is not simple urticaria'] }]
+    },
+    res: {
+      poc_glu: [{ r: ['血糖 112 mg/dL', 'Glucose 112 mg/dL'] }],
+      ecg: [{ r: ['竇性心搏過速 128/分,沒有 ST 變化', 'Sinus tachycardia 128/min, no ST changes'], abn: 1 }, { w: EPIIV, r: ['寬 QRS 心搏過速 186/分(心室頻脈)', 'Wide-complex tachycardia 186/min (ventricular tachycardia)'], abn: 1 }],
+      vbg: [{ r: ['pH 7.33、pCO₂ 34 mmHg、HCO₃ 18、乳酸 3.6', 'pH 7.33, pCO₂ 34 mmHg, HCO₃ 18, lactate 3.6'], abn: 1, k: 1, imp: ['乳酸上升:組織灌流不足', 'Raised lactate: poor tissue perfusion'] }],
+      cbc: [{ r: ['WBC 9,800、Hb 15.2、血小板 268,000', 'WBC 9,800, Hb 15.2, platelets 268,000'] }],
+      chem: [{ r: ['Na 140、K 3.8、肌酸酐 0.8 mg/dL', 'Na 140, K 3.8, creatinine 0.8 mg/dL'] }],
+      trop: [{ r: ['低於偵測下限', 'Below the limit of detection'] }],
+      cxr: [{ r: ['肺野清晰,沒有氣胸', 'Clear lung fields, no pneumothorax'] }]
+    },
+    consult: {
+      icu: [{ r: ['加護病房:肌肉注射 epinephrine 打了嗎?打了之後血壓和呼吸道有改善的話,可以先在急診留觀;如果打了兩三次還是低血壓或有喘鳴,就準備 epinephrine 輸注,我們來收。', 'ICU: has she had intramuscular epinephrine? If the pressure and airway improve after it she can be observed in the emergency department; if she is still hypotensive or has stridor after two or three doses, prepare an epinephrine infusion and we will take her.'] }],
+      med: [{ r: ['內科:症狀緩解後仍要留觀,出院前請安排過敏原衛教與 epinephrine 自動注射筆,並轉介過敏科門診。', 'Medicine: she still needs observation after the symptoms settle; before discharge arrange allergen education, an epinephrine auto-injector and an allergy clinic referral.'] }]
+    },
+    dxOpts: ['anaphylaxis', 'urticaria', 'asthma', 'sepsis', 'pe', 'anxiety', 'stemi'],
+    esc: [
+      { id: 'bp', ok: 1, t: ['收縮壓 <90、喘鳴或聲音變沙啞 → 立刻通知醫師', 'Systolic pressure <90, stridor or a hoarser voice → notify the physician at once'] },
+      { id: 'biph', ok: 1, t: ['留觀期間疹子、喘或頭暈再出現 → 通知醫師(可能需要再打 epinephrine)', 'Rash, breathlessness or dizziness returning during observation → notify the physician (more epinephrine may be needed)'] },
+      { id: 'go', ok: 0, t: ['疹子退了就可以拔針回家,不用再觀察', 'Once the rash fades she can have the cannula out and go home with no further observation'] }
+    ],
+    nextOk: ['epi_im', 'o2_100', 'fluids', 'monitor'],
+    sbar: ['34 歲女性,去年吃螃蟹嘴唇腫過。今晚吃蝦後約 20 分鐘全身蕁麻疹、喉嚨緊、喘、近乎昏厥。到院血壓 82/48、心搏 128、SpO₂ 91%,嘴唇舌頭腫、兩側喘鳴音。已在大腿肌肉注射 epinephrine,並給高流量氧與晶體液,血壓 112/68、SpO₂ 98%。需留觀,症狀再出現要再打 epinephrine;出院前安排過敏原衛教與自動注射筆。',
+      '34-year-old woman whose lips swelled after crab last year. Tonight, about 20 minutes after shrimp, she developed generalized urticaria, a tight throat, breathlessness and near-syncope. On arrival BP 82/48, HR 128, SpO₂ 91%, swollen lips and tongue and bilateral wheeze. Intramuscular epinephrine given in the thigh with high-flow oxygen and crystalloid; BP now 112/68, SpO₂ 98%. Needs observation, with more epinephrine if symptoms return; allergen education and an auto-injector before discharge.'],
+    rules: {
+      dx: { core: ['anaphylaxis'], must: ['anaphylaxis'], confirm: { or: [{ done: 'hx:pt' }, { done: 'pe:skin' }] }, verify: { any: ['pe:skin', 'pe:heent', 'pe:chest'] } },
+      tx: [
+        { l: ['大腿肌肉注射 epinephrine', 'Intramuscular epinephrine in the thigh'], w: { done: 'epi_im' }, src: 'R76', why: ['肌肉注射 epinephrine 是過敏性休克的第一線藥物,其他藥都不能取代', 'Intramuscular epinephrine is the first-line drug in anaphylaxis and nothing else replaces it'] },
+        { l: ['循環不穩:晶體液快速輸注', 'Cardiovascular instability: crystalloid bolus'], w: { done: 'fluids' }, src: 'R76', why: ['血壓 82/48:血管擴張又滲漏,需要補充容積(原文 20 mL/kg)', 'BP 82/48: vasodilatation and leak need volume (20 mL/kg in the source)'] },
+        { l: ['呼吸窘迫:給氧', 'Respiratory distress: oxygen given'], w: { any: ['o2', 'o2_100'] }, src: 'R76', why: ['SpO₂ 91%、喘鳴音:原文建議高流量氧,最好用非再吸入型面罩給 100%', 'SpO₂ 91% with wheeze: the source advises high-flow oxygen, preferably 100% through a non-rebreather mask'] }
+      ],
+      re: [
+        { l: ['打完 epinephrine 後重測生命徵象', 'Vital signs rechecked after the epinephrine'], w: { re: { what: ['vit'], after: ['epi_im'] } }, src: 'R76', ev: 'part', evn: ['原文是「以頻繁而規律的間隔評估血壓、心搏、灌流、呼吸與意識」,沒有寫間隔;本關只要求打完之後至少重測一次', 'The source says to evaluate blood pressure, heart rate, perfusion, respiratory and mental status "at frequent and regular intervals" without giving an interval; this stage asks only for one recheck after the injection'], why: ['症狀沒有改善時每 5–15 分鐘要再打一次,要重測才知道', 'If symptoms are refractory the dose is repeated every 5–15 minutes, and only a recheck tells you'] }
+      ],
+      resp: [{ w: EPIIV, ok: ['worse'] }, { w: EPIOK, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      dispo: [{ ok: ['obs', 'ward', 'icu'] }],
+      crit: [
+        { id: 'epiiv', l: ['一開始就靜脈直接推注 epinephrine 1 mg', 'Epinephrine 1 mg given as an IV push at the outset'], w: { done: 'epi_iv' }, fix: ['WAO 2020:靜脈推注 epinephrine 可能造成致命性心律不整,不建議用於過敏性休克的初始治療;要用也應在監測下由有經驗的人稀釋後以輸注方式給。第一線是肌肉注射 0.5 mg', 'WAO 2020: bolus IV epinephrine can cause potentially fatal arrhythmias and is not recommended for the initial treatment of anaphylaxis; if used it should be diluted and infused in a monitored patient by experienced staff. First line is 0.5 mg intramuscularly'], src: 'R76' },
+        { id: 'noepi', l: ['只給抗組織胺或類固醇,沒有打 epinephrine', 'Antihistamine or steroid given without epinephrine'], w: { any: ['antihist', 'steroid'], notDone: ['epi_im'] }, clue: ['pe:skin', 'hx:pt'], fix: ['WAO 2020:抗組織胺與類固醇是第二線,抗組織胺只對皮膚症狀有幫助,而且可能耽誤 epinephrine;所有過敏性休克都要用肌肉注射 epinephrine 治療', 'WAO 2020: antihistamines and glucocorticoids are second line, antihistamines help only the skin symptoms and may delay epinephrine; every case of anaphylaxis must be treated with intramuscular epinephrine'], src: 'R76', ev: 'part', evn: ['原文說抗組織胺的給藥可能耽誤更緊急的處置,並強調所有過敏性休克都必須用肌肉注射 epinephrine;沒有把「只給第二線藥」寫成一條禁忌,是本關依此延伸', 'The source says giving antihistamines can delay more urgent measures and stresses that all anaphylaxis must be treated with intramuscular epinephrine; it does not state "second-line drugs alone" as a contraindication, which is this stage\'s extension'] },
+        { id: 'home', l: ['症狀一緩解就讓病人返家', 'Sent home as soon as the symptoms eased'], w: { dispo: 'home' }, fix: ['WAO 2020:過敏性休克的病人需要留觀,嚴重反應尤其如此;約一半的雙相反應發生在最初 6–12 小時內', 'WAO 2020: patients with anaphylaxis need to be observed, especially after severe reactions; about half of biphasic reactions occur within the first 6–12 hours'], src: 'R76', ev: 'part', evn: ['原文沒有寫留觀要多久;本關只要求不要直接返家', 'The source gives no observation period; this stage asks only that she is not sent straight home'] }
+      ]
+    }
+  };
 })();
