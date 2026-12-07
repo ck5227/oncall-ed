@@ -396,4 +396,96 @@
       ]
     }
   };
+  /* ───────────── 一床快診:診所打完止痛針後抽搐 ─────────────
+     last_lido:局部麻醉藥全身毒性(LAST)。情境改編自開放取用(CC BY 4.0)的病例報告 R72:
+     47 歲男性在疼痛門診接受腰椎內側支 lidocaine 注射,約 20 分鐘後嘴唇周圍發麻、口齒不清,接著意識變差並出現類似抽搐的發作,
+     到急診後給 lorazepam,經毒物中心建議給脂肪乳劑(先推注 100 mL、再 250 mL 滴 15 分鐘)後症狀消失,住加護病房觀察。
+     本病例的病人(56 歲女性、48 公斤)、劑量(2% lidocaine 30 mL,拿錯濃度)、生命徵象、心電圖(心搏過緩、QRS 128 ms)與病程都是為教學重寫的虛構內容;
+     原報告的病人劑量在建議範圍內、沒有低血壓,本病例改成明顯過量且合併循環症狀,才符合 AHA「危及生命」的前提。
+     計分依據只有 AHA 2025(R33)局部麻醉藥一節與表 4。
+     遊戲設定(待毒物科醫師覆核):18 分鐘沒給脂肪乳劑就惡化(血壓 68/40、心搏 38、再抽搐);給藥 10 分鐘後血壓 112/68、QRS 96 ms、清醒。 */
+  Object.assign(OC.REFS, {
+    R72: ['Martin RD, Scanlon M, McCabe K. Lidocaine-Associated CNS Toxicity at Therapeutic Dosage: A Case Report and Literature Review. Cureus 2024;16(6):e62231. doi:10.7759/cureus.62231 (PMC11244727; CC BY 4.0)', '2024']
+  });
+  Object.assign(OC.DX, { last: ['局部麻醉藥全身毒性(LAST)', 'Local anesthetic systemic toxicity (LAST)'] });
+
+  const LASTLATE = { t: 18, notDone: ['lipid'] };
+  const LASTOK = { since: { ids: ['lipid'], m: 10 } };
+  const SZOK = { since: { ids: ['benzo'], m: 2 } };
+  OC.cases.last_lido = {
+    fam: 'ams', age: 56, sex: 'F', arrive: '119', basis: 'R72', cc: ['診所打完止痛針後抽搐', 'Seizure after pain injections at a clinic'],
+    triage: { lv: 1, why: ['抽搐中,血壓 88/52、心搏 50', 'Seizing, BP 88/52, HR 50'] },
+    emt: ['119 交班:56 歲女性,在骨科診所做肩頸和下背的多點止痛注射。打完大約 10 分鐘說嘴唇麻、耳鳴、講話含糊,接著全身抽搐約 1 分鐘。診所沒有打其他藥。路上意識混亂,血壓 88/52、心搏 50、呼吸 20/分、SpO₂ 93%,血糖 126。進急診門口時又開始抽搐。診所的注射紀錄跟著病人一起過來。',
+      'EMS handover: 56-year-old woman who had multiple pain injections to the neck, shoulders and lower back at an orthopedic clinic. About 10 minutes afterwards she reported numb lips, ringing in the ears and slurred speech, then had a generalized seizure of about 1 minute. The clinic gave no other drugs. Confused en route, BP 88/52, HR 50, RR 20/min, SpO₂ 93%, glucose 126. She began seizing again at the ED door. The clinic injection record has come with her.'],
+    course: [
+      { v: { sbp: 88, dbp: 52, hr: 50, rr: 20, spo2: 90, t: 36.6, gcs: 6, pain: 0 } },
+      { w: SZOK, v: { gcs: 10, spo2: 93 } },
+      { w: { any: ['o2', 'o2_100', 'bvm', 'intubate'] }, v: { spo2: 98 } },
+      { w: LASTLATE, v: { sbp: 68, dbp: 40, hr: 38, gcs: 6 } },
+      { w: LASTOK, v: { sbp: 112, dbp: 68, hr: 72, gcs: 14, spo2: 98 } }
+    ],
+    events: [
+      { id: 'worse', w: LASTLATE, alert: 1, say: ['(護理師)醫師!她又抽搐了,心跳掉到 38、血壓 68/40,監視器上的 QRS 越來越寬!', '(Nurse) Doctor! She is seizing again, her heart rate is down to 38 and BP 68/40, and the QRS on the monitor keeps widening!'] },
+      { id: 'better', w: LASTOK, say: ['(護理師)脂肪乳劑推完、在滴了。她醒了,會叫女兒的名字,血壓 112/68、心跳 72。', '(Nurse) The lipid bolus is in and the infusion is running. She is awake and calling her daughter by name, BP 112/68, heart rate 72.'] }
+    ],
+    hx: [
+      h('clinic', 'chart', ['查閱:診所的注射紀錄', 'Review: the clinic injection record'], ['「激痛點注射 12 處、下背皮下浸潤。Lidocaine 2% 共 30 mL,未加 epinephrine。」旁邊有手寫補註:原訂 1%,備藥時拿成 2%。算起來是 600 mg,她 48 公斤,約 12.5 mg/kg。', '"Trigger-point injections at 12 sites and subcutaneous infiltration of the lower back. Lidocaine 2%, 30 mL in total, without epinephrine." A handwritten note adds: 1% was intended, 2% was drawn up. That is 600 mg; at 48 kg, about 12.5 mg/kg.'],
+        { k: 1, imp: ['Lidocaine 600 mg(約 12.5 mg/kg)、打完 10 分鐘出現症狀:局部麻醉藥全身毒性', 'Lidocaine 600 mg (about 12.5 mg/kg) with symptoms 10 minutes later: local anesthetic systemic toxicity'] }),
+      h('onset', 'emt', ['抽搐之前她說了什麼?有沒有撞到頭?', 'What did she say before the seizure, and did she hit her head?'], ['她先說嘴巴周圍麻麻的、耳朵嗡嗡叫、舌頭不靈活,診所人員還在量血壓她就抽起來了。人躺在治療床上,沒有摔倒。', 'She first said the skin around her mouth was numb, her ears were ringing and her tongue felt clumsy; the clinic staff were still taking her blood pressure when the seizure began. She was lying on the treatment couch and did not fall.'],
+        { k: 1, imp: ['嘴唇周圍麻、耳鳴、口齒不清,之後抽搐:典型的中樞神經毒性進展', 'Perioral numbness, tinnitus and slurred speech followed by a seizure: the typical progression of CNS toxicity'] }),
+      h('fam', 'fam', ['(女兒)她以前有癲癇、心臟病或藥物過敏嗎?平常吃什麼藥?', '(Daughter) Has she had epilepsy, heart disease or drug allergies? What does she take regularly?'], ['都沒有。只有高血壓,吃一顆 amlodipine。這家診所她打過兩次,之前都沒事。早餐有吃。', 'None of those. Only high blood pressure, on one amlodipine tablet. She has had injections at this clinic twice before without trouble. She ate breakfast.']),
+      h('pt', 'pt', ['阿姨!聽得到嗎?', 'Ma\'am! Can you hear me?'], ['(四肢抽動、牙關緊閉,沒有回應)', '(Limbs jerking, jaw clenched, no response)'])
+    ],
+    pe: {
+      gen: [{ f: ['全身強直陣攣抽搐中,嘴唇微紺', 'Generalized tonic-clonic seizure in progress; lips slightly dusky'], abn: 1, k: 1, imp: ['正在抽搐:抽搐造成的缺氧與酸血症會讓心臟毒性更嚴重', 'Seizing now: the hypoxia and acidemia a seizure causes make the cardiac toxicity worse'] }],
+      heent: [{ f: ['瞳孔 3 mm、對光有反應;沒有頭部外傷;舌頭側邊有咬傷', 'Pupils 3 mm and reactive; no head injury; a bite on the side of the tongue'], abn: 1 }],
+      chest: [{ f: ['兩側呼吸音對稱,沒有喘鳴', 'Breath sounds equal on both sides, no wheeze'] }],
+      heart: [{ f: ['心搏慢,約 50/分,規則', 'Slow heart rate, about 50/min, regular'], abn: 1 }],
+      back: [{ f: ['肩頸與下背有多處新的針孔,沒有血腫', 'Several fresh needle marks over the neck, shoulders and lower back; no hematoma'], abn: 1 }],
+      neuro: [{ f: ['抽搐間歇時 GCS E2V2M4;四肢對稱,沒有偏癱', 'Between seizures GCS E2V2M4; limbs symmetrical, no hemiparesis'], abn: 1 }],
+      skin: [{ f: ['沒有蕁麻疹或潮紅', 'No urticaria or flushing'] }]
+    },
+    res: {
+      poc_glu: [{ r: ['血糖 124 mg/dL', 'Glucose 124 mg/dL'] }],
+      ecg: [{ r: ['竇性心搏過緩 50/分,PR 220 ms,QRS 128 ms', 'Sinus bradycardia 50/min, PR 220 ms, QRS 128 ms'], abn: 1, k: 1, imp: ['心搏過緩、傳導變慢、QRS 變寬:已經有心臟毒性', 'Bradycardia, slowed conduction and a wide QRS: cardiac toxicity is already present'] },
+        { w: LASTOK, r: ['竇性心律 72/分,PR 180 ms,QRS 96 ms', 'Sinus rhythm 72/min, PR 180 ms, QRS 96 ms'] }],
+      vbg: [{ r: ['pH 7.22、pCO₂ 52 mmHg、HCO₃ 20、乳酸 5.4', 'pH 7.22, pCO₂ 52 mmHg, HCO₃ 20, lactate 5.4'], abn: 1, k: 1, imp: ['抽搐後的酸血症:要顧好通氣和氧氣,酸血症會加重毒性', 'Acidemia after the seizures: look after ventilation and oxygen, as acidemia adds to the toxicity'] },
+        { w: LASTOK, r: ['pH 7.36、pCO₂ 40 mmHg、乳酸 2.0', 'pH 7.36, pCO₂ 40 mmHg, lactate 2.0'] }],
+      chem: [{ r: ['Na 139、K 4.0、肌酸酐 0.7 mg/dL、鈣與鎂正常', 'Na 139, K 4.0, creatinine 0.7 mg/dL, calcium and magnesium normal'] }],
+      cbc: [{ r: ['WBC 8,200、Hb 12.9、血小板 231,000', 'WBC 8,200, Hb 12.9, platelets 231,000'] }],
+      trop: [{ r: ['Troponin 正常', 'Troponin normal'] }],
+      methb: [{ r: ['變性血紅素 1%', 'Methemoglobin 1%'] }],
+      tox: [{ r: ['尿液藥物篩檢陰性', 'Urine drug screen negative'] }],
+      ct_head: [{ r: ['沒有顱內出血或腫塊', 'No intracranial hemorrhage or mass'] }]
+    },
+    consult: {
+      tox: [{ r: ['毒物科:lidocaine 12.5 mg/kg、打完 10 分鐘嘴麻耳鳴再抽搐,現在心搏過緩、低血壓、QRS 變寬,就是局部麻醉藥全身毒性,不用等血中濃度。抽搐用 benzodiazepine 壓下來,氧氣給足、不要讓她缺氧或酸血症。20% 脂肪乳劑現在就給:她不到 70 公斤,先推 1.5 mL/kg(約 70 mL),接著每分鐘 0.25 mL/kg,最多滴 30 分鐘。如果出現寬 QRS 的心搏過速再加碳酸氫鈉。之後要在有監視器的地方觀察。', 'Toxicology: lidocaine at 12.5 mg/kg, numb lips and tinnitus 10 minutes later and then seizures, now with bradycardia, hypotension and a wide QRS, is local anesthetic systemic toxicity; do not wait for a level. Stop the seizures with a benzodiazepine and give plenty of oxygen so she does not become hypoxic or acidemic. Give 20% lipid emulsion now: she is under 70 kg, so a 1.5 mL/kg bolus (about 70 mL), then 0.25 mL/kg per minute for up to 30 minutes. Add sodium bicarbonate if a wide-complex tachycardia appears. She needs monitored observation afterwards.'] }],
+      icu: [{ r: ['加護病房:可以收。請先把抽搐和血壓處理好,脂肪乳劑的時間和總量記在交班單上。', 'ICU: We can take her. Control the seizures and the blood pressure first, and put the timing and total volume of lipid emulsion on the handover.'] }],
+      neuro: [{ r: ['神經科:打完局部麻醉藥 10 分鐘內發作,先當藥物引起的抽搐處理;如果處理完還有局部神經學症狀再照腦部影像。', 'Neurology: with onset within 10 minutes of local anesthetic, treat these as drug-induced seizures first; image the brain if focal signs remain afterwards.'] }]
+    },
+    dxOpts: ['last', 'seizure', 'stroke', 'hypo', 'tca', 'avb', 's_tox', 's_ams'],
+    esc: [
+      { id: 'cv', ok: 1, t: ['心搏 <50、收縮壓 <90、QRS 變寬或再抽搐 → 通知醫師', 'HR <50, SBP <90, a widening QRS or another seizure → notify the physician'] },
+      { id: 'mon', ok: 1, t: ['抽搐停了也要持續看心電圖監視器:中樞症狀之後可能很快出現心臟毒性', 'Keep her on the cardiac monitor even after the seizures stop: cardiac toxicity can follow the CNS symptoms quickly'] },
+      { id: 'off', ok: 0, t: ['抽搐停了、人清醒就可以拿掉監視器', 'Take the monitor off once the seizures stop and she is awake'] }
+    ],
+    nextOk: ['o2', 'o2_100', 'benzo', 'ecg', 'monitor', 'lipid'],
+    sbar: ['56 歲女性、48 公斤,診所止痛注射時用了 2% lidocaine 30 mL(600 mg,約 12.5 mg/kg),10 分鐘後嘴麻、耳鳴、口齒不清並抽搐兩次。到院抽搐中,血壓 88/52、心搏 50,心電圖 PR 220 ms、QRS 128 ms,pH 7.22。已給氧、benzodiazepine 止住抽搐,並給 20% 脂肪乳劑(推注後持續輸注),之後清醒,血壓 112/68、QRS 96 ms。需加護病房持續心電圖監測。',
+      '56-year-old woman, 48 kg, given 30 mL of 2% lidocaine (600 mg, about 12.5 mg/kg) during pain injections at a clinic; 10 minutes later numb lips, tinnitus, slurred speech and two seizures. Seizing on arrival, BP 88/52, HR 50, ECG PR 220 ms and QRS 128 ms, pH 7.22. Given oxygen, a benzodiazepine that stopped the seizures, and 20% lipid emulsion (bolus then infusion), after which she is awake with BP 112/68 and QRS 96 ms. Needs ICU with continuous ECG monitoring.'],
+    rules: {
+      dx: { core: ['last'], syn: ['s_tox'], must: ['last'], confirm: { or: [{ done: 'hx:clinic' }, { done: 'ecg' }] }, verify: { any: ['ord:ecg', 'ord:lipid'] } },
+      tx: [
+        { l: ['給氧、顧好呼吸道', 'Oxygen given and the airway looked after'], w: { any: ['o2', 'o2_100', 'bvm', 'intubate'] }, src: 'R33', why: ['AHA 2025:動物實驗中缺氧與酸血症都會加重毒性,所以呼吸道處理與循環支持是急救的關鍵', 'AHA 2025: hypoxia and acidemia both increase toxicity in animal models, so airway management and circulatory support are critical to resuscitation'] },
+        { l: ['抽搐:給 benzodiazepine', 'Seizures: benzodiazepine given'], w: { done: 'benzo' }, src: 'R33', why: ['AHA 2025(Class 1):局部麻醉藥全身毒性引起的抽搐應使用 benzodiazepine;抽搐會讓缺氧與酸血症更嚴重、增加心臟毒性的風險', 'AHA 2025 (Class 1): benzodiazepines should be used for seizures associated with LAST; seizures worsen hypoxia and acidemia and raise the risk of cardiotoxicity'] },
+        { l: ['做心電圖並接上監視器', 'ECG done and monitor attached'], w: { done: ['ecg', 'monitor'] }, src: 'R33', ev: 'part', evn: ['原文列出心臟表現(心搏過緩、傳導延遲、心室心律不整、心跳停止),並說只有中樞症狀的病人可能很快進展到心臟毒性;沒有直接寫「要做心電圖與監測」,是本關的延伸', 'The source lists the cardiac features (bradycardia, conduction delays, ventricular arrhythmias, asystole) and says isolated CNS toxicity may progress rapidly to cardiovascular toxicity; it does not state "obtain an ECG and monitor" in so many words, which is this stage\'s extension'], why: ['局部麻醉藥阻斷鈉離子通道;有抽搐的病人要馬上看有沒有心搏過緩與 QRS 變寬', 'Local anesthetics block sodium channels; a patient with seizures needs an immediate look for bradycardia and QRS widening'] },
+        { l: ['危及生命的局部麻醉藥中毒:給 20% 脂肪乳劑', 'Life-threatening local anesthetic poisoning: 20% lipid emulsion given'], w: { done: 'lipid' }, src: 'R33', evx: ['AHA 2025 表 4:不到 70 公斤先推注 1.5 mL/kg,接著每分鐘 0.25 mL/kg、最多 30 分鐘;70 公斤以上先推注 100 mL(2–3 分鐘),接著 200–250 mL 滴 15–20 分鐘。研究用的都是 20% 脂肪乳劑。本例 48 公斤:推注約 70 mL,之後每分鐘約 12 mL', 'AHA 2025 Table 4: under 70 kg a 1.5 mL/kg bolus, then 0.25 mL/kg per minute for up to 30 minutes; over 70 kg a 100 mL bolus over 2–3 minutes, then 200–250 mL over 15–20 minutes. All studies used 20% lipid emulsion. At 48 kg here: a bolus of about 70 mL, then about 12 mL per minute'], why: ['AHA 2025(Class 1):成人與兒童危及生命的局部麻醉藥中毒應給靜脈脂肪乳劑;及早給藥有動物實驗、病例報告與登錄研究支持。不要用 propofol 代替(脂肪濃度只有 10%,要達到同樣的量會是麻醉誘導劑量的 10–20 倍)', 'AHA 2025 (Class 1): intravenous lipid emulsion should be administered for life-threatening local anesthetic poisoning in adults and children; early use is supported by animal studies, case reports and registries. Propofol is not a substitute (it is only 10% lipid, and matching the dose would mean 10 to 20 times the induction dose)'] }
+      ],
+      re: [
+        { l: ['給脂肪乳劑後重新評估生命徵象或心電圖', 'Vital signs or ECG reassessed after the lipid emulsion'], w: { re: { what: ['vit', 'ecg'], after: ['lipid'] } }, src: 'R33', ev: 'part', evn: ['原文說中樞症狀可能很快進展到心臟毒性,並列出寬 QRS 心搏過速時用碳酸氫鈉、頑固性心因性休克時用 ECLS;「給藥後要重新評估」是本關依此延伸', 'The source says CNS toxicity may progress rapidly to cardiovascular toxicity and gives sodium bicarbonate for wide-complex tachycardia and ECLS for refractory cardiogenic shock; "reassess after dosing" is this stage\'s extension from that'], why: ['要知道血壓、心搏與 QRS 有沒有回來,才能決定要不要加碳酸氫鈉或找體外循環', 'Whether the blood pressure, heart rate and QRS have recovered decides whether sodium bicarbonate or extracorporeal support is needed'] }
+      ],
+      resp: [{ w: LASTOK, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      dispo: [{ ok: ['icu'] }],
+      crit: []
+    }
+  };
 })();

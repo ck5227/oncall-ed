@@ -657,6 +657,20 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(!n4.crit && n4.sub[1] < n1.sub[1] && n4.sub[1] > 0, '解毒劑給了、但給完才留血:不算重大錯誤,治療分數少一項(' + n4.sub[1] + '/' + n1.sub[1] + ')');
     const c = OC.cases.cn_smoke, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
     ok(rz.every((r) => OC.REFS[r.src] && OC.REFREAD[r.src] && r.src !== 'R71') && c.basis === 'R71' && /CC BY/.test(OC.REFS.R71[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('r').some((s) => s.id === 'quick_cn_smoke') && !E.quickPool('pgy').some((s) => s.id === 'quick_cn_smoke'), '情境改編自開放授權的病例報告(R71),' + rz.length + ' 條計分規則都引用指引;放在一床快診(R 以上)'); }
+  log('\n【測試 27】新增練習病例:診所注射 lidocaine 後抽搐(局部麻醉藥全身毒性,改編自開放取用病例報告)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_last_lido'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, sub: sc.parts, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let w1, w2;
+    const l1 = zr((X, b) => { ask(X, b, 'clinic', 'onset'); exam(X, b, 'gen'); ord(X, b, 'o2', 'benzo', 'ecg', 'monitor', 'vbg'); a(X, { type: 'wait', m: 2 }); ord(X, b, 'lipid'); con(X, b, 'tox'); a(X, { type: 'wait', m: 22 }); a(X, { type: 'vitals', bed: b }); ord(X, b, 'ecg'); allDone(X, b); seeAll(X, b); w1 = gv(X, b); return { working: 'last', resp: 'improved', dispo: 'icu', esc: ['cv', 'mon'] }; });
+    ok(l1.pass && !l1.crit && l1.total >= 85 && w1.sbp === 112 && w1.hr === 72, '給氧、benzodiazepine、心電圖與監視器、20% 脂肪乳劑、追蹤、住加護:過關(' + l1.total + ' 分),血壓 112、心搏 72');
+    const l2 = zr((X, b) => { ask(X, b, 'onset'); ord(X, b, 'o2', 'benzo', 'ct_head', 'chem'); a(X, { type: 'wait', m: 30 }); w2 = gv(X, b); return { working: 'seizure', resp: 'worse', dispo: 'icu', esc: ['cv'] }; });
+    ok(w2.sbp === 68 && w2.hr === 38 && !l2.pass, '只當成一般抽搐、沒看注射紀錄也沒給脂肪乳劑:18 分鐘後惡化(血壓 68、心搏 38),不過關(' + l2.total + ' 分)');
+    const l3 = zr((X, b) => { ask(X, b, 'clinic'); ord(X, b, 'o2', 'benzo', 'ecg', 'monitor', 'lipid'); a(X, { type: 'wait', m: 22 }); allDone(X, b); seeAll(X, b); return { working: 'last', resp: 'improved', dispo: 'icu', esc: ['cv', 'mon'] }; });
+    ok(!l3.crit && l3.sub[2] < l1.sub[2], '脂肪乳劑給了、但沒有重新評估:追蹤那一項被扣分(' + l3.sub[2] + '/' + l1.sub[2] + ')');
+    const l4 = zr((X, b) => { ask(X, b, 'clinic'); ord(X, b, 'o2', 'ecg', 'monitor', 'lipid'); a(X, { type: 'wait', m: 22 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'last', resp: 'improved', dispo: 'icu', esc: ['cv', 'mon'] }; });
+    ok(!l4.crit && l4.sub[1] < l1.sub[1] && l4.sub[1] > 0, '抽搐沒有給 benzodiazepine:治療分數少一項(' + l4.sub[1] + '/' + l1.sub[1] + ')');
+    const c = OC.cases.last_lido, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.length === 5 && rz.every((r) => r.src === 'R33' && OC.REFREAD[r.src]) && /局部麻醉藥/.test(OC.REFREAD.R33[0]) && c.basis === 'R72' && /CC BY/.test(OC.REFS.R72[0]) && OC.REFREAD.R72 && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_last_lido') && OC.stages.filter((s) => s.quick).length >= 16, '情境改編自開放授權的病例報告(R72),' + rz.length + ' 條計分規則都引用 AHA 2025;放在一床快診(PGY 以上),題庫共 ' + OC.stages.filter((s) => s.quick).length + ' 題'); }
 }
 
 log('\n【資料檢查】');
