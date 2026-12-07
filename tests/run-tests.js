@@ -671,6 +671,20 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(!l4.crit && l4.sub[1] < l1.sub[1] && l4.sub[1] > 0, '抽搐沒有給 benzodiazepine:治療分數少一項(' + l4.sub[1] + '/' + l1.sub[1] + ')');
     const c = OC.cases.last_lido, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
     ok(rz.length === 5 && rz.every((r) => r.src === 'R33' && OC.REFREAD[r.src]) && /局部麻醉藥/.test(OC.REFREAD.R33[0]) && c.basis === 'R72' && /CC BY/.test(OC.REFS.R72[0]) && OC.REFREAD.R72 && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_last_lido') && OC.stages.filter((s) => s.quick).length >= 16, '情境改編自開放授權的病例報告(R72),' + rz.length + ' 條計分規則都引用 AHA 2025;放在一床快診(PGY 以上),題庫共 ' + OC.stages.filter((s) => s.quick).length + ' 題'); }
+  log('\n【測試 28】新增練習病例:安非他命中毒合併高體溫(擬交感神經藥物中毒,改編自開放取用病例報告)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'r'; E.startStage(X, 'quick_sym_meth'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, sub: sc.parts, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let y1, y2, y3;
+    const s1 = zr((X, b) => { ask(X, b, 'friend', 'police'); exam(X, b, 'gen'); ord(X, b, 'temp_core', 'sedate', 'monitor', 'fluids', 'ecg', 'vbg', 'chem', 'ck', 'tox'); a(X, { type: 'wait', m: 2 }); ord(X, b, 'cool_ice'); con(X, b, 'tox'); a(X, { type: 'wait', m: 24 }); a(X, { type: 'vitals', bed: b }); ord(X, b, 'temp_core'); allDone(X, b); seeAll(X, b); y1 = gv(X, b); return { working: 'sympath', resp: 'improved', dispo: 'icu', esc: ['temp', 'urine'] }; });
+    ok(s1.pass && !s1.crit && s1.total >= 85 && y1.t === 38.6 && y1.hr === 112, '先鎮靜、冰水浸泡、心電圖、驗 CK 與腎功能、降溫後再量體溫、住加護:過關(' + s1.total + ' 分),體溫 38.6');
+    const s2 = zr((X, b) => { ask(X, b, 'police'); ord(X, b, 'restrain', 'cool_pack', 'apap_iv', 'fluids', 'ct_head'); a(X, { type: 'wait', m: 30 }); y2 = gv(X, b); return { working: 'heatstroke', resp: 'worse', dispo: 'icu', esc: ['temp'] }; });
+    ok(s2.crit && !s2.pass && y2.t === 42.3 && y2.gcs === 6, '只綁起來、放冰袋、給退燒藥,沒有鎮靜:體溫升到 42.3 並抽搐,列為重大安全錯誤(AHA Class 3:有害)');
+    const s3 = zr((X, b) => { ask(X, b, 'friend'); ord(X, b, 'sedate', 'cool_pack', 'ecg', 'chem', 'ck'); a(X, { type: 'wait', m: 30 }); y3 = gv(X, b); return { working: 'sympath', resp: 'worse', dispo: 'icu', esc: ['temp', 'urine'] }; });
+    ok(!s3.crit && y3.t === 42.3 && s3.sub[1] < s1.sub[1], '有鎮靜、但只用冰袋和冰毯降溫:不算重大錯誤,可是太慢、病人仍惡化,治療分數較低(' + s3.sub[1] + '/' + s1.sub[1] + ')');
+    const s4 = zr((X, b) => { ask(X, b, 'friend'); ord(X, b, 'restrain', 'sedate', 'temp_core', 'cool_ice', 'ecg', 'chem', 'ck'); a(X, { type: 'wait', m: 26 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'sympath', resp: 'improved', dispo: 'icu', esc: ['temp', 'urine'] }; });
+    ok(!s4.crit && s4.pass, '短暫約束、同時給了鎮靜:不算重大錯誤,過關(' + s4.total + ' 分)');
+    const c = OC.cases.sym_meth, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.length === 6 && rz.every((r) => r.src === 'R33' && OC.REFREAD[r.src]) && /擬交感神經藥物/.test(OC.REFREAD.R33[0]) && c.basis === 'R73' && /CC BY/.test(OC.REFS.R73[0]) && OC.REFREAD.R73 && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('r').some((s) => s.id === 'quick_sym_meth') && !E.quickPool('pgy').some((s) => s.id === 'quick_sym_meth') && OC.stages.filter((s) => s.quick).length >= 17, '情境改編自開放授權的病例報告(R73),' + rz.length + ' 條計分規則都引用 AHA 2025;放在一床快診(R 以上),題庫共 ' + OC.stages.filter((s) => s.quick).length + ' 題'); }
 }
 
 log('\n【資料檢查】');

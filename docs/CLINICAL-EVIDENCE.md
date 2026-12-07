@@ -45,7 +45,7 @@
 | R30 | 2024 | Lotfollahzadeh S, Lopez RA, Deppen JG. Appendicitis. StatPearls (NCBI Bookshelf NBK493193), updated 12 February 2024 | 全文(經摘要式擷取) |
 | R31 | 2016 | Gorter RR, et al. Diagnosis and management of acute appendicitis. EAES consensus development conference 2015. Surg Endosc 2016;30:4668–4690. doi:10.1007/s00464-016-5245-7 | 全文(經摘要式擷取) |
 | R32 | 2023 | Joint British Diabetes Societies for Inpatient Care. JBDS 01: The Hospital Management of Hypoglycaemia in Adults with Diabetes Mellitus. Revised January 2023 | 全文 PDF |
-| R33 | 2025 | 2025 American Heart Association Guidelines for CPR and ECC. Part 10: Adult and Pediatric Special Circumstances of Resuscitation (toxicology sections and Table 4). Circulation 2025;152(suppl 2):S578–S672 | 鴉片類、苯二氮平類、乙型阻斷劑、鈣離子通道阻斷劑、有機磷、鈉離子通道阻斷劑的推薦表與部分支持文字,以及表 4(解毒劑劑量),由內建瀏覽器直接讀取(2026-12-01);毛地黃與強心配醣體一節的推薦表、概要與支持文字(2026-12-07);變性血紅素血症一節的推薦表、概要與支持文字(2026-12-07);氰化物一節的推薦表與支持文字(2026-12-07);局部麻醉藥一節的推薦表、概要與支持文字,以及表 4 的脂肪乳劑一列(2026-12-07) |
+| R33 | 2025 | 2025 American Heart Association Guidelines for CPR and ECC. Part 10: Adult and Pediatric Special Circumstances of Resuscitation (toxicology sections and Table 4). Circulation 2025;152(suppl 2):S578–S672 | 鴉片類、苯二氮平類、乙型阻斷劑、鈣離子通道阻斷劑、有機磷、鈉離子通道阻斷劑的推薦表與部分支持文字,以及表 4(解毒劑劑量),由內建瀏覽器直接讀取(2026-12-01);毛地黃與強心配醣體一節的推薦表、概要與支持文字(2026-12-07);變性血紅素血症一節的推薦表、概要與支持文字(2026-12-07);氰化物一節的推薦表與支持文字(2026-12-07);局部麻醉藥一節的推薦表、概要與支持文字,以及表 4 的脂肪乳劑一列(2026-12-07);擬交感神經藥物一節的概要、成人與兒童推薦表與支持文字(2026-12-07;該節引用的「高體溫」一節沒有讀) |
 | R34 | 2026 | Prabhakaran S, Gonzalez NR, Zachrison KS, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: a guideline from the American Heart Association/American Stroke Association. Stroke 2026;57:e316–e436. doi:10.1161/STR.0000000000000513 | 使用者提供的全文 PDF(Stroke 2026;57:e316–e436)。讀了章節大綱與 2.7、3.2、3.3、4.3、4.5、4.6.1 的建議表、表 7,並搜尋了抗血小板藥與中風團隊相關段落;其餘章節(到院前、取栓、住院照護、併發症)沒有細讀 |
 | R35 | 2026 | 台灣腦中風學會 TNK 共識小組(宋碧姍、孫穆乾、陳柏霖 等). 急性缺血性腦中風 Tenecteplase (TNK) 靜脈血栓溶解治療共識. 2026. DOI: 10.6318/FJS.2026(依文件所載) | 全文 6 頁(使用者提供的 PDF,以 pdftotext 轉文字;表格欄位順序略有錯位) |
 | R36 | 2025 | 王淳民、謝孟倉、陳志昊 等;急性缺血性腦中風靜脈血栓溶解治療指引共識小組. 2025 台灣腦中風學會急性缺血性腦中風靜脈血栓溶解治療指引更新. 第 7 卷第 1 期,頁 1–57. DOI: 10.6318/FJS.202503_7(1).0001 | 使用者提供的 PDF(57 頁)。讀了章節大綱與第 1、4、5、6.4、9.3、9.4、10 章及檢核表(總表三);第 2、3、6.1–6.3、6.5、7、8、9.1–9.2、12 章與參考文獻沒有細讀 |
@@ -87,9 +87,10 @@
 | R70 | 2026 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 火災煙霧中的氰化物中毒指引;解毒劑如何使用:Hydroxocobalamin 條目(最後更新 2026/02/12). pcc-vghtpe.tw/stocking | 「火災煙霧中的氰化物中毒指引」與「Hydroxocobalamin」兩頁全文,由內建瀏覽器直接讀取(2026-12-07);附檔的仿單沒有讀 |
 | R71 | 2025 | Habeb B, Kothia D, Brooks A. Unmasking Cyanide Toxicity: A Case of Encephalopathy and Ventilatory Support Following Smoke Inhalation. Cureus 2025;17(11):e96859. doi:10.7759/cureus.96859 (PMC12702631; CC BY 4.0) | 期刊網站上的病例經過與檢驗表逐字讀過;討論一節沒有讀。只用來當病例情境的藍本,不作計分依據 |
 | R72 | 2024 | Martin RD, Scanlon M, McCabe K. Lidocaine-Associated CNS Toxicity at Therapeutic Dosage: A Case Report and Literature Review. Cureus 2024;16(6):e62231. doi:10.7759/cureus.62231 (PMC11244727; CC BY 4.0) | 期刊網站上的病例經過與檢驗表逐字讀過;前言、討論與文獻回顧沒有讀。只用來當病例情境的藍本,不作計分依據 |
+| R73 | 2025 | Frey CG, Wilson B, Hoffmann HP, Zatarain JR, Ubani C, Paul KK, Jehle DV. Methamphetamine Overdose and Hyperthermia in a 41-Year-Old Man Found Unresponsive. Cureus 2025;17(11):e95950. doi:10.7759/cureus.95950 (PMC12672951; CC BY 4.0) | 期刊網站上的病例經過與時間表逐字讀過;前言與討論沒有讀。只用來當病例情境的藍本,不作計分依據 |
 | R21 | 2019 | Powers WJ, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke 2019;50:e344–e418 | 全文;已被 2026 年版(R34)取代,目前沒有規則引用這一份 |
 
-查證統計(共 225 條):原文有寫 147、原文有寫但來源等級較低 2、部分相符 74、出處待補 2、未能查證 0、與原文相反 0。
+查證統計(共 231 條):原文有寫 150、原文有寫但來源等級較低 2、部分相符 77、出處待補 2、未能查證 0、與原文相反 0。
 
 ## 檢傷與再評估間隔(R1)
 
@@ -772,6 +773,22 @@
 | ② 治療 | 做心電圖並接上監視器 | 局部麻醉藥阻斷鈉離子通道;有抽搐的病人要馬上看有沒有心搏過緩與 QRS 變寬 | R33 | 計入門檻・未經醫師覆核 | 部分相符:原文列出心臟表現(心搏過緩、傳導延遲、心室心律不整、心跳停止),並說只有中樞症狀的病人可能很快進展到心臟毒性;沒有直接寫「要做心電圖與監測」,是本關的延伸 |
 | ② 治療 | 危及生命的局部麻醉藥中毒:給 20% 脂肪乳劑 | AHA 2025(Class 1):成人與兒童危及生命的局部麻醉藥中毒應給靜脈脂肪乳劑;及早給藥有動物實驗、病例報告與登錄研究支持。不要用 propofol 代替(脂肪濃度只有 10%,要達到同樣的量會是麻醉誘導劑量的 10–20 倍) | R33 | 計入門檻・未經醫師覆核 | 原文有寫 AHA 2025 表 4:不到 70 公斤先推注 1.5 mL/kg,接著每分鐘 0.25 mL/kg、最多 30 分鐘;70 公斤以上先推注 100 mL(2–3 分鐘),接著 200–250 mL 滴 15–20 分鐘。研究用的都是 20% 脂肪乳劑。本例 48 公斤:推注約 70 mL,之後每分鐘約 12 mL |
 | ③ 再評估 | 給脂肪乳劑後重新評估生命徵象或心電圖 | 要知道血壓、心搏與 QRS 有沒有回來,才能決定要不要加碳酸氫鈉或找體外循環 | R33 | 計入門檻・未經醫師覆核 | 部分相符:原文說中樞症狀可能很快進展到心臟毒性,並列出寬 QRS 心搏過速時用碳酸氫鈉、頑固性心因性休克時用 ECLS;「給藥後要重新評估」是本關依此延伸 |
+
+### sym_meth｜38 歲男・河堤邊裸身奔跑、躁動,全身發燙
+
+- 使用關卡:一床快診
+- 核心診斷:安非他命類(擬交感神經藥物)中毒合併高體溫;證據不足時可接受:疑似中毒症候群,藥物待確認
+- 不能漏掉的危險鑑別:安非他命類(擬交感神經藥物)中毒合併高體溫
+- 可接受動向:加護病房
+
+| 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
+|---|---|---|---|---|---|
+| ② 治療 | 嚴重躁動:給鎮靜藥 | AHA 2025(Class 1):擬交感神經藥物中毒造成的嚴重躁動建議鎮靜;鎮靜藥能控制產熱與造成橫紋肌溶解的躁動,benzodiazepine 還能放鬆肌肉、治療抽搐 | R33 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 危及生命的高體溫:冰水浸泡快速降溫 | AHA 2025(Class 1):擬交感神經藥物中毒造成危及生命的高體溫,建議以冰水浸泡快速體外降溫;蒸發或浸泡式降溫比冰毯、冰袋或血管內降溫快,冰水浸泡最快,降溫速度超過每分鐘 0.15°C 和存活率較高有關 | R33 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 做心電圖 | 心搏 156 的中毒病人要排除心肌缺血與心律不整 | R33 | 計入門檻・未經醫師覆核 | 部分相符:原文說擬交感神經藥物中毒可以造成心室顫動、心室頻脈,血管痙攣可以造成心肌梗塞;沒有直接寫「要做心電圖」,是本關的延伸 |
+| ② 治療 | 驗 CK、腎功能與電解質 | 躁動加高體溫容易造成橫紋肌溶解與腎損傷 | R33 | 計入門檻・未經醫師覆核 | 部分相符:原文把橫紋肌溶解與酸中毒列為臨床表現;沒有直接寫要驗哪些項目,是本關的延伸 |
+| ③ 再評估 | 降溫後重新量體溫 | 要知道降得夠不夠快、什麼時候可以停止浸泡 | R33 | 計入門檻・未經醫師覆核 | 部分相符:原文強調降溫速度(每分鐘超過 0.15°C)和存活有關;「降溫後要再量體溫」是本關依此延伸 |
+| ④ 重大錯誤 | 只用約束、一直沒有給鎮靜 | 最早可修正:AHA 2025(Class 3:有害):成人長時間只用身體約束而不鎮靜可能有害;約束可以短暫使用,但在嚴重躁動的擬交感神經藥物中毒病人,持續約束而沒有有效鎮靜和死亡有關 | R33 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
 ### first_stroke｜74 歲男・頭暈、走路不穩 2 小時
 

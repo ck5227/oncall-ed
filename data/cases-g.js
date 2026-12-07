@@ -488,4 +488,118 @@
       crit: []
     }
   };
+  /* ───────────── 一床快診:河堤邊被警察壓制送來的躁動男子 ─────────────
+     sym_meth:安非他命類(擬交感神經藥物)中毒合併高體溫。情境改編自開放取用(CC BY 4.0)的病例報告 R73:
+     41 歲男性在 33°C 的海邊被發現沒有反應、摸起來很燙,到院前只在腋下與鼠蹊放冰袋,到院肛溫 42.6°C,
+     急診用冰袋、噴霧加風扇與冰毯降溫,35 分鐘只降到 40.2°C,急救無效;死後血中驗出 methamphetamine。
+     本病例借用的是「大熱天在戶外、全身發燙、到院前只放冰袋、核心體溫超過 41°C」;病人改成還在躁動、被約束、來得及處理的 38 歲男性,
+     生命徵象、檢驗(CK 18,400、乳酸 7.8)與病程都是為教學重寫的虛構內容。
+     計分依據只有 AHA 2025(R33)擬交感神經藥物一節。
+     遊戲設定(待毒物科醫師覆核):20 分鐘沒有冰水浸泡就惡化(體溫 42.3°C、抽搐、血壓 96/50);鎮靜 4 分鐘後不再掙扎;
+     冰水浸泡 15 分鐘後肛溫 38.6°C;只用冰袋與冰毯 15 分鐘後還有 41.0°C。 */
+  Object.assign(OC.REFS, {
+    R73: ['Frey CG, Wilson B, Hoffmann HP, Zatarain JR, Ubani C, Paul KK, Jehle DV. Methamphetamine Overdose and Hyperthermia in a 41-Year-Old Man Found Unresponsive. Cureus 2025;17(11):e95950. doi:10.7759/cureus.95950 (PMC12672951; CC BY 4.0)', '2025']
+  });
+  Object.assign(OC.ORD, {
+    sedate: o(['鎮靜:靜脈 benzodiazepine(必要時加抗精神病藥)', 'Sedation: IV benzodiazepine (with an antipsychotic if needed)'], 'tx', 3, 0),
+    cool_ice: o(['快速體外降溫:冰水浸泡', 'Rapid external cooling: ice-water immersion'], 'tx', 5, 0),
+    cool_pack: o(['冰袋(腋下、鼠蹊)加冰毯', 'Ice packs (axillae, groin) with a cooling blanket'], 'tx', 3, 0),
+    restrain: o(['四肢保護性約束', 'Four-limb physical restraints'], 'tx', 2, 0),
+    temp_core: o(['肛溫(核心體溫)', 'Rectal (core) temperature'], 'bed', 2, 1, ['肛溫 37.2°C', 'Rectal temperature 37.2°C']),
+    ck: o(['肌酸激酶(CK)', 'Creatine kinase (CK)'], 'lab', 3, 25, ['CK 120 U/L', 'CK 120 U/L'])
+  });
+  Object.assign(OC.DX, {
+    sympath: ['安非他命類(擬交感神經藥物)中毒合併高體溫', 'Sympathomimetic (amphetamine) poisoning with hyperthermia'],
+    heatstroke: ['熱中暑', 'Heat stroke']
+  });
+
+  const SEDOK = { since: { ids: ['sedate', 'benzo'], m: 4 } };
+  const COOLOK = { since: { ids: ['cool_ice'], m: 15 } };
+  const PACKONLY = { since: { ids: ['cool_pack'], m: 15 }, notDone: ['cool_ice'] };
+  const HOTLATE = { t: 20, notDone: ['cool_ice'] };
+  OC.cases.sym_meth = {
+    fam: 'ams', age: 38, sex: 'M', arrive: '119', basis: 'R73', cc: ['河堤邊裸身奔跑、躁動,全身發燙', 'Running naked and agitated on a riverbank; burning hot'],
+    triage: { lv: 1, why: ['體溫 41.6°C、心搏 156,極度躁動', 'Temperature 41.6°C, HR 156, extreme agitation'] },
+    emt: ['119 交班:38 歲男性,下午兩點、氣溫 35 度,在河堤邊脫光衣服邊跑邊吼,警察四個人才壓住,上了手銬和腳束帶。全身很燙、一直流汗,我們在腋下和鼠蹊放了冰袋。血壓 178/104、心搏 156、呼吸 30/分、SpO₂ 96%,耳溫 41.6°C,血糖 142。路上一直掙扎、咬牙、講話聽不懂。跟他一起的朋友也來了。',
+      'EMS handover: 38-year-old man, at 2 pm with an air temperature of 35°C, stripped and running along a riverbank shouting; it took four police officers to hold him, and he is in handcuffs and leg ties. Burning hot and pouring sweat; we put ice packs in his armpits and groin. BP 178/104, HR 156, RR 30/min, SpO₂ 96%, tympanic temperature 41.6°C, glucose 142. Struggling, grinding his teeth and unintelligible all the way. A friend who was with him has come too.'],
+    course: [
+      { v: { sbp: 178, dbp: 104, hr: 156, rr: 30, spo2: 96, t: 41.6, gcs: 11, pain: 0 } },
+      { w: SEDOK, v: { sbp: 152, dbp: 92, hr: 134, rr: 24 } },
+      { w: PACKONLY, v: { t: 41.0 } },
+      { w: HOTLATE, v: { sbp: 96, dbp: 50, hr: 168, t: 42.3, gcs: 6 } },
+      { w: COOLOK, v: { sbp: 132, dbp: 80, hr: 112, rr: 20, t: 38.6, gcs: 10 } }
+    ],
+    events: [
+      { id: 'calm', w: SEDOK, say: ['(護理師)藥打下去之後他不再掙扎了,手銬可以請警察解開。', '(Nurse) He has stopped struggling since the injection; we can ask the police to take the handcuffs off.'] },
+      { id: 'pack', w: PACKONLY, say: ['(護理師)冰袋和冰毯用了 15 分鐘,體溫還有 41.0°C,降得很慢。', '(Nurse) After 15 minutes of ice packs and the cooling blanket he is still at 41.0°C; it is coming down very slowly.'] },
+      { id: 'crash', w: HOTLATE, alert: 1, say: ['(護理師)醫師!他抽搐了,體溫 42.3°C,血壓掉到 96/50!', '(Nurse) Doctor! He is seizing, his temperature is 42.3°C and his BP has dropped to 96/50!'] },
+      { id: 'cooled', w: COOLOK, say: ['(護理師)泡冰水 15 分鐘,肛溫 38.6°C,可以先出水了。心跳 112。', '(Nurse) Fifteen minutes in the ice water and his rectal temperature is 38.6°C, so he can come out. Heart rate 112.'] }
+    ],
+    hx: [
+      h('friend', 'fam', ['(朋友)他今天用了什麼?什麼時候用的?', '(Friend) What did he take today, and when?'], ['……從昨天半夜到今天中午都在吸安非他命,吸了好幾次,量比平常多。沒有喝酒,沒有吃別的藥。一個小時前他說很熱、有人要抓他,就衝出去了。', '...He was smoking amphetamine from last night until noon today, several times and more than usual. No alcohol and no other drugs. An hour ago he said he was hot and that people were after him, and he ran out.'],
+        { k: 1, imp: ['吸了一整晚安非他命之後躁動、妄想、發燙:擬交感神經藥物中毒', 'Agitation, paranoia and overheating after a night of smoking amphetamine: sympathomimetic poisoning'] }),
+      h('police', 'emt', ['他被壓制了多久?過程中有沒有撞到頭?', 'How long was he held down, and did he hit his head?'], ['警察壓了大約 10 分鐘,他一直用力抵抗。沒有看到頭部撞擊,手腕有手銬的擦傷。上車到現在都還綁著。', 'The police held him for about 10 minutes and he fought them the whole time. No head impact seen; handcuff grazes on the wrists. He has been restrained from the scene until now.'],
+        { k: 1, imp: ['一直被約束又持續用力抵抗:產熱和橫紋肌溶解會更嚴重,要先鎮靜', 'Restrained while still fighting hard: heat production and rhabdomyolysis get worse, so sedate first'] }),
+      h('pt', 'pt', ['先生,我是醫師,你哪裡不舒服?', 'Sir, I am the doctor. What is troubling you?'], ['(瞪大眼睛、咬牙、吼叫)放開我!他們要殺我!', '(Wide-eyed, teeth clenched, shouting) Let me go! They are going to kill me!']),
+      h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['兩年前因安非他命使用到過急診一次。沒有慢性病、沒有固定用藥、沒有癲癇病史。體重約 72 公斤。', 'One ED visit two years ago for amphetamine use. No chronic illness, no regular medication and no history of epilepsy. Weight about 72 kg.'])
+    ],
+    pe: {
+      gen: [{ f: ['極度躁動,用力拉扯手銬與束帶;全身濕透、皮膚摸起來很燙', 'Extremely agitated, straining against the handcuffs and ties; drenched in sweat and hot to the touch'], abn: 1, k: 1, imp: ['流汗、發燙又躁動:擬交感神經藥物中毒的表現(抗膽鹼中毒的皮膚是乾的)', 'Sweating, hot and agitated: the picture of sympathomimetic poisoning (the skin is dry in anticholinergic poisoning)'] }],
+      heent: [{ f: ['瞳孔 7 mm、對光有反應;咬牙、磨牙;沒有頭部外傷', 'Pupils 7 mm and reactive; jaw clenching and teeth grinding; no head injury'], abn: 1, k: 1, imp: ['瞳孔放大、磨牙', 'Dilated pupils and teeth grinding'] }],
+      chest: [{ f: ['呼吸快,兩側呼吸音清楚', 'Fast breathing, clear breath sounds on both sides'], abn: 1 }],
+      heart: [{ f: ['心搏過速約 156/分,規則', 'Tachycardia about 156/min, regular'], abn: 1 }],
+      abd: [{ f: ['腹部柔軟,腸音存在', 'Abdomen soft, bowel sounds present'] }],
+      ext: [{ f: ['四肢肌肉緊繃,兩側手腕有手銬造成的擦傷;沒有鉛管樣僵直', 'Limb muscles tense, handcuff grazes on both wrists; no lead-pipe rigidity'], abn: 1 }],
+      neuro: [{ f: ['GCS E4V2M5;四肢都能用力,沒有偏癱;沒有頸部僵硬', 'GCS E4V2M5; moving all four limbs forcefully, no hemiparesis; no neck stiffness'], abn: 1 }],
+      skin: [{ f: ['皮膚潮紅、大量流汗;前臂有舊的針孔疤', 'Flushed skin with profuse sweating; old needle scars on the forearms'], abn: 1 }]
+    },
+    res: {
+      poc_glu: [{ r: ['血糖 140 mg/dL', 'Glucose 140 mg/dL'] }],
+      temp_core: [{ r: ['肛溫 41.8°C', 'Rectal temperature 41.8°C'], abn: 1, k: 1, imp: ['核心體溫超過 41°C:危及生命的高體溫,要馬上快速降溫', 'Core temperature above 41°C: life-threatening hyperthermia that needs rapid cooling now'] },
+        { w: PACKONLY, r: ['肛溫 41.0°C', 'Rectal temperature 41.0°C'], abn: 1 },
+        { w: HOTLATE, r: ['肛溫 42.3°C', 'Rectal temperature 42.3°C'], abn: 1 },
+        { w: COOLOK, r: ['肛溫 38.6°C', 'Rectal temperature 38.6°C'], abn: 1 }],
+      ecg: [{ r: ['竇性心搏過速 156/分,沒有 ST 上升,QRS 不寬', 'Sinus tachycardia 156/min, no ST elevation, QRS not wide'], abn: 1 }],
+      vbg: [{ r: ['pH 7.21、pCO₂ 30 mmHg、HCO₃ 12、乳酸 7.8', 'pH 7.21, pCO₂ 30 mmHg, HCO₃ 12, lactate 7.8'], abn: 1, k: 1, imp: ['代謝性酸中毒:持續用力掙扎與高體溫造成的', 'Metabolic acidosis from continued struggling and hyperthermia'] },
+        { w: COOLOK, r: ['pH 7.33、pCO₂ 36 mmHg、乳酸 3.1', 'pH 7.33, pCO₂ 36 mmHg, lactate 3.1'], abn: 1 }],
+      chem: [{ r: ['Na 148、K 5.3、肌酸酐 1.9 mg/dL', 'Na 148, K 5.3, creatinine 1.9 mg/dL'], abn: 1, k: 1, imp: ['腎功能已經受損、鉀偏高:要補液並追蹤', 'Renal function already impaired with a high potassium: give fluids and follow it'] }],
+      ck: [{ r: ['CK 18,400 U/L', 'CK 18,400 U/L'], abn: 1, k: 1, imp: ['橫紋肌溶解', 'Rhabdomyolysis'] }],
+      cbc: [{ r: ['WBC 15,800、Hb 16.2、血小板 198,000', 'WBC 15,800, Hb 16.2, platelets 198,000'], abn: 1 }],
+      trop: [{ r: ['Troponin 輕度上升', 'Troponin mildly raised'], abn: 1 }],
+      ua: [{ r: ['尿色深褐;潛血 3+,鏡檢紅血球 0–2/HPF', 'Dark brown urine; blood 3+ on dipstick with 0–2 red cells/HPF on microscopy'], abn: 1 }],
+      tox: [{ r: ['尿液藥物篩檢:amphetamine 類陽性,其餘陰性', 'Urine drug screen: positive for amphetamines, otherwise negative'], abn: 1, k: 1, imp: ['安非他命類陽性', 'Positive for amphetamines'] }],
+      ct_head: [{ r: ['沒有顱內出血或腫塊', 'No intracranial hemorrhage or mass'] }]
+    },
+    consult: {
+      tox: [{ r: ['毒物科:安非他命中毒合併危及生命的高體溫。順序是先鎮靜、再降溫:benzodiazepine 打到他不再掙扎,不要只靠約束。體溫超過 41°C 要用冰水浸泡,冰袋和冰毯太慢;退燒藥沒有角色。同時補液,追蹤 CK、鉀和腎功能,心電圖要看有沒有缺血。', 'Toxicology: amphetamine poisoning with life-threatening hyperthermia. Sedate first, then cool: give benzodiazepines until he stops struggling, and do not rely on restraints alone. Above 41°C he needs ice-water immersion; ice packs and cooling blankets are too slow, and antipyretics have no role. Give fluids as well, follow the CK, potassium and renal function, and look at the ECG for ischemia.'] }],
+      icu: [{ r: ['加護病房:可以收。請先把體溫降到 39°C 以下,人鎮靜好;我們會接著追蹤 CK 和尿量。', 'ICU: We can take him. Bring the temperature below 39°C and have him sedated first; we will follow the CK and urine output.'] }],
+      psy: [{ r: ['精神科:目前是藥物中毒的急性期,先處理生命徵象。等他清醒、穩定之後再會診我們評估成癮治療。', 'Psychiatry: this is the acute phase of drug poisoning, so deal with the vital signs first. Re-consult us for addiction assessment once he is awake and stable.'] }]
+    },
+    dxOpts: ['sympath', 'heatstroke', 'sepsis', 'seizure', 'ich', 'alcohol', 's_tox', 's_ams'],
+    esc: [
+      { id: 'temp', ok: 1, t: ['體溫又超過 39°C、再躁動或抽搐 → 通知醫師', 'Temperature above 39°C again, renewed agitation or a seizure → notify the physician'] },
+      { id: 'urine', ok: 1, t: ['尿量變少或尿色變成茶色 → 通知醫師', 'Falling urine output or tea-coloured urine → notify the physician'] },
+      { id: 'tie', ok: 0, t: ['再躁動就把約束帶綁緊,不必通知', 'If he becomes agitated again, tighten the restraints; no need to call'] }
+    ],
+    nextOk: ['sedate', 'benzo', 'temp_core', 'cool_ice', 'monitor', 'fluids'],
+    sbar: ['38 歲男性,吸食安非他命一整晚後在 35°C 的戶外躁動、妄想,被警察壓制約 10 分鐘送來。到院肛溫 41.8°C、心搏 156、血壓 178/104,瞳孔放大、大量流汗;pH 7.21、乳酸 7.8、CK 18,400、肌酸酐 1.9、鉀 5.3,尿液 amphetamine 陽性。已用 benzodiazepine 鎮靜並解除約束,冰水浸泡 15 分鐘後肛溫 38.6°C、心搏 112。需加護病房,持續補液,追蹤體溫、CK、鉀、腎功能與尿量。',
+      '38-year-old man, agitated and paranoid outdoors at 35°C after smoking amphetamine all night, held down by police for about 10 minutes before transport. On arrival rectal temperature 41.8°C, HR 156, BP 178/104, dilated pupils and profuse sweating; pH 7.21, lactate 7.8, CK 18,400, creatinine 1.9, potassium 5.3, urine positive for amphetamines. Sedated with a benzodiazepine and restraints removed; after 15 minutes of ice-water immersion rectal temperature 38.6°C and HR 112. Needs ICU with continued fluids and follow-up of temperature, CK, potassium, renal function and urine output.'],
+    rules: {
+      dx: { core: ['sympath'], syn: ['s_tox'], must: ['sympath'], confirm: { or: [{ done: 'hx:friend' }, { done: 'tox' }] }, verify: { any: ['ord:temp_core', 'ord:tox', 'ord:cool_ice'] } },
+      tx: [
+        { l: ['嚴重躁動:給鎮靜藥', 'Severe agitation: sedation given'], w: { any: ['sedate', 'benzo'] }, src: 'R33', why: ['AHA 2025(Class 1):擬交感神經藥物中毒造成的嚴重躁動建議鎮靜;鎮靜藥能控制產熱與造成橫紋肌溶解的躁動,benzodiazepine 還能放鬆肌肉、治療抽搐', 'AHA 2025 (Class 1): sedation is recommended for severe agitation from sympathomimetic poisoning; sedatives control the psychomotor agitation that produces heat and rhabdomyolysis, and benzodiazepines also relax muscles and treat seizures'] },
+        { l: ['危及生命的高體溫:冰水浸泡快速降溫', 'Life-threatening hyperthermia: rapid cooling by ice-water immersion'], w: { done: 'cool_ice' }, src: 'R33', why: ['AHA 2025(Class 1):擬交感神經藥物中毒造成危及生命的高體溫,建議以冰水浸泡快速體外降溫;蒸發或浸泡式降溫比冰毯、冰袋或血管內降溫快,冰水浸泡最快,降溫速度超過每分鐘 0.15°C 和存活率較高有關', 'AHA 2025 (Class 1): rapid external cooling with ice-water immersion is recommended for life-threatening hyperthermia from sympathomimetic poisoning; evaporative or immersive cooling is faster than cooling blankets, cold packs or endovascular devices, immersion is fastest, and cooling faster than 0.15°C per minute has been associated with increased survival'] },
+        { l: ['做心電圖', 'ECG done'], w: { done: 'ecg' }, src: 'R33', ev: 'part', evn: ['原文說擬交感神經藥物中毒可以造成心室顫動、心室頻脈,血管痙攣可以造成心肌梗塞;沒有直接寫「要做心電圖」,是本關的延伸', 'The source says sympathomimetic poisoning can cause VF and VT and that vasospasm can cause myocardial infarction; it does not state "obtain an ECG" in so many words, which is this stage\'s extension'], why: ['心搏 156 的中毒病人要排除心肌缺血與心律不整', 'A poisoned patient with a heart rate of 156 needs ischemia and arrhythmia excluded'] },
+        { l: ['驗 CK、腎功能與電解質', 'CK, renal function and electrolytes checked'], w: { done: ['ck', 'chem'] }, src: 'R33', ev: 'part', evn: ['原文把橫紋肌溶解與酸中毒列為臨床表現;沒有直接寫要驗哪些項目,是本關的延伸', 'The source lists rhabdomyolysis and acidosis among the clinical manifestations; it does not specify which tests to send, which is this stage\'s extension'], why: ['躁動加高體溫容易造成橫紋肌溶解與腎損傷', 'Agitation with hyperthermia readily causes rhabdomyolysis and kidney injury'] }
+      ],
+      re: [
+        { l: ['降溫後重新量體溫', 'Temperature rechecked after cooling'], w: { re: { what: ['vit', 'temp_core'], after: ['cool_ice'] } }, src: 'R33', ev: 'part', evn: ['原文強調降溫速度(每分鐘超過 0.15°C)和存活有關;「降溫後要再量體溫」是本關依此延伸', 'The source stresses that the cooling rate (faster than 0.15°C per minute) is associated with survival; "recheck the temperature after cooling" is this stage\'s extension from that'], why: ['要知道降得夠不夠快、什麼時候可以停止浸泡', 'To know whether cooling is fast enough and when immersion can stop'] }
+      ],
+      resp: [{ w: COOLOK, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      dispo: [{ ok: ['icu'] }],
+      crit: [
+        { id: 'restrain', l: ['只用約束、一直沒有給鎮靜', 'Physical restraint used with no sedation at any point'], w: { done: 'restrain', notDone: ['sedate', 'benzo'] }, clue: ['hx:police'], fix: ['AHA 2025(Class 3:有害):成人長時間只用身體約束而不鎮靜可能有害;約束可以短暫使用,但在嚴重躁動的擬交感神經藥物中毒病人,持續約束而沒有有效鎮靜和死亡有關', 'AHA 2025 (Class 3: Harm): prolonged use of physical restraint without sedation is potentially harmful in adults; restraints may be needed temporarily, but their sustained use without effective sedation is associated with death in severely agitated patients with sympathomimetic poisoning'], src: 'R33' }
+      ]
+    }
+  };
 })();
