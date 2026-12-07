@@ -685,6 +685,20 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(!s4.crit && s4.pass, '短暫約束、同時給了鎮靜:不算重大錯誤,過關(' + s4.total + ' 分)');
     const c = OC.cases.sym_meth, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
     ok(rz.length === 6 && rz.every((r) => r.src === 'R33' && OC.REFREAD[r.src]) && /擬交感神經藥物/.test(OC.REFREAD.R33[0]) && c.basis === 'R73' && /CC BY/.test(OC.REFS.R73[0]) && OC.REFREAD.R73 && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('r').some((s) => s.id === 'quick_sym_meth') && !E.quickPool('pgy').some((s) => s.id === 'quick_sym_meth') && OC.stages.filter((s) => s.quick).length >= 17, '情境改編自開放授權的病例報告(R73),' + rz.length + ' 條計分規則都引用 AHA 2025;放在一床快診(R 以上),題庫共 ' + OC.stages.filter((s) => s.quick).length + ' 題'); }
+  log('\n【測試 29】新增練習病例:誤食大花曼陀羅的抗膽鹼症候群(physostigmine,改編自開放取用病例報告)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_ach_brug'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, sub: sc.parts, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let z1, z2;
+    const b1 = zr((X, b) => { ask(X, b, 'soup', 'onset', 'meds'); exam(X, b, 'heent', 'skin', 'abd'); ord(X, b, 'poc_glu', 'ecg', 'monitor'); a(X, { type: 'wait', m: 5 }); ord(X, b, 'physo'); con(X, b, 'tox'); a(X, { type: 'wait', m: 16 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); z1 = gv(X, b); return { working: 'antichol', resp: 'improved', dispo: 'obs', esc: ['again', 'chol'] }; });
+    ok(b1.pass && !b1.crit && b1.total >= 85 && z1.hr === 96 && z1.gcs === 15, '問出葉子湯、先做心電圖再給 physostigmine、追蹤、留觀:過關(' + b1.total + ' 分),心搏 96、清醒');
+    const b2 = zr((X, b) => { ask(X, b, 'onset'); ord(X, b, 'ct_head', 'cbc', 'chem'); a(X, { type: 'wait', m: 30 }); z2 = gv(X, b); return { working: 'stroke', resp: 'worse', dispo: 'ward', esc: ['again'] }; });
+    ok(z2.hr === 140 && z2.t === 38.7 && !b2.pass, '沒問吃了什麼、當成中風檢查:25 分鐘後躁動加劇(心搏 140、38.7°C),不過關(' + b2.total + ' 分)');
+    const b3 = zr((X, b) => { ask(X, b, 'soup', 'meds'); exam(X, b, 'heent'); ord(X, b, 'physo'); a(X, { type: 'wait', m: 14 }); ord(X, b, 'ecg'); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'antichol', resp: 'improved', dispo: 'obs', esc: ['again', 'chol'] }; });
+    ok(!b3.crit && b3.sub[1] < b1.sub[1] && b3.sub[1] > 0, '沒看心電圖就先給 physostigmine:治療分數少一項(' + b3.sub[1] + '/' + b1.sub[1] + ')');
+    const b4 = zr((X, b) => { ask(X, b, 'soup'); exam(X, b, 'skin'); ord(X, b, 'ecg', 'benzo'); a(X, { type: 'wait', m: 30 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'antichol', resp: 'partial', dispo: 'ward', esc: ['again'] }; });
+    ok(!b4.crit && b4.sub[1] < b1.sub[1], '只用 benzodiazepine 鎮靜、沒給 physostigmine(原病例報告的做法):不算重大錯誤,但治療分數較低(' + b4.sub[1] + '/' + b1.sub[1] + ')');
+    const c = OC.cases.ach_brug, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.length === 3 && rz.every((r) => r.src === 'R63' && OC.REFREAD[r.src]) && /2026-12-07/.test(OC.REFREAD.R63[0]) && c.basis === 'R74' && /CC BY/.test(OC.REFS.R74[0]) && OC.REFREAD.R74 && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_ach_brug') && OC.stages.filter((s) => s.quick).length >= 18, '情境改編自開放授權的病例報告(R74),' + rz.length + ' 條計分規則都引用解毒劑儲備網;放在一床快診(PGY 以上),題庫共 ' + OC.stages.filter((s) => s.quick).length + ' 題'); }
 }
 
 log('\n【資料檢查】');

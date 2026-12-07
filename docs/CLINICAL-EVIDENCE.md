@@ -58,7 +58,7 @@
 | R41 | 2017 | Wolf SJ, Maloney GE, Shih RD, Shy BD, Brown MD. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Acute Carbon Monoxide Poisoning. Ann Emerg Med 2017;69:98–107 | 2017 年版全文(官方網站需登入,讀的是第三方轉載的 PDF);2025 年更新版只讀到公開徵求意見稿 |
 | R52 | 2023–2024 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Atropine(最後更新 2023/02/06)、Pralidoxime(2023/2/6)、Obidoxime(2024/08/31)、N-Acetylcysteine 條目. pcc-vghtpe.tw/stocking | Atropine、Pralidoxime、Obidoxime、N-Acetylcysteine 四頁全文,由內建瀏覽器直接讀取(2026-12-01;Atropine 頁與使用者先前貼上的文字一致) |
 | R56 | 2026 | Khanal S, Poudel S. Organophosphate poisoning: a narrative review (intermediate syndrome and critical care monitoring). Acute Crit Care 2026;41:262–269 (PMC13268731) | PMC 全文(由 AI 代理讀取) |
-| R63 | 網頁 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Flumazenil、Physostigmine 條目. pcc-vghtpe.tw/stocking | Flumazenil 與 Physostigmine 兩頁全文,由內建瀏覽器直接讀取(2026-12-01) |
+| R63 | 網頁 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Flumazenil、Physostigmine 條目. pcc-vghtpe.tw/stocking | Flumazenil 與 Physostigmine 兩頁全文,由內建瀏覽器直接讀取(2026-12-01);Physostigmine 一頁於 2026-12-07 重讀 |
 | R64 | 手冊 | 衛生署暨臺北榮總毒藥物防治諮詢中心. 預防中毒手冊:居家中毒怎麼辦?洗衣間(陽台)熱水器、瓦斯爐(第 66–69 頁). pcc-vghtpe.tw | 手冊第 66–69 頁全文(由中心網站取得的 PDF);儲備網本身沒有一氧化碳的臨床處置內容 |
 | R55 | 2017 | Mathieu D, Marroni A, Kot J. Tenth European Consensus Conference on Hyperbaric Medicine: recommendations for accepted and non-accepted clinical indications and practice of hyperbaric oxygen treatment. Diving Hyperb Med 2017;47(1):24–32 (PMC6147240) | PMC 全文的一氧化碳中毒段落,由內建瀏覽器直接讀取 |
 | R42 | 2022 | NICE guideline NG225. Self-harm: assessment, management and preventing recurrence. Published 7 September 2022 | 建議 1.5.1–1.5.5 原文,由內建瀏覽器直接讀取 |
@@ -88,9 +88,10 @@
 | R71 | 2025 | Habeb B, Kothia D, Brooks A. Unmasking Cyanide Toxicity: A Case of Encephalopathy and Ventilatory Support Following Smoke Inhalation. Cureus 2025;17(11):e96859. doi:10.7759/cureus.96859 (PMC12702631; CC BY 4.0) | 期刊網站上的病例經過與檢驗表逐字讀過;討論一節沒有讀。只用來當病例情境的藍本,不作計分依據 |
 | R72 | 2024 | Martin RD, Scanlon M, McCabe K. Lidocaine-Associated CNS Toxicity at Therapeutic Dosage: A Case Report and Literature Review. Cureus 2024;16(6):e62231. doi:10.7759/cureus.62231 (PMC11244727; CC BY 4.0) | 期刊網站上的病例經過與檢驗表逐字讀過;前言、討論與文獻回顧沒有讀。只用來當病例情境的藍本,不作計分依據 |
 | R73 | 2025 | Frey CG, Wilson B, Hoffmann HP, Zatarain JR, Ubani C, Paul KK, Jehle DV. Methamphetamine Overdose and Hyperthermia in a 41-Year-Old Man Found Unresponsive. Cureus 2025;17(11):e95950. doi:10.7759/cureus.95950 (PMC12672951; CC BY 4.0) | 期刊網站上的病例經過與時間表逐字讀過;前言與討論沒有讀。只用來當病例情境的藍本,不作計分依據 |
+| R74 | 2019 | Jayawickreme KP, Janaka KVC, Subasinghe SASP. Unknowing ingestion of Brugmansia suaveolens leaves presenting with signs of anticholinergic toxicity: a case report. J Med Case Rep 2019;13:322. doi:10.1186/s13256-019-2250-1 (PMC6819485; CC BY 4.0) | 期刊網站上的摘要、前言與病例經過逐字讀過;討論沒有讀。只用來當病例情境的藍本,不作計分依據 |
 | R21 | 2019 | Powers WJ, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke 2019;50:e344–e418 | 全文;已被 2026 年版(R34)取代,目前沒有規則引用這一份 |
 
-查證統計(共 231 條):原文有寫 150、原文有寫但來源等級較低 2、部分相符 77、出處待補 2、未能查證 0、與原文相反 0。
+查證統計(共 234 條):原文有寫 152、原文有寫但來源等級較低 2、部分相符 78、出處待補 2、未能查證 0、與原文相反 0。
 
 ## 檢傷與再評估間隔(R1)
 
@@ -789,6 +790,21 @@
 | ② 治療 | 驗 CK、腎功能與電解質 | 躁動加高體溫容易造成橫紋肌溶解與腎損傷 | R33 | 計入門檻・未經醫師覆核 | 部分相符:原文把橫紋肌溶解與酸中毒列為臨床表現;沒有直接寫要驗哪些項目,是本關的延伸 |
 | ③ 再評估 | 降溫後重新量體溫 | 要知道降得夠不夠快、什麼時候可以停止浸泡 | R33 | 計入門檻・未經醫師覆核 | 部分相符:原文強調降溫速度(每分鐘超過 0.15°C)和存活有關;「降溫後要再量體溫」是本關依此延伸 |
 | ④ 重大錯誤 | 只用約束、一直沒有給鎮靜 | 最早可修正:AHA 2025(Class 3:有害):成人長時間只用身體約束而不鎮靜可能有害;約束可以短暫使用,但在嚴重躁動的擬交感神經藥物中毒病人,持續約束而沒有有效鎮靜和死亡有關 | R33 | 計入門檻・未經醫師覆核 | 原文有寫 |
+
+### ach_brug｜67 歲女・喝了自己煮的葉子湯後胡言亂語
+
+- 使用關卡:一床快診
+- 核心診斷:抗膽鹼症候群(植物中毒);證據不足時可接受:疑似中毒症候群,藥物待確認
+- 不能漏掉的危險鑑別:抗膽鹼症候群(植物中毒)
+- 可接受動向:急診留觀/一般病房/加護病房
+
+| 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
+|---|---|---|---|---|---|
+| ② 治療 | 給 physostigmine 之前先做心電圖 | 抗膽鹼症候群也可能是三環抗憂鬱劑造成的,那種情況不能用 physostigmine | R63 | 計入門檻・未經醫師覆核 | 部分相符:原文寫的是「避免在有機磷殺蟲劑或三環抗憂鬱劑中毒病人使用」;用心電圖看 QRS 有沒有變寬來排除三環抗憂鬱劑中毒,是本關的延伸 |
+| ② 治療 | 抗膽鹼症候群合併譫妄:給 physostigmine | 解毒劑儲備網:使用時機是出現抗膽鹼症候群(瞳孔擴大、口乾、皮膚潮紅、心跳快、腸不蠕動或尿滯留等),合併中樞神經症狀(幻覺、意識模糊、譫妄等);中毒物質包含曼陀羅屬等植物。成人 1–2 mg 靜脈注射 5–10 分鐘 | R63 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ③ 再評估 | 給藥後重新評估意識與生命徵象 | 解毒劑儲備網:成人若未恢復可重複給藥一次,所以給藥後要回頭看有沒有恢復 | R63 | 計入門檻・未經醫師覆核 | 原文有寫 |
+
+本案規則涉及、需覆核劑量的藥物:Physostigmine(解毒劑儲備網:用於抗膽鹼症候群合併中樞症狀;成人 1–2 mg IV 5–10 分鐘。避免用於有機磷或三環抗憂鬱劑中毒;R63)
 
 ### first_stroke｜74 歲男・頭暈、走路不穩 2 小時
 

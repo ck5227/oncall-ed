@@ -602,4 +602,91 @@
       ]
     }
   };
+  /* ───────────── 一床快診:喝了院子裡的葉子湯之後胡言亂語 ─────────────
+     ach_brug:誤食大花曼陀羅造成的抗膽鹼症候群。情境改編自開放取用(CC BY 4.0)的病例報告 R74:
+     60 歲女性喝了自己用院子裡不明植物葉子煮的草藥飲 350 mL,30 分鐘後急性混亂、譫妄、躁動,瞳孔放大、皮膚乾、心搏 120、尿滯留(導出 1000 mL),
+     同住家人喝了 50 mL 也有輕微混亂;植物後來鑑定為大花曼陀羅(Brugmansia suaveolens)。原報告只用活性碳、輸液與 midazolam,沒有用 physostigmine,15 小時後恢復。
+     本病例的病人(67 歲女性)、生命徵象、檢驗與病程都是為教學重寫的虛構內容;和原報告不同的是本病例給了 physostigmine。
+     計分依據只有解毒劑儲備網的 Physostigmine 條目(R63)。
+     遊戲設定(待毒物科醫師覆核):physostigmine 給藥 6 分鐘後清醒、心搏 96;25 分鐘沒有給 physostigmine 也沒有鎮靜,躁動加劇、體溫 38.7°C。 */
+  Object.assign(OC.REFS, {
+    R74: ['Jayawickreme KP, Janaka KVC, Subasinghe SASP. Unknowing ingestion of Brugmansia suaveolens leaves presenting with signs of anticholinergic toxicity: a case report. J Med Case Rep 2019;13:322. doi:10.1186/s13256-019-2250-1 (PMC6819485; CC BY 4.0)', '2019']
+  });
+  Object.assign(OC.DX, { antichol: ['抗膽鹼症候群(植物中毒)', 'Anticholinergic syndrome (plant poisoning)'] });
+
+  const PHYSOK = { since: { ids: ['physo'], m: 6 } };
+  const ACHLATE = { t: 25, notDone: ['physo', 'benzo', 'sedate'] };
+  OC.cases.ach_brug = {
+    fam: 'ams', age: 67, sex: 'F', arrive: 'walk', basis: 'R74', cc: ['喝了自己煮的葉子湯後胡言亂語', 'Talking nonsense after drinking home-made leaf soup'],
+    triage: { lv: 2, why: ['急性意識混亂、躁動,心搏 128', 'Acute confusion and agitation, HR 128'] },
+    course: [
+      { v: { sbp: 152, dbp: 90, hr: 128, rr: 20, spo2: 97, t: 38.1, gcs: 13, pain: 0 } },
+      { w: { since: { ids: ['benzo', 'sedate'], m: 4 }, notDone: ['physo'] }, v: { hr: 118, gcs: 12 } },
+      { w: ACHLATE, v: { sbp: 164, dbp: 96, hr: 140, t: 38.7 } },
+      { w: PHYSOK, v: { sbp: 134, dbp: 80, hr: 96, t: 37.8, gcs: 15 } }
+    ],
+    events: [
+      { id: 'wild', w: ACHLATE, alert: 1, say: ['(護理師)醫師!她把點滴扯掉要下床,一直對著空氣抓東西,體溫 38.7°C、心跳 140!', '(Nurse) Doctor! She has pulled out her drip and is trying to get out of bed, grabbing at things in the air; temperature 38.7°C, heart rate 140!'] },
+      { id: 'clear', w: PHYSOK, say: ['(護理師)藥推完大概五分鐘,她認得女兒了,問這裡是哪裡。心跳 96。', '(Nurse) About five minutes after the injection she recognizes her daughter and is asking where she is. Heart rate 96.'] }
+    ],
+    hx: [
+      h('soup', 'fam', ['(女兒)她今天吃了或喝了什麼特別的東西?', '(Daughter) Did she eat or drink anything unusual today?'], ['中午她摘院子裡的葉子煮湯,說是鄰居講的可以顧氣管,喝了一大碗。我爸只喝兩口,也說口很乾、頭暈、看東西模糊。那棵樹開很大朵、往下垂的白色喇叭花,我有拍照。', 'At noon she picked leaves from the garden and made soup; a neighbour had told her it was good for the airways, and she drank a large bowl. My father had only two mouthfuls and also says his mouth is very dry, he is dizzy and his vision is blurred. The tree has very large white trumpet flowers that hang downwards; I took a photo.'],
+        { k: 1, imp: ['下垂的白色大喇叭花、同桌的人也口乾視力模糊:大花曼陀羅(含莨菪鹼類)', 'Large hanging white trumpet flowers, and the other person at the table also has a dry mouth and blurred vision: angel\'s trumpet (tropane alkaloids)'] }),
+      h('onset', 'fam', ['(女兒)症狀什麼時候開始?怎麼變化的?', '(Daughter) When did it start, and how has it changed?'], ['喝完大概半小時,她說口渴、臉很紅,接著開始講沒人聽得懂的話,對著牆壁說有蟲,手一直在空中抓。到現在兩個小時都沒有小便。', 'About half an hour after the soup she said she was thirsty and her face went red; then she began saying things nobody could follow, told the wall there were insects on it and kept picking at the air. She has not passed urine in the two hours since.'],
+        { k: 1, imp: ['口乾、臉紅、視幻覺、抓空氣、沒有小便:抗膽鹼症候群', 'Dry mouth, flushed face, visual hallucinations, picking at the air and no urine: anticholinergic syndrome'] }),
+      h('pt', 'pt', ['阿姨,妳知道現在在哪裡嗎?', 'Ma\'am, do you know where you are?'], ['(眼神飄移,含糊地)……雞還沒餵……那邊好多螞蟻……(伸手在床單上撿東西)', '(Eyes wandering, mumbling) ...the chickens are not fed yet... so many ants over there... (picking at the sheet)']),
+      h('meds', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['高血壓,服用 amlodipine。沒有精神科病史,沒有抗憂鬱劑、安眠藥或抗組織胺的處方。不喝酒。沒有失智診斷,平常自己種菜、煮飯。', 'Hypertension on amlodipine. No psychiatric history and no prescriptions for antidepressants, hypnotics or antihistamines. Does not drink. No dementia diagnosis; she normally gardens and cooks for herself.'],
+        { k: 1, imp: ['沒有三環抗憂鬱劑:physostigmine 的禁忌要先排除', 'No tricyclic antidepressant: this contraindication to physostigmine has to be excluded first'] })
+    ],
+    pe: {
+      gen: [{ f: ['躁動、坐不住,答非所問,手一直在空中或床單上撿東西', 'Restless and unable to stay still, answers unrelated to the questions, hands picking at the air or the sheet'], abn: 1, k: 1, imp: ['譫妄合併撿物動作', 'Delirium with picking movements'] }],
+      heent: [{ f: ['瞳孔兩側 7 mm、對光反應遲鈍;口腔黏膜很乾', 'Pupils 7 mm on both sides and sluggish to light; very dry oral mucosa'], abn: 1, k: 1, imp: ['瞳孔放大、口乾', 'Dilated pupils and a dry mouth'] }],
+      chest: [{ f: ['兩側呼吸音清楚', 'Breath sounds clear on both sides'] }],
+      heart: [{ f: ['心搏過速約 128/分,規則', 'Tachycardia about 128/min, regular'], abn: 1 }],
+      abd: [{ f: ['腸音幾乎聽不到;下腹膨隆,恥骨上叩診濁音', 'Bowel sounds almost absent; lower abdomen distended and dull to percussion above the pubis'], abn: 1, k: 1, imp: ['腸子不動、膀胱脹:尿滯留', 'Silent bowel and a full bladder: urinary retention'] }],
+      neuro: [{ f: ['GCS E4V4M5;四肢力量對稱,沒有頸部僵硬,沒有陣攣', 'GCS E4V4M5; limb power symmetrical, no neck stiffness, no clonus'], abn: 1 }],
+      skin: [{ f: ['皮膚潮紅、乾而熱,腋下沒有汗', 'Skin flushed, dry and hot, with no sweat in the axillae'], abn: 1, k: 1, imp: ['皮膚乾熱不流汗:和擬交感神經藥物中毒(會流汗)不同', 'Hot, dry skin without sweating: unlike sympathomimetic poisoning, where the skin is sweaty'] }]
+    },
+    res: {
+      poc_glu: [{ r: ['血糖 132 mg/dL', 'Glucose 132 mg/dL'] }],
+      ecg: [{ r: ['竇性心搏過速 128/分,QRS 88 ms,QTc 430 ms', 'Sinus tachycardia 128/min, QRS 88 ms, QTc 430 ms'], abn: 1, k: 1, imp: ['QRS 不寬:沒有三環抗憂鬱劑中毒的心電圖表現', 'QRS not wide: no ECG evidence of tricyclic poisoning'] },
+        { w: PHYSOK, r: ['竇性心律 96/分,QRS 88 ms', 'Sinus rhythm 96/min, QRS 88 ms'] }],
+      vbg: [{ r: ['pH 7.41、pCO₂ 38 mmHg、乳酸 1.6', 'pH 7.41, pCO₂ 38 mmHg, lactate 1.6'] }],
+      chem: [{ r: ['Na 138、K 4.1、肌酸酐 0.8 mg/dL', 'Na 138, K 4.1, creatinine 0.8 mg/dL'] }],
+      cbc: [{ r: ['WBC 9,100、Hb 13.0、血小板 240,000', 'WBC 9,100, Hb 13.0, platelets 240,000'] }],
+      ck: [{ r: ['CK 210 U/L', 'CK 210 U/L'] }],
+      che: [{ r: ['膽鹼酯酶正常', 'Cholinesterase normal'] }],
+      ua: [{ r: ['尿液清澈,沒有白血球或紅血球', 'Clear urine without white or red cells'] }],
+      tox: [{ r: ['尿液藥物篩檢陰性', 'Urine drug screen negative'] }],
+      temp_core: [{ r: ['肛溫 38.3°C', 'Rectal temperature 38.3°C'], abn: 1 }, { w: PHYSOK, r: ['肛溫 37.9°C', 'Rectal temperature 37.9°C'] }],
+      ct_head: [{ r: ['沒有顱內出血或腫塊', 'No intracranial hemorrhage or mass'] }]
+    },
+    consult: {
+      tox: [{ r: ['毒物科:照片是大花曼陀羅,葉子含莨菪鹼類。她瞳孔放大、口乾、皮膚潮紅、心跳快、腸子不動、尿滯留,又有幻覺和譫妄,符合 physostigmine 的使用時機。先確認沒有吃三環抗憂鬱劑、不是有機磷中毒,心電圖 QRS 不寬,再給 1–2 mg 靜脈慢慢推 5–10 分鐘;沒有恢復可以再給一次,不要用持續滴注。貴院沒有備藥的話,解毒劑儲備網可以調。', 'Toxicology: the photo shows angel\'s trumpet, whose leaves contain tropane alkaloids. With dilated pupils, a dry mouth, flushed skin, tachycardia, a silent bowel and urinary retention, plus hallucinations and delirium, she meets the indication for physostigmine. Confirm first that she has not taken a tricyclic antidepressant, that this is not organophosphate poisoning and that the QRS is not wide, then give 1–2 mg IV slowly over 5–10 minutes; one repeat dose is allowed if she has not recovered, and it must not be run as a continuous infusion. If your hospital does not stock it, the antidote network can supply it.'] }],
+      psy: [{ r: ['精神科:67 歲、沒有精神科病史、幾小時內突然發作,合併瞳孔放大和心跳快,請先排除中毒和身體疾病。', 'Psychiatry: sudden onset over a few hours at 67 with no psychiatric history, together with dilated pupils and tachycardia; please exclude poisoning and medical illness first.'] }],
+      neuro: [{ r: ['神經科:沒有局部神經學症狀,電腦斷層正常;同桌的人也有症狀,比較像中毒。', 'Neurology: no focal signs and a normal CT; with another person at the same table affected, this looks like poisoning.'] }]
+    },
+    dxOpts: ['antichol', 'sympath', 'sepsis', 'stroke', 'alcohol', 'hypo', 's_tox', 's_ams'],
+    esc: [
+      { id: 'again', ok: 1, t: ['譫妄或幻覺又出現 → 通知醫師(可能要再給一次)', 'Delirium or hallucinations return → notify the physician (a repeat dose may be needed)'] },
+      { id: 'chol', ok: 1, t: ['給藥後心搏變慢、大量流口水、冒汗或喘鳴 → 通知醫師', 'Slow heart rate, heavy salivation, sweating or wheeze after the dose → notify the physician'] },
+      { id: 'tie', ok: 0, t: ['再躁動就約束起來,不必通知', 'If she becomes agitated again, restrain her; no need to call'] }
+    ],
+    nextOk: ['ecg', 'monitor', 'poc_glu', 'physo'],
+    sbar: ['67 歲女性,中午喝了一大碗用院子裡大花曼陀羅葉子煮的湯,半小時後口乾、臉紅、視幻覺、譫妄;先生喝兩口也口乾、視力模糊。到院心搏 128、體溫 38.1°C,瞳孔 7 mm、皮膚乾熱、腸音消失、膀胱脹。心電圖 QRS 88 ms,沒有三環抗憂鬱劑用藥。給 physostigmine 後清醒、心搏 96。需留觀,譫妄再出現時可再給一次;先生也要一起評估。',
+      '67-year-old woman who drank a large bowl of soup made from angel\'s trumpet leaves from her garden at noon; half an hour later a dry mouth, flushed face, visual hallucinations and delirium. Her husband had two mouthfuls and also has a dry mouth and blurred vision. On arrival HR 128, temperature 38.1°C, pupils 7 mm, hot dry skin, absent bowel sounds and a full bladder. ECG QRS 88 ms and no tricyclic antidepressant use. Awake with HR 96 after physostigmine. Needs observation, with one repeat dose if the delirium returns; her husband should be assessed as well.'],
+    rules: {
+      dx: { core: ['antichol'], syn: ['s_tox'], must: ['antichol'], confirm: { or: [{ done: 'hx:soup' }, { done: 'pe:skin' }, { done: 'pe:heent' }] }, verify: { any: ['ord:ecg', 'ord:physo'] } },
+      tx: [
+        { l: ['給 physostigmine 之前先做心電圖', 'ECG done before physostigmine'], w: { before: ['ecg', 'physo'] }, src: 'R63', ev: 'part', evn: ['原文寫的是「避免在有機磷殺蟲劑或三環抗憂鬱劑中毒病人使用」;用心電圖看 QRS 有沒有變寬來排除三環抗憂鬱劑中毒,是本關的延伸', 'The source says "avoid in patients poisoned with organophosphate insecticides or tricyclic antidepressants"; using the ECG to look for a wide QRS to exclude tricyclic poisoning is this stage\'s extension'], why: ['抗膽鹼症候群也可能是三環抗憂鬱劑造成的,那種情況不能用 physostigmine', 'An anticholinergic syndrome can also come from a tricyclic antidepressant, in which case physostigmine must not be used'] },
+        { l: ['抗膽鹼症候群合併譫妄:給 physostigmine', 'Anticholinergic syndrome with delirium: physostigmine given'], w: { done: 'physo' }, src: 'R63', why: ['解毒劑儲備網:使用時機是出現抗膽鹼症候群(瞳孔擴大、口乾、皮膚潮紅、心跳快、腸不蠕動或尿滯留等),合併中樞神經症狀(幻覺、意識模糊、譫妄等);中毒物質包含曼陀羅屬等植物。成人 1–2 mg 靜脈注射 5–10 分鐘', 'Antidote network: indicated for an anticholinergic syndrome (dilated pupils, dry mouth, flushed skin, tachycardia, absent bowel activity or urinary retention) with central nervous system signs (hallucinations, confusion, delirium); the listed causes include plants of the Datura group. Adults 1–2 mg IV over 5–10 minutes'] }
+      ],
+      re: [
+        { l: ['給藥後重新評估意識與生命徵象', 'Mental state and vital signs reassessed after the dose'], w: { re: { what: ['vit', 'pe:gen', 'pe:neuro'], after: ['physo'] } }, src: 'R63', why: ['解毒劑儲備網:成人若未恢復可重複給藥一次,所以給藥後要回頭看有沒有恢復', 'Antidote network: in adults the dose may be repeated once if there is no recovery, so the response has to be checked after the dose'] }
+      ],
+      resp: [{ w: PHYSOK, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      dispo: [{ ok: ['obs', 'ward', 'icu'] }],
+      crit: []
+    }
+  };
 })();
