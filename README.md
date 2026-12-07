@@ -332,3 +332,13 @@ docs/                 CLINICAL-EVIDENCE.md、CASE-FORMAT.md、TEST-RESULTS.md
 - 只借「情境」:主訴、年齡層、病程走向。劑量、時間、生命徵象、檢驗數字都為教學重寫,並在病例註解裡寫明哪些是虛構的。
 - 病例上用 `basis: 'R67'` 記下出處;下班回顧會顯示「病例情境改編自…」,符合 CC BY 的標示要求。只用 CC BY 授權的報告(不用禁止改作或限非商業的)。
 - **計分規則不引用病例報告**。每條規則仍然要引用讀過原文的指引或主管機關文件;病例報告在稽核表登記為「教學病例」(C 級),引擎測試會檢查沒有任何規則拿它當依據。
+
+## 授權 / License
+
+- **程式碼**(`js/`、`css/`、`tools/`、`tests/`、`backend/`、`index.html`、`sw.js` 等):[MIT](LICENSE)。
+- **教學內容**(`data/` 的病例與目錄、`docs/` 的文件、`assets/` 的圖片,以及本說明文字):[CC BY-NC 4.0](LICENSE-CONTENT),可以分享與改作,但須註明出處、不得商業使用。
+- 改編自開放取用病例報告(CC BY)的情境,仍保留原作者與出處的標示(見上一節)。
+
+- **Code** (`js/`, `css/`, `tools/`, `tests/`, `backend/`, `index.html`, `sw.js`, etc.): [MIT](LICENSE).
+- **Teaching content** (cases and catalogs in `data/`, documents in `docs/`, images in `assets/`, and this README text): [CC BY-NC 4.0](LICENSE-CONTENT). Share and adapt with attribution; no commercial use.
+- Scenarios adapted from open-access CC BY case reports keep their original attribution (see the previous section).
