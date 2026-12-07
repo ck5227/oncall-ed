@@ -138,7 +138,7 @@
 
   /* ── 存檔 ── */
   function save() { try { localStorage.setItem(KEY, E.save(S)); } catch (e) { /* ignore */ } }
-  function loadSave() { let s = null; try { s = E.load(localStorage.getItem(KEY)); } catch (e) { /* ignore */ } S = s || E.newGame(); S.ui = S.ui || { screen: 'home' }; if (S.shift) toastSeen = S.shift.inbox.length; }
+  function loadSave() { let s = null; try { s = E.load(localStorage.getItem(KEY)); } catch (e) { /* ignore */ } S = s || E.newGame(); S.ui = S.ui || { screen: 'home' }; if (S.shift) toastSeen = S.shift.inbox.length; const pe = S.shift && E.paperOn(S); if (pe && pe.draft.paperOpen && S.ui.screen === 'shift') paper = S.shift.stage;   /* 紙上演練寫到一半重新整理,回來接著寫 */ }
   function snap() { const sh = S.shift; if (!sh) return; const last = snaps[snaps.length - 1]; if (!last || sh.clock >= last.t + 3) snaps.push({ t: sh.clock, j: JSON.stringify(sh) }); }
 
   /* ── 共用片段 ── */
@@ -734,12 +734,12 @@
     teacher: () => { S.ui.screen = 'teacher'; },
     reset: () => { if (confirm(tp('resetQ'))) { if (OC.Grok) OC.Grok.setKey('');   /* 共用電腦:清除進度時連 Grok 金鑰一起清掉 */ const o = S.overrides, l = S.lang, mu = S.music, ts = S.tests, tx = S.toxTests, who = S.ui.who, go = S.guideOff; S = E.newGame(); S.overrides = o; S.lang = l; S.music = mu; S.tests = ts; S.toxTests = tx; S.ui.who = who; S.guideOff = go; snaps = []; } },
     startStage: (d) => { const r = E.startStage(S, d.id); if (r.err) return flash(t('locked')); snaps = []; toastSeen = 0; barPrev = null; intro = d.id; paper = null; snap(); const b = S.shift.beds.find((e) => e.status === 'bed'); S.ui = Object.assign(S.ui, { screen: 'shift', sel: b && S.shift.beds.length === 1 ? 'bed:' + b.bed : 'station', tab: 'hx', view: null, epi: false }); beep('shift'); },
-    introOff: () => { intro = null; if (S.shift && E.paperOn(S)) { paper = S.shift.stage; return; } if (S.guideOff || !S.shift) return; if (S.shift.kind !== 'test') return H.autoNav(); const b = S.shift.beds.find((e) => !e.closed); S.ui.guide = true; if (b && b.status !== 'incoming') S.ui.sel = 'bed:' + b.bed; },
+    introOff: () => { intro = null; if (S.shift && E.paperOn(S)) { paper = S.shift.stage; E.paperOn(S).draft.paperOpen = 1; save(); return; } if (S.guideOff || !S.shift) return; if (S.shift.kind !== 'test') return H.autoNav(); const b = S.shift.beds.find((e) => !e.closed); S.ui.guide = true; if (b && b.status !== 'incoming') S.ui.sel = 'bed:' + b.bed; },
     guideOpen: () => { S.ui.guide = true; const b = S.shift && S.shift.beds.find((e) => !e.closed && e.status !== 'incoming'); if (b && !/^bed:/.test(S.ui.sel || '')) S.ui.sel = 'bed:' + b.bed; },   /* 開班後直接跳出第一個要決定的事 */
     guideOff: () => { S.ui.guide = false; }, guideNever: () => { S.guideOff = !S.guideOff; },
     zoom: () => { S.ui.wide = !S.ui.wide; },
-    paperGo: () => { const enc = E.paperOn(S); if (!enc) { paper = null; return; } const d = enc.draft.paper || {}; if (!d.dx) return flash(t('paperNeed')); enc.paper = { dx: d.dx, ords: (d.ords || []).slice(), hx: (d.hx || []).slice() }; paper = null; save(); return H.introOff(); },
-    paperSkip: () => { const enc = E.paperOn(S); if (enc) enc.paper = { skip: 1 }; paper = null; save(); return H.introOff(); },
+    paperGo: () => { const enc = E.paperOn(S); if (!enc) { paper = null; return; } const d = enc.draft.paper || {}; if (!d.dx) return flash(t('paperNeed')); enc.paper = { dx: d.dx, ords: (d.ords || []).slice(), hx: (d.hx || []).slice() }; delete enc.draft.paperOpen; paper = null; save(); return H.introOff(); },
+    paperSkip: () => { const enc = E.paperOn(S); if (enc) { enc.paper = { skip: 1 }; delete enc.draft.paperOpen; } paper = null; save(); return H.introOff(); },
     epi: () => { (S.stats = S.stats || {}).contNight = true; H.startStage({ id: 'first_night' }); },
     // 跳過等待:時鐘直接前進到目標結果/回覆;途中若有警示、病況變化或新病人就先停下來
     skip: (d) => {
@@ -872,7 +872,7 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
   function onClick(ev) { const el = ev.target.closest('[data-a]'); if (!el || el.disabled) return; if (!H[el.dataset.a]) return; run(el.dataset.a, el.dataset); }
   /* 鍵盤快捷鍵(值班畫面,且焦點不在輸入欄位時) */
   function onKey(ev) {
-    if (!S.shift || S.ui.screen !== 'shift' || S.ui.view || ev.ctrlKey || ev.metaKey || ev.altKey) return; const tg = ev.target; if (tg && tg.matches && tg.matches('input,select,textarea')) return;
+    if (!S.shift || S.ui.screen !== 'shift' || S.ui.view || ev.ctrlKey || ev.metaKey || ev.altKey) return; if (intro === S.shift.stage || paper === S.shift.stage) return;   /* 開場卡或紙上演練開著時,快捷鍵不動到後面的畫面 */ const tg = ev.target; if (tg && tg.matches && tg.matches('input,select,textarea')) return;
     const k = ev.key.toLowerCase(); const press = (sel) => { const el = document.querySelector(sel); if (el && !el.disabled) { ev.preventDefault(); el.click(); } };
     if (ev.key.toLowerCase() === 'a') return press('.left .btnrow [data-a="autoNav"]');
     if (ev.key === 'ArrowRight') return press(S.ui.guide ? '.guide .gfoot [data-a="stepNext"]' : '.stepnav [data-a="stepNext"]'); if (ev.key === 'ArrowLeft') return press(S.ui.guide ? '.guide .gfoot [data-a="tab"]' : '.stepnav [data-a="tab"]');   /* 引導視窗開著時步驟按鈕在視窗裡 */

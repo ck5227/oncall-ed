@@ -734,6 +734,15 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(E.score(E.bed(Y, by).result).total === sc0 && E.paperReview(Y, E.bed(Y, by), Y.shift.clock) === null, '跳過紙上演練:分數和有寫的人一樣(' + sc0 + ' 分),紙上演練不影響計分');
     const T1 = E.newGame(); E.startStage(T1, E.TEST_TRACKS.tox.A[0]); const C1 = start('clerk_practice', 'clerk');
     ok(E.paperOn(T1) === null && E.paperOn(C1) === null && E.quickPool(null).every((s) => { const Z = start(s.id, 'vs'); const e = E.paperOn(Z); return e && E.paperOpts(E.caseOf(Z, e)).ords.length >= 8; }), '前後測與一般關卡沒有紙上演練;' + E.quickPool(null).length + ' 題一床快診每一題都有,且處置選項至少 8 項'); }
+  { const start = (id, rank) => { const X = E.newGame(); X.rank = rank; E.startStage(X, id); return X; };
+    const S1 = start('quick_ams_sepsis', 'vs'), e1 = E.paperOn(S1); e1.paper = { dx: OC.cases[e1.caseId].dxOpts[0], ords: ['fluids', 'abx', 'bcx'], hx: [] };
+    const r3 = E.paperReview(S1, e1, S1.shift.clock), t3 = (re) => r3.tx.find((x) => re.test(x.l[0]) || re.test(x.l[1]));
+    ok(r3.tx.length >= 4 && r3.tx.filter((x) => x.planned).length >= 2 && r3.tx.some((x) => !x.planned), '敗血症:對照表列出含時限(within)、順序(before)與 ord: 的規則共 ' + r3.tx.length + ' 條,紙上寫了輸液、抗生素、血液培養:輸液與抗生素兩條算有寫,培養加乳酸只寫一半不算');
+    const S2 = start('quick_od_cbz', 'vs'), e2 = E.paperOn(S2); e2.paper = { dx: OC.cases[e2.caseId].dxOpts[0], ords: ['charcoal'], hx: ['scene'] };
+    const r4 = E.paperReview(S2, e2, S2.shift.clock);
+    ok(r4.crit.length === 0 && r4.tx.some((x) => x.planned && /現場|藥/.test(x.l[0])) , '卡馬西平:紙上寫活性碳不會被當成重大錯誤(時機在紙上看不出來);紙上想問現場藥物,對應的問診規則算有寫');
+    const S3 = start('quick_vs_mesenteric', 'vs'), e3 = E.paperOn(S3); e3.paper = { dx: OC.cases[e3.caseId].dxOpts[0], ords: ['ct_abd'], hx: [] };
+    ok(E.paperReview(S3, e3, S3.shift.clock).tx.some((x) => x.planned) && E.paperOpts(OC.cases[e3.caseId]).ords.includes('cta_abd'), '腸繫膜缺血:規則寫成 ord:cta_abd / ord:ct_abd,紙上寫其中一項就算有寫,選項裡也有'); }
 }
 
 log('\n【資料檢查】');

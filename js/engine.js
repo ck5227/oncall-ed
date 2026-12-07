@@ -612,7 +612,16 @@
   E.quickPool = (rank) => OC.stages.filter((s) => s.quick && (rank == null || RK.indexOf(s.rank) <= RK.indexOf(rank)));
   /* ── 紙上演練:進診間之前,先依考生指引寫下打算(不計分);回顧時和實際處置對照 ──
      選項由病例自己的資料組出來:診斷用 dxOpts;處置用計分規則、重大錯誤、建議下一步與檢查結果裡出現過的醫囑,依醫囑目錄的順序排,看不出哪些是必要的。 */
-  const ruleIds = (w, out) => { if (!w) return out; arr(w.done || []).concat(arr(w.any || []), w.before || []).forEach((id) => out.push(id)); (w.or || []).forEach((x) => ruleIds(x, out)); return out; };
+  const pid = (id) => String(id).replace(/^(ord|seen):/, '');   // 規則裡的 ord:x、seen:x 都對應到醫囑 x
+  const ruleIds = (w, out) => { if (!w) return out; arr(w.done || []).concat(arr(w.any || []), w.before || [], Object.keys(w.within || {})).forEach((id) => out.push(pid(id))); (w.or || []).forEach((x) => ruleIds(x, out)); return out; };
+  /* 紙上的計畫有沒有涵蓋這條規則:done、before、within 要全部寫到,any 與 or 寫到其中一個就算;hx:x 對照紙上想問的事。n 是這條規則裡紙上寫得出來的項目數 */
+  const planOf = (w, has, hasHx) => {
+    let n = 0, ok = true; const one = (id) => { id = String(id); if (id.indexOf('hx:') === 0) { n++; return hasHx(id.slice(3)); } const k = pid(id); if (!OC.ORD[k]) return null; n++; return has(k); };
+    arr(w.done || []).concat(w.before || [], Object.keys(w.within || {})).forEach((id) => { if (one(id) === false) ok = false; });
+    if (w.any) { const r = arr(w.any).map(one).filter((x) => x !== null); if (r.length && !r.some(Boolean)) ok = false; }
+    if (w.or) { const r = w.or.map((x) => planOf(x, has, hasHx)).filter((x) => x.n); n += r.length; if (r.length && !r.some((x) => x.ok)) ok = false; }
+    return { n, ok };
+  };
   const PAPER_COMMON = ['o2', 'intubate', 'fluids', 'pressor', 'charcoal', 'naloxone', 'flumazenil', 'benzo', 'bicarb', 'abx'];   // 每一題都會出現的常見選項,當作干擾項
   E.paperOn = (state) => { const sh = state.shift; if (!sh || sh.kind !== 'practice') return null; const st = E.stage(sh.stage); if (!st || !st.quick) return null; const enc = sh.beds[0]; return enc && !enc.paper && !enc.closed ? enc : null; };
   E.paperOpts = function (c) {
@@ -622,9 +631,10 @@
   };
   E.paperReview = function (state, enc, now) {
     const p = enc.paper; if (!p || p.skip) return null; const c = E.caseOf(state, enc), R = c.rules, ords = p.ords || [], hx = p.hx || [];
-    const has = (id) => ords.includes(id);
-    const tx = (R.tx || []).filter((r) => r.st !== 'pending').map((r) => { const ids = ruleIds(r.w, []).filter((id) => OC.ORD[id]); return { l: r.l, n: ids.length, planned: r.w.any || r.w.or ? ids.some(has) : ids.every(has), done: P(enc, r.w, now, enc.sub) }; }).filter((x) => x.n);
-    const crit = (R.crit || []).filter((r) => { const ids = ruleIds(r.w, []).filter((id) => OC.ORD[id]); return ids.length && ids.every(has) && !arr(r.w.notDone || []).some(has); }).map((r) => ({ l: r.l, fix: r.fix }));
+    const has = (id) => ords.includes(id), hasHx = (id) => hx.includes(id);
+    const tx = (R.tx || []).filter((r) => r.st !== 'pending').map((r) => { const pl = planOf(r.w, has, hasHx); return { l: r.l, n: pl.n, planned: pl.ok, done: P(enc, r.w, now, enc.sub) }; }).filter((x) => x.n);
+    /* 重大錯誤:只提醒「寫了就錯」的那種;帶 not 條件的(例如先保護呼吸道就可以給)紙上看不出時機,不提醒 */
+    const crit = (R.crit || []).filter((r) => { if (r.w.not) return false; const pl = planOf(r.w, has, hasHx); return pl.n && pl.ok && !arr(r.w.notDone || []).some((id) => has(pid(id))); }).map((r) => ({ l: r.l, fix: r.fix }));
     const keys = c.hx.filter((q) => q.k).map((q) => ({ q: q.q, planned: hx.includes(q.id), asked: enc.hx[q.id] != null }));
     return { dx: p.dx || '', dxOk: !!p.dx && (R.dx.core.includes(p.dx) || (R.dx.syn || []).includes(p.dx)), core: R.dx.core[0], tx, crit, keys, nOrd: ords.length };
   };
