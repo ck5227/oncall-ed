@@ -2,7 +2,7 @@
 (function () {
   const OC = window.OC, E = OC.Engine;
   const KEY = 'oncall_ed_save_v1';
-  let S = null; let tPrev = Infinity, lastDt = 0, lastSel = '', barPrev = null; let lastView = null; let snaps = []; let toastSeen = 0; let sceneSig = ''; let intro = null;
+  let S = null; let tPrev = Infinity, lastDt = 0, lastSel = '', barPrev = null; let lastView = null; let snaps = []; let toastSeen = 0; let sceneSig = ''; let intro = null; let paper = null;
   const $ = (q) => document.querySelector(q);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -48,7 +48,11 @@
     pass: ['通過', 'Pass'], retake: ['須補考', 'Retake required'], gate1: ['① 診斷合理', '① Diagnosis reasonable'], gate2: ['② 治療正確且及時', '② Treatment correct and timely'], gate3: ['③ 再評估與安全動向', '③ Reassessment and safe disposition'], gate4: ['④ 無重大安全錯誤', '④ No critical safety error'],
     gate2c: ['② 初步計畫正確', '② Initial plan correct'], gate3c: ['③ 辨識關鍵異常', '③ Key abnormalities identified'],
     pendingRule: ['待審・不計入', 'Pending review · not counted'], noCrit: ['未發生病例定義的重大錯誤', 'No case-defined critical error occurred'], clues: ['當時已出現的線索', 'Clues available at the time'], got: ['你已取得', 'You had this at'], notGot: ['可取得但未取得,自', 'Available but not obtained, from'],
-    earliest: ['最早可修正的時間點', 'Earliest point of correction'], basisT: ['病例情境改編自(內容已為教學重寫)', 'Scenario adapted from (rewritten for teaching)'], yourActs: ['你實際採取的行動', 'What you actually did'], model: ['交班示範句', 'Model handover'], srcRef: ['依據', 'Source'],
+    earliest: ['最早可修正的時間點', 'Earliest point of correction'], basisT: ['病例情境改編自(內容已為教學重寫)', 'Scenario adapted from (rewritten for teaching)'], paperCore: ['這一關的核心診斷', 'Core diagnosis of this case'], paperT: ['紙上演練・考生指引', 'Paper round · Candidate instructions'], paperTask: ['還沒進診間。先依下面的資料,在紙上寫好你的打算,再去看病人。這一步不計分,回顧時會和你實際做的對照。', 'You have not gone in yet. From the information below, write down your plan on paper first, then see the patient. This step is not scored; the review compares it with what you actually did.'],
+    paperStem: ['你知道的事', 'What you know'], paperVit: ['到院生命徵象', 'Vital signs on arrival'], paperQ1: ['1. 你最擔心的診斷是什麼?', '1. Which diagnosis worries you most?'], paperQ2: ['2. 進去之後一定會開的檢查或處置(建議不超過 5 項)', '2. Tests or treatments you will certainly order once inside (five at most is sensible)'],
+    paperQ3: ['3. 你最想先問清楚的事(建議不超過 2 項)', '3. What you most want to ask first (two at most is sensible)'], paperGo: ['寫好了,進診間', 'Done, go in'], paperSkip: ['跳過紙上演練', 'Skip the paper round'], paperNeed: ['請先選一個最擔心的診斷', 'Choose the diagnosis that worries you most first'],
+    paperRev: ['紙上演練對照', 'Paper round compared'], paperDx: ['紙上寫的診斷', 'Diagnosis on paper'], paperPlanned: ['紙上有寫', 'On paper'], paperNot: ['紙上沒寫', 'Not on paper'], paperDid: ['實際有做', 'Done'], paperDidnt: ['實際沒做', 'Not done'],
+    paperCrit: ['紙上計畫裡有這一項(會是重大錯誤)', 'Your paper plan included this (it would be a critical error)'], paperKey: ['關鍵問診', 'Key questions'], paperAsked: ['實際有問', 'Asked'], paperUnasked: ['實際沒問', 'Not asked'], paperMany: ['紙上勾了 {n} 項處置;考試時先寫最要緊的幾項', 'You ticked {n} items on paper; in an exam write the few that matter most first'], yourActs: ['你實際採取的行動', 'What you actually did'], model: ['交班示範句', 'Model handover'], srcRef: ['依據', 'Source'],
     retryNode: ['從可修正的節點重試', 'Retry from the point where it could be fixed'], retryStage: ['重玩這一關', 'Replay this stage'], newCase: ['以新病例再考一次', 'Retake with a new case'], backHome: ['回到職涯', 'Back to career'], nextStage: ['前往下一階段', 'Go to next stage'],
     promoted: ['升階!你現在是', 'Promoted! You are now'], debrief: ['下班回顧', 'End-of-shift review'], phrases: ['英文複習:本班實際出現的問診與交班句子', 'English review: the history and handover lines that actually came up this shift'], speak: ['朗讀', 'Read aloud'], showZh: ['顯示/隱藏中文', 'Show/hide Chinese'],
     hoQuality: ['交班品質', 'Handover quality'], hoOk: ['該追的重點與升級條件都交代對了', 'The key follow-up and the escalation criteria were handed over correctly'], hoNoOwner: ['有未完成事項沒寫誰追(不計入門檻):結果回來時夜班不會被主動通知', 'Some outstanding items had no named owner (not counted in gates): the night shift will not be alerted when results return'], hoBad: ['該追的重點或升級條件交代有誤', 'The key follow-up or the escalation criteria were handed over incorrectly'],
@@ -328,6 +332,25 @@
       <div class="ibadge">${night ? '☾ ' + t('nightShift') : '☀ ' + t('dayShift')} · ${E.fmt(sh.start)}–${E.fmt(sh.end)}</div><h1>${T(st.n)}</h1><p>${T(st.d)}</p>${st.mode === 'full' ? mateCard(nightOpen()) : ''}<p class="small">${t('youAre')}:${T(st.role || OC.RANKS[S.rank])} · ${t('tapHint')}</p>
       <button class="pri big" data-a="introOff">${t('beginShift')}</button></div></div>`;
   }
+  /* 紙上演練:像 OSCE 的考生指引。只給進診間前就知道的事(主訴、檢傷、到院生命徵象、119 交班),先寫打算再看病人;不計分 */
+  function paperHtml() {
+    const enc = E.paperOn(S); if (!enc) return ''; const c = E.caseOf(S, enc), o = E.paperOpts(c), d = enc.draft.paper || {}, v = c.course[0].v;
+    const vit = `BP ${v.sbp}/${v.dbp} · HR ${v.hr} · RR ${v.rr} · SpO₂ ${v.spo2}% · ${v.t}°C · GCS ${v.gcs}`;
+    return `<div class="intro day"><div class="icard paper"><div class="ibadge">📝 ${t('paperT')}</div><h1>${c.age} ${t('yrs')} ${t(c.sex)} · ${T(c.cc)}</h1><p class="small">${t('paperTask')}</p>
+      <div class="stem"><b>${t('paperStem')}</b><p>${t('triage')} ${c.triage.lv}:${T(c.triage.why)}</p><p>${t('paperVit')}:${vit}</p>${c.emt ? `<p>${T(c.emt)}</p>` : ''}</div>
+      <label>${t('paperQ1')}</label>${sel('paper.dx', o.dx.map((id) => [id, Tp(OC.DX[id])]), d.dx)}
+      <label>${t('paperQ2')}</label>${checks('paper.ords', o.ords.map((id) => [id, T(OC.ORD[id].n)]), d.ords)}
+      <label>${t('paperQ3')}</label>${checks('paper.hx', c.hx.map((q) => [q.id, T(q.q)]), d.hx)}
+      <button class="pri big" data-a="paperGo">${t('paperGo')}</button> <button data-a="paperSkip">${t('paperSkip')}</button></div></div>`;
+  }
+  function paperRevHtml(enc, now) {
+    const r = E.paperReview(S, enc, now); if (!r) return '';
+    const mk = (ok) => `<span class="mk">${ok ? '✓' : '✗'}</span>`;
+    const tx = r.tx.map((x) => `<li class="${x.planned ? 'ok' : 'bad'}">${mk(x.planned)}<div>${T(x.l)}<div class="small">${t(x.planned ? 'paperPlanned' : 'paperNot')} · ${t(x.done ? 'paperDid' : 'paperDidnt')}</div></div></li>`).join('');
+    const crit = r.crit.map((x) => `<li class="bad">${mk(false)}<div>${T(x.l)}<div class="small">${t('paperCrit')}${x.fix ? ':' + T(x.fix) : ''}</div></div></li>`).join('');
+    const keys = r.keys.map((x) => `<li class="${x.planned ? 'ok' : 'bad'}">${mk(x.planned)}<div>${T(x.q)}<div class="small">${t(x.planned ? 'paperPlanned' : 'paperNot')} · ${t(x.asked ? 'paperAsked' : 'paperUnasked')}</div></div></li>`).join('');
+    return `<div class="reads paperrev"><h4>📝 ${t('paperRev')} ${chip(t('notGate'), 's1')}</h4><ul class="gl"><li class="${r.dxOk ? 'ok' : 'bad'}">${mk(r.dxOk)}<div>${t('paperDx')}:${r.dx ? T(OC.DX[r.dx]) : '—'}${r.dxOk ? '' : `<div class="small">${t('paperCore')}:${T(OC.DX[r.core])}</div>`}</div></li>${tx}${crit}</ul>${keys ? `<h4>${t('paperKey')}</h4><ul class="gl">${keys}</ul>` : ''}${r.nOrd > 5 ? `<p class="small">${t('paperMany').replace('{n}', r.nOrd)}</p>` : ''}</div>`;
+  }
   function tabOv(enc, c) {
     const fs = E.findings(S, enc);
     const trend = enc.vit.map((x) => `<tr><td>${E.fmt(x.t)}</td><td>${t(x.src)}</td><td>${x.v.sbp}/${x.v.dbp}</td><td>${x.v.hr}</td><td>${x.v.rr}</td><td>${x.v.spo2}</td><td>${x.v.t}</td><td>${x.v.gcs}</td><td>${x.v.pain}</td></tr>`).join('');
@@ -543,7 +566,7 @@
     return `<div class="shift"><div class="left"><div class="stagebar"><b>${T(st.n)}</b> ${chip(st.kind === 'test' ? t('testKind') + '・' + t(S.test ? S.test.phase : 'pre') : st.kind === 'exam' ? t('exam') : t('practice'), st.kind === 'test' ? 'exam' : st.kind)} <span class="clock">${E.fmt(sh.clock)}${lastDt > 0 ? `<i class="dt">+${lastDt}′</i>` : ''}</span> <span class="small">→ ${E.fmt(sh.end)}</span></div>
       ${timeBar()}<div class="scenewrap"><div id="scene"></div><button class="zoombtn" data-a="zoom">${S.ui.wide ? '🔍 ' + t('zoomIn') : '🗺 ' + t('zoomOut')}</button></div><div class="nav">${nav}</div>
       <div class="btnrow">${sh.kind === 'test' ? `<button class="pri" data-a="guideOpen">${t('guideTestOpen')}</button>` : `<button class="pri" data-a="autoNav" title="${tp('navTitle')}">${t('navBtn')}</button>`}${st.demo ? twLink('toxidrome/', t('twLook')) : ''}<button data-a="skip" ${sh.over ? 'disabled' : ''}>${t('skipNext')}</button>${E.canFinish(S) ? `<button class="pri" data-a="finish">${t('endShift')}</button>` : ''}</div>
-      <p class="small keys">${t('keys')}</p>${E.canFinish(S) ? `<div class="donebar"><b>✓ ${t('allDone')}</b><button class="pri big" data-a="finish">${t('seeReview')} →</button></div>` : ''}${sh.over ? `<div class="banner">${t('overBanner')}</div>` : ''}${sh.kind === 'test' ? '' : `<button class="navfab" data-a="autoNav" title="${tp('navTitle')}">${t('navBtn')}</button>`}</div><div class="right ${selv !== lastSel ? 'swap' : ''}" id="panel">${panel}</div>${intro === sh.stage ? '' : guideHtml()}${intro === sh.stage ? introHtml() : ''}${viewerHtml()}</div>`;
+      <p class="small keys">${t('keys')}</p>${E.canFinish(S) ? `<div class="donebar"><b>✓ ${t('allDone')}</b><button class="pri big" data-a="finish">${t('seeReview')} →</button></div>` : ''}${sh.over ? `<div class="banner">${t('overBanner')}</div>` : ''}${sh.kind === 'test' ? '' : `<button class="navfab" data-a="autoNav" title="${tp('navTitle')}">${t('navBtn')}</button>`}</div><div class="right ${selv !== lastSel ? 'swap' : ''}" id="panel">${panel}</div>${intro === sh.stage || paper === sh.stage ? '' : guideHtml()}${intro === sh.stage ? introHtml() : paper === sh.stage ? paperHtml() : ''}${viewerHtml()}</div>`;
   }
 
   /* ── 回顧 ── */
@@ -587,7 +610,7 @@
       const right = enc.result && enc.result.gates[0].ok && E.caseOf(S, enc).rules.dx.core.includes((enc.sub || {}).working) ? chip('✓ ' + t('dxRight'), 'ok') : '';
       const notes = `${c.atyp ? `<p class="atyp"><b>${t('atyp')}</b> ${T(c.atyp)}</p>` : ''}<p class="small focusline">${t('focus')}:${t('hx')} ${fo.hx}(${t('key')} ${fo.hxKey}/${fo.hxKeyAll}) · ${t('pe')} ${fo.pe}(${t('key')} ${fo.peKey}/${fo.peKeyAll})</p>
         ${rd.length ? `<div class="reads"><h4>${t('readsT')} ${rd.filter((r) => r.ok).length}/${rd.length} ${chip(t('notGate'), 's1')}</h4><ul class="gl">${rd.map((r) => `<li class="${r.ok ? 'ok' : 'bad'}"><span class="mk">${r.ok ? '✓' : '✗'}</span><div>${T(r.n)}:${T(OC.VLAB[r.pick])}${r.ok ? '' : `<div class="small">${t('correct')}:${T(OC.VLAB[OC.VIS[r.v].ans])}</div>`}</div></li>`).join('')}</ul></div>` : ''}`;
-      return `<div class="card"><div class="row"><h3>${bedL(enc.bed)} · ${c.age} ${t('yrs')} ${t(c.sex)} · ${T(c.cc)}</h3><span>${right} ${enc.result ? chip(enc.result.pass ? t('pass') : t('retake'), enc.result.pass ? 'ok big' : 'bad big') : ''}</span></div>${ask}${body}${notes}
+      return `<div class="card"><div class="row"><h3>${bedL(enc.bed)} · ${c.age} ${t('yrs')} ${t(c.sex)} · ${T(c.cc)}</h3><span>${right} ${enc.result ? chip(enc.result.pass ? t('pass') : t('retake'), enc.result.pass ? 'ok big' : 'bad big') : ''}</span></div>${ask}${body}${paperRevHtml(enc, D.clock)}${notes}
         <details><summary>${t('yourActs')}</summary><ul class="plain tl">${tl}</ul></details><details><summary>${t('model')}</summary><div class="quote">${T(c.sbar)}</div></details>${c.basis && OC.REFS[c.basis] ? `<p class="small basis">${t('basisT')}:${esc(OC.REFS[c.basis][0])}</p>` : ''}</div>`;
     }).join('');
     const fail = !D.pass; const canNode = st.kind === 'practice' && snaps.length > 0;
@@ -710,11 +733,13 @@
     home: () => { S.ui.screen = S.shift ? 'home' : 'home'; }, resume: () => { S.ui.screen = 'shift'; },
     teacher: () => { S.ui.screen = 'teacher'; },
     reset: () => { if (confirm(tp('resetQ'))) { if (OC.Grok) OC.Grok.setKey('');   /* 共用電腦:清除進度時連 Grok 金鑰一起清掉 */ const o = S.overrides, l = S.lang, mu = S.music, ts = S.tests, tx = S.toxTests, who = S.ui.who, go = S.guideOff; S = E.newGame(); S.overrides = o; S.lang = l; S.music = mu; S.tests = ts; S.toxTests = tx; S.ui.who = who; S.guideOff = go; snaps = []; } },
-    startStage: (d) => { const r = E.startStage(S, d.id); if (r.err) return flash(t('locked')); snaps = []; toastSeen = 0; barPrev = null; intro = d.id; snap(); const b = S.shift.beds.find((e) => e.status === 'bed'); S.ui = Object.assign(S.ui, { screen: 'shift', sel: b && S.shift.beds.length === 1 ? 'bed:' + b.bed : 'station', tab: 'hx', view: null, epi: false }); beep('shift'); },
-    introOff: () => { intro = null; if (S.guideOff || !S.shift) return; if (S.shift.kind !== 'test') return H.autoNav(); const b = S.shift.beds.find((e) => !e.closed); S.ui.guide = true; if (b && b.status !== 'incoming') S.ui.sel = 'bed:' + b.bed; },
+    startStage: (d) => { const r = E.startStage(S, d.id); if (r.err) return flash(t('locked')); snaps = []; toastSeen = 0; barPrev = null; intro = d.id; paper = null; snap(); const b = S.shift.beds.find((e) => e.status === 'bed'); S.ui = Object.assign(S.ui, { screen: 'shift', sel: b && S.shift.beds.length === 1 ? 'bed:' + b.bed : 'station', tab: 'hx', view: null, epi: false }); beep('shift'); },
+    introOff: () => { intro = null; if (S.shift && E.paperOn(S)) { paper = S.shift.stage; return; } if (S.guideOff || !S.shift) return; if (S.shift.kind !== 'test') return H.autoNav(); const b = S.shift.beds.find((e) => !e.closed); S.ui.guide = true; if (b && b.status !== 'incoming') S.ui.sel = 'bed:' + b.bed; },
     guideOpen: () => { S.ui.guide = true; const b = S.shift && S.shift.beds.find((e) => !e.closed && e.status !== 'incoming'); if (b && !/^bed:/.test(S.ui.sel || '')) S.ui.sel = 'bed:' + b.bed; },   /* 開班後直接跳出第一個要決定的事 */
     guideOff: () => { S.ui.guide = false; }, guideNever: () => { S.guideOff = !S.guideOff; },
     zoom: () => { S.ui.wide = !S.ui.wide; },
+    paperGo: () => { const enc = E.paperOn(S); if (!enc) { paper = null; return; } const d = enc.draft.paper || {}; if (!d.dx) return flash(t('paperNeed')); enc.paper = { dx: d.dx, ords: (d.ords || []).slice(), hx: (d.hx || []).slice() }; paper = null; save(); return H.introOff(); },
+    paperSkip: () => { const enc = E.paperOn(S); if (enc) enc.paper = { skip: 1 }; paper = null; save(); return H.introOff(); },
     epi: () => { (S.stats = S.stats || {}).contNight = true; H.startStage({ id: 'first_night' }); },
     // 跳過等待:時鐘直接前進到目標結果/回覆;途中若有警示、病況變化或新病人就先停下來
     skip: (d) => {

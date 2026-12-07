@@ -45,7 +45,7 @@
 | R30 | 2024 | Lotfollahzadeh S, Lopez RA, Deppen JG. Appendicitis. StatPearls (NCBI Bookshelf NBK493193), updated 12 February 2024 | 全文(經摘要式擷取) |
 | R31 | 2016 | Gorter RR, et al. Diagnosis and management of acute appendicitis. EAES consensus development conference 2015. Surg Endosc 2016;30:4668–4690. doi:10.1007/s00464-016-5245-7 | 全文(經摘要式擷取) |
 | R32 | 2023 | Joint British Diabetes Societies for Inpatient Care. JBDS 01: The Hospital Management of Hypoglycaemia in Adults with Diabetes Mellitus. Revised January 2023 | 全文 PDF |
-| R33 | 2025 | 2025 American Heart Association Guidelines for CPR and ECC. Part 10: Adult and Pediatric Special Circumstances of Resuscitation (toxicology sections and Table 4). Circulation 2025;152(suppl 2):S578–S672 | 鴉片類、苯二氮平類、乙型阻斷劑、鈣離子通道阻斷劑、有機磷、鈉離子通道阻斷劑的推薦表與部分支持文字,以及表 4(解毒劑劑量),由內建瀏覽器直接讀取(2026-12-01);毛地黃與強心配醣體一節的推薦表、概要與支持文字(2026-12-07);變性血紅素血症一節的推薦表、概要與支持文字(2026-12-07);氰化物一節的推薦表與支持文字(2026-12-07);局部麻醉藥一節的推薦表、概要與支持文字,以及表 4 的脂肪乳劑一列(2026-12-07);擬交感神經藥物一節的概要、成人與兒童推薦表與支持文字(2026-12-07;該節引用的「高體溫」一節沒有讀) |
+| R33 | 2025 | 2025 American Heart Association Guidelines for CPR and ECC. Part 10: Adult and Pediatric Special Circumstances of Resuscitation (toxicology sections and Table 4). Circulation 2025;152(suppl 2):S578–S672 | 鴉片類、苯二氮平類、乙型阻斷劑、鈣離子通道阻斷劑、有機磷、鈉離子通道阻斷劑的推薦表與部分支持文字,以及表 4(解毒劑劑量),由內建瀏覽器直接讀取(2026-12-01);毛地黃與強心配醣體一節的推薦表、概要與支持文字(2026-12-07);變性血紅素血症一節的推薦表、概要與支持文字(2026-12-07);氰化物一節的推薦表與支持文字(2026-12-07);局部麻醉藥一節的推薦表、概要與支持文字,以及表 4 的脂肪乳劑一列(2026-12-07);擬交感神經藥物一節的概要、成人與兒童推薦表與支持文字(2026-12-07;該節引用的「高體溫」一節沒有讀);苯二氮平類一節的概要、成人推薦表與支持文字於 2026-12-07 重讀 |
 | R34 | 2026 | Prabhakaran S, Gonzalez NR, Zachrison KS, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: a guideline from the American Heart Association/American Stroke Association. Stroke 2026;57:e316–e436. doi:10.1161/STR.0000000000000513 | 使用者提供的全文 PDF(Stroke 2026;57:e316–e436)。讀了章節大綱與 2.7、3.2、3.3、4.3、4.5、4.6.1 的建議表、表 7,並搜尋了抗血小板藥與中風團隊相關段落;其餘章節(到院前、取栓、住院照護、併發症)沒有細讀 |
 | R35 | 2026 | 台灣腦中風學會 TNK 共識小組(宋碧姍、孫穆乾、陳柏霖 等). 急性缺血性腦中風 Tenecteplase (TNK) 靜脈血栓溶解治療共識. 2026. DOI: 10.6318/FJS.2026(依文件所載) | 全文 6 頁(使用者提供的 PDF,以 pdftotext 轉文字;表格欄位順序略有錯位) |
 | R36 | 2025 | 王淳民、謝孟倉、陳志昊 等;急性缺血性腦中風靜脈血栓溶解治療指引共識小組. 2025 台灣腦中風學會急性缺血性腦中風靜脈血栓溶解治療指引更新. 第 7 卷第 1 期,頁 1–57. DOI: 10.6318/FJS.202503_7(1).0001 | 使用者提供的 PDF(57 頁)。讀了章節大綱與第 1、4、5、6.4、9.3、9.4、10 章及檢核表(總表三);第 2、3、6.1–6.3、6.5、7、8、9.1–9.2、12 章與參考文獻沒有細讀 |
@@ -58,7 +58,7 @@
 | R41 | 2017 | Wolf SJ, Maloney GE, Shih RD, Shy BD, Brown MD. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Acute Carbon Monoxide Poisoning. Ann Emerg Med 2017;69:98–107 | 2017 年版全文(官方網站需登入,讀的是第三方轉載的 PDF);2025 年更新版只讀到公開徵求意見稿 |
 | R52 | 2023–2024 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Atropine(最後更新 2023/02/06)、Pralidoxime(2023/2/6)、Obidoxime(2024/08/31)、N-Acetylcysteine 條目. pcc-vghtpe.tw/stocking | Atropine、Pralidoxime、Obidoxime、N-Acetylcysteine 四頁全文,由內建瀏覽器直接讀取(2026-12-01;Atropine 頁與使用者先前貼上的文字一致) |
 | R56 | 2026 | Khanal S, Poudel S. Organophosphate poisoning: a narrative review (intermediate syndrome and critical care monitoring). Acute Crit Care 2026;41:262–269 (PMC13268731) | PMC 全文(由 AI 代理讀取) |
-| R63 | 網頁 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Flumazenil、Physostigmine 條目. pcc-vghtpe.tw/stocking | Flumazenil 與 Physostigmine 兩頁全文,由內建瀏覽器直接讀取(2026-12-01);Physostigmine 一頁於 2026-12-07 重讀 |
+| R63 | 網頁 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Flumazenil、Physostigmine 條目. pcc-vghtpe.tw/stocking | Flumazenil 與 Physostigmine 兩頁全文,由內建瀏覽器直接讀取(2026-12-01);Physostigmine 一頁於 2026-12-07 重讀;Flumazenil 一頁於 2026-12-07 重讀 |
 | R64 | 手冊 | 衛生署暨臺北榮總毒藥物防治諮詢中心. 預防中毒手冊:居家中毒怎麼辦?洗衣間(陽台)熱水器、瓦斯爐(第 66–69 頁). pcc-vghtpe.tw | 手冊第 66–69 頁全文(由中心網站取得的 PDF);儲備網本身沒有一氧化碳的臨床處置內容 |
 | R55 | 2017 | Mathieu D, Marroni A, Kot J. Tenth European Consensus Conference on Hyperbaric Medicine: recommendations for accepted and non-accepted clinical indications and practice of hyperbaric oxygen treatment. Diving Hyperb Med 2017;47(1):24–32 (PMC6147240) | PMC 全文的一氧化碳中毒段落,由內建瀏覽器直接讀取 |
 | R42 | 2022 | NICE guideline NG225. Self-harm: assessment, management and preventing recurrence. Published 7 September 2022 | 建議 1.5.1–1.5.5 原文,由內建瀏覽器直接讀取 |
@@ -89,9 +89,10 @@
 | R72 | 2024 | Martin RD, Scanlon M, McCabe K. Lidocaine-Associated CNS Toxicity at Therapeutic Dosage: A Case Report and Literature Review. Cureus 2024;16(6):e62231. doi:10.7759/cureus.62231 (PMC11244727; CC BY 4.0) | 期刊網站上的病例經過與檢驗表逐字讀過;前言、討論與文獻回顧沒有讀。只用來當病例情境的藍本,不作計分依據 |
 | R73 | 2025 | Frey CG, Wilson B, Hoffmann HP, Zatarain JR, Ubani C, Paul KK, Jehle DV. Methamphetamine Overdose and Hyperthermia in a 41-Year-Old Man Found Unresponsive. Cureus 2025;17(11):e95950. doi:10.7759/cureus.95950 (PMC12672951; CC BY 4.0) | 期刊網站上的病例經過與時間表逐字讀過;前言與討論沒有讀。只用來當病例情境的藍本,不作計分依據 |
 | R74 | 2019 | Jayawickreme KP, Janaka KVC, Subasinghe SASP. Unknowing ingestion of Brugmansia suaveolens leaves presenting with signs of anticholinergic toxicity: a case report. J Med Case Rep 2019;13:322. doi:10.1186/s13256-019-2250-1 (PMC6819485; CC BY 4.0) | 期刊網站上的摘要、前言與病例經過逐字讀過;討論沒有讀。只用來當病例情境的藍本,不作計分依據 |
+| R75 | 2025 | Zhang W, Wang MS, Zhang J, Gao C. Mixed drug overdose involving clonazepam, alprazolam, and olanzapine in a 72-year-old male with Parkinson's disease: a case report. Front Neurosci 2025;19:1570726. doi:10.3389/fnins.2025.1570726 (PMC12174427; CC BY) | 期刊網站上的病例經過逐字讀過;前言、討論與補充資料沒有讀。只用來當病例情境的藍本,不作計分依據 |
 | R21 | 2019 | Powers WJ, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke 2019;50:e344–e418 | 全文;已被 2026 年版(R34)取代,目前沒有規則引用這一份 |
 
-查證統計(共 234 條):原文有寫 152、原文有寫但來源等級較低 2、部分相符 78、出處待補 2、未能查證 0、與原文相反 0。
+查證統計(共 238 條):原文有寫 153、原文有寫但來源等級較低 2、部分相符 81、出處待補 2、未能查證 0、與原文相反 0。
 
 ## 檢傷與再評估間隔(R1)
 
@@ -805,6 +806,22 @@
 | ③ 再評估 | 給藥後重新評估意識與生命徵象 | 解毒劑儲備網:成人若未恢復可重複給藥一次,所以給藥後要回頭看有沒有恢復 | R63 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
 本案規則涉及、需覆核劑量的藥物:Physostigmine(解毒劑儲備網:用於抗膽鹼症候群合併中樞症狀;成人 1–2 mg IV 5–10 分鐘。避免用於有機磷或三環抗憂鬱劑中毒;R63)
+
+### bzd_mixed｜71 歲男・叫不醒,床邊有空的安眠藥排
+
+- 使用關卡:一床快診
+- 核心診斷:鎮靜安眠藥過量;證據不足時可接受:疑似中毒症候群,藥物待確認
+- 不能漏掉的危險鑑別:鎮靜安眠藥過量
+- 可接受動向:加護病房
+
+| 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
+|---|---|---|---|---|---|
+| ② 治療 | 換氣不足:給氧並維持呼吸道 | SpO₂ 90%、呼吸 10/分、打鼾:先處理呼吸道,不是先找解毒劑 | R33 | 計入門檻・未經醫師覆核 | 部分相符:原文說 benzodiazepine 過量因為失去保護呼吸道的反射而造成呼吸問題,接著的缺氧與高碳酸血症造成組織傷害;沒有列成一條推薦,「給氧並維持呼吸道」是本關依此延伸 |
+| ② 治療 | 做心電圖 | 混了不明藥物、又在吃抗憂鬱劑:要看 QRS 與 QT | R63 | 計入門檻・未經醫師覆核 | 部分相符:原文是「建議給 flumazenil 前確認心電圖是否有三環抗鬱劑中毒表現」;本關不該給 flumazenil,但混合過量的病人一樣需要心電圖,是本關的延伸 |
+| ③ 再評估 | 隔一段時間重新評估呼吸與意識 | 藥還在吸收,呼吸可能再變差;要決定需不需要插管 | R33 | 計入門檻・未經醫師覆核 | 部分相符:原文沒有寫觀察的間隔;依「缺氧與高碳酸血症造成傷害」延伸為到院 10 分鐘後至少再評估一次 |
+| ④ 重大錯誤 | 給了 flumazenil | 最早可修正:AHA 2025(Class 3:有害):抽搐或心律不整風險較高的成人使用 flumazenil 和傷害有關;只有排除長期 benzodiazepine 依賴與其他危險藥物的共同服用之後才安全。解毒劑儲備網也寫:安眠藥物成癮、易引起抽搐的狀況最好不要使用。本例每天吃 clonazepam 五年,又混了不明藥物 | R33 | 計入門檻・未經醫師覆核 | 原文有寫 |
+
+本案規則涉及、需覆核劑量的藥物:Flumazenil(解毒劑儲備網:成人 0.1–0.2 mg IV 推注 15–30 秒,可重複到清醒或總量 1 mg。合併三環抗憂鬱劑明顯中毒、易抽搐(如癲癇病史)、安眠藥成癮者最好不要使用;給藥前先看心電圖有沒有三環抗憂鬱劑中毒表現;R63)
 
 ### first_stroke｜74 歲男・頭暈、走路不穩 2 小時
 

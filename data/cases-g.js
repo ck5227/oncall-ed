@@ -689,4 +689,91 @@
       crit: []
     }
   };
+  /* ───────────── 一床快診:吞了一整排安眠藥的帕金森病人 ─────────────
+     bzd_mixed:長期使用 benzodiazepine 的病人混合藥物過量,不該用 flumazenil。情境改編自開放取用(CC BY)的病例報告 R75:
+     71 歲男性,帕金森氏症、憂鬱症,平常每晚吃 clonazepam,另有 escitalopram、trazodone;家人懷疑他吞了 30 顆以上 clonazepam,約 2.5 小時後發現昏迷。
+     到院生命徵象穩定;洗胃兩次都誤入氣道而放棄;給了 flumazenil。隔天發燒、肺炎,血中驗出 clonazepam、alprazolam 與 olanzapine(混合過量),之後插管、住加護病房,最後出院。
+     本病例借用的是「長期用 clonazepam 又吃抗憂鬱劑的老年人、吞了一整排、事後才知道混了別的藥」;生命徵象(呼吸 10/分、SpO₂ 90%、GCS 8)、血液氣體與病程都是為教學重寫的虛構內容。
+     和原報告不同的是:本病例把 flumazenil 設為重大錯誤(AHA 2025 Class 3:有害;解毒劑儲備網也寫安眠藥成癮者最好不要用)。這是依指引的教學設定,不是對原報告醫療處置的評論。
+     遊戲設定(待毒物科醫師覆核):給 flumazenil 3 分鐘後全身抽搐、心搏 152;12 分鐘沒有給氧或呼吸道支持,SpO₂ 掉到 84%。 */
+  Object.assign(OC.REFS, {
+    R75: ['Zhang W, Wang MS, Zhang J, Gao C. Mixed drug overdose involving clonazepam, alprazolam, and olanzapine in a 72-year-old male with Parkinson\'s disease: a case report. Front Neurosci 2025;19:1570726. doi:10.3389/fnins.2025.1570726 (PMC12174427; CC BY)', '2025']
+  });
+
+  const AIROK = { any: ['o2', 'o2_100', 'bvm', 'intubate'] };
+  const AIRLATE = { t: 12, notDone: ['o2', 'o2_100', 'bvm', 'intubate'] };
+  const FLUMA = { since: { ids: ['flumazenil'], m: 3 } };
+  OC.cases.bzd_mixed = {
+    fam: 'ams', age: 71, sex: 'M', arrive: '119', basis: 'R75', cc: ['叫不醒,床邊有空的安眠藥排', 'Unrousable, with empty sleeping-pill strips at the bedside'],
+    triage: { lv: 1, why: ['GCS 8,呼吸 10/分、SpO₂ 90%', 'GCS 8, RR 10/min, SpO₂ 90%'] },
+    emt: ['119 交班:71 歲男性,太太傍晚回家發現他躺在床上叫不醒,床頭有空的藥排。現場 GCS E2V2M4,打鼾聲很大,呼吸 10/分、SpO₂ 90%,血壓 104/62、心搏 74,血糖 118。瞳孔 3 mm、有反應。沒有酒味,沒有看到針具。藥排和藥袋太太有帶來。',
+      'EMS handover: 71-year-old man found unrousable in bed by his wife when she came home in the evening, with empty blister strips at the bedside. On scene GCS E2V2M4, snoring loudly, RR 10/min, SpO₂ 90%, BP 104/62, HR 74, glucose 118. Pupils 3 mm and reactive. No smell of alcohol and no needles seen. His wife has brought the strips and the medication bags.'],
+    course: [
+      { v: { sbp: 104, dbp: 62, hr: 74, rr: 10, spo2: 90, t: 36.2, gcs: 8, pain: 0 } },
+      { w: AIRLATE, v: { rr: 8, spo2: 84 } },
+      { w: AIROK, v: { spo2: 97 } },
+      { w: FLUMA, v: { sbp: 152, dbp: 94, hr: 152, rr: 24, spo2: 82, gcs: 5 } }
+    ],
+    events: [
+      { id: 'desat', w: AIRLATE, alert: 1, say: ['(護理師)醫師!他舌頭往後掉,SpO₂ 剩 84%,呼吸一分鐘 8 下!', '(Nurse) Doctor! His tongue has fallen back, SpO₂ is down to 84% and he is breathing 8 times a minute!'] },
+      { id: 'fit', w: FLUMA, alert: 1, say: ['(護理師)醫師!打完 flumazenil 他全身抽搐停不下來,心跳 152、SpO₂ 82%!', '(Nurse) Doctor! Since the flumazenil he is in a generalized seizure that will not stop, heart rate 152, SpO₂ 82%!'] }
+    ],
+    hx: [
+      h('wife', 'fam', ['(太太)他吃了什麼?吃了多少?最後一次看到他正常是什麼時候?', '(Wife) What did he take and how much? When was he last seen well?'], ['下午三點我出門時他還好好的,五點半回來就叫不醒。床頭有他的 clonazepam 空排,少了大概 30 顆;另外還有兩排不是他的藥,字我看不懂。他這幾個星期一直說自己拖累家人。', 'He was fine when I left at three; when I came back at half past five I could not wake him. His clonazepam strips by the bed are empty, about 30 tablets gone, and there are two more strips that are not his, with names I cannot read. For weeks he has been saying he is a burden on the family.'],
+        { k: 1, imp: ['Clonazepam 約 30 顆,還混了不明藥物:不是單純的 benzodiazepine 過量', 'About 30 clonazepam tablets plus unidentified drugs: this is not a pure benzodiazepine overdose'] }),
+      h('meds', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['帕金森氏症、憂鬱症。Clonazepam 1 mg 睡前,已連續使用五年;escitalopram 10 mg、trazodone 50 mg 睡前;levodopa 類藥物。沒有鴉片類止痛藥處方,沒有癲癇病史,不喝酒。', 'Parkinson\'s disease and depression. Clonazepam 1 mg at night, taken continuously for five years; escitalopram 10 mg and trazodone 50 mg at night; levodopa preparations. No opioid analgesic prescriptions, no history of epilepsy, does not drink.'],
+        { k: 1, imp: ['每天吃 clonazepam 五年(已有耐受性),又有抗憂鬱劑:flumazenil 可能誘發戒斷抽搐與心律不整', 'Daily clonazepam for five years (tolerance), plus antidepressants: flumazenil may precipitate withdrawal seizures and arrhythmias'] }),
+      h('scene', 'emt', ['現場還有什麼?有沒有嘔吐或抽搐?', 'What else was at the scene? Any vomiting or seizure?'], ['沒有遺書,沒有酒瓶。嘴角有一點口水,沒有嘔吐物,我們到的時候沒有抽搐。側躺之後打鼾聲小一點。', 'No note and no bottles. A little saliva at the corner of the mouth, no vomit, and no seizure while we were there. The snoring eased when we turned him on his side.']),
+      h('pt', 'pt', ['先生!先生!張開眼睛!', 'Sir! Sir! Open your eyes!'], ['(捏肩膀時皺眉、手縮回去,含糊地哼一聲,又睡著)', '(Frowns and pulls his arm away when the shoulder is squeezed, mumbles, then falls asleep again)'])
+    ],
+    pe: {
+      gen: [{ f: ['昏睡,痛刺激才有反應;打鼾、呼吸淺慢', 'Stuporous, responding only to pain; snoring with slow, shallow breathing'], abn: 1, k: 1, imp: ['呼吸道部分阻塞合併換氣不足:先處理呼吸道', 'Partial airway obstruction with hypoventilation: deal with the airway first'] }],
+      heent: [{ f: ['瞳孔 3 mm、對光有反應;沒有頭部外傷;咽反射弱', 'Pupils 3 mm and reactive; no head injury; weak gag reflex'], abn: 1, k: 1, imp: ['瞳孔不是針尖樣:不像鴉片類中毒;咽反射弱,有吸入風險', 'Pupils not pinpoint: unlike opioid poisoning; a weak gag means a risk of aspiration'] }],
+      chest: [{ f: ['兩側呼吸音對稱、偏弱,沒有囉音', 'Breath sounds equal but quiet on both sides, no crackles'], abn: 1 }],
+      heart: [{ f: ['心律規則,約 74/分', 'Regular rhythm, about 74/min'] }],
+      abd: [{ f: ['腹部柔軟,腸音存在', 'Abdomen soft, bowel sounds present'] }],
+      neuro: [{ f: ['GCS E2V2M4;四肢張力低、對稱,反射減弱,沒有陣攣', 'GCS E2V2M4; limb tone low and symmetrical, reflexes reduced, no clonus'], abn: 1 }],
+      skin: [{ f: ['皮膚溫暖、不濕冷,沒有針孔或貼片', 'Skin warm, not clammy; no needle marks or patches'] }]
+    },
+    res: {
+      poc_glu: [{ r: ['血糖 116 mg/dL', 'Glucose 116 mg/dL'] }],
+      ecg: [{ r: ['竇性心律 74/分,QRS 92 ms,QTc 448 ms', 'Sinus rhythm 74/min, QRS 92 ms, QTc 448 ms'] }, { w: FLUMA, r: ['上心室性心搏過速 152/分', 'Supraventricular tachycardia 152/min'], abn: 1 }],
+      vbg: [{ r: ['pH 7.30、pCO₂ 56 mmHg、HCO₃ 27、乳酸 1.4', 'pH 7.30, pCO₂ 56 mmHg, HCO₃ 27, lactate 1.4'], abn: 1, k: 1, imp: ['二氧化碳滯留:換氣不足', 'Carbon dioxide retention: hypoventilation'] }],
+      chem: [{ r: ['Na 139、K 4.0、肌酸酐 0.9 mg/dL', 'Na 139, K 4.0, creatinine 0.9 mg/dL'] }],
+      cbc: [{ r: ['WBC 7,400、Hb 13.6、血小板 212,000', 'WBC 7,400, Hb 13.6, platelets 212,000'] }],
+      tox: [{ r: ['尿液藥物篩檢:benzodiazepine 陽性,鴉片類陰性;酒精未檢出', 'Urine drug screen: positive for benzodiazepines, negative for opiates; ethanol not detected'], abn: 1, k: 1, imp: ['Benzodiazepine 陽性;篩檢驗不到的藥(例如抗精神病藥)不能排除', 'Positive for benzodiazepines; drugs the screen does not cover (antipsychotics, for example) are not excluded'] }],
+      apap_lv: [{ r: ['未檢出', 'Not detected'] }],
+      cxr: [{ r: ['肺野目前清晰', 'Lung fields clear for now'] }],
+      ct_head: [{ r: ['沒有顱內出血或腫塊', 'No intracranial hemorrhage or mass'] }]
+    },
+    consult: {
+      tox: [{ r: ['毒物科:這位不要用 flumazenil。他每天吃 clonazepam 五年,又有抗憂鬱劑,而且混了不明藥物;在這種病人,flumazenil 可能誘發戒斷抽搐和心律不整,壞處大於好處。治療就是把呼吸道和換氣顧好:給氧、擺位,撐不住就插管。瞳孔不小、沒有鴉片類處方,naloxone 可以不用。意識不清又沒有保護呼吸道,不要洗胃。不明的藥排請拍照給我們辨識。', 'Toxicology: no flumazenil for this man. He has taken clonazepam daily for five years, is on antidepressants and has taken unidentified drugs as well; in a patient like this flumazenil may precipitate withdrawal seizures and arrhythmias, and the harm outweighs the benefit. Treatment is looking after the airway and ventilation: oxygen, positioning, and intubation if he cannot maintain it. With pupils that are not small and no opioid prescriptions, naloxone is not needed. He is obtunded with an unprotected airway, so no gastric lavage. Send us photos of the unidentified strips.'] }],
+      icu: [{ r: ['加護病房:可以收。呼吸道請先處理好;如果二氧化碳持續上升或 SpO₂ 維持不住,就先插管再上來。', 'ICU: We can take him. Sort the airway first; if the carbon dioxide keeps rising or the saturation cannot be held, intubate before he comes up.'] }],
+      psy: [{ r: ['精神科:等他清醒之後我們會來評估自傷風險。清醒前請安排專人陪伴。', 'Psychiatry: we will assess the self-harm risk once he is awake. Please arrange one-to-one observation until then.'] }]
+    },
+    dxOpts: ['bzd', 'opioid', 'stroke', 'hypo', 'sepsis', 'alcohol', 's_tox', 's_ams'],
+    esc: [
+      { id: 'resp', ok: 1, t: ['呼吸 <10/分、SpO₂ <92% 或變得叫不醒 → 通知醫師', 'RR <10/min, SpO₂ <92% or becoming unrousable → notify the physician'] },
+      { id: 'asp', ok: 1, t: ['嘔吐、嗆咳或發燒 → 通知醫師;維持側躺', 'Vomiting, choking or fever → notify the physician; keep him on his side'] },
+      { id: 'flu', ok: 0, t: ['再睡著就先打 flumazenil,之後再通知', 'If he falls asleep again, give flumazenil first and call afterwards'] }
+    ],
+    nextOk: ['o2', 'bvm', 'monitor', 'ecg', 'vbg', 'poc_glu'],
+    sbar: ['71 歲男性,帕金森氏症、憂鬱症,每晚吃 clonazepam 已五年,另有 escitalopram、trazodone。今天下午吞了約 30 顆 clonazepam 和不明藥物,約 2.5 小時後被發現。到院 GCS 8、呼吸 10/分、SpO₂ 90%,瞳孔 3 mm;pH 7.30、pCO₂ 56,尿液 benzodiazepine 陽性,心電圖正常。已給氧並維持呼吸道,SpO₂ 97%。沒有使用 flumazenil(長期使用、混合過量)。需加護病房監測呼吸,留意吸入性肺炎,清醒後會診精神科。',
+      '71-year-old man with Parkinson\'s disease and depression, on nightly clonazepam for five years plus escitalopram and trazodone. This afternoon he took about 30 clonazepam tablets and unidentified drugs, and was found about 2.5 hours later. On arrival GCS 8, RR 10/min, SpO₂ 90%, pupils 3 mm; pH 7.30, pCO₂ 56, urine positive for benzodiazepines, ECG normal. Oxygen given and airway maintained, SpO₂ 97%. No flumazenil (long-term use, mixed overdose). Needs ICU for respiratory monitoring, watch for aspiration pneumonia, and psychiatry once awake.'],
+    rules: {
+      dx: { core: ['bzd'], syn: ['s_tox'], must: ['bzd'], confirm: { or: [{ done: 'hx:wife' }, { done: 'tox' }] }, verify: { any: ['ord:tox', 'ord:vbg', 'ord:ecg'] } },
+      tx: [
+        { l: ['換氣不足:給氧並維持呼吸道', 'Hypoventilation: oxygen given and the airway supported'], w: AIROK, src: 'R33', ev: 'part', evn: ['原文說 benzodiazepine 過量因為失去保護呼吸道的反射而造成呼吸問題,接著的缺氧與高碳酸血症造成組織傷害;沒有列成一條推薦,「給氧並維持呼吸道」是本關依此延伸', 'The source says benzodiazepine overdose compromises respiration through loss of protective airway reflexes, and that the resulting hypoxemia and hypercarbia cause tissue injury; this is not written as a recommendation, and "give oxygen and support the airway" is this stage\'s extension from it'], why: ['SpO₂ 90%、呼吸 10/分、打鼾:先處理呼吸道,不是先找解毒劑', 'SpO₂ 90%, RR 10/min and snoring: the airway comes first, not an antidote'] },
+        { l: ['做心電圖', 'ECG done'], w: { done: 'ecg' }, src: 'R63', ev: 'part', evn: ['原文是「建議給 flumazenil 前確認心電圖是否有三環抗鬱劑中毒表現」;本關不該給 flumazenil,但混合過量的病人一樣需要心電圖,是本關的延伸', 'The source says "check the ECG for signs of tricyclic poisoning before giving flumazenil"; flumazenil should not be given here, but a mixed overdose needs an ECG all the same, which is this stage\'s extension'], why: ['混了不明藥物、又在吃抗憂鬱劑:要看 QRS 與 QT', 'Unidentified co-ingestants and antidepressants on board: the QRS and QT need checking'] }
+      ],
+      re: [
+        { l: ['隔一段時間重新評估呼吸與意識', 'Breathing and conscious level reassessed after an interval'], w: { re: { what: ['vit', 'pe:gen', 'pe:neuro', 'vbg'], afterT: 10 } }, src: 'R33', ev: 'part', evn: ['原文沒有寫觀察的間隔;依「缺氧與高碳酸血症造成傷害」延伸為到院 10 分鐘後至少再評估一次', 'The source gives no observation interval; from "hypoxemia and hypercarbia cause injury" this stage extends to at least one reassessment 10 minutes or more after arrival'], why: ['藥還在吸收,呼吸可能再變差;要決定需不需要插管', 'The drugs are still being absorbed and breathing may worsen; this decides whether intubation is needed'] }
+      ],
+      resp: [{ w: FLUMA, ok: ['worse'] }, { w: AIROK, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      dispo: [{ ok: ['icu'] }],
+      crit: [
+        { id: 'fluma', l: ['給了 flumazenil', 'Flumazenil given'], w: { done: 'flumazenil' }, clue: ['hx:meds', 'hx:wife'], fix: ['AHA 2025(Class 3:有害):抽搐或心律不整風險較高的成人使用 flumazenil 和傷害有關;只有排除長期 benzodiazepine 依賴與其他危險藥物的共同服用之後才安全。解毒劑儲備網也寫:安眠藥物成癮、易引起抽搐的狀況最好不要使用。本例每天吃 clonazepam 五年,又混了不明藥物', 'AHA 2025 (Class 3: Harm): flumazenil administration is associated with harm in adults at increased risk for seizures or arrhythmias; it is safe only when chronic benzodiazepine dependence and co-ingestion of other dangerous substances can be reliably excluded. The Taiwan antidote network likewise advises against it in hypnotic dependence and conditions prone to seizures. This man has taken clonazepam daily for five years and has taken unidentified drugs as well'], src: 'R33' }
+      ]
+    }
+  };
 })();

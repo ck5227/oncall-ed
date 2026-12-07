@@ -190,6 +190,10 @@
     n: ['一床快診', 'One-bed quick round'], d: ['只有一位病人。把這一床從接手看到動向,通常三到五分鐘。', 'One patient only. Take this bed from first contact to disposition; usually three to five minutes.'],
     beds: [{ c: 'ach_brug', bed: 3, at: 0, wait: 0, carry: 0 }] });
 
+  OC.stages.push({ id: 'quick_bzd_mixed', free: 1, quick: 1, rank: 'pgy', kind: 'practice', mode: 'full', light: 'night', start: 1110, end: 1200, role: ['小夜 PGY', 'Evening PGY'],
+    n: ['一床快診', 'One-bed quick round'], d: ['只有一位病人。把這一床從接手看到動向,通常三到五分鐘。', 'One patient only. Take this bed from first contact to disposition; usually three to five minutes.'],
+    beds: [{ c: 'bzd_mixed', bed: 2, at: 0, wait: 0, carry: 0 }] });
+
   /* 第二種抗血小板藥:STEMI 為過關必要條件(ticagrelor 或 clopidogrel 皆可);NSTE-ACS 的給藥時機各院不同,維持待審 */
   const P2 = { l: ['給予第二種抗血小板藥(ticagrelor、prasugrel 或 clopidogrel)', 'Second antiplatelet given (ticagrelor, prasugrel or clopidogrel)'], w: { any: ['ticagrelor', 'prasugrel', 'clopidogrel'] }, src: 'R3' };
   for (const id of ['cp_evolving', 'cp_stemi']) OC.cases[id].rules.tx.push(Object.assign({}, P2, { why: ['STEMI 走 primary PCI:aspirin 之外再加一種 P2Y12 抑制劑。指引優先建議 ticagrelor 或 prasugrel;clopidogrel 用於前兩者不可得、不耐受或禁忌時', 'STEMI going to primary PCI: add a P2Y12 inhibitor to aspirin. The guideline prefers ticagrelor or prasugrel; clopidogrel is for when those are unavailable, not tolerated or contraindicated'] }));
@@ -338,4 +342,7 @@
   OC.REFREAD.R33 = [OC.REFREAD.R33[0] + ';擬交感神經藥物一節的概要、成人與兒童推薦表與支持文字(2026-12-07;該節引用的「高體溫」一節沒有讀)', OC.REFREAD.R33[1] + '; and the synopsis, adult and pediatric recommendation tables and supporting text of the sympathomimetics section (2026-12-07; the Hyperthermia section it refers to was not read)'];
   Object.assign(OC.REFREAD, { R74: ['期刊網站上的摘要、前言與病例經過逐字讀過;討論沒有讀。只用來當病例情境的藍本,不作計分依據', 'The abstract, introduction and case presentation on the journal site were read word for word; the discussion was not read. Used only as the basis for the scenario, not for scoring'] });
   OC.REFREAD.R63 = [OC.REFREAD.R63[0] + ';Physostigmine 一頁於 2026-12-07 重讀', OC.REFREAD.R63[1] + '; the Physostigmine page was re-read on 2026-12-07'];
+  Object.assign(OC.REFREAD, { R75: ['期刊網站上的病例經過逐字讀過;前言、討論與補充資料沒有讀。只用來當病例情境的藍本,不作計分依據', 'The case presentation on the journal site was read word for word; the introduction, discussion and supplementary material were not read. Used only as the basis for the scenario, not for scoring'] });
+  OC.REFREAD.R63 = [OC.REFREAD.R63[0] + ';Flumazenil 一頁於 2026-12-07 重讀', OC.REFREAD.R63[1] + '; the Flumazenil page was re-read on 2026-12-07'];
+  OC.REFREAD.R33 = [OC.REFREAD.R33[0] + ';苯二氮平類一節的概要、成人推薦表與支持文字於 2026-12-07 重讀', OC.REFREAD.R33[1] + '; the synopsis, adult recommendation table and supporting text of the benzodiazepines section were re-read on 2026-12-07'];
 })();

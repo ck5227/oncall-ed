@@ -699,6 +699,41 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(!b4.crit && b4.sub[1] < b1.sub[1], '只用 benzodiazepine 鎮靜、沒給 physostigmine(原病例報告的做法):不算重大錯誤,但治療分數較低(' + b4.sub[1] + '/' + b1.sub[1] + ')');
     const c = OC.cases.ach_brug, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
     ok(rz.length === 3 && rz.every((r) => r.src === 'R63' && OC.REFREAD[r.src]) && /2026-12-07/.test(OC.REFREAD.R63[0]) && c.basis === 'R74' && /CC BY/.test(OC.REFS.R74[0]) && OC.REFREAD.R74 && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_ach_brug') && OC.stages.filter((s) => s.quick).length >= 18, '情境改編自開放授權的病例報告(R74),' + rz.length + ' 條計分規則都引用解毒劑儲備網;放在一床快診(PGY 以上),題庫共 ' + OC.stages.filter((s) => s.quick).length + ' 題'); }
+  log('\n【測試 30】新增練習病例:長期使用 benzodiazepine 的混合藥物過量(不該用 flumazenil,改編自開放取用病例報告)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_bzd_mixed'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, sub: sc.parts, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let q1, q2, q3;
+    const d1 = zr((X, b) => { ask(X, b, 'wife', 'meds'); exam(X, b, 'gen', 'heent'); ord(X, b, 'o2', 'monitor', 'ecg', 'vbg', 'tox', 'poc_glu'); con(X, b, 'tox'); a(X, { type: 'wait', m: 14 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); q1 = gv(X, b); return { working: 'bzd', resp: 'improved', dispo: 'icu', esc: ['resp', 'asp'] }; });
+    ok(d1.pass && !d1.crit && d1.total >= 85 && q1.spo2 === 97, '給氧顧呼吸道、心電圖、追蹤、不給 flumazenil、住加護:過關(' + d1.total + ' 分),SpO₂ 97');
+    const d2 = zr((X, b) => { ask(X, b, 'wife'); ord(X, b, 'o2', 'ecg', 'flumazenil'); a(X, { type: 'wait', m: 8 }); q2 = gv(X, b); return { working: 'bzd', resp: 'worse', dispo: 'icu', esc: ['resp'] }; });
+    ok(d2.crit && !d2.pass && q2.hr === 152 && q2.spo2 === 82, '長期使用者混合過量給了 flumazenil:抽搐、心搏 152,列為重大安全錯誤(AHA Class 3:有害)');
+    const d3 = zr((X, b) => { ask(X, b, 'wife'); ord(X, b, 'ct_head', 'cbc', 'chem'); a(X, { type: 'wait', m: 20 }); q3 = gv(X, b); return { working: 'stroke', resp: 'worse', dispo: 'icu', esc: ['resp'] }; });
+    ok(q3.spo2 === 84 && q3.rr === 8 && !d3.pass, '沒有給氧、先送電腦斷層:12 分鐘後 SpO₂ 84%,不過關(' + d3.total + ' 分)');
+    const d4 = zr((X, b) => { ask(X, b, 'wife', 'meds'); ord(X, b, 'o2', 'ecg', 'naloxone'); a(X, { type: 'wait', m: 14 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'bzd', resp: 'partial', dispo: 'icu', esc: ['resp', 'asp'] }; });
+    ok(!d4.crit && d4.pass, '試了 naloxone(沒有反應):不算重大錯誤,過關(' + d4.total + ' 分)');
+    const c = OC.cases.bzd_mixed, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.length === 4 && rz.every((r) => (r.src === 'R33' || r.src === 'R63') && OC.REFREAD[r.src]) && /苯二氮平類一節.*重讀/.test(OC.REFREAD.R33[0]) && c.basis === 'R75' && /CC BY/.test(OC.REFS.R75[0]) && OC.REFREAD.R75 && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_bzd_mixed') && OC.stages.filter((s) => s.quick).length >= 19, '情境改編自開放授權的病例報告(R75),' + rz.length + ' 條計分規則引用 AHA 2025 與解毒劑儲備網;放在一床快診(PGY 以上),題庫共 ' + OC.stages.filter((s) => s.quick).length + ' 題'); }
+
+  log('\n【測試 31】紙上演練:進診間前先寫打算,回顧時和實際處置對照(不計分)');
+  { const start = (id, rank) => { const X = E.newGame(); X.rank = rank; E.startStage(X, id); return X; };
+    const X = start('quick_sym_meth', 'r'), enc = E.paperOn(X), c = OC.cases.sym_meth, o = E.paperOpts(c);
+    ok(enc && enc.caseId === 'sym_meth' && o.dx.length === c.dxOpts.length && ['sedate', 'cool_ice', 'restrain', 'ecg', 'ck', 'naloxone', 'flumazenil', 'abx'].every((id) => o.ords.includes(id)) && o.ords.every((id) => OC.ORD[id]) && o.hx.length === c.hx.length, '一床快診開場有紙上演練;選項含本題的必要處置、重大錯誤(約束)與共通干擾項,共 ' + o.ords.length + ' 項');
+    const cat = Object.keys(OC.ORD); ok(o.ords.every((id, i) => i === 0 || cat.indexOf(o.ords[i - 1]) < cat.indexOf(id)), '處置選項依醫囑目錄順序排列,看不出哪些是必要的');
+    ok(E.paperReview(X, enc, X.shift.clock) === null, '還沒寫紙上計畫時,回顧沒有對照表');
+    enc.paper = { dx: 'heatstroke', ords: ['restrain', 'cool_ice', 'ecg', 'abx'], hx: ['friend'] };
+    ok(E.paperOn(X) === null, '寫完之後不會再跳出紙上演練');
+    const b = enc.bed; ask(X, b, 'friend', 'police'); ord(X, b, 'temp_core', 'sedate', 'ecg', 'chem', 'ck', 'cool_ice'); a(X, { type: 'wait', m: 26 }); a(X, { type: 'vitals', bed: b });
+    const sc0 = (() => { a(X, { type: 'submit', bed: b, p: { danger: [], items: own(X, b, 'team'), working: 'sympath', resp: 'improved', dispo: 'icu', esc: ['temp', 'urine'] } }); return E.score(E.bed(X, b).result).total; })();
+    const r = E.paperReview(X, E.bed(X, b), X.shift.clock), tx = (s) => r.tx.find((x) => x.l[0].includes(s));
+    ok(r && !r.dxOk && r.core === 'sympath' && tx('鎮靜') && !tx('鎮靜').planned && tx('鎮靜').done && tx('冰水').planned && tx('冰水').done && tx('心電圖').planned && !tx('CK').planned, '對照表:紙上診斷寫熱中暑(不符)、鎮靜沒寫但實際有做、冰水浸泡與心電圖有寫也有做、CK 沒寫');
+    ok(r.crit.length === 1 && /約束/.test(r.crit[0].l[0]) && r.keys.length === 2 && r.keys[0].planned && r.keys[0].asked && !r.keys[1].planned && r.keys[1].asked, '紙上只寫約束、沒寫鎮靜:對照表提醒這會是重大錯誤;關鍵問診兩題各自標示紙上有沒有寫、實際有沒有問');
+    enc.paper = { dx: 'sympath', ords: ['restrain', 'sedate', 'cool_ice'], hx: [] }; const r2 = E.paperReview(X, E.bed(X, b), X.shift.clock);
+    ok(r2.dxOk && r2.crit.length === 0, '紙上同時寫了約束與鎮靜:不提醒重大錯誤');
+    const Y = start('quick_sym_meth', 'r'); E.paperOn(Y).paper = { skip: 1 }; const by = Y.shift.beds[0].bed; ask(Y, by, 'friend', 'police'); ord(Y, by, 'temp_core', 'sedate', 'ecg', 'chem', 'ck', 'cool_ice'); a(Y, { type: 'wait', m: 26 }); a(Y, { type: 'vitals', bed: by });
+    a(Y, { type: 'submit', bed: by, p: { danger: [], items: own(Y, by, 'team'), working: 'sympath', resp: 'improved', dispo: 'icu', esc: ['temp', 'urine'] } });
+    ok(E.score(E.bed(Y, by).result).total === sc0 && E.paperReview(Y, E.bed(Y, by), Y.shift.clock) === null, '跳過紙上演練:分數和有寫的人一樣(' + sc0 + ' 分),紙上演練不影響計分');
+    const T1 = E.newGame(); E.startStage(T1, E.TEST_TRACKS.tox.A[0]); const C1 = start('clerk_practice', 'clerk');
+    ok(E.paperOn(T1) === null && E.paperOn(C1) === null && E.quickPool(null).every((s) => { const Z = start(s.id, 'vs'); const e = E.paperOn(Z); return e && E.paperOpts(E.caseOf(Z, e)).ords.length >= 8; }), '前後測與一般關卡沒有紙上演練;' + E.quickPool(null).length + ' 題一床快診每一題都有,且處置選項至少 8 項'); }
 }
 
 log('\n【資料檢查】');

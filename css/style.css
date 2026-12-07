@@ -558,3 +558,15 @@ a.linkbtn.pri{background:#5b3fa8;color:#fff;border-color:#5b3fa8}a.linkbtn.big{m
 .gchat .ga{background:#fff;border-radius:12px;padding:8px 12px;margin-top:3px;font-weight:600}
 button.link{border:none;background:none;min-height:0;padding:2px 4px;color:var(--pri);text-decoration:underline}
 .grokoff{margin:0 0 8px}
+/* 紙上演練(考生指引) */
+.icard.paper{text-align:left;max-width:640px;max-height:92vh;overflow:auto;border-color:#7fb8a4}
+.icard.paper h1{font-size:1.2rem}
+.icard.paper .stem{background:#f3efe6;border-radius:12px;padding:8px 12px;margin:8px 0}
+.icard.paper .stem p{margin:4px 0}
+.icard.paper label{display:block;margin-top:10px;font-weight:700}
+.icard.paper .checks label{font-weight:400;margin-top:0}
+.icard.paper select{width:100%}
+.paperrev{margin-top:10px}
+.icard.paper .checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+@media(max-width:560px){.icard.paper .checks{grid-template-columns:1fr}}
+.icard.paper button{min-height:40px}

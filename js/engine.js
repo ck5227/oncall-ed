@@ -610,6 +610,24 @@
   const RK = ['clerk', 'pgy', 'r', 'vs', 'done'];
   /* 只出不高於玩家目前職級的題目(沒給職級就是全部) */
   E.quickPool = (rank) => OC.stages.filter((s) => s.quick && (rank == null || RK.indexOf(s.rank) <= RK.indexOf(rank)));
+  /* ── 紙上演練:進診間之前,先依考生指引寫下打算(不計分);回顧時和實際處置對照 ──
+     選項由病例自己的資料組出來:診斷用 dxOpts;處置用計分規則、重大錯誤、建議下一步與檢查結果裡出現過的醫囑,依醫囑目錄的順序排,看不出哪些是必要的。 */
+  const ruleIds = (w, out) => { if (!w) return out; arr(w.done || []).concat(arr(w.any || []), w.before || []).forEach((id) => out.push(id)); (w.or || []).forEach((x) => ruleIds(x, out)); return out; };
+  const PAPER_COMMON = ['o2', 'intubate', 'fluids', 'pressor', 'charcoal', 'naloxone', 'flumazenil', 'benzo', 'bicarb', 'abx'];   // 每一題都會出現的常見選項,當作干擾項
+  E.paperOn = (state) => { const sh = state.shift; if (!sh || sh.kind !== 'practice') return null; const st = E.stage(sh.stage); if (!st || !st.quick) return null; const enc = sh.beds[0]; return enc && !enc.paper && !enc.closed ? enc : null; };
+  E.paperOpts = function (c) {
+    const ids = []; (c.rules.tx || []).concat(c.rules.crit || []).forEach((r) => ruleIds(r.w, ids));
+    const cat = Object.keys(OC.ORD); const ords = Array.from(new Set(ids.concat(c.nextOk || [], Object.keys(c.res || {}), PAPER_COMMON).filter((id) => OC.ORD[id]))).sort((x, y) => cat.indexOf(x) - cat.indexOf(y));
+    return { dx: c.dxOpts || [], ords, hx: c.hx.map((q) => q.id) };
+  };
+  E.paperReview = function (state, enc, now) {
+    const p = enc.paper; if (!p || p.skip) return null; const c = E.caseOf(state, enc), R = c.rules, ords = p.ords || [], hx = p.hx || [];
+    const has = (id) => ords.includes(id);
+    const tx = (R.tx || []).filter((r) => r.st !== 'pending').map((r) => { const ids = ruleIds(r.w, []).filter((id) => OC.ORD[id]); return { l: r.l, n: ids.length, planned: r.w.any || r.w.or ? ids.some(has) : ids.every(has), done: P(enc, r.w, now, enc.sub) }; }).filter((x) => x.n);
+    const crit = (R.crit || []).filter((r) => { const ids = ruleIds(r.w, []).filter((id) => OC.ORD[id]); return ids.length && ids.every(has) && !arr(r.w.notDone || []).some(has); }).map((r) => ({ l: r.l, fix: r.fix }));
+    const keys = c.hx.filter((q) => q.k).map((q) => ({ q: q.q, planned: hx.includes(q.id), asked: enc.hx[q.id] != null }));
+    return { dx: p.dx || '', dxOk: !!p.dx && (R.dx.core.includes(p.dx) || (R.dx.syn || []).includes(p.dx)), core: R.dx.core[0], tx, crit, keys, nOrd: ords.length };
+  };
   E.dailyStage = (dayNum, rank) => { const q = E.quickPool(rank); return q.length ? q[((dayNum % q.length) + q.length) % q.length].id : null; };
   E.streak = (state, dayNum) => { const d = state.days; return d && (d.last === dayNum || d.last === dayNum - 1) ? d.n : 0; };
   /* 完成一班後呼叫:更新連續天數;如果完成的是今天那一題,記下今天的分數。回傳新獲得的成就 */
