@@ -45,7 +45,7 @@
 | R30 | 2024 | Lotfollahzadeh S, Lopez RA, Deppen JG. Appendicitis. StatPearls (NCBI Bookshelf NBK493193), updated 12 February 2024 | 全文(經摘要式擷取) |
 | R31 | 2016 | Gorter RR, et al. Diagnosis and management of acute appendicitis. EAES consensus development conference 2015. Surg Endosc 2016;30:4668–4690. doi:10.1007/s00464-016-5245-7 | 全文(經摘要式擷取) |
 | R32 | 2023 | Joint British Diabetes Societies for Inpatient Care. JBDS 01: The Hospital Management of Hypoglycaemia in Adults with Diabetes Mellitus. Revised January 2023 | 全文 PDF |
-| R33 | 2025 | 2025 American Heart Association Guidelines for CPR and ECC. Part 10: Adult and Pediatric Special Circumstances of Resuscitation (toxicology sections and Table 4). Circulation 2025;152(suppl 2):S578–S672 | 鴉片類、苯二氮平類、乙型阻斷劑、鈣離子通道阻斷劑、有機磷、鈉離子通道阻斷劑的推薦表與部分支持文字,以及表 4(解毒劑劑量),由內建瀏覽器直接讀取(2026-12-01) |
+| R33 | 2025 | 2025 American Heart Association Guidelines for CPR and ECC. Part 10: Adult and Pediatric Special Circumstances of Resuscitation (toxicology sections and Table 4). Circulation 2025;152(suppl 2):S578–S672 | 鴉片類、苯二氮平類、乙型阻斷劑、鈣離子通道阻斷劑、有機磷、鈉離子通道阻斷劑的推薦表與部分支持文字,以及表 4(解毒劑劑量),由內建瀏覽器直接讀取(2026-12-01);毛地黃與強心配醣體一節的推薦表、概要與支持文字(2026-12-07) |
 | R34 | 2026 | Prabhakaran S, Gonzalez NR, Zachrison KS, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: a guideline from the American Heart Association/American Stroke Association. Stroke 2026;57:e316–e436. doi:10.1161/STR.0000000000000513 | 使用者提供的全文 PDF(Stroke 2026;57:e316–e436)。讀了章節大綱與 2.7、3.2、3.3、4.3、4.5、4.6.1 的建議表、表 7,並搜尋了抗血小板藥與中風團隊相關段落;其餘章節(到院前、取栓、住院照護、併發症)沒有細讀 |
 | R35 | 2026 | 台灣腦中風學會 TNK 共識小組(宋碧姍、孫穆乾、陳柏霖 等). 急性缺血性腦中風 Tenecteplase (TNK) 靜脈血栓溶解治療共識. 2026. DOI: 10.6318/FJS.2026(依文件所載) | 全文 6 頁(使用者提供的 PDF,以 pdftotext 轉文字;表格欄位順序略有錯位) |
 | R36 | 2025 | 王淳民、謝孟倉、陳志昊 等;急性缺血性腦中風靜脈血栓溶解治療指引共識小組. 2025 台灣腦中風學會急性缺血性腦中風靜脈血栓溶解治療指引更新. 第 7 卷第 1 期,頁 1–57. DOI: 10.6318/FJS.202503_7(1).0001 | 使用者提供的 PDF(57 頁)。讀了章節大綱與第 1、4、5、6.4、9.3、9.4、10 章及檢核表(總表三);第 2、3、6.1–6.3、6.5、7、8、9.1–9.2、12 章與參考文獻沒有細讀 |
@@ -80,9 +80,11 @@
 | R50 | 網頁 | 衛生福利部疾病管制署. 抗蛇毒血清資訊(含〈生物製劑銷售種類〉附件). cdc.gov.tw | 網頁與一頁的產品表;同站的毒蛇咬傷注意事項是圖片檔,沒有讀到 |
 | R51 | 2025 | Mao YC, et al. Clinical Characteristics of Snakebite Envenomings in Taiwan. Toxins 2025;17(1):14 (PMC11769513) | PMC 全文 |
 | R65 | 2026 | Hoegberg LCG, Gosselin S, Buckley NA, Wood DM, Shepherd G, Hanley J, et al. Recommendations from the Clinical Toxicology Recommendations Collaborative on the administration of activated charcoal in acute oral overdose. Clin Toxicol (Phila) 2026;64(6):419–475. doi:10.1080/15563650.2025.2609807 | 全文(開放取用的期刊 PDF):摘要、通則與禁忌、活性碳劑量、carbamazepine 與 benzodiazepine 兩節逐字讀過;其餘各藥物章節與附錄只查閱 |
+| R66 | 2023 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院職業醫學及臨床毒物部). 毛地黃或動植物強心配醣體中毒之治療(更新 2023/03/06、校訂 2023/04/27);解毒劑如何使用:Digoxin immune Fab 條目. pcc-vghtpe.tw/stocking | 「毛地黃或動植物強心配醣體中毒之治療」與「Digoxin immune Fab」兩頁全文,由內建瀏覽器直接讀取(2026-12-07) |
+| R67 | 2024 | Li H, Zhang CH, Liu MW. A case of digoxin intoxication caused by short-term massive overdose: Case report. Medicine (Baltimore) 2024;103(4):e37034 (PMC10817167; CC BY 4.0) | 全文(經 Europe PMC):病史、理學檢查、檢驗、診斷與治療經過逐字讀過;討論一節沒有讀完。只用來當病例情境的藍本,不作計分依據 |
 | R21 | 2019 | Powers WJ, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke 2019;50:e344–e418 | 全文;已被 2026 年版(R34)取代,目前沒有規則引用這一份 |
 
-查證統計(共 201 條):原文有寫 127、原文有寫但來源等級較低 2、部分相符 70、出處待補 2、未能查證 0、與原文相反 0。
+查證統計(共 208 條):原文有寫 134、原文有寫但來源等級較低 2、部分相符 70、出處待補 2、未能查證 0、與原文相反 0。
 
 ## 檢傷與再評估間隔(R1)
 
@@ -137,6 +139,7 @@
 | Fomepizole(康立解 Fomeject;沒有時用乙醇) | 15 mg/kg 靜脈負荷劑量,之後每 12 小時 10 mg/kg,4 劑之後改為每 12 小時 15 mg/kg;透析期間每 4 小時(R45)。沒有 fomepizole 時用乙醇:10% 乙醇 8 mL/kg 負荷後 1–2 mL/kg/h,透析時加倍(R45),每 2 小時測血中乙醇濃度維持 100–150 mg/dL(R60)。治療終點:甲醇 <20 mg/dL(有症狀者 <10)(R60)。健保給付條件見 R59 | R45 | 待審 |
 | 抗龜殼花及赤尾鮐蛇毒血清(出血性) | 解毒劑儲備網建議劑量:赤尾鮐 1–2 瓶、龜殼花 2–4 瓶;靜脈滴注 30–60 分鐘,注射前在床邊備妥 1:1000 epinephrine。持續惡化時先懷疑蛇種鑑定,確定無誤再增加劑量 | R61 | 待審 |
 | 抗雨傘節及飯匙倩蛇毒血清(神經性) | 解毒劑儲備網:雨傘節 1–4 瓶,出現全身性神經症狀給 3–4 瓶,只有咬傷處局部神經症狀 1 瓶應足夠;眼鏡蛇 6–10 瓶。靜脈滴注 30–60 分鐘,床邊備妥 1:1000 epinephrine | R61 | 待審 |
+| Digoxin 專一性抗體片段(DigiFab) | 解毒劑儲備網(R66):急性中毒先給 1–2 瓶(40–80 mg),1 小時內心電圖、血行動力學、血鉀沒有改善可重複。傳統算法的瓶數上限 = 服用總量(mg)× 0.8 ÷ 0.5;劑量不明的急性大量中毒給 10 瓶、靜脈輸注 30 分鐘,心跳停止時快速靜脈注射。國內由毒藥物防治諮詢中心配置在特定醫院,要先聯絡。給藥後總濃度會假性升高;注意低血鉀、原有心衰竭或心房顫動惡化 | R66 | 待審 |
 
 ## 逐案規則
 
@@ -691,6 +694,25 @@
 | ④ 重大錯誤 | 觀察一下就返家 | 最早可修正:Carbamazepine 過量的毒性會拖長而且反覆,常需要插管與加護照護;本例又是緩釋錠、濃度已超過治療範圍兩倍,而且是蓄意服藥 | R65 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
 本案規則涉及、需覆核劑量的藥物:活性碳(單次口服)(成人 50–100 g;呼吸道沒有保護或有禁忌時不給;R39)
+
+### od_digoxin｜36 歲女・吞了媽媽的心臟藥,噁心、全身無力
+
+- 使用關卡:一床快診
+- 核心診斷:Digoxin(毛地黃)過量;證據不足時可接受:疑似中毒症候群,藥物待確認
+- 不能漏掉的危險鑑別:Digoxin(毛地黃)過量
+- 可接受動向:加護病房
+
+| 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
+|---|---|---|---|---|---|
+| ② 治療 | 做心電圖並接上連續監測 | 藥物分布到心肌需要時間,尖峰效應可能到 6–12 小時後才出現;急性暴露的病人建議連續心電圖監測至少 12–24 小時 | R66 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 驗血鉀 | 急性中毒容易高血鉀;血鉀 >5.5 mmol/L 合併心電圖變化是用解毒劑的條件之一,而且這時應優先考慮解毒劑,用藥物降血鉀要審慎 | R66 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 危及生命的 digoxin 中毒:給 digoxin 專一性抗體片段 | AHA 2025(Class 1):危及生命的 digoxin 或 digitoxin 中毒,成人與兒童都應給 digoxin-Fab;觀察性研究中多數病人的心律不整在 30–45 分鐘內改善 | R33 | 計入門檻・未經醫師覆核 | 原文有寫 國內解毒劑儲備網(R66)的使用條件:急性大量中毒,合併血鉀 >5.5 mmol/L,加上致命型心律不整,或心跳停止風險高(成人服用超過 10 mg、服藥後 6–8 小時濃度超過 10 ng/mL)。本例 15 mg、血鉀 6.1、已有傳導阻斷 |
+| ② 治療 | 會診毒物科(調度解毒劑與劑量) | 國內 DigiFab 由毒藥物防治諮詢中心專案採購,限量配置在解毒劑儲備網的特定醫院 | R66 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 蓄意過量:會診精神科 | 自傷後要儘早由精神專業人員做心理社會評估,不要等內科治療結束 | R42 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ③ 再評估 | 給解毒劑後重做心電圖、重測生命徵象或追蹤血鉀 | 先給 1–2 瓶,1 小時內心電圖、血行動力學、血鉀沒有改善就重複給;給藥後也可能低血鉀 | R66 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ④ 重大錯誤 | 心跳回來就讓她返家 | 最早可修正:急性暴露後尖峰效應可能到 6–12 小時才出現,要連續心電圖監測至少 12–24 小時;而且是蓄意服藥 | R66 | 計入門檻・未經醫師覆核 | 原文有寫 |
+
+本案規則涉及、需覆核劑量的藥物:Digoxin 專一性抗體片段(DigiFab)(解毒劑儲備網(R66):急性中毒先給 1–2 瓶(40–80 mg),1 小時內心電圖、血行動力學、血鉀沒有改善可重複。傳統算法的瓶數上限 = 服用總量(mg)× 0.8 ÷ 0.5;劑量不明的急性大量中毒給 10 瓶、靜脈輸注 30 分鐘,心跳停止時快速靜脈注射。國內由毒藥物防治諮詢中心配置在特定醫院,要先聯絡。給藥後總濃度會假性升高;注意低血鉀、原有心衰竭或心房顫動惡化;R66)
 
 ### first_stroke｜74 歲男・頭暈、走路不穩 2 小時
 

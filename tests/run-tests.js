@@ -617,6 +617,18 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
   ok(z4.crit && !z4.pass, '給完活性碳就讓她回家:重大安全錯誤');
   { const c = OC.cases.od_cbz, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
     ok(rz.every((r) => OC.REFS[r.src] && OC.REFREAD[r.src]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_od_cbz') && !E.quickPool('clerk').some((s) => s.id === 'quick_od_cbz') && !OC.stages.some((s) => s.test && s.beds.some((d) => d.c === 'od_cbz')), '新病例 ' + rz.length + ' 條規則都有讀過原文的出處;放在一床快診(PGY 以上),不在前後測裡'); }
+  log('\n【測試 24】新增練習病例:急性大量 digoxin 過量(改編自開放取用病例報告)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'r'; E.startStage(X, 'quick_od_digoxin'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, sub: sc.parts, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let v1, v2, k2;
+    const d1 = zr((X, b) => { ask(X, b, 'scene', 'why'); ord(X, b, 'ecg', 'monitor', 'chem', 'dig_lv'); con(X, b, 'tox'); con(X, b, 'psy'); ord(X, b, 'digifab'); a(X, { type: 'wait', m: 32 }); a(X, { type: 'vitals', bed: b }); ord(X, b, 'ecg'); allDone(X, b); seeAll(X, b); v1 = gv(X, b); return { working: 'digoxin', resp: 'improved', dispo: 'icu', esc: ['hr', 'k'] }; });
+    ok(d1.pass && !d1.crit && d1.total >= 85 && v1.hr === 62 && v1.sbp === 110, '問出 15 mg、心電圖與監測、驗血鉀、會診毒物科給解毒劑、追蹤、住加護:過關(' + d1.total + ' 分),心搏回到 62');
+    const d2 = zr((X, b) => { ask(X, b, 'scene'); ord(X, b, 'ecg', 'monitor', 'chem', 'atropine', 'insulin_glu'); a(X, { type: 'wait', m: 40 }); v2 = gv(X, b); const e = E.bed(X, b); k2 = E.bed(X, b); allDone(X, b); seeAll(X, b); return { working: 'digoxin', resp: 'worse', dispo: 'icu', esc: ['hr'] }; });
+    ok(v2.hr === 34 && v2.sbp === 78 && d2.sub[1] < 30 && d2.total < d1.total, '只給 atropine 和降血鉀、沒給解毒劑:25 分鐘後心搏 34、血壓 78,治療分數被扣(' + d2.sub[1] + '/30)');
+    const d3 = zr((X, b) => { ask(X, b, 'scene'); ord(X, b, 'ecg', 'monitor', 'chem', 'digifab'); a(X, { type: 'wait', m: 30 }); return { working: 'digoxin', resp: 'improved', dispo: 'home', esc: ['hr'] }; });
+    ok(d3.crit && !d3.pass, '給完解毒劑心跳回來就讓她回家:重大安全錯誤');
+    const c = OC.cases.od_digoxin, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.every((r) => OC.REFS[r.src] && OC.REFREAD[r.src] && r.src !== 'R67') && c.basis === 'R67' && /CC BY/.test(OC.REFS.R67[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('r').some((s) => s.id === 'quick_od_digoxin') && !E.quickPool('pgy').some((s) => s.id === 'quick_od_digoxin'), '情境改編自開放授權的病例報告(R67),但 ' + rz.length + ' 條計分規則都引用指引,不引用病例報告;放在一床快診(R 以上)'); }
 }
 
 log('\n【資料檢查】');

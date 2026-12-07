@@ -104,4 +104,102 @@
       ]
     }
   };
+
+  /* ───────────── 一床快診:吞了媽媽的心臟藥 ─────────────
+     od_digoxin:急性大量 digoxin 過量。情境改編自開放取用(CC BY 4.0)的病例報告 R67:
+     30 多歲女性、憂鬱症、蓄意吞服大量 digoxin 0.25 mg 錠劑,噁心嘔吐,血中濃度 >7 ng/mL,之後出現房室傳導阻斷並放了暫時性節律器。
+     本病例的劑量、時間、生命徵象、血鉀與病程都是為教學重寫的虛構內容,不是該報告的數據。
+     計分依據是 AHA 2025(R33,毛地黃一節)與國內解毒劑儲備網的治療指引(R66),不是病例報告本身。
+     遊戲設定(待毒物科醫師覆核):25 分鐘沒給解毒劑就惡化、給藥 20 分鐘後改善 —— 原文寫的是多數在 30–45 分鐘內改善,這裡為了遊戲節奏縮短。 */
+  Object.assign(OC.REFS, {
+    R66: ['衛生福利部全國解毒劑儲備網(臺北榮民總醫院職業醫學及臨床毒物部). 毛地黃或動植物強心配醣體中毒之治療(更新 2023/03/06、校訂 2023/04/27);解毒劑如何使用:Digoxin immune Fab 條目. pcc-vghtpe.tw/stocking', '2023'],
+    R67: ['Li H, Zhang CH, Liu MW. A case of digoxin intoxication caused by short-term massive overdose: Case report. Medicine (Baltimore) 2024;103(4):e37034 (PMC10817167; CC BY 4.0)', '2024']
+  });
+  Object.assign(OC.ORD, {
+    dig_lv: o(['血中 digoxin 濃度', 'Serum digoxin concentration'], 'lab', 4, 40, ['未檢出', 'Not detected']),
+    digifab: o(['Digoxin 專一性抗體片段(DigiFab)', 'Digoxin-specific antibody fragments (DigiFab)'], 'tx', 10, 0, null, ['解毒劑儲備網(R66):急性中毒先給 1–2 瓶(40–80 mg),1 小時內心電圖、血行動力學、血鉀沒有改善可重複。傳統算法的瓶數上限 = 服用總量(mg)× 0.8 ÷ 0.5;劑量不明的急性大量中毒給 10 瓶、靜脈輸注 30 分鐘,心跳停止時快速靜脈注射。國內由毒藥物防治諮詢中心配置在特定醫院,要先聯絡。給藥後總濃度會假性升高;注意低血鉀、原有心衰竭或心房顫動惡化', 'Antidote network (R66): in acute poisoning give 1–2 vials (40–80 mg) first and repeat if the ECG, hemodynamics and potassium have not improved within 1 hour. The traditional upper limit in vials = total dose ingested (mg) × 0.8 ÷ 0.5; for an acute massive overdose of unknown amount give 10 vials by IV infusion over 30 minutes, or by rapid IV injection in cardiac arrest. In Taiwan it is stocked at designated hospitals through the poison centre, so call first. Total digoxin concentrations read falsely high afterwards; watch for hypokalemia and worsening of underlying heart failure or atrial fibrillation'], 'R66')
+  });
+  Object.assign(OC.DX, { digoxin: ['Digoxin(毛地黃)過量', 'Digoxin overdose'] });
+
+  const FABLATE = { t: 25, notDone: ['digifab'] };
+  const FABOK = { since: { ids: ['digifab'], m: 20 } };
+  OC.cases.od_digoxin = {
+    fam: 'misc', age: 36, sex: 'F', arrive: '119', basis: 'R67', cc: ['吞了媽媽的心臟藥,噁心、全身無力', 'Swallowed her mother\'s heart tablets; nauseated and weak all over'],
+    triage: { lv: 2, why: ['蓄意服藥過量合併心搏過緩(48/分)', 'Deliberate overdose with bradycardia (48/min)'] },
+    emt: ['119 交班:36 歲女性,女兒放學回家發現媽媽坐在浴室地上乾嘔,旁邊有阿嬤的藥罐。現場意識清楚,血壓 104/62、心搏 48 不規則、呼吸 18/分、SpO₂ 97%。現場血糖 102。吐過一次。藥罐我們帶來了。',
+      'EMS handover: 36-year-old woman found by her daughter after school, retching on the bathroom floor beside her own mother\'s medicine bottle. Alert on scene, BP 104/62, HR 48 and irregular, RR 18/min, SpO₂ 97%. Scene glucose 102. Vomited once. We brought the bottle.'],
+    course: [
+      { v: { sbp: 104, dbp: 62, hr: 48, rr: 18, spo2: 97, t: 36.4, gcs: 15, pain: 0 } },
+      { w: { since: { ids: ['atropine'], m: 2 }, notDone: ['digifab'] }, v: { hr: 52 } },
+      { w: FABLATE, v: { sbp: 78, dbp: 46, hr: 34, gcs: 13 } },
+      { w: FABOK, v: { sbp: 110, dbp: 66, hr: 62, gcs: 15 } }
+    ],
+    events: [
+      { id: 'worse', w: FABLATE, alert: 1, say: ['(護理師)醫師!她心跳掉到三十幾,監視器上一直有早期收縮,血壓 78/46,人開始恍神!', '(Nurse) Doctor! Her heart rate is in the thirties with constant ectopics on the monitor, BP is 78/46 and she is getting vague!'] },
+      { id: 'better', w: FABOK, say: ['(護理師)解毒劑打完之後心跳回到六十幾了,她說沒那麼想吐。', '(Nurse) Since the antidote her heart rate is back in the sixties and she says the nausea is easing.'] }
+    ],
+    hx: [
+      h('scene', 'emt', ['藥罐上寫什麼?少了多少?大概什麼時候吃的?', 'What does the bottle say, how much is missing, and roughly when did she take it?'], ['Digoxin 0.25 毫克,是她媽媽的藥,上週才領 60 顆,現在是空的。女兒說 45 分鐘前媽媽還在廚房,應該是那之後吃的。沒有別的藥殼。', 'Digoxin 0.25 mg, her mother\'s, 60 tablets dispensed last week and now empty. Her daughter says she was still in the kitchen 45 minutes ago, so she must have taken them after that. No other packaging.'],
+        { k: 1, imp: ['60 顆 × 0.25 mg = 15 mg:成人超過 10 mg 就是可能心跳停止的危險量', '60 tablets × 0.25 mg = 15 mg: over 10 mg in an adult is an amount that carries a risk of cardiac arrest'] }),
+      h('pt', 'pt', ['現在哪裡不舒服?', 'How are you feeling now?'], ['一直想吐……全身沒力氣,心臟跳得怪怪的,一下有一下沒有。', 'I keep wanting to be sick… no strength anywhere, and my heart feels odd, like it keeps missing.'],
+        { k: 1 }),
+      h('why', 'pt', ['是不小心吃錯,還是想傷害自己?', 'Was this a mistake, or did you mean to harm yourself?'], ['(哭)我不想活了……一次全部吞下去的。', '(Crying) I didn\'t want to live any more… I swallowed them all at once.'],
+        { k: 1, imp: ['蓄意、一次吞服:急性大量中毒', 'Deliberate, all at once: an acute massive overdose'] }),
+      h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['憂鬱症三年,抗憂鬱藥吃得不規則。沒有心臟病、腎臟病,自己沒有在吃 digoxin。體重 50 公斤。無藥物過敏。', 'Depression for three years, taking antidepressants irregularly. No heart or kidney disease and not on digoxin herself. Weight 50 kg. No drug allergies.'],
+        { k: 1, imp: ['平常沒在吃:不是慢性蓄積,是急性中毒', 'Not a regular user: this is acute poisoning, not chronic accumulation'] })
+    ],
+    pe: {
+      gen: [{ f: ['清醒、臉色蒼白、不時乾嘔', 'Alert, pale, retching from time to time'], abn: 1 },
+        { w: FABLATE, f: ['反應變慢、冒冷汗', 'Slower to respond and clammy'], abn: 1, k: 1 }],
+      heart: [{ f: ['心跳慢而不規則,約 48/分;無雜音', 'Slow, irregular heartbeat at about 48/min; no murmur'], abn: 1, k: 1 }],
+      chest: [{ f: ['兩側呼吸音清楚', 'Clear breath sounds on both sides'] }],
+      abd: [{ f: ['腹部柔軟,上腹輕壓不適;腸音存在', 'Soft abdomen with mild epigastric discomfort; bowel sounds present'] }],
+      neuro: [{ f: ['GCS E4V5M6;無局部神經學缺損', 'GCS E4V5M6; no focal neurological deficit'] }],
+      skin: [{ f: ['四肢偏涼;無針孔、無貼片', 'Cool extremities; no needle marks or patches'] }]
+    },
+    res: {
+      poc_glu: [{ r: ['血糖 102 mg/dL', 'Glucose 102 mg/dL'] }],
+      ecg: [{ r: ['竇性心律合併第二度房室傳導阻斷,心室率 48/分,偶發心室早期收縮', 'Sinus rhythm with second-degree atrioventricular block, ventricular rate 48/min, occasional ventricular ectopics'], abn: 1, k: 1, imp: ['吞了 15 mg 又已經有傳導阻斷:要準備解毒劑', '15 mg ingested and conduction block already: get the antidote ready'] },
+        { w: FABLATE, r: ['高度房室傳導阻斷,心室率 34/分,頻發心室早期收縮呈二聯律', 'High-grade atrioventricular block, ventricular rate 34/min, frequent ventricular ectopics in bigeminy'], abn: 1, k: 1 },
+        { w: FABOK, r: ['竇性心律 62/分,第一度房室傳導阻斷', 'Sinus rhythm 62/min with first-degree atrioventricular block'], abn: 1 }],
+      chem: [{ r: ['Na 138、K 6.1、肌酸酐 0.8 mg/dL', 'Na 138, K 6.1, creatinine 0.8 mg/dL'], abn: 1, k: 1, imp: ['血鉀 6.1 合併心電圖變化:急性毛地黃中毒的高血鉀代表中毒嚴重,優先考慮解毒劑', 'Potassium 6.1 with ECG changes: hyperkalemia in acute digoxin poisoning marks severity, and the antidote comes first'] },
+        { w: FABOK, r: ['Na 138、K 4.6、肌酸酐 0.8 mg/dL', 'Na 138, K 4.6, creatinine 0.8 mg/dL'] }],
+      vbg: [{ r: ['pH 7.38、pCO₂ 40 mmHg、乳酸 1.6', 'pH 7.38, pCO₂ 40 mmHg, lactate 1.6'] }],
+      trop: [{ r: ['Troponin 在參考範圍內', 'Troponin within the reference range'] }],
+      dig_lv: [{ r: ['8.2 ng/mL(服藥後約 1 小時抽的,藥物還在分布)', '8.2 ng/mL (drawn about 1 hour after ingestion, while the drug is still distributing)'], abn: 1, imp: ['太早抽的濃度不能用來算劑量;要看的是服藥後 6–8 小時的濃度', 'A concentration drawn this early cannot be used to calculate a dose; the one that counts is at 6–8 hours after ingestion'] }]
+    },
+    consult: {
+      tox: [{ r: ['毒物科:成人一次吞 15 mg、血鉀 6.1 又有傳導阻斷,符合用 DigiFab 的條件。我幫你調藥,先給 1–2 瓶,1 小時內看心電圖、血壓和血鉀,沒有改善再追加。高血鉀先不要急著用胰島素去壓,解毒劑給了鉀就會回來;之後反而要注意低血鉀。連續心電圖監測至少 12–24 小時。', 'Toxicology: 15 mg at once in an adult, potassium 6.1 and conduction block meet the criteria for DigiFab. I will arrange the supply; give 1–2 vials first, then check the ECG, blood pressure and potassium within 1 hour and give more if there is no improvement. Do not rush to drive the potassium down with insulin: it comes back once the antidote is in, and afterwards hypokalemia is the thing to watch. Continuous ECG monitoring for at least 12–24 hours.'] }],
+      cv: [{ r: ['心臟科:先用解毒劑。藥物無效或拿不到藥、又是嚴重緩脈或高度傳導阻斷時,我們可以放暫時性節律器。', 'Cardiology: the antidote comes first. If drugs fail or cannot be obtained and she has severe bradycardia or high-grade block, we can place a temporary pacing wire.'] }],
+      icu: [{ r: ['加護病房:可以收,我們會持續監測心律和血鉀。', 'ICU: We can take her and will keep her on rhythm and potassium monitoring.'] }],
+      psy: [{ r: ['精神科:了解。內科狀況穩定後我們就去評估,這段期間請有人陪著她。', 'Psychiatry: Understood. We will assess her once she is medically stable; please keep someone with her meanwhile.'] }]
+    },
+    dxOpts: ['digoxin', 'bb', 'ccb', 'hyperk', 'avb', 'stemi', 's_tox'],
+    esc: [
+      { id: 'hr', ok: 1, t: ['心跳低於 40、心室性心律不整或收縮壓 <90 → 立刻通知醫師', 'Heart rate under 40, ventricular arrhythmia or SBP <90 → notify the physician at once'] },
+      { id: 'k', ok: 1, t: ['血鉀回報(偏高或偏低)都要通知醫師', 'Notify the physician of every potassium result, high or low'] },
+      { id: 'wait', ok: 0, t: ['等 6–8 小時後的濃度出來,再決定要不要給解毒劑', 'Wait for the 6–8 hour concentration before deciding on the antidote'] }
+    ],
+    nextOk: ['ecg', 'monitor'],
+    sbar: ['36 歲女性,憂鬱症,約 45 分鐘前一次吞服 digoxin 0.25 毫克 60 顆(15 mg),平常沒有服用。到院清醒,血壓 104/62、心搏 48;心電圖第二度房室傳導阻斷,血鉀 6.1。已會診毒物科給 DigiFab,給藥後心搏 62、血鉀 4.6。需加護病房連續心電圖監測至少 12–24 小時並追蹤血鉀。',
+      '36-year-old woman with depression who took 60 digoxin 0.25 mg tablets (15 mg) at once about 45 minutes ago; not a regular user. Alert on arrival, BP 104/62, HR 48; second-degree atrioventricular block on ECG, potassium 6.1. Toxicology consulted and DigiFab given, after which HR 62 and potassium 4.6. Needs ICU with continuous ECG monitoring for at least 12–24 hours and repeat potassium.'],
+    rules: {
+      dx: { core: ['digoxin'], syn: ['s_tox'], must: ['digoxin'], confirm: { or: [{ done: 'hx:scene' }, { done: 'dig_lv' }] }, verify: { any: ['ord:ecg', 'ord:digifab', 'ord:dig_lv'] } },
+      tx: [
+        { l: ['做心電圖並接上連續監測', 'ECG obtained and continuous monitoring started'], w: { done: ['ecg', 'monitor'] }, src: 'R66', why: ['藥物分布到心肌需要時間,尖峰效應可能到 6–12 小時後才出現;急性暴露的病人建議連續心電圖監測至少 12–24 小時', 'The drug takes time to distribute to the myocardium and the peak effect may not appear until 6–12 hours; continuous ECG monitoring for at least 12–24 hours is advised after an acute exposure'] },
+        { l: ['驗血鉀', 'Potassium checked'], w: { done: 'chem' }, src: 'R66', why: ['急性中毒容易高血鉀;血鉀 >5.5 mmol/L 合併心電圖變化是用解毒劑的條件之一,而且這時應優先考慮解毒劑,用藥物降血鉀要審慎', 'Hyperkalemia is common in acute poisoning; potassium above 5.5 mmol/L with ECG changes is one of the criteria for the antidote, which then takes priority, and potassium-lowering drugs should be used with caution'] },
+        { l: ['危及生命的 digoxin 中毒:給 digoxin 專一性抗體片段', 'Life-threatening digoxin poisoning: digoxin-specific antibody fragments given'], w: { done: 'digifab' }, src: 'R33', evx: ['國內解毒劑儲備網(R66)的使用條件:急性大量中毒,合併血鉀 >5.5 mmol/L,加上致命型心律不整,或心跳停止風險高(成人服用超過 10 mg、服藥後 6–8 小時濃度超過 10 ng/mL)。本例 15 mg、血鉀 6.1、已有傳導阻斷', 'Taiwan antidote network (R66) criteria: acute massive poisoning with potassium above 5.5 mmol/L, plus a life-threatening arrhythmia or a high risk of cardiac arrest (an adult ingestion over 10 mg, or a concentration over 10 ng/mL at 6–8 hours). Here: 15 mg, potassium 6.1 and conduction block already'], why: ['AHA 2025(Class 1):危及生命的 digoxin 或 digitoxin 中毒,成人與兒童都應給 digoxin-Fab;觀察性研究中多數病人的心律不整在 30–45 分鐘內改善', 'AHA 2025 (Class 1): digoxin-Fab should be administered to adults and children with life-threatening digoxin or digitoxin poisoning; in observational studies the arrhythmia resolved within 30–45 minutes in most cases'] },
+        { l: ['會診毒物科(調度解毒劑與劑量)', 'Toxicology consulted (antidote supply and dosing)'], w: { done: 'consult:tox' }, src: 'R66', why: ['國內 DigiFab 由毒藥物防治諮詢中心專案採購,限量配置在解毒劑儲備網的特定醫院', 'In Taiwan DigiFab is purchased by the poison centre under a special programme and stocked in limited amounts at designated antidote-network hospitals'] },
+        { l: ['蓄意過量:會診精神科', 'Deliberate overdose: psychiatry consulted'], w: { done: 'consult:psy' }, src: 'R42', why: ['自傷後要儘早由精神專業人員做心理社會評估,不要等內科治療結束', 'After self-harm a psychosocial assessment by a mental health professional should happen early, not after medical treatment is finished'] }
+      ],
+      re: [
+        { l: ['給解毒劑後重做心電圖、重測生命徵象或追蹤血鉀', 'ECG repeated, vital signs rechecked or potassium followed after the antidote'], w: { re: { what: ['ecg', 'vit', 'chem'], after: ['digifab'] } }, src: 'R66', why: ['先給 1–2 瓶,1 小時內心電圖、血行動力學、血鉀沒有改善就重複給;給藥後也可能低血鉀', 'After the first 1–2 vials the dose is repeated if the ECG, hemodynamics and potassium have not improved within 1 hour; hypokalemia can also follow'] }
+      ],
+      resp: [{ w: FABOK, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      dispo: [{ ok: ['icu'] }],
+      crit: [
+        { id: 'home', l: ['心跳回來就讓她返家', 'Sent home once the heart rate recovered'], w: { dispo: 'home' }, clue: ['hx:scene', 'ecg'], fix: ['急性暴露後尖峰效應可能到 6–12 小時才出現,要連續心電圖監測至少 12–24 小時;而且是蓄意服藥', 'After an acute exposure the peak effect may not appear until 6–12 hours, so continuous ECG monitoring is needed for at least 12–24 hours; the overdose was also deliberate'], src: 'R66' }
+      ]
+    }
+  };
 })();

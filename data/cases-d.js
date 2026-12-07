@@ -166,6 +166,10 @@
     n: ['一床快診', 'One-bed quick round'], d: ['只有一位病人。把這一床從接手看到動向,通常三到五分鐘。', 'One patient only. Take this bed from first contact to disposition; usually three to five minutes.'],
     beds: [{ c: 'od_cbz', bed: 2, at: 0, wait: 0, carry: 0 }] });
 
+  OC.stages.push({ id: 'quick_od_digoxin', free: 1, quick: 1, rank: 'r', kind: 'practice', mode: 'full', light: 'day', start: 960, end: 1050, role: ['急診 R', 'EM resident'],
+    n: ['一床快診', 'One-bed quick round'], d: ['只有一位病人。把這一床從接手看到動向,通常三到五分鐘。', 'One patient only. Take this bed from first contact to disposition; usually three to five minutes.'],
+    beds: [{ c: 'od_digoxin', bed: 1, at: 0, wait: 0, carry: 0 }] });
+
   /* 第二種抗血小板藥:STEMI 為過關必要條件(ticagrelor 或 clopidogrel 皆可);NSTE-ACS 的給藥時機各院不同,維持待審 */
   const P2 = { l: ['給予第二種抗血小板藥(ticagrelor、prasugrel 或 clopidogrel)', 'Second antiplatelet given (ticagrelor, prasugrel or clopidogrel)'], w: { any: ['ticagrelor', 'prasugrel', 'clopidogrel'] }, src: 'R3' };
   for (const id of ['cp_evolving', 'cp_stemi']) OC.cases[id].rules.tx.push(Object.assign({}, P2, { why: ['STEMI 走 primary PCI:aspirin 之外再加一種 P2Y12 抑制劑。指引優先建議 ticagrelor 或 prasugrel;clopidogrel 用於前兩者不可得、不耐受或禁忌時', 'STEMI going to primary PCI: add a P2Y12 inhibitor to aspirin. The guideline prefers ticagrelor or prasugrel; clopidogrel is for when those are unavailable, not tolerated or contraindicated'] }));
@@ -302,4 +306,6 @@
   Object.assign(OC.REFREAD, { R63: ['Flumazenil 與 Physostigmine 兩頁全文,由內建瀏覽器直接讀取(2026-12-01)', 'The full Flumazenil and Physostigmine pages, read directly in the built-in browser (2026-12-01)'] });
   Object.assign(OC.REFREAD, { R64: ['手冊第 66–69 頁全文(由中心網站取得的 PDF);儲備網本身沒有一氧化碳的臨床處置內容', 'The full text of handbook pages 66–69 (PDF obtained from the center website); the antidote network itself has no clinical content on carbon monoxide'] });
   Object.assign(OC.REFREAD, { R65: ['全文(開放取用的期刊 PDF):摘要、通則與禁忌、活性碳劑量、carbamazepine 與 benzodiazepine 兩節逐字讀過;其餘各藥物章節與附錄只查閱', 'Full text (open-access journal PDF): the abstract, general statements and contraindications, charcoal dosing, and the carbamazepine and benzodiazepine sections were read word for word; the other poison sections and appendices were only consulted'] });
+  Object.assign(OC.REFREAD, { R66: ['「毛地黃或動植物強心配醣體中毒之治療」與「Digoxin immune Fab」兩頁全文,由內建瀏覽器直接讀取(2026-12-07)', 'The full "treatment of digoxin and cardiac glycoside poisoning" and "Digoxin immune Fab" pages, read directly in the built-in browser (2026-12-07)'], R67: ['全文(經 Europe PMC):病史、理學檢查、檢驗、診斷與治療經過逐字讀過;討論一節沒有讀完。只用來當病例情境的藍本,不作計分依據', 'Full text (through Europe PMC): the history, examination, laboratory data and treatment course were read word for word; the discussion was not read in full. Used only as the basis for the scenario, not for scoring'] });
+  OC.REFREAD.R33 = [OC.REFREAD.R33[0] + ';毛地黃與強心配醣體一節的推薦表、概要與支持文字(2026-12-07)', OC.REFREAD.R33[1] + '; and the recommendation table, synopsis and supporting text of the digoxin and cardiac glycosides section (2026-12-07)'];
 })();
