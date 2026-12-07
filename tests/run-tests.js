@@ -642,7 +642,21 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     const m4 = zr((X, b) => { ask(X, b, 'food'); ord(X, b, 'methb', 'mb'); a(X, { type: 'wait', m: 25 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'methb', resp: 'improved', dispo: 'obs', esc: ['urine'] }; });
     ok(m4.sub[2] < m1.sub[2], '把「尿變藍綠色」當成溶血要停藥:升級條件錯,追蹤那一項被扣分');
     const c = OC.cases.methb_nitrite, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
-    ok(rz.every((r) => OC.REFS[r.src] && OC.REFREAD[r.src] && r.src !== 'R69') && c.basis === 'R69' && /CC BY/.test(OC.REFS.R69[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_methb_nitrite') && OC.stages.filter((s) => s.quick).length === 14, '情境改編自開放授權的病例報告(R69),' + rz.length + ' 條計分規則都引用指引;一床快診題庫共 14 題'); }
+    ok(rz.every((r) => OC.REFS[r.src] && OC.REFREAD[r.src] && r.src !== 'R69') && c.basis === 'R69' && /CC BY/.test(OC.REFS.R69[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_methb_nitrite') && OC.stages.filter((s) => s.quick).length >= 14, '情境改編自開放授權的病例報告(R69),' + rz.length + ' 條計分規則都引用指引;放在一床快診(PGY 以上)'); }
+  log('\n【測試 26】新增練習病例:火場濃煙吸入合併氰化物中毒(改編自開放取用病例報告)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'r'; E.startStage(X, 'quick_cn_smoke'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, sub: sc.parts, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let v1, v2, v3;
+    const n1 = zr((X, b) => { ask(X, b, 'scene'); exam(X, b, 'heent', 'neuro'); ord(X, b, 'intubate', 'o2_100', 'monitor', 'fluids', 'vbg', 'cohb', 'cn_lv'); a(X, { type: 'wait', m: 3 }); ord(X, b, 'hocbl'); con(X, b, 'tox'); a(X, { type: 'wait', m: 26 }); a(X, { type: 'vitals', bed: b }); ord(X, b, 'vbg'); allDone(X, b); seeAll(X, b); v1 = gv(X, b); return { working: 'cn_smoke', resp: 'improved', dispo: 'icu', esc: ['bp', 'red'] }; });
+    ok(n1.pass && !n1.crit && n1.total >= 85 && v1.sbp === 118, '插管給氧、驗乳酸與 COHb、先留血再給 hydroxocobalamin、追蹤、住加護:過關(' + n1.total + ' 分),血壓回到 118');
+    const n2 = zr((X, b) => { ask(X, b, 'scene'); ord(X, b, 'intubate', 'o2_100', 'fluids', 'pressor', 'cohb', 'ct_head'); a(X, { type: 'wait', m: 30 }); v2 = gv(X, b); return { working: 'co', resp: 'worse', dispo: 'icu', esc: ['bp'] }; });
+    ok(v2.sbp === 70 && v2.gcs === 4 && !n2.pass, '只當成一氧化碳中毒、沒驗乳酸也沒給解毒劑:20 分鐘後惡化(血壓 70),不過關(' + n2.total + ' 分)');
+    const n3 = zr((X, b) => { ask(X, b, 'scene'); ord(X, b, 'intubate', 'o2_100', 'vbg', 'cohb', 'cn_lv', 'na_nitrite', 'na_thio'); a(X, { type: 'wait', m: 15 }); v3 = gv(X, b); return { working: 'cn_smoke', resp: 'worse', dispo: 'icu', esc: ['bp'] }; });
+    ok(n3.crit && !n3.pass && v3.spo2 === 88, '火場病人用亞硝酸鈉:血氧掉到 88%,列為重大安全錯誤(合併一氧化碳中毒時會讓缺氧更嚴重)');
+    const n4 = zr((X, b) => { ask(X, b, 'scene'); ord(X, b, 'intubate', 'o2_100', 'vbg', 'cohb', 'hocbl'); a(X, { type: 'wait', m: 12 }); ord(X, b, 'cn_lv'); a(X, { type: 'wait', m: 14 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'cn_smoke', resp: 'improved', dispo: 'icu', esc: ['bp'] }; });
+    ok(!n4.crit && n4.sub[1] < n1.sub[1] && n4.sub[1] > 0, '解毒劑給了、但給完才留血:不算重大錯誤,治療分數少一項(' + n4.sub[1] + '/' + n1.sub[1] + ')');
+    const c = OC.cases.cn_smoke, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.every((r) => OC.REFS[r.src] && OC.REFREAD[r.src] && r.src !== 'R71') && c.basis === 'R71' && /CC BY/.test(OC.REFS.R71[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('r').some((s) => s.id === 'quick_cn_smoke') && !E.quickPool('pgy').some((s) => s.id === 'quick_cn_smoke'), '情境改編自開放授權的病例報告(R71),' + rz.length + ' 條計分規則都引用指引;放在一床快診(R 以上)'); }
 }
 
 log('\n【資料檢查】');

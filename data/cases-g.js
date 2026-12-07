@@ -295,4 +295,105 @@
       ]
     }
   };
+
+  /* ───────────── 一床快診:工寮火警救出的昏迷病人 ─────────────
+     cn_smoke:火場濃煙吸入合併氰化物中毒。情境改編自開放取用(CC BY 4.0)的病例報告 R71:
+     40 歲男性在燃燒的塑膠旁被發現昏迷,乳酸持續上升,同時抽的動脈與靜脈血氧分壓幾乎沒有差距,一氧化碳與變性血紅素不足以解釋,
+     經驗性給 hydroxocobalamin 5 g 後乳酸下降、意識恢復。
+     本病例的場景(工寮火警)、生命徵象、乳酸 12.4、COHb 14% 與病程都是為教學重寫的虛構內容。
+     計分依據是 AHA 2025(R33,氰化物一節)、解毒劑儲備網的火災煙霧氰化物中毒指引與 Hydroxocobalamin 條目(R70)、CDC 一氧化碳指引(R40)。
+     遊戲設定(待毒物科醫師覆核):20 分鐘沒給解毒劑就惡化並抽搐;給藥 15 分鐘後血壓回升、乳酸 4.1;給亞硝酸鈉後血氧掉到 88%。 */
+  Object.assign(OC.REFS, {
+    R70: ['衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 火災煙霧中的氰化物中毒指引;解毒劑如何使用:Hydroxocobalamin 條目(最後更新 2026/02/12). pcc-vghtpe.tw/stocking', '2026'],
+    R71: ['Habeb B, Kothia D, Brooks A. Unmasking Cyanide Toxicity: A Case of Encephalopathy and Ventilatory Support Following Smoke Inhalation. Cureus 2025;17(11):e96859. doi:10.7759/cureus.96859 (PMC12702631; CC BY 4.0)', '2025']
+  });
+  Object.assign(OC.ORD, {
+    cn_lv: o(['留血送驗氰化物濃度(綠頭管全血 5 mL,外送)', 'Blood kept for a cyanide level (5 mL whole blood, green-top tube, send-out)'], 'lab', 3, 15, ['檢體已冷藏外送,數日後才有結果', 'Sample refrigerated and sent out; the result takes several days']),
+    hocbl: o(['Hydroxocobalamin 5 g 靜脈輸注(Cyanokit)', 'Hydroxocobalamin 5 g IV infusion (Cyanokit)'], 'tx', 8, 0, null, ['解毒劑儲備網(R70):成人 5 g 以 200 mL 生理食鹽水泡製,靜脈輸注 15 分鐘;症狀沒有明顯緩解可再給第二劑 5 g,總量 10 g。兒童 70 mg/kg,不超過 5 g。給藥前先抽好血(含動脈與靜脈血液氣體)並留檢體,因為藥物是深紅色,會干擾多項檢驗;皮膚與尿液會變紅;給藥後追蹤腎功能到第 7 天', 'Antidote network (R70): adults 5 g reconstituted in 200 mL of normal saline, infused IV over 15 minutes; a second 5 g dose can follow if symptoms have not clearly improved, to a total of 10 g. Children 70 mg/kg, up to 5 g. Draw bloods first (including arterial and venous gases) and keep samples, because the deep-red drug interferes with many assays; skin and urine turn red; follow renal function until day 7'], 'R70'),
+    na_thio: o(['25% 硫代硫酸鈉(sodium thiosulfate)靜脈注射', 'IV sodium thiosulfate 25%'], 'tx', 6, 0, null, ['解毒劑儲備網(R70):沒有 hydroxocobalamin 時可用;成人 50 mL(12.5 g)靜脈注射 10–30 分鐘,必要時追加一半劑量', 'Antidote network (R70): an alternative when hydroxocobalamin is not available; adults 50 mL (12.5 g) IV over 10–30 minutes, with half the dose repeated if needed'], 'R70'),
+    na_nitrite: o(['亞硝酸鈉(sodium nitrite)靜脈注射', 'IV sodium nitrite'], 'tx', 5, 0)
+  });
+  Object.assign(OC.DX, { cn_smoke: ['火場濃煙吸入合併氰化物中毒', 'Smoke inhalation with cyanide poisoning'] });
+
+  const CNLATE = { t: 20, notDone: ['hocbl'] };
+  const CNOK = { since: { ids: ['hocbl'], m: 15 } };
+  const NITRITE = { since: { ids: ['na_nitrite'], m: 5 } };
+  OC.cases.cn_smoke = {
+    fam: 'ams', age: 44, sex: 'M', arrive: '119', basis: 'R71', cc: ['工寮火警救出,昏迷', 'Rescued from a fire in a work shed; unconscious'],
+    triage: { lv: 1, why: ['GCS 7 合併低血壓(86/50)', 'GCS 7 with hypotension (86/50)'] },
+    emt: ['119 交班:44 歲男性,資源回收場的鐵皮工寮起火,裡面堆滿泡棉床墊和塑膠,他在裡面大約 10 分鐘才被消防員拖出來。現場 GCS E1V2M4,抽搐過一次約 30 秒。血壓 86/50、心搏 124、呼吸 26/分,給非再吸入面罩後 SpO₂ 99%。現場血糖 138。臉上有一點燙傷,鼻孔都是黑的。',
+      'EMS handover: 44-year-old man from a fire in a sheet-metal shed at a recycling yard, stacked with foam mattresses and plastic; he was inside for about 10 minutes before firefighters dragged him out. On scene GCS E1V2M4, with one seizure of about 30 seconds. BP 86/50, HR 124, RR 26/min, SpO₂ 99% on a non-rebreather mask. Scene glucose 138. A small burn on the face and his nostrils are black.'],
+    course: [
+      { v: { sbp: 86, dbp: 50, hr: 124, rr: 26, spo2: 99, t: 36.9, gcs: 7, pain: 0 } },
+      { w: { any: ['fluids'] }, v: { sbp: 90, dbp: 52 } },
+      { w: CNLATE, v: { sbp: 70, dbp: 40, hr: 138, gcs: 4 } },
+      { w: CNOK, v: { sbp: 118, dbp: 70, hr: 102, gcs: 10 } },
+      { w: NITRITE, v: { sbp: 66, dbp: 38, hr: 142, spo2: 88, gcs: 4 } }
+    ],
+    events: [
+      { id: 'seize', w: CNLATE, alert: 1, say: ['(護理師)醫師!他又抽搐了,血壓掉到 70/40,輸液灌了也沒有上來!', '(Nurse) Doctor! He is seizing again and his BP is down to 70/40; the fluids have not brought it up!'] },
+      { id: 'better', w: CNOK, say: ['(護理師)紅色那瓶解毒劑滴完了,血壓 118/70。他的皮膚和尿都變紅了。', '(Nurse) The red antidote has finished and his BP is 118/70. His skin and urine have turned red.'] },
+      { id: 'nitrite', w: NITRITE, alert: 1, say: ['(護理師)醫師!打完亞硝酸鈉血氧掉到 88%,血壓 66/38,抽出來的血變成褐色!', '(Nurse) Doctor! Since the sodium nitrite his saturation is down to 88%, BP 66/38, and the blood I draw has turned brown!'] }
+    ],
+    hx: [
+      h('scene', 'emt', ['裡面燒的是什麼?他在裡面多久?是密閉的嗎?', 'What was burning in there, how long was he inside, and was it enclosed?'], ['泡棉床墊、塑膠籃、電線皮,煙很濃很黑。鐵皮屋只有一個門,他在裡面大概 10 分鐘。同事說起火前他人好好的。', 'Foam mattresses, plastic crates and cable sheathing, with thick black smoke. The shed has a single door and he was in there about 10 minutes. His workmates say he was fine before the fire.'],
+        { k: 1, imp: ['密閉空間、燒的是泡棉與塑膠:煙裡除了一氧化碳還有氰化氫', 'Enclosed space, burning foam and plastic: the smoke carries hydrogen cyanide as well as carbon monoxide'] }),
+      h('emt_sz', 'emt', ['抽搐是怎麼發生的?有沒有撞到頭?', 'How did the seizure happen, and did he hit his head?'], ['抬上擔架的時候全身僵直抖了大約 30 秒,自己停的。沒有看到頭部外傷,不是從高處掉下來。', 'As we lifted him onto the stretcher he stiffened and shook all over for about 30 seconds, and it stopped by itself. No head injury seen, and he did not fall from a height.'],
+        { k: 1 }),
+      h('pt', 'pt', ['先生!先生!聽得到嗎?', 'Sir! Sir! Can you hear me?'], ['(沒有回應,只有含糊的呻吟)', '(No response, only an indistinct groan)']),
+      h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['沒有就醫紀錄。同事說他沒有慢性病、沒有癲癇、不喝酒。體重約 70 公斤。', 'No previous records. His workmates say he has no chronic illness, no epilepsy and does not drink. Weight about 70 kg.'])
+    ],
+    pe: {
+      gen: [{ f: ['昏迷,痛刺激時肢體回縮;全身有煙味', 'Unconscious, withdrawing to pain; smells of smoke'], abn: 1 }],
+      heent: [{ f: ['鼻孔與口咽有黑色碳渣,鼻毛燒焦;瞳孔 4 mm、對光有反應;沒有哮吼聲', 'Black soot in the nostrils and oropharynx, singed nasal hair; pupils 4 mm and reactive; no stridor'], abn: 1, k: 1, imp: ['上呼吸道明顯有碳渣:氰化物中毒的三個線索之一', 'Obvious soot in the upper airway: one of the three clues to cyanide poisoning'] }],
+      chest: [{ f: ['呼吸深而快,兩側呼吸音粗、沒有喘鳴', 'Deep, fast breathing; coarse breath sounds on both sides without wheeze'], abn: 1 }],
+      heart: [{ f: ['心搏過速約 124/分,規則', 'Tachycardia about 124/min, regular'], abn: 1 }],
+      neuro: [{ f: ['GCS E1V2M4;四肢對稱,沒有偏癱', 'GCS E1V2M4; limbs symmetrical, no hemiparesis'], abn: 1, k: 1, imp: ['昏迷又抽搐過:符合嚴重中毒', 'Coma with a seizure: this is severe poisoning'] }],
+      skin: [{ f: ['臉頰小範圍一度燙傷;皮膚不發紺、四肢溫暖', 'A small first-degree burn on the cheek; skin not cyanosed, extremities warm'], abn: 1 }]
+    },
+    res: {
+      poc_glu: [{ r: ['血糖 138 mg/dL', 'Glucose 138 mg/dL'] }],
+      ecg: [{ r: ['竇性心搏過速 124/分,無 ST 上升', 'Sinus tachycardia 124/min, no ST elevation'] }],
+      cxr: [{ r: ['肺野目前清晰', 'Lung fields clear for now'] }],
+      ct_head: [{ r: ['沒有顱內出血或腫塊', 'No intracranial hemorrhage or mass'] }],
+      vbg: [{ r: ['pH 7.12、pCO₂ 30 mmHg、HCO₃ 10、乳酸 12.4;靜脈 pO₂ 偏高,和同時抽的動脈血幾乎沒有差距', 'pH 7.12, pCO₂ 30 mmHg, HCO₃ 10, lactate 12.4; venous pO₂ is high, almost the same as a simultaneous arterial sample'], abn: 1, k: 1, imp: ['乳酸超過 10 mmol/L 的代謝性酸中毒,靜脈血氧還很高:組織用不了氧,要當氰化物中毒處理', 'Metabolic acidosis with lactate above 10 mmol/L and venous oxygen still high: the tissues cannot use oxygen, so treat as cyanide poisoning'] },
+        { w: CNOK, r: ['pH 7.31、pCO₂ 36 mmHg、乳酸 4.1(給藥後顏色干擾,數值僅供參考)', 'pH 7.31, pCO₂ 36 mmHg, lactate 4.1 (the drug colour interferes after dosing, so treat the figures as a guide)'], abn: 1 }],
+      cohb: [{ r: ['COHb 14%', 'COHb 14%'], abn: 1, k: 1, imp: ['有一氧化碳中毒,但 14% 不足以解釋昏迷、休克和這麼高的乳酸', 'Carbon monoxide poisoning is present, but 14% does not account for coma, shock and a lactate this high'] }],
+      chem: [{ r: ['Na 140、K 4.4、肌酸酐 0.9 mg/dL', 'Na 140, K 4.4, creatinine 0.9 mg/dL'] }],
+      trop: [{ r: ['Troponin 輕度上升', 'Troponin mildly raised'], abn: 1 }],
+      cn_lv: [{ r: ['檢體已冷藏外送,數日後才有結果', 'Sample refrigerated and sent out; the result takes several days'] }]
+    },
+    consult: {
+      tox: [{ r: ['毒物科:密閉火場、呼吸道有碳渣、昏迷抽搐、乳酸 12.4,符合用 hydroxocobalamin 的條件,不用等氰化物濃度。先把血抽好留檢體,再給 5 g 滴 15 分鐘;沒有明顯改善可以再給 5 g。他同時有一氧化碳中毒,不要用亞硝酸鈉。沒有 hydroxocobalamin 的話改用硫代硫酸鈉。', 'Toxicology: an enclosed fire, soot in the airway, coma with a seizure and a lactate of 12.4 meet the criteria for hydroxocobalamin; do not wait for a cyanide level. Draw and keep the bloods first, then give 5 g over 15 minutes, and another 5 g if there is no clear improvement. He has carbon monoxide poisoning as well, so no sodium nitrite. If there were no hydroxocobalamin, sodium thiosulfate would be the alternative.'] }],
+      icu: [{ r: ['加護病房:可以收。請先把呼吸道顧好;之後我們會追蹤乳酸和腎功能。', 'ICU: We can take him. Secure the airway first; we will follow the lactate and renal function afterwards.'] }],
+      hbo: [{ r: ['高壓氧中心:COHb 14% 又昏迷,等他血壓穩定、解毒劑給完之後再評估要不要進艙,先持續給 100% 氧氣。', 'Hyperbaric unit: with a COHb of 14% and coma we will assess him for the chamber once his blood pressure is stable and the antidote is in; keep him on 100% oxygen meanwhile.'] }]
+    },
+    dxOpts: ['cn_smoke', 'co', 'seizure', 'sepsis', 'ich', 'opioid', 's_tox', 's_ams'],
+    esc: [
+      { id: 'bp', ok: 1, t: ['收縮壓 <90、再抽搐或乳酸沒有下降 → 通知醫師(可能要第二劑)', 'SBP <90, another seizure or a lactate that is not falling → notify the physician (a second dose may be needed)'] },
+      { id: 'red', ok: 1, t: ['皮膚和尿變紅是藥物顏色;之後的抽血要註明已用 hydroxocobalamin', 'Red skin and urine are from the drug; label later blood samples as taken after hydroxocobalamin'] },
+      { id: 'o2off', ok: 0, t: ['血氧 99% 就可以把氧氣拿掉', 'Take the oxygen off as the saturation is 99%'] }
+    ],
+    nextOk: ['intubate', 'o2_100', 'vbg', 'monitor'],
+    sbar: ['44 歲男性,密閉工寮火警(泡棉、塑膠)中約 10 分鐘,現場抽搐一次。到院 GCS 7、血壓 86/50,鼻咽有碳渣;乳酸 12.4、pH 7.12、COHb 14%。已插管、給 100% 氧氣,留血送驗氰化物後給 hydroxocobalamin 5 g,之後血壓 118/70、乳酸 4.1。需加護病房,追蹤乳酸與腎功能,並請高壓氧中心評估。',
+      '44-year-old man who spent about 10 minutes in an enclosed shed fire (foam, plastic) and had one seizure on scene. On arrival GCS 7, BP 86/50, soot in the nasopharynx; lactate 12.4, pH 7.12, COHb 14%. Intubated, on 100% oxygen, blood kept for a cyanide level and hydroxocobalamin 5 g given, after which BP 118/70 and lactate 4.1. Needs ICU, with repeat lactate and renal function, and assessment by the hyperbaric unit.'],
+    rules: {
+      dx: { core: ['cn_smoke'], syn: ['s_tox'], must: ['cn_smoke'], confirm: { or: [{ done: 'vbg' }, { done: 'hx:scene' }] }, verify: { any: ['ord:vbg', 'ord:hocbl'] } },
+      tx: [
+        { l: ['昏迷:建立安全的呼吸道(插管)', 'Coma: airway secured (intubation)'], w: { done: 'intubate' }, src: 'R70', why: ['嚴重中毒(昏迷 GCS <8 或癲癇、血壓下降)的處理包含確定安全呼吸道', 'Management of severe poisoning (coma with GCS <8 or seizures, falling blood pressure) includes securing the airway'] },
+        { l: ['給 100% 氧氣', '100% oxygen given'], w: { any: ['o2_100', 'intubate'] }, src: 'R40', ev: 'part', evn: ['原文談的是一氧化碳中毒:立即給 100% 氧氣。本關把插管後的給氧也算達成', 'The source is about carbon monoxide poisoning: give 100% oxygen immediately. This stage also accepts oxygen delivered after intubation'], why: ['火場病人同時有一氧化碳中毒(本例 COHb 14%);脈搏血氧正常不能排除', 'Fire victims have carbon monoxide poisoning as well (COHb 14% here); a normal pulse oximeter reading does not exclude it'] },
+        { l: ['驗血液氣體與乳酸、COHb', 'Blood gas with lactate, and COHb, checked'], w: { done: ['vbg', 'cohb'] }, src: 'R70', why: ['火場病人到院要檢查有無一氧化碳與氰化物中毒;代謝性酸中毒且乳酸超過 10 mmol/L 是氰化物中毒的跡象', 'Fire victims are assessed in hospital for carbon monoxide and cyanide poisoning; metabolic acidosis with a lactate above 10 mmol/L points to cyanide'] },
+        { l: ['危及生命的氰化物中毒:給 hydroxocobalamin', 'Life-threatening cyanide poisoning: hydroxocobalamin given'], w: { done: 'hocbl' }, src: 'R33', evx: ['國內解毒劑儲備網(R70)的使用條件:火災導致的氰化物中毒,昏迷(GCS ≤8)或抽搐,加上代謝性酸中毒且乳酸超過 8 mmol/L(火災煙霧指引寫 10 mmol/L);成人 5 g 滴注 15 分鐘。本例 GCS 7、抽搐過、乳酸 12.4', 'Taiwan antidote network (R70) criteria: cyanide poisoning from a fire with coma (GCS ≤8) or seizures, plus metabolic acidosis with a lactate above 8 mmol/L (the fire-smoke guideline says 10 mmol/L); adults 5 g over 15 minutes. Here: GCS 7, a seizure, lactate 12.4'], why: ['AHA 2025(Class 1):危及生命的氰化物中毒應給 hydroxocobalamin;火場病人的觀察性研究中 72% 存活,但心跳停止後才給的存活率很低', 'AHA 2025 (Class 1): hydroxocobalamin should be administered for life-threatening cyanide poisoning; 72% survived in an observational series of fire victims, but survival was poor when it was given during cardiac arrest'] },
+        { l: ['給解毒劑之前先留血(氰化物濃度)', 'Blood kept for a cyanide level before the antidote'], w: { before: ['cn_lv', 'hocbl'] }, src: 'R70', why: ['給藥前務必先採集檢體:hydroxocobalamin 是深紅色,會干擾多項檢驗;全血 5 mL 放綠頭管,送驗氰化物與一氧化碳濃度', 'Samples must be taken before the dose: hydroxocobalamin is deep red and interferes with many assays; 5 mL of whole blood in a green-top tube goes for cyanide and carbon monoxide levels'] }
+      ],
+      re: [
+        { l: ['給解毒劑後重新評估生命徵象或乳酸', 'Vital signs or lactate reassessed after the antidote'], w: { re: { what: ['vit', 'vbg'], after: ['hocbl'] } }, src: 'R70', why: ['依臨床症狀有沒有改善,決定要不要給第二劑 5 g', 'Whether a second 5 g dose is needed depends on the clinical response'] }
+      ],
+      resp: [{ w: NITRITE, ok: ['worse'] }, { w: CNOK, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      dispo: [{ ok: ['icu'] }],
+      crit: [
+        { id: 'nitrite', l: ['火場病人給了亞硝酸鈉', 'Sodium nitrite given to a fire victim'], w: { done: 'na_nitrite' }, clue: ['hx:scene', 'cohb'], fix: ['亞硝酸鈉會造成變性血紅素血症、降低攜氧能力,合併一氧化碳中毒時可能讓細胞缺氧更嚴重;火場病人沒有 hydroxocobalamin 時,AHA 2025 建議單用硫代硫酸鈉', 'Sodium nitrite produces methemoglobinemia, reduces oxygen-carrying capacity and may worsen cellular hypoxia when carbon monoxide poisoning coexists; for fire victims without access to hydroxocobalamin, AHA 2025 advises sodium thiosulfate alone'], src: 'R33' }
+      ]
+    }
+  };
 })();

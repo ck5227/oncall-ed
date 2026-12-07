@@ -45,7 +45,7 @@
 | R30 | 2024 | Lotfollahzadeh S, Lopez RA, Deppen JG. Appendicitis. StatPearls (NCBI Bookshelf NBK493193), updated 12 February 2024 | 全文(經摘要式擷取) |
 | R31 | 2016 | Gorter RR, et al. Diagnosis and management of acute appendicitis. EAES consensus development conference 2015. Surg Endosc 2016;30:4668–4690. doi:10.1007/s00464-016-5245-7 | 全文(經摘要式擷取) |
 | R32 | 2023 | Joint British Diabetes Societies for Inpatient Care. JBDS 01: The Hospital Management of Hypoglycaemia in Adults with Diabetes Mellitus. Revised January 2023 | 全文 PDF |
-| R33 | 2025 | 2025 American Heart Association Guidelines for CPR and ECC. Part 10: Adult and Pediatric Special Circumstances of Resuscitation (toxicology sections and Table 4). Circulation 2025;152(suppl 2):S578–S672 | 鴉片類、苯二氮平類、乙型阻斷劑、鈣離子通道阻斷劑、有機磷、鈉離子通道阻斷劑的推薦表與部分支持文字,以及表 4(解毒劑劑量),由內建瀏覽器直接讀取(2026-12-01);毛地黃與強心配醣體一節的推薦表、概要與支持文字(2026-12-07);變性血紅素血症一節的推薦表、概要與支持文字(2026-12-07) |
+| R33 | 2025 | 2025 American Heart Association Guidelines for CPR and ECC. Part 10: Adult and Pediatric Special Circumstances of Resuscitation (toxicology sections and Table 4). Circulation 2025;152(suppl 2):S578–S672 | 鴉片類、苯二氮平類、乙型阻斷劑、鈣離子通道阻斷劑、有機磷、鈉離子通道阻斷劑的推薦表與部分支持文字,以及表 4(解毒劑劑量),由內建瀏覽器直接讀取(2026-12-01);毛地黃與強心配醣體一節的推薦表、概要與支持文字(2026-12-07);變性血紅素血症一節的推薦表、概要與支持文字(2026-12-07);氰化物一節的推薦表與支持文字(2026-12-07) |
 | R34 | 2026 | Prabhakaran S, Gonzalez NR, Zachrison KS, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: a guideline from the American Heart Association/American Stroke Association. Stroke 2026;57:e316–e436. doi:10.1161/STR.0000000000000513 | 使用者提供的全文 PDF(Stroke 2026;57:e316–e436)。讀了章節大綱與 2.7、3.2、3.3、4.3、4.5、4.6.1 的建議表、表 7,並搜尋了抗血小板藥與中風團隊相關段落;其餘章節(到院前、取栓、住院照護、併發症)沒有細讀 |
 | R35 | 2026 | 台灣腦中風學會 TNK 共識小組(宋碧姍、孫穆乾、陳柏霖 等). 急性缺血性腦中風 Tenecteplase (TNK) 靜脈血栓溶解治療共識. 2026. DOI: 10.6318/FJS.2026(依文件所載) | 全文 6 頁(使用者提供的 PDF,以 pdftotext 轉文字;表格欄位順序略有錯位) |
 | R36 | 2025 | 王淳民、謝孟倉、陳志昊 等;急性缺血性腦中風靜脈血栓溶解治療指引共識小組. 2025 台灣腦中風學會急性缺血性腦中風靜脈血栓溶解治療指引更新. 第 7 卷第 1 期,頁 1–57. DOI: 10.6318/FJS.202503_7(1).0001 | 使用者提供的 PDF(57 頁)。讀了章節大綱與第 1、4、5、6.4、9.3、9.4、10 章及檢核表(總表三);第 2、3、6.1–6.3、6.5、7、8、9.1–9.2、12 章與參考文獻沒有細讀 |
@@ -84,9 +84,11 @@
 | R67 | 2024 | Li H, Zhang CH, Liu MW. A case of digoxin intoxication caused by short-term massive overdose: Case report. Medicine (Baltimore) 2024;103(4):e37034 (PMC10817167; CC BY 4.0) | 全文(經 Europe PMC):病史、理學檢查、檢驗、診斷與治療經過逐字讀過;討論一節沒有讀完。只用來當病例情境的藍本,不作計分依據 |
 | R68 | 2025 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Methylene Blue 條目(最後更新 2025/2/11). pcc-vghtpe.tw/stocking | Methylene Blue 條目全文,由內建瀏覽器直接讀取(2026-12-07);附檔的仿單沒有讀 |
 | R69 | 2024 | Tabrah A. Methemoglobinemia Preceded by Food Poisoning: A Case Report. Cureus 2024;16(11):e73412. doi:10.7759/cureus.73412 (PMC11551528; CC BY 4.0) | 期刊網站上的病例經過與檢驗表逐字讀過;討論一節沒有讀完。只用來當病例情境的藍本,不作計分依據 |
+| R70 | 2026 | 衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 火災煙霧中的氰化物中毒指引;解毒劑如何使用:Hydroxocobalamin 條目(最後更新 2026/02/12). pcc-vghtpe.tw/stocking | 「火災煙霧中的氰化物中毒指引」與「Hydroxocobalamin」兩頁全文,由內建瀏覽器直接讀取(2026-12-07);附檔的仿單沒有讀 |
+| R71 | 2025 | Habeb B, Kothia D, Brooks A. Unmasking Cyanide Toxicity: A Case of Encephalopathy and Ventilatory Support Following Smoke Inhalation. Cureus 2025;17(11):e96859. doi:10.7759/cureus.96859 (PMC12702631; CC BY 4.0) | 期刊網站上的病例經過與檢驗表逐字讀過;討論一節沒有讀。只用來當病例情境的藍本,不作計分依據 |
 | R21 | 2019 | Powers WJ, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke 2019;50:e344–e418 | 全文;已被 2026 年版(R34)取代,目前沒有規則引用這一份 |
 
-查證統計(共 213 條):原文有寫 138、原文有寫但來源等級較低 2、部分相符 71、出處待補 2、未能查證 0、與原文相反 0。
+查證統計(共 220 條):原文有寫 144、原文有寫但來源等級較低 2、部分相符 72、出處待補 2、未能查證 0、與原文相反 0。
 
 ## 檢傷與再評估間隔(R1)
 
@@ -143,6 +145,8 @@
 | 抗雨傘節及飯匙倩蛇毒血清(神經性) | 解毒劑儲備網:雨傘節 1–4 瓶,出現全身性神經症狀給 3–4 瓶,只有咬傷處局部神經症狀 1 瓶應足夠;眼鏡蛇 6–10 瓶。靜脈滴注 30–60 分鐘,床邊備妥 1:1000 epinephrine | R61 | 待審 |
 | Digoxin 專一性抗體片段(DigiFab) | 解毒劑儲備網(R66):急性中毒先給 1–2 瓶(40–80 mg),1 小時內心電圖、血行動力學、血鉀沒有改善可重複。傳統算法的瓶數上限 = 服用總量(mg)× 0.8 ÷ 0.5;劑量不明的急性大量中毒給 10 瓶、靜脈輸注 30 分鐘,心跳停止時快速靜脈注射。國內由毒藥物防治諮詢中心配置在特定醫院,要先聯絡。給藥後總濃度會假性升高;注意低血鉀、原有心衰竭或心房顫動惡化 | R66 | 待審 |
 | 甲烯藍(methylene blue)靜脈注射 | 解毒劑儲備網(R68):成人 1–2 mg/kg(1% 注射液 5–10 mL),靜脈注射 5–30 分鐘;給藥後 1 小時內重新評估,必要時 30–60 分鐘內可重複,總量不超過 7 mg/kg。治療前後都要測變性血紅素濃度。尿液、唾液會變藍綠色。AHA 2025(R33):G6PD 缺乏的病人可能無效並造成溶血 | R68 | 待審 |
+| Hydroxocobalamin 5 g 靜脈輸注(Cyanokit) | 解毒劑儲備網(R70):成人 5 g 以 200 mL 生理食鹽水泡製,靜脈輸注 15 分鐘;症狀沒有明顯緩解可再給第二劑 5 g,總量 10 g。兒童 70 mg/kg,不超過 5 g。給藥前先抽好血(含動脈與靜脈血液氣體)並留檢體,因為藥物是深紅色,會干擾多項檢驗;皮膚與尿液會變紅;給藥後追蹤腎功能到第 7 天 | R70 | 待審 |
+| 25% 硫代硫酸鈉(sodium thiosulfate)靜脈注射 | 解毒劑儲備網(R70):沒有 hydroxocobalamin 時可用;成人 50 mL(12.5 g)靜脈注射 10–30 分鐘,必要時追加一半劑量 | R70 | 待審 |
 
 ## 逐案規則
 
@@ -733,6 +737,25 @@
 | ④ 重大錯誤 | 嘴唇變紅就讓她返家 | 最早可修正:甲烯藍給藥後 1 小時內要重新評估並重測變性血紅素,可能需要再給一劑;腸道裡的亞硝酸鹽也可能還在吸收 | R68 | 計入門檻・未經醫師覆核 | 部分相符:原文寫的是:給藥後 1 小時內須重新評估,必要時可重複給藥。「不可立刻返家」是由此延伸 |
 
 本案規則涉及、需覆核劑量的藥物:甲烯藍(methylene blue)靜脈注射(解毒劑儲備網(R68):成人 1–2 mg/kg(1% 注射液 5–10 mL),靜脈注射 5–30 分鐘;給藥後 1 小時內重新評估,必要時 30–60 分鐘內可重複,總量不超過 7 mg/kg。治療前後都要測變性血紅素濃度。尿液、唾液會變藍綠色。AHA 2025(R33):G6PD 缺乏的病人可能無效並造成溶血;R68)
+
+### cn_smoke｜44 歲男・工寮火警救出,昏迷
+
+- 使用關卡:一床快診
+- 核心診斷:火場濃煙吸入合併氰化物中毒;證據不足時可接受:疑似中毒症候群,藥物待確認
+- 不能漏掉的危險鑑別:火場濃煙吸入合併氰化物中毒
+- 可接受動向:加護病房
+
+| 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
+|---|---|---|---|---|---|
+| ② 治療 | 昏迷:建立安全的呼吸道(插管) | 嚴重中毒(昏迷 GCS <8 或癲癇、血壓下降)的處理包含確定安全呼吸道 | R70 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 給 100% 氧氣 | 火場病人同時有一氧化碳中毒(本例 COHb 14%);脈搏血氧正常不能排除 | R40 | 計入門檻・未經醫師覆核 | 部分相符:原文談的是一氧化碳中毒:立即給 100% 氧氣。本關把插管後的給氧也算達成 |
+| ② 治療 | 驗血液氣體與乳酸、COHb | 火場病人到院要檢查有無一氧化碳與氰化物中毒;代謝性酸中毒且乳酸超過 10 mmol/L 是氰化物中毒的跡象 | R70 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 危及生命的氰化物中毒:給 hydroxocobalamin | AHA 2025(Class 1):危及生命的氰化物中毒應給 hydroxocobalamin;火場病人的觀察性研究中 72% 存活,但心跳停止後才給的存活率很低 | R33 | 計入門檻・未經醫師覆核 | 原文有寫 國內解毒劑儲備網(R70)的使用條件:火災導致的氰化物中毒,昏迷(GCS ≤8)或抽搐,加上代謝性酸中毒且乳酸超過 8 mmol/L(火災煙霧指引寫 10 mmol/L);成人 5 g 滴注 15 分鐘。本例 GCS 7、抽搐過、乳酸 12.4 |
+| ② 治療 | 給解毒劑之前先留血(氰化物濃度) | 給藥前務必先採集檢體:hydroxocobalamin 是深紅色,會干擾多項檢驗;全血 5 mL 放綠頭管,送驗氰化物與一氧化碳濃度 | R70 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ③ 再評估 | 給解毒劑後重新評估生命徵象或乳酸 | 依臨床症狀有沒有改善,決定要不要給第二劑 5 g | R70 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ④ 重大錯誤 | 火場病人給了亞硝酸鈉 | 最早可修正:亞硝酸鈉會造成變性血紅素血症、降低攜氧能力,合併一氧化碳中毒時可能讓細胞缺氧更嚴重;火場病人沒有 hydroxocobalamin 時,AHA 2025 建議單用硫代硫酸鈉 | R33 | 計入門檻・未經醫師覆核 | 原文有寫 |
+
+本案規則涉及、需覆核劑量的藥物:Hydroxocobalamin 5 g 靜脈輸注(Cyanokit)(解毒劑儲備網(R70):成人 5 g 以 200 mL 生理食鹽水泡製,靜脈輸注 15 分鐘;症狀沒有明顯緩解可再給第二劑 5 g,總量 10 g。兒童 70 mg/kg,不超過 5 g。給藥前先抽好血(含動脈與靜脈血液氣體)並留檢體,因為藥物是深紅色,會干擾多項檢驗;皮膚與尿液會變紅;給藥後追蹤腎功能到第 7 天;R70)
 
 ### first_stroke｜74 歲男・頭暈、走路不穩 2 小時
 
