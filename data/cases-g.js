@@ -1057,4 +1057,187 @@
       ]
     }
   };
+
+  /* ───────────── 一床快診(急診常見病例):發燒、頭痛、意識混亂又抽搐 ─────────────
+     men_bact:成人社區型急性細菌性腦膜炎。虛構病例,沒有病例報告當藍本。
+     計分依德國 2023 年 S2k 指引英文節譯版(R79):抗生素盡早(到院 1 小時內)、給抗生素前先抽兩套血液培養、合併 dexamethasone 10 mg;
+     嚴重意識障礙、新的局部神經學缺損或新發抽搐的病人,先做頭部 CT 再做腰椎穿刺,而且抽完血液培養就先給 dexamethasone 與抗生素,不等 CT 與腰椎穿刺。
+     原文的經驗性抗生素是 ceftriaxone 加 ampicillin(台灣常見做法可能不同,待覆核);aciclovir(建議 18)與隔離措施本關不計分。
+     遊戲設定(待急診醫師覆核):40 分鐘還沒給抗生素,再抽搐一次、GCS 掉到 9。 */
+  Object.assign(OC.REFS, {
+    R79: ['Klein M, Abdel-Hadi C, Bühler R, et al. German guidelines on community-acquired acute bacterial meningitis in adults. Neurol Res Pract 2023;5:44. doi:10.1186/s42466-023-00264-6 (PMC10470134)', '2023'],
+    R80: ['Glauser T, Shinnar S, Gloss D, et al. Evidence-based guideline: treatment of convulsive status epilepticus in children and adults: report of the Guideline Committee of the American Epilepsy Society. Epilepsy Curr 2016;16(1):48–61. doi:10.5698/1535-7597-16.1.48 (PMC4749120)', '2016']
+  });
+  Object.assign(OC.ORD, {
+    dexa: o(['Dexamethasone 10 mg 靜脈注射', 'Dexamethasone 10 mg IV'], 'tx', 3, 0, null, ['德國指引:dexamethasone 10 mg 靜脈注射、一天四次,第一劑在抗生素之前或同時給', 'German guideline: dexamethasone 10 mg IV four times a day, the first dose immediately before or with the antibiotic'], 'R79'),
+    lp: o(['腰椎穿刺(腦脊髓液檢查)', 'Lumbar puncture (CSF analysis)'], 'bed', 15, 20, ['腦脊髓液清澈;白血球 2/µL、蛋白 30 mg/dL、葡萄糖 65 mg/dL', 'Clear CSF; white cells 2/µL, protein 30 mg/dL, glucose 65 mg/dL']),
+    asm_iv: o(['第二線抗癲癇藥靜脈輸注(levetiracetam、fosphenytoin 或 valproate)', 'Second-line IV antiseizure drug (levetiracetam, fosphenytoin or valproate)'], 'tx', 5, 0)
+  });
+  Object.assign(OC.DX, {
+    meningitis: ['急性細菌性腦膜炎', 'Acute bacterial meningitis'],
+    status_epi: ['癲癇重積狀態(抽搐持續超過 5 分鐘)', 'Convulsive status epilepticus (seizure lasting over 5 minutes)']
+  });
+
+  const MNLATE = { t: 40, notDone: ['abx'] };
+  OC.cases.men_bact = {
+    fam: 'ams', age: 58, sex: 'F', arrive: '119', cc: ['發燒、頭痛一天,今天講話顛三倒四,在家抽搐一次', 'A day of fever and headache, confused today, one seizure at home'],
+    triage: { lv: 1, why: ['發燒 39.4°C、意識混亂、剛抽搐過', 'Fever of 39.4°C, confusion, a seizure just now'] },
+    emt: ['119 交班:58 歲女性,昨天開始發燒、頭痛,今天早上講話答非所問。半小時前在家全身抽搐約兩分鐘,自己停了。現場體溫 39.4°C、血壓 104/62、心搏 118、呼吸 22/分、SpO₂ 95%,叫得醒但答非所問。血糖 132。',
+      'EMS handover: 58-year-old woman with fever and headache since yesterday, giving muddled answers since this morning. Half an hour ago she had a generalized seizure at home lasting about two minutes that stopped by itself. On scene temperature 39.4°C, BP 104/62, HR 118, RR 22/min, SpO₂ 95%, rousable but confused. Glucose 132.'],
+    course: [
+      { v: { sbp: 104, dbp: 62, hr: 118, rr: 22, spo2: 95, t: 39.4, gcs: 12, pain: 6 } },
+      { w: MNLATE, v: { sbp: 96, dbp: 56, hr: 128, rr: 26, spo2: 92, gcs: 9 } }
+    ],
+    events: [
+      { id: 'seize2', w: MNLATE, alert: 1, say: ['(護理師)醫師!她又抽起來了,大概一分鐘才停,現在叫不太醒!到現在抗生素都還沒打。', '(Nurse) Doctor! She has had another seizure, about a minute long, and now she is hard to rouse! She still has not had any antibiotics.'] }
+    ],
+    hx: [
+      h('husband', 'fam', ['(先生)這兩天怎麼了?', '(Husband) What has happened over the last two days?'], ['昨天下午開始發燒,一直說頭很痛、怕光,吐了兩次。今天早上叫她,她講話顛三倒四,連我是誰都講不清楚。剛剛突然全身僵硬、抖了大概兩分鐘。她以前沒有抽搐過。', 'She started a fever yesterday afternoon and kept saying her head hurt badly and the light bothered her; she vomited twice. This morning she was talking nonsense and could not even say who I was. Just now she went stiff and shook all over for about two minutes. She has never had a seizure before.'],
+        { k: 1, imp: ['發燒、頭痛、意識改變,加上新發抽搐:先當細菌性腦膜炎處理', 'Fever, headache and altered consciousness with a new seizure: treat as bacterial meningitis first'] }),
+      h('ear', 'fam', ['(先生)最近有沒有感冒、耳朵痛、鼻竇炎?', '(Husband) Any recent cold, earache or sinusitis?'], ['上禮拜右邊耳朵痛、流膿,去診所拿了藥,吃兩天就沒再吃。', 'Last week her right ear hurt and discharged pus. She got medicine from a clinic and stopped after two days.'],
+        { k: 1, imp: ['中耳炎:可能是感染的來源(指引建議找出並處理鄰近感染灶)', 'Otitis media: a possible source (the guideline asks for a parameningeal focus to be sought and treated)'] }),
+      h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['第二型糖尿病,口服藥控制。沒有免疫抑制劑、沒有抗凝血劑。沒有藥物過敏。沒有腦部手術或頭部外傷。', 'Type 2 diabetes on oral agents. No immunosuppressants and no anticoagulants. No drug allergies. No neurosurgery or head injury.'],
+        { k: 1, imp: ['沒有抗凝血劑(腰椎穿刺前要確認);沒有抗生素過敏', 'No anticoagulants (to be checked before a lumbar puncture); no antibiotic allergy'] }),
+      h('travel', 'fam', ['(先生)最近有沒有出國、接觸生病的人?', '(Husband) Any recent travel or sick contacts?'], ['都沒有,她這陣子都在家。', 'None. She has been at home all this time.'])
+    ],
+    pe: {
+      gen: [{ f: ['發燒、躁動,叫得醒但答非所問', 'Febrile and restless, rousable but confused'], abn: 1 }],
+      heent: [{ f: ['頸部僵硬;右耳道有膿性分泌物,耳膜紅腫;瞳孔等大、對光有反應', 'Neck stiffness; purulent discharge in the right ear canal with a red, bulging drum; pupils equal and reactive'], abn: 1, k: 1, imp: ['頸部僵硬加上化膿性中耳炎:腦膜炎的可能性很高', 'Neck stiffness with purulent otitis media: meningitis is very likely'] }],
+      chest: [{ f: ['兩側呼吸音清楚', 'Clear breath sounds on both sides'] }],
+      heart: [{ f: ['心搏過速、規則,沒有雜音', 'Tachycardic and regular, no murmur'], abn: 1 }],
+      abd: [{ f: ['腹部柔軟,沒有壓痛', 'Soft abdomen, no tenderness'] }],
+      back: [{ f: ['沒有敲痛', 'No percussion tenderness'] }],
+      ext: [{ f: ['四肢溫暖,沒有水腫', 'Warm limbs, no edema'] }],
+      neuro: [{ f: ['GCS E3V4M5;四肢都會動、力氣對稱;Kernig 徵象陽性', 'GCS E3V4M5; all four limbs move with symmetrical power; Kernig sign positive'], abn: 1, k: 1, imp: ['意識障礙加上剛抽搐過:指引建議腰椎穿刺前先做頭部 CT,但抗生素不能等', 'Impaired consciousness and a recent seizure: the guideline asks for a CT before lumbar puncture, but the antibiotics cannot wait'] }],
+      skin: [{ f: ['沒有紫斑或出血點', 'No purpura or petechiae'] }]
+    },
+    res: {
+      poc_glu: [{ r: ['血糖 138 mg/dL', 'Glucose 138 mg/dL'] }],
+      cbc: [{ r: ['WBC 21,400(嗜中性球 90%)、Hb 13.1、血小板 168,000', 'WBC 21,400 (90% neutrophils), Hb 13.1, platelets 168,000'], abn: 1 }],
+      chem: [{ r: ['Na 133、K 3.9、肌酸酐 1.0 mg/dL、CRP 22 mg/dL', 'Na 133, K 3.9, creatinine 1.0 mg/dL, CRP 22 mg/dL'], abn: 1 }],
+      vbg: [{ r: ['pH 7.36、HCO₃ 20、乳酸 3.1', 'pH 7.36, HCO₃ 20, lactate 3.1'], abn: 1 }],
+      coag: [{ r: ['INR 1.1', 'INR 1.1'] }],
+      bcx: [{ r: ['已抽兩套,培養中', 'Two sets taken, cultures pending'] }],
+      ua: [{ r: ['白血球 0–2/HPF,亞硝酸鹽陰性', 'White cells 0–2/HPF, nitrite negative'] }],
+      cxr: [{ r: ['肺野清晰,沒有浸潤', 'Clear lung fields, no infiltrate'] }],
+      ecg: [{ r: ['竇性心搏過速 118/分,沒有 ST 變化', 'Sinus tachycardia 118/min, no ST changes'], abn: 1 }],
+      ct_head: [{ r: ['沒有出血、腫塊、水腦或腦水腫;右側乳突氣室混濁', 'No hemorrhage, mass, hydrocephalus or cerebral edema; opacified right mastoid air cells'], abn: 1, k: 1, imp: ['沒有顱內壓升高的影像徵象,可以做腰椎穿刺;乳突混濁是鄰近的感染灶', 'No imaging signs of raised intracranial pressure, so a lumbar puncture can go ahead; the mastoid opacity is a parameningeal focus'] }],
+      lp: [{ r: ['腦脊髓液混濁;白血球 3,200/µL(多核球 92%)、蛋白 280 mg/dL、葡萄糖 18 mg/dL(血糖 138)、乳酸 9.6 mmol/L;革蘭氏染色:革蘭氏陽性雙球菌', 'Turbid CSF; white cells 3,200/µL (92% polymorphs), protein 280 mg/dL, glucose 18 mg/dL (blood glucose 138), lactate 9.6 mmol/L; Gram stain: Gram-positive diplococci'], abn: 1, k: 1, imp: ['化膿性腦脊髓液、革蘭氏陽性雙球菌:符合肺炎鏈球菌腦膜炎', 'Purulent CSF with Gram-positive diplococci: consistent with pneumococcal meningitis'] }]
+    },
+    consult: {
+      neuro: [{ r: ['神經內科:聽起來是細菌性腦膜炎。她意識不好又抽搐過,腰椎穿刺前先照 CT;血液培養抽完,dexamethasone 和抗生素現在就打,不要等 CT 和腦脊髓液。還不能排除疱疹病毒腦炎之前,aciclovir 也一起加。', 'Neurology: this sounds like bacterial meningitis. With her conscious level and the seizure, get a CT before the lumbar puncture; once the blood cultures are drawn, give dexamethasone and antibiotics now and do not wait for the CT or the CSF. Add aciclovir as well until herpes encephalitis is excluded.'] }],
+      icu: [{ r: ['加護病房:細菌性腦膜炎又有意識障礙,初期併發症多,收到我們這裡觀察。', 'ICU: bacterial meningitis with impaired consciousness has many early complications, so she comes to us for observation.'] }],
+      med: [{ r: ['感染科:經驗性抗生素先用第三代頭孢子菌素加 ampicillin(她 58 歲,要涵蓋李斯特菌),合併 dexamethasone;耳朵那邊請耳鼻喉科看要不要引流。', 'Infectious diseases: start a third-generation cephalosporin plus ampicillin empirically (at 58 she needs Listeria cover), with dexamethasone; ask ENT whether the ear needs drainage.'] }]
+    },
+    dxOpts: ['meningitis', 'sepsis', 'stroke', 'ich', 'seizure', 'alcohol', 'hypo'],
+    esc: [
+      { id: 'seize', ok: 1, t: ['再抽搐或意識變差 → 立刻通知醫師', 'Another seizure or a falling conscious level → notify the physician at once'] },
+      { id: 'shock', ok: 1, t: ['收縮壓 <90 或皮膚出現紫斑 → 立刻通知醫師', 'Systolic pressure <90 or new purpura → notify the physician at once'] },
+      { id: 'wait', ok: 0, t: ['等腦脊髓液報告出來再決定要不要打抗生素', 'Decide on antibiotics once the CSF results are back'] }
+    ],
+    nextOk: ['bcx', 'dexa', 'abx', 'ct_head', 'monitor', 'cbc'],
+    sbar: ['58 歲女性,第二型糖尿病,上週右耳化膿性中耳炎。發燒、頭痛一天,今天意識混亂並在家抽搐一次。到院體溫 39.4°C、GCS 12、頸部僵硬。抽完兩套血液培養後已給 dexamethasone 10 mg 與經驗性抗生素;頭部 CT 沒有顱內壓升高的徵象,右側乳突混濁。需密切觀察意識與抽搐,追蹤腦脊髓液與培養結果,並請耳鼻喉科評估感染灶。',
+      '58-year-old woman with type 2 diabetes and purulent right otitis media last week. A day of fever and headache, then confusion today and one seizure at home. On arrival temperature 39.4°C, GCS 12, neck stiffness. After two sets of blood cultures she was given dexamethasone 10 mg and empiric antibiotics; CT head shows no signs of raised intracranial pressure and an opacified right mastoid. Needs close observation of conscious level and seizures, follow-up of CSF and culture results, and ENT review of the focus.'],
+    rules: {
+      dx: { core: ['meningitis'], syn: ['sepsis'], must: ['meningitis'], confirm: { or: [{ done: 'pe:heent' }, { done: 'hx:husband' }] }, verify: { any: ['pe:heent', 'pe:neuro', 'ord:lp', 'ord:ct_head'] } },
+      tx: [
+        { l: ['到院 60 分鐘內給經驗性抗生素', 'Empiric antibiotics within 60 minutes of arrival'], w: { within: { abx: 60 } }, src: 'R79', why: ['延後給抗生素與預後不良有關;原文的經驗性組合是 ceftriaxone 加 ampicillin', 'Delayed antibiotics are associated with a worse outcome; the source regimen is ceftriaxone plus ampicillin'] },
+        { l: ['給抗生素之前先抽血液培養', 'Blood cultures drawn before the antibiotics'], w: { done: 'bcx', before: ['bcx', 'abx'] }, src: 'R79', why: ['原文:所有疑似病人在開始抗生素前至少抽兩套血液培養', 'The source: at least two sets of blood cultures from every suspected patient before antibiotics are started'] },
+        { l: ['合併 dexamethasone', 'Dexamethasone given as well'], w: { done: 'dexa' }, src: 'R79', why: ['原文:dexamethasone 10 mg 在抗生素之前或同時給;已經先打抗生素的話,幾小時內補上仍可考慮', 'The source: dexamethasone 10 mg immediately before or with the antibiotic; if antibiotics went in first it may still be considered within a few hours'] },
+        { l: ['意識障礙又新發抽搐:腰椎穿刺前先做頭部 CT', 'Impaired consciousness and a new seizure: CT head before any lumbar puncture'], w: { or: [{ notDone: ['lp'] }, { done: 'ct_head', before: ['ct_head', 'lp'] }] }, src: 'R79', ev: 'part', evn: ['原文是「嚴重意識障礙、新的局部神經學缺損或新發癲癇發作的病人,建議腰椎穿刺前先做頭部 CT,沒有禁忌就立刻做腰椎穿刺」;一班 90 分鐘不一定做得到腰椎穿刺,本關沒做腰椎穿刺也算通過', 'The source recommends CT before lumbar puncture in patients with severely impaired consciousness, new focal deficits or new seizures, followed at once by the puncture if nothing contraindicates it; a 90-minute shift may not reach the puncture, so this stage also passes when no puncture is done'], why: ['這三種情況可能有顱內壓升高,直接穿刺理論上有風險', 'These three settings may mean raised intracranial pressure, where a puncture is a theoretical risk'] }
+      ],
+      re: [
+        { l: ['給藥後重新評估生命徵象', 'Vital signs reassessed after treatment'], w: { re: { what: ['vit'], after: ['abx'] } }, src: 'R79', ev: 'part', evn: ['原文談的是腰椎穿刺後要密切臨床監測,以及初期在加護病房治療;沒有寫急診的重測間隔,本關只要求給抗生素後至少重測一次', 'The source speaks of close clinical monitoring after lumbar puncture and of initial treatment in intensive care; it gives no emergency department interval, and this stage asks only for one recheck after the antibiotics'], why: ['細菌性腦膜炎初期常有顱內與全身併發症', 'Intracranial and systemic complications are frequent early in bacterial meningitis'] }
+      ],
+      resp: [{ w: MNLATE, ok: ['worse'] }, { ok: ['partial', 'na'] }],
+      dispo: [{ ok: ['icu', 'ward'] }],
+      crit: [
+        { id: 'noabx', l: ['疑似細菌性腦膜炎,交班時還沒有給抗生素', 'Suspected bacterial meningitis handed over without antibiotics'], w: { notDone: ['abx'] }, clue: ['ct_head', 'lp'], fix: ['德國指引:抗生素盡早開始(到院 1 小時內),絕對避免拖過 3 小時;腰椎穿刺只要有延誤(例如要先做 CT),抽完血液培養就先給 dexamethasone 與抗生素', 'German guideline: start antibiotics as early as possible (within 1 hour of arrival) and strictly avoid a delay beyond 3 hours; whenever the lumbar puncture is delayed (for a CT, for example), give dexamethasone and antibiotics as soon as the blood cultures are drawn'], src: 'R79' },
+        { id: 'home', l: ['讓疑似細菌性腦膜炎的病人返家', 'A patient with suspected bacterial meningitis sent home'], w: { dispo: 'home' }, ev: 'part', evn: ['原文沒有直接寫「不可返家」;原文是建議初期在加護病房治療', 'The source does not say "do not discharge" in so many words; it suggests initial treatment in intensive care'], fix: ['德國指引:因為顱內與全身併發症常見,建議細菌性腦膜炎病人初期在加護病房治療', 'German guideline: because intracranial and systemic complications are frequent, patients with bacterial meningitis should initially be treated in intensive care'], src: 'R79' }
+      ]
+    }
+  };
+
+  /* ───────────── 一床快診(急診常見病例):抽搐停不下來 ─────────────
+     se_convulsive:已知癲癇、斷藥三天的成人癲癇重積狀態。虛構病例,沒有病例報告當藍本。
+     計分依美國癲癇學會 2016 年指引(R80)的處置流程段落:抽搐滿 5 分鐘給 benzodiazepine(A 級);滿 20 分鐘還在抽進入第二線(fosphenytoin、valproate 或 levetiracetam,三者沒有證據分出優劣)。
+     流程圖本身(含穩定期的處置項目與各藥劑量)今天沒有讀到文字,所以測血糖、給氧、劑量都不以這份指引計分。
+     本關的簡化:原文允許靜脈 lorazepam/diazepam 以足量重複一次,遊戲沒有做「再打一次」,benzodiazepine 打了還在抽就接第二線。
+     遊戲設定(待急診醫師覆核):benzodiazepine 5 分鐘後仍在抽;第二線藥 8 分鐘後停止;15 分鐘沒給 benzodiazepine,SpO₂ 掉到 82%。 */
+  const SELATE = { t: 15, notDone: ['benzo'] };
+  const SESTILL = { since: { ids: ['benzo'], m: 5 }, not: { done: ['benzo'], since: { ids: ['asm_iv'], m: 8 } } };
+  const SESTOP = { done: ['benzo'], since: { ids: ['asm_iv'], m: 8 } };
+  OC.cases.se_convulsive = {
+    fam: 'ams', age: 34, sex: 'M', arrive: '119', cc: ['全身抽搐停不下來', 'A generalized seizure that will not stop'],
+    triage: { lv: 1, why: ['持續全身抽搐超過 10 分鐘', 'Continuous generalized seizure for over 10 minutes'] },
+    emt: ['119 交班:34 歲男性,在家全身抽搐,家人報案。我們到的時候還在抽,到現在大約 12 分鐘沒有停過,中間沒有醒。現場血糖 112、SpO₂ 90%(面罩氧氣下)、心搏 136、血壓 158/94。沒有外傷。車上打不上靜脈管路,沒有給藥。太太說他有癲癇。',
+      'EMS handover: 34-year-old man with a generalized seizure at home; the family called. He was still convulsing when we arrived and has not stopped for about 12 minutes, without waking in between. On scene glucose 112, SpO₂ 90% on a mask, HR 136, BP 158/94. No injury. We could not get a line in the ambulance and gave no drugs. His wife says he has epilepsy.'],
+    course: [
+      { v: { sbp: 158, dbp: 94, hr: 136, rr: 28, spo2: 90, t: 37.8, gcs: 3, pain: 0 } },
+      { w: SELATE, v: { sbp: 166, dbp: 98, hr: 148, spo2: 82 } },
+      { w: SESTOP, v: { sbp: 128, dbp: 76, hr: 104, rr: 18, spo2: 97, gcs: 8 } }
+    ],
+    events: [
+      { id: 'hypox', w: SELATE, alert: 1, say: ['(護理師)醫師!他還在抽,嘴唇發紫,SpO₂ 掉到 82%!到現在什麼藥都還沒給。', '(Nurse) Doctor! He is still convulsing, his lips are blue and the SpO₂ is down to 82%! He still has not been given anything.'] },
+      { id: 'still', w: SESTILL, alert: 1, say: ['(護理師)Benzodiazepine 打完五分鐘了,他還在抽,沒有停。', '(Nurse) It is five minutes since the benzodiazepine and he is still convulsing. It has not stopped.'] },
+      { id: 'stop', w: SESTOP, say: ['(護理師)第二線藥滴完,抽搐停了。現在呼吸平順、SpO₂ 97%,人還沒醒,痛刺激會縮手。', '(Nurse) The second-line drug is in and the seizure has stopped. He is breathing evenly with an SpO₂ of 97%; not awake yet, but he withdraws to pain.'] }
+    ],
+    hx: [
+      h('wife', 'fam', ['(太太)他的癲癇平常怎麼樣?最近藥有沒有吃?', '(Wife) How is his epilepsy usually? Has he been taking his medicine?'], ['他十幾歲就有癲癇,吃 levetiracetam,平常一年發作不到一次,每次一兩分鐘就停。這禮拜藥吃完了還沒回診,已經三天沒吃。這次抽了十幾分鐘都沒停,從來沒有這樣過。', 'He has had epilepsy since his teens and takes levetiracetam; usually less than one seizure a year, each over in a minute or two. He ran out this week and has not been back to clinic, so he has missed three days. This time it has gone on for more than ten minutes without stopping, which has never happened before.'],
+        { k: 1, imp: ['已知癲癇、斷藥三天、抽搐超過 5 分鐘沒停:癲癇重積狀態', 'Known epilepsy, three days without medication and a seizure of over 5 minutes that has not stopped: status epilepticus'] }),
+      h('trig', 'fam', ['(太太)最近有沒有發燒、撞到頭、喝酒或吃別的藥?', '(Wife) Any recent fever, head injury, alcohol or other drugs?'], ['都沒有。沒發燒、沒撞到頭,他不喝酒,也沒吃別的藥。這兩天加班睡得很少。', 'None. No fever, no head injury, he does not drink and takes nothing else. He has slept very little over the last two days because of overtime.'],
+        { k: 1, imp: ['沒有發燒、外傷、酒精或其他藥物:最可能的誘因是斷藥與睡眠不足', 'No fever, injury, alcohol or other drugs: missed medication and sleep loss are the likely triggers'] }),
+      h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['癲癇(全身性強直陣攣發作),levetiracetam 1,000 mg 一天兩次。沒有其他慢性病。沒有藥物過敏。', 'Epilepsy (generalized tonic-clonic seizures) on levetiracetam 1,000 mg twice daily. No other chronic illness. No drug allergies.'])
+    ],
+    pe: {
+      gen: [{ f: ['全身強直陣攣抽搐中,口吐白沫,叫不醒', 'Generalized tonic-clonic convulsion in progress, frothing at the mouth, unrousable'], abn: 1, k: 1, imp: ['抽搐還在進行:現在就要給藥,不是等它自己停', 'The seizure is ongoing: it needs a drug now, not waiting for it to stop'] }],
+      heent: [{ f: ['牙關緊閉,舌頭側緣咬傷;瞳孔等大;沒有頭部外傷', 'Clenched jaw with a bitten lateral tongue; equal pupils; no head injury'], abn: 1 }],
+      chest: [{ f: ['呼吸不規則、有鼾聲;兩側都有呼吸音', 'Irregular, snoring respiration; breath sounds on both sides'], abn: 1 }],
+      heart: [{ f: ['心搏過速、規則', 'Tachycardic and regular'], abn: 1 }],
+      abd: [{ f: ['腹部柔軟', 'Soft abdomen'] }],
+      back: [{ f: ['沒有外傷', 'No injury'] }],
+      ext: [{ f: ['四肢節律性抽動,兩側對稱;已尿失禁', 'Rhythmic jerking of all four limbs, symmetrical; incontinent of urine'], abn: 1 }],
+      neuro: [{ f: ['GCS E1V1M1(抽搐中);頸部不僵硬', 'GCS E1V1M1 (during the seizure); no neck stiffness'], abn: 1 }],
+      skin: [{ f: ['皮膚潮濕、嘴唇微紫;沒有紅疹', 'Sweaty skin and dusky lips; no rash'], abn: 1 }]
+    },
+    res: {
+      poc_glu: [{ r: ['血糖 118 mg/dL', 'Glucose 118 mg/dL'], k: 1, imp: ['血糖正常:不是低血糖引起的抽搐', 'Normal glucose: not a hypoglycemic seizure'] }],
+      vbg: [{ r: ['pH 7.18、pCO₂ 52、HCO₃ 17、乳酸 9.2', 'pH 7.18, pCO₂ 52, HCO₃ 17, lactate 9.2'], abn: 1, k: 1, imp: ['抽搐造成的乳酸與呼吸性酸中毒:抽搐停了會自己改善', 'Lactic and respiratory acidosis from the convulsion: it improves once the seizure stops'] }],
+      chem: [{ r: ['Na 139、K 4.2、Ca 9.1、Mg 2.0、肌酸酐 1.0 mg/dL', 'Na 139, K 4.2, Ca 9.1, Mg 2.0, creatinine 1.0 mg/dL'] }],
+      cbc: [{ r: ['WBC 13,200、Hb 15.0、血小板 242,000', 'WBC 13,200, Hb 15.0, platelets 242,000'], abn: 1 }],
+      ck: [{ r: ['CK 680 U/L', 'CK 680 U/L'], abn: 1 }],
+      tox: [{ r: ['尿液藥物篩檢陰性', 'Urine drug screen negative'] }],
+      ecg: [{ r: ['竇性心搏過速,肌肉干擾多;QRS 與 QTc 正常', 'Sinus tachycardia with heavy muscle artifact; normal QRS and QTc'], abn: 1 }],
+      cxr: [{ r: ['肺野清晰', 'Clear lung fields'] }],
+      ct_head: [{ r: ['沒有顱內出血或腫塊', 'No intracranial hemorrhage or mass'] }]
+    },
+    consult: {
+      neuro: [{ r: ['神經內科:抽超過 5 分鐘就是重積狀態。Benzodiazepine 足量先打;還在抽就接第二線,levetiracetam、fosphenytoin、valproate 都可以,不要只是一直等。再不停就要插管、上麻醉藥,收加護病房做腦波。', 'Neurology: more than 5 minutes is status. Give a full dose of benzodiazepine first; if he is still convulsing go on to a second-line drug, and levetiracetam, fosphenytoin or valproate will all do. Do not just wait. If that fails he needs intubation, anesthetic doses and intensive care with EEG.'] }],
+      icu: [{ r: ['加護病房:重積狀態停了也要觀察,還沒醒之前收我們這裡;第二線藥也壓不下來就先插管再上來。', 'ICU: even when status has stopped he needs watching, so he comes to us until he wakes; if the second-line drug fails, intubate first and then send him up.'] }]
+    },
+    dxOpts: ['status_epi', 'seizure', 'hypo', 'ich', 'meningitis', 'alcohol', 'sympath'],
+    esc: [
+      { id: 'again', ok: 1, t: ['再抽搐,或 30 分鐘後意識還沒有進步 → 立刻通知醫師', 'Another seizure, or no improvement in conscious level after 30 minutes → notify the physician at once'] },
+      { id: 'resp', ok: 1, t: ['呼吸變淺、SpO₂ <92% → 立刻通知醫師(benzodiazepine 之後要注意呼吸)', 'Shallow breathing or SpO₂ <92% → notify the physician at once (watch respiration after a benzodiazepine)'] },
+      { id: 'bite', ok: 0, t: ['再抽的話先塞壓舌板、把人壓住,等它自己停', 'If he seizes again, put in a tongue depressor, hold him down and wait for it to stop'] }
+    ],
+    nextOk: ['benzo', 'poc_glu', 'o2', 'monitor'],
+    sbar: ['34 歲男性,已知癲癇,levetiracetam 斷藥三天。在家全身抽搐,到院時已持續約 12 分鐘。血糖 118。給靜脈 benzodiazepine 後仍在抽,接第二線抗癲癇藥後停止,全程約 30 分鐘。目前 GCS 8、SpO₂ 97%、呼吸平順。需觀察意識恢復與呼吸,再抽搐立刻通知;恢復原本的抗癲癇藥。',
+      '34-year-old man with known epilepsy who has missed levetiracetam for three days. Generalized seizure at home, ongoing for about 12 minutes on arrival. Glucose 118. Still convulsing after an IV benzodiazepine; stopped after a second-line antiseizure drug, about 30 minutes in all. Now GCS 8, SpO₂ 97%, breathing evenly. Needs observation of recovery and respiration, with immediate notification for any further seizure; restart his usual antiseizure medication.'],
+    rules: {
+      dx: { core: ['status_epi'], must: ['status_epi'], confirm: { or: [{ done: 'hx:wife' }, { done: 'pe:gen' }] }, verify: { any: ['pe:gen', 'ord:poc_glu', 'ord:benzo'] } },
+      tx: [
+        { l: ['抽搐超過 5 分鐘:給 benzodiazepine', 'Seizure beyond 5 minutes: benzodiazepine given'], w: { done: 'benzo' }, src: 'R80', why: ['原文:肌肉注射 midazolam、靜脈 lorazepam 或靜脈 diazepam 是首選的第一線治療(A 級),要一次給足量', 'The source: IM midazolam, IV lorazepam or IV diazepam is the initial therapy of choice (level A), given as one adequate full dose'] },
+        { l: ['Benzodiazepine 之後還在抽:接第二線抗癲癇藥', 'Still convulsing after the benzodiazepine: second-line antiseizure drug given'], w: { done: 'asm_iv', before: ['benzo', 'asm_iv'] }, src: 'R80', ev: 'part', evn: ['原文是抽搐滿 20 分鐘進入第二線(fosphenytoin、valproate 或 levetiracetam),並允許靜脈 lorazepam/diazepam 先足量重複一次;遊戲沒有「再打一次」,benzodiazepine 之後還在抽就接第二線', 'The source moves to second therapy (fosphenytoin, valproate or levetiracetam) when the seizure reaches 20 minutes and allows IV lorazepam or diazepam to be repeated once at full dose first; the game has no repeat dose, so second-line follows a benzodiazepine that has not stopped the seizure'], why: ['到院時已抽 12 分鐘,benzodiazepine 之後早就超過 20 分鐘;三種第二線藥沒有證據分出優劣', 'He had been convulsing for 12 minutes on arrival, so he is well past 20 minutes after the benzodiazepine; no evidence favors one of the three options'] }
+      ],
+      re: [
+        { l: ['給第二線藥後重新評估生命徵象', 'Vital signs reassessed after the second-line drug'], w: { re: { what: ['vit'], after: ['asm_iv'] } }, src: 'R80', ev: 'part', evn: ['原文是「第二線治療應在 40 分鐘前看出有沒有反應」;沒有寫重測生命徵象的間隔,本關只要求給藥後至少重測一次', 'The source says the response to second therapy should be apparent by the 40-minute mark; it gives no interval for vital signs, and this stage asks only for one recheck after the drug'], why: ['沒停就要進第三線(麻醉劑量的藥物加上腦波監測)', 'If it has not stopped, third therapy follows (anesthetic doses with EEG monitoring)'] }
+      ],
+      resp: [{ w: SESTOP, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      dispo: [{ ok: ['icu', 'ward'] }],
+      crit: [
+        { id: 'nobzd', l: ['抽搐超過 5 分鐘,始終沒有給 benzodiazepine', 'A seizure of over 5 minutes never treated with a benzodiazepine'], w: { notDone: ['benzo'] }, clue: ['poc_glu', 'ct_head'], fix: ['AES 2016 指引:抽搐滿 5 分鐘就開始第一線治療,benzodiazepine 是首選(A 級);不要先等檢查或等它自己停', 'AES 2016 guideline: initial therapy begins when the seizure reaches 5 minutes, and a benzodiazepine is the drug of choice (level A); do not wait for tests or for it to stop by itself'], src: 'R80' }
+      ]
+    }
+  };
 })();

@@ -93,9 +93,11 @@
 | R76 | 2020 | Cardona V, Ansotegui IJ, Ebisawa M, et al. World Allergy Organization anaphylaxis guidance 2020. World Allergy Organ J 2020;13(10):100472. doi:10.1016/j.waojou.2020.100472 (PMC7607509) | Europe PMC 全文中的「定義與臨床診斷標準」開頭與「急性處置」一節逐字讀過(2026-12-08);圖 4、其餘章節與表格沒有讀 |
 | R77 | 2024 | Umpierrez GE, Davis GM, ElSayed NA, et al. Hyperglycaemic crises in adults with diabetes: a consensus report. Diabetologia 2024;67(8):1455–1479. doi:10.1007/s00125-024-06183-8 (PMC11343900) | Europe PMC 全文中「DKA 的診斷標準」開頭兩段,以及第 4 節的輸液、胰島素、轉換維持劑量、鉀、碳酸氫鹽各小節逐字讀過(2026-12-08);圖表、磷、解除標準與其餘各節沒有讀 |
 | R78 | 2020 | Siau K, Hearnshaw S, Stanley AJ, et al. British Society of Gastroenterology (BSG)-led multisociety consensus care bundle for the early clinical management of acute upper gastrointestinal bleeding. Frontline Gastroenterol 2020;11(4):311–323. doi:10.1136/flgastro-2019-101395 (PMC7307267) | Europe PMC 全文中的共識聲明(建議句、證據等級與建議強度)讀過(2026-12-08);各條聲明底下的說明文字與討論沒有讀 |
+| R79 | 2023 | Klein M, Abdel-Hadi C, Bühler R, et al. German guidelines on community-acquired acute bacterial meningitis in adults. Neurol Res Pract 2023;5:44. doi:10.1186/s42466-023-00264-6 (PMC10470134) | Europe PMC 全文(德國 S2k 指引的英文節譯版)中的「最重要的建議」、建議 1–6、「治療:一般程序」與建議 14–19、建議 20–27 逐字讀過(2026-12-08);表格與流程圖本身、影像與併發症各節的說明文字、腦膜炎雙球菌的隔離與預防一節沒有讀 |
+| R80 | 2016 | Glauser T, Shinnar S, Gloss D, et al. Evidence-based guideline: treatment of convulsive status epilepticus in children and adults: report of the Guideline Committee of the American Epilepsy Society. Epilepsy Curr 2016;16(1):48–61. doi:10.5698/1535-7597-16.1.48 (PMC4749120) | PMC 網頁全文中「Recommendations and Algorithm」一節的文字(穩定期、第一線、第二線、第三線各階段的時間與藥物)逐字讀過(2026-12-08);流程圖本身(含各藥劑量與穩定期的處置項目)沒有讀到文字,證據回顧各節與表格沒有讀 |
 | R21 | 2019 | Powers WJ, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke 2019;50:e344–e418 | 全文;已被 2026 年版(R34)取代,目前沒有規則引用這一份 |
 
-查證統計(共 259 條):原文有寫 167、原文有寫但來源等級較低 2、部分相符 88、出處待補 2、未能查證 0、與原文相反 0。
+查證統計(共 270 條):原文有寫 173、原文有寫但來源等級較低 2、部分相符 93、出處待補 2、未能查證 0、與原文相反 0。
 
 ## 檢傷與再評估間隔(R1)
 
@@ -156,6 +158,7 @@
 | 25% 硫代硫酸鈉(sodium thiosulfate)靜脈注射 | 解毒劑儲備網(R70):沒有 hydroxocobalamin 時可用;成人 50 mL(12.5 g)靜脈注射 10–30 分鐘,必要時追加一半劑量 | R70 | 待審 |
 | Epinephrine 肌肉注射(大腿前外側) | WAO 2020:0.01 mg/kg,最多 0.5 mg(1 mg/mL 取 0.5 mL),注射在大腿前外側;症狀沒有改善時每 5–15 分鐘重複 | R76 | 待審 |
 | 靜脈胰島素持續輸注 | 共識報告:短效胰島素固定速率 0.1 U/kg/h 靜脈輸注;血鉀 <3.5 mmol/L 時先補鉀,等血鉀 >3.5 再開始 | R77 | 待審 |
+| Dexamethasone 10 mg 靜脈注射 | 德國指引:dexamethasone 10 mg 靜脈注射、一天四次,第一劑在抗生素之前或同時給 | R79 | 待審 |
 
 ## 逐案規則
 
@@ -884,6 +887,43 @@
 | ④ 重大錯誤 | 讓吐血又低血壓的肝硬化病人返家 | 最早可修正:BSG 照護組合:只有 Glasgow-Blatchford 分數 ≤1 的病人才考慮門診處理;這位收縮壓 88、心搏 124、BUN 42、有黑便與肝病,分數遠高於 1 | R78 | 計入門檻・未經醫師覆核 | 原文有寫 |
 
 本案規則涉及、需覆核劑量的藥物:等張晶體液快速輸注(敗血性休克:30 mL/kg 於前 3 小時內(弱建議);R9);經驗性廣效抗生素(藥物選擇與劑量依院內抗生素指引及腎功能;R9)
+
+### men_bact｜58 歲女・發燒、頭痛一天,今天講話顛三倒四,在家抽搐一次
+
+- 使用關卡:一床快診
+- 核心診斷:急性細菌性腦膜炎;證據不足時可接受:敗血症/敗血性休克
+- 不能漏掉的危險鑑別:急性細菌性腦膜炎
+- 可接受動向:加護病房/一般病房
+
+| 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
+|---|---|---|---|---|---|
+| ② 治療 | 到院 60 分鐘內給經驗性抗生素 | 延後給抗生素與預後不良有關;原文的經驗性組合是 ceftriaxone 加 ampicillin | R79 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 給抗生素之前先抽血液培養 | 原文:所有疑似病人在開始抗生素前至少抽兩套血液培養 | R79 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 合併 dexamethasone | 原文:dexamethasone 10 mg 在抗生素之前或同時給;已經先打抗生素的話,幾小時內補上仍可考慮 | R79 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 意識障礙又新發抽搐:腰椎穿刺前先做頭部 CT | 這三種情況可能有顱內壓升高,直接穿刺理論上有風險 | R79 | 計入門檻・未經醫師覆核 | 部分相符:原文是「嚴重意識障礙、新的局部神經學缺損或新發癲癇發作的病人,建議腰椎穿刺前先做頭部 CT,沒有禁忌就立刻做腰椎穿刺」;一班 90 分鐘不一定做得到腰椎穿刺,本關沒做腰椎穿刺也算通過 |
+| ③ 再評估 | 給藥後重新評估生命徵象 | 細菌性腦膜炎初期常有顱內與全身併發症 | R79 | 計入門檻・未經醫師覆核 | 部分相符:原文談的是腰椎穿刺後要密切臨床監測,以及初期在加護病房治療;沒有寫急診的重測間隔,本關只要求給抗生素後至少重測一次 |
+| ④ 重大錯誤 | 疑似細菌性腦膜炎,交班時還沒有給抗生素 | 最早可修正:德國指引:抗生素盡早開始(到院 1 小時內),絕對避免拖過 3 小時;腰椎穿刺只要有延誤(例如要先做 CT),抽完血液培養就先給 dexamethasone 與抗生素 | R79 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ④ 重大錯誤 | 讓疑似細菌性腦膜炎的病人返家 | 最早可修正:德國指引:因為顱內與全身併發症常見,建議細菌性腦膜炎病人初期在加護病房治療 | R79 | 計入門檻・未經醫師覆核 | 部分相符:原文沒有直接寫「不可返家」;原文是建議初期在加護病房治療 |
+
+本案規則涉及、需覆核劑量的藥物:經驗性廣效抗生素(藥物選擇與劑量依院內抗生素指引及腎功能;R9);Dexamethasone 10 mg 靜脈注射(德國指引:dexamethasone 10 mg 靜脈注射、一天四次,第一劑在抗生素之前或同時給;R79)
+
+本案的時間窗規則:「到院 60 分鐘內給經驗性抗生素」(R79,計入門檻・未經醫師覆核)
+
+### se_convulsive｜34 歲男・全身抽搐停不下來
+
+- 使用關卡:一床快診
+- 核心診斷:癲癇重積狀態(抽搐持續超過 5 分鐘)
+- 不能漏掉的危險鑑別:癲癇重積狀態(抽搐持續超過 5 分鐘)
+- 可接受動向:加護病房/一般病房
+
+| 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |
+|---|---|---|---|---|---|
+| ② 治療 | 抽搐超過 5 分鐘:給 benzodiazepine | 原文:肌肉注射 midazolam、靜脈 lorazepam 或靜脈 diazepam 是首選的第一線治療(A 級),要一次給足量 | R80 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | Benzodiazepine 之後還在抽:接第二線抗癲癇藥 | 到院時已抽 12 分鐘,benzodiazepine 之後早就超過 20 分鐘;三種第二線藥沒有證據分出優劣 | R80 | 計入門檻・未經醫師覆核 | 部分相符:原文是抽搐滿 20 分鐘進入第二線(fosphenytoin、valproate 或 levetiracetam),並允許靜脈 lorazepam/diazepam 先足量重複一次;遊戲沒有「再打一次」,benzodiazepine 之後還在抽就接第二線 |
+| ③ 再評估 | 給第二線藥後重新評估生命徵象 | 沒停就要進第三線(麻醉劑量的藥物加上腦波監測) | R80 | 計入門檻・未經醫師覆核 | 部分相符:原文是「第二線治療應在 40 分鐘前看出有沒有反應」;沒有寫重測生命徵象的間隔,本關只要求給藥後至少重測一次 |
+| ④ 重大錯誤 | 抽搐超過 5 分鐘,始終沒有給 benzodiazepine | 最早可修正:AES 2016 指引:抽搐滿 5 分鐘就開始第一線治療,benzodiazepine 是首選(A 級);不要先等檢查或等它自己停 | R80 | 計入門檻・未經醫師覆核 | 原文有寫 |
+
+本案的時間窗規則:「抽搐超過 5 分鐘:給 benzodiazepine」(R80,計入門檻・未經醫師覆核)
 
 ### first_stroke｜74 歲男・頭暈、走路不穩 2 小時
 

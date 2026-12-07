@@ -206,6 +206,14 @@
     n: ['一床快診', 'One-bed quick round'], d: ['只有一位病人。把這一床從接手看到動向,通常三到五分鐘。', 'One patient only. Take this bed from first contact to disposition; usually three to five minutes.'],
     beds: [{ c: 'ugib_varix', bed: 3, at: 0, wait: 0, carry: 0 }] });
 
+  OC.stages.push({ id: 'quick_men_bact', free: 1, quick: 1, rank: 'pgy', kind: 'practice', mode: 'full', light: 'day', start: 540, end: 630, role: ['白班 PGY', 'Day PGY'],
+    n: ['一床快診', 'One-bed quick round'], d: ['只有一位病人。把這一床從接手看到動向,通常三到五分鐘。', 'One patient only. Take this bed from first contact to disposition; usually three to five minutes.'],
+    beds: [{ c: 'men_bact', bed: 1, at: 0, wait: 0, carry: 0 }] });
+
+  OC.stages.push({ id: 'quick_se_convulsive', free: 1, quick: 1, rank: 'pgy', kind: 'practice', mode: 'full', light: 'night', start: 1260, end: 1350, role: ['小夜 PGY', 'Evening PGY'],
+    n: ['一床快診', 'One-bed quick round'], d: ['只有一位病人。把這一床從接手看到動向,通常三到五分鐘。', 'One patient only. Take this bed from first contact to disposition; usually three to five minutes.'],
+    beds: [{ c: 'se_convulsive', bed: 2, at: 0, wait: 0, carry: 0 }] });
+
   /* 第二種抗血小板藥:STEMI 為過關必要條件(ticagrelor 或 clopidogrel 皆可);NSTE-ACS 的給藥時機各院不同,維持待審 */
   const P2 = { l: ['給予第二種抗血小板藥(ticagrelor、prasugrel 或 clopidogrel)', 'Second antiplatelet given (ticagrelor, prasugrel or clopidogrel)'], w: { any: ['ticagrelor', 'prasugrel', 'clopidogrel'] }, src: 'R3' };
   for (const id of ['cp_evolving', 'cp_stemi']) OC.cases[id].rules.tx.push(Object.assign({}, P2, { why: ['STEMI 走 primary PCI:aspirin 之外再加一種 P2Y12 抑制劑。指引優先建議 ticagrelor 或 prasugrel;clopidogrel 用於前兩者不可得、不耐受或禁忌時', 'STEMI going to primary PCI: add a P2Y12 inhibitor to aspirin. The guideline prefers ticagrelor or prasugrel; clopidogrel is for when those are unavailable, not tolerated or contraindicated'] }));
@@ -357,6 +365,8 @@
   Object.assign(OC.REFREAD, { R75: ['期刊網站上的病例經過逐字讀過;前言、討論與補充資料沒有讀。只用來當病例情境的藍本,不作計分依據', 'The case presentation on the journal site was read word for word; the introduction, discussion and supplementary material were not read. Used only as the basis for the scenario, not for scoring'] });
   OC.REFREAD.R63 = [OC.REFREAD.R63[0] + ';Flumazenil 一頁於 2026-12-07 重讀', OC.REFREAD.R63[1] + '; the Flumazenil page was re-read on 2026-12-07'];
   Object.assign(OC.REFREAD, { R76: ['Europe PMC 全文中的「定義與臨床診斷標準」開頭與「急性處置」一節逐字讀過(2026-12-08);圖 4、其餘章節與表格沒有讀', 'The opening of "Definition and clinical diagnostic criteria" and the "Acute treatment of anaphylaxis" section of the Europe PMC full text were read word for word (2026-12-08); Figure 4 and the other sections and tables were not read'] });
+  Object.assign(OC.REFREAD, { R79: ['Europe PMC 全文(德國 S2k 指引的英文節譯版)中的「最重要的建議」、建議 1–6、「治療:一般程序」與建議 14–19、建議 20–27 逐字讀過(2026-12-08);表格與流程圖本身、影像與併發症各節的說明文字、腦膜炎雙球菌的隔離與預防一節沒有讀', 'In the Europe PMC full text (the abridged English version of the German S2k guideline), "The most important recommendations at a glimpse", recommendations 1–6, "Therapy: general procedure" with recommendations 14–19, and recommendations 20–27 were read word for word (2026-12-08); the tables and the flowchart itself, the supporting text on imaging and complications, and the section on isolation and prophylaxis in meningococcal disease were not read'],
+    R80: ['PMC 網頁全文中「Recommendations and Algorithm」一節的文字(穩定期、第一線、第二線、第三線各階段的時間與藥物)逐字讀過(2026-12-08);流程圖本身(含各藥劑量與穩定期的處置項目)沒有讀到文字,證據回顧各節與表格沒有讀', 'The text of the "Recommendations and Algorithm" section on the PMC web page (timing and drugs for the stabilization, initial, second and third therapy phases) was read word for word (2026-12-08); the flowchart itself (with the doses and the stabilization-phase items) was not available as text, and the evidence review sections and tables were not read'] });
   Object.assign(OC.REFREAD, { R77: ['Europe PMC 全文中「DKA 的診斷標準」開頭兩段,以及第 4 節的輸液、胰島素、轉換維持劑量、鉀、碳酸氫鹽各小節逐字讀過(2026-12-08);圖表、磷、解除標準與其餘各節沒有讀', 'The first two paragraphs of "Diagnostic criteria for DKA" and the fluid, insulin, transition, potassium and bicarbonate subsections of Section 4 of the Europe PMC full text were read word for word (2026-12-08); the figures and tables, phosphate, resolution criteria and the other sections were not read'],
     R78: ['Europe PMC 全文中的共識聲明(建議句、證據等級與建議強度)讀過(2026-12-08);各條聲明底下的說明文字與討論沒有讀', 'The consensus statements (recommendation wording, level of evidence and strength) in the Europe PMC full text were read (2026-12-08); the supporting text under each statement and the discussion were not read'] });
   OC.REFREAD.R33 = [OC.REFREAD.R33[0] + ';苯二氮平類一節的概要、成人推薦表與支持文字於 2026-12-07 重讀', OC.REFREAD.R33[1] + '; the synopsis, adult recommendation table and supporting text of the benzodiazepines section were re-read on 2026-12-07'];

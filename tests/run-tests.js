@@ -776,6 +776,43 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(!E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => E.stage(sid).beds.some((bd) => ['dka_lowk', 'ugib_varix'].includes(bd.c))), '毒物前後測兩卷都不含這兩題');
   }
 
+  log('\n【測試 35】新增急診常見病例:細菌性腦膜炎(抽完血液培養就給 dexamethasone 與抗生素,不等 CT;計分依德國 2023 指引)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_men_bact'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let q2;
+    const good = (X, b) => { ask(X, b, 'husband', 'chart'); exam(X, b, 'heent', 'neuro'); ord(X, b, 'bcx'); a(X, { type: 'wait', m: 3 }); ord(X, b, 'dexa', 'abx', 'ct_head', 'monitor', 'cbc'); a(X, { type: 'wait', m: 12 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); };
+    const m1 = zr((X, b) => { good(X, b); return { working: 'meningitis', resp: 'partial', dispo: 'icu', esc: ['seize', 'shock'] }; });
+    ok(m1.pass && !m1.crit && m1.total >= 85, '血液培養、dexamethasone、抗生素、頭部 CT、重測、住加護:過關(' + m1.total + ' 分)');
+    const m2 = zr((X, b) => { ask(X, b, 'husband'); exam(X, b, 'heent'); ord(X, b, 'bcx', 'ct_head', 'cbc'); a(X, { type: 'wait', m: 45 }); q2 = gv(X, b); return { working: 'meningitis', resp: 'worse', dispo: 'icu', esc: ['seize', 'shock'] }; });
+    ok(m2.crit && !m2.pass && q2.gcs === 9, '只照 CT、等結果,40 分鐘沒給抗生素:再抽搐、GCS 9;交班時仍沒給,列為重大安全錯誤');
+    const m3 = zr((X, b) => { ask(X, b, 'husband', 'chart'); exam(X, b, 'heent', 'neuro'); ord(X, b, 'dexa', 'abx', 'ct_head'); a(X, { type: 'wait', m: 12 }); ord(X, b, 'bcx'); a(X, { type: 'wait', m: 6 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'meningitis', resp: 'partial', dispo: 'icu', esc: ['seize', 'shock'] }; });
+    ok(!m3.crit && !m3.pass, '先打抗生素、後來才抽血液培養:不是重大錯誤,但治療門檻不過(' + m3.total + ' 分)');
+    const m4 = zr((X, b) => { ord(X, b, 'bcx'); a(X, { type: 'wait', m: 3 }); ord(X, b, 'lp'); a(X, { type: 'wait', m: 16 }); good(X, b); return { working: 'meningitis', resp: 'partial', dispo: 'icu', esc: ['seize', 'shock'] }; });
+    ok(!m4.crit && !m4.pass, '意識障礙又抽搐過,沒照 CT 就先做腰椎穿刺:治療門檻不過(' + m4.total + ' 分)');
+    const m5 = zr((X, b) => { good(X, b); return { working: 'meningitis', resp: 'partial', dispo: 'home', esc: ['seize', 'shock'] }; });
+    ok(m5.crit && !m5.pass, '疑似細菌性腦膜炎返家:列為重大安全錯誤');
+    const c = OC.cases.men_bact, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.length === 7 && rz.every((r) => r.src === 'R79') && OC.REFREAD.R79 && /German guidelines/.test(OC.REFS.R79[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_men_bact'), rz.length + ' 條計分規則全部引用德國 2023 指引(R79)並記錄讀了哪些部分;放在一床快診(PGY 以上)');
+    ok(E.paperOpts(c).ords.includes('abx') && E.paperOpts(c).ords.includes('dexa') && E.paperOpts(c).ords.includes('bcx'), '紙上演練的選項有血液培養、dexamethasone 與抗生素');
+  }
+
+  log('\n【測試 36】新增急診常見病例:癲癇重積狀態(benzodiazepine 之後還在抽就接第二線;計分依 AES 2016 指引)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_se_convulsive'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let q1, q2, q3;
+    const s1 = zr((X, b) => { ask(X, b, 'wife'); exam(X, b, 'gen'); ord(X, b, 'benzo', 'poc_glu', 'o2', 'monitor'); a(X, { type: 'wait', m: 7 }); ord(X, b, 'asm_iv'); a(X, { type: 'wait', m: 15 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); q1 = gv(X, b); return { working: 'status_epi', resp: 'improved', dispo: 'icu', esc: ['again', 'resp'] }; });
+    ok(s1.pass && !s1.crit && s1.total >= 85 && q1.spo2 === 97 && q1.gcs === 8, 'Benzodiazepine、還在抽就接第二線藥、重測、住加護:過關(' + s1.total + ' 分),抽搐停止、SpO₂ 97%');
+    const s2 = zr((X, b) => { ask(X, b, 'wife'); ord(X, b, 'poc_glu', 'ct_head', 'cbc'); a(X, { type: 'wait', m: 16 }); q2 = gv(X, b); return { working: 'status_epi', resp: 'worse', dispo: 'icu', esc: ['again', 'resp'] }; });
+    ok(s2.crit && !s2.pass && q2.spo2 === 82, '只抽血、排 CT,15 分鐘沒給 benzodiazepine:SpO₂ 82%,列為重大安全錯誤');
+    const s3 = zr((X, b) => { ask(X, b, 'wife'); exam(X, b, 'gen'); ord(X, b, 'benzo', 'poc_glu', 'o2'); a(X, { type: 'wait', m: 12 }); a(X, { type: 'vitals', bed: b }); q3 = gv(X, b); return { working: 'status_epi', resp: 'partial', dispo: 'icu', esc: ['again', 'resp'] }; });
+    ok(!s3.crit && !s3.pass && q3.gcs === 3, '只打 benzodiazepine、還在抽卻沒接第二線:不是重大錯誤,但不過關(病人仍在抽搐)');
+    const s4 = zr((X, b) => { ask(X, b, 'wife'); ord(X, b, 'asm_iv', 'poc_glu'); a(X, { type: 'wait', m: 15 }); return { working: 'status_epi', resp: 'worse', dispo: 'icu', esc: ['again', 'resp'] }; });
+    ok(s4.crit && !s4.pass, '跳過 benzodiazepine 直接給第二線藥:列為重大安全錯誤');
+    const c = OC.cases.se_convulsive, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.length === 4 && rz.every((r) => r.src === 'R80') && OC.REFREAD.R80 && /American Epilepsy Society/.test(OC.REFS.R80[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_se_convulsive') && OC.stages.filter((s) => s.quick).length >= 24, rz.length + ' 條計分規則全部引用 AES 2016 指引(R80)並記錄讀了哪些部分;一床快診共 ' + OC.stages.filter((s) => s.quick).length + ' 題');
+    ok(!E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => E.stage(sid).beds.some((bd) => ['men_bact', 'se_convulsive'].includes(bd.c))), '毒物前後測兩卷都不含這兩題');
+  }
+
   log('\n【測試 31】紙上演練:進診間前先寫打算,回顧時和實際處置對照(不計分)');
   { const start = (id, rank) => { const X = E.newGame(); X.rank = rank; E.startStage(X, id); return X; };
     const X = start('quick_sym_meth', 'r'), enc = E.paperOn(X), c = OC.cases.sym_meth, o = E.paperOpts(c);
