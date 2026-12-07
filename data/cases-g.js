@@ -1040,7 +1040,7 @@
     sbar: ['56 歲男性,酒精性肝硬化,兩年前食道靜脈瘤出血結紮過,之後沒有回診。今晚吐鮮血兩次、下午黑便。到院血壓 88/52、心搏 124;Hb 9.4、血小板 86,000、INR 1.6、BUN 42。已輸晶體液,血壓 102/60;已給 terlipressin 與靜脈抗生素,禁食。腸胃科今晚做內視鏡。需密切監測,再出血或血壓下降立刻通知;Hb 低於 7 再輸血。',
       '56-year-old man with alcohol-related cirrhosis and a variceal bleed banded two years ago, lost to follow-up since. Tonight fresh hematemesis twice, with melena this afternoon. On arrival BP 88/52, HR 124; Hb 9.4, platelets 86,000, INR 1.6, BUN 42. Crystalloid given, BP now 102/60; terlipressin and IV antibiotics given, nil by mouth. Gastroenterology will scope tonight. Needs close monitoring, with immediate notification for rebleeding or a falling pressure; transfuse if Hb falls below 7.'],
     rules: {
-      dx: { core: ['varix'], must: ['varix'], confirm: { or: [{ done: 'hx:wife' }, { done: 'hx:meds' }] }, verify: { any: ['ord:cbc', 'pe:abd', 'pe:chest'] } },
+      dx: { core: ['varix', 'pud'], confirm: { or: [{ done: 'hx:wife' }, { done: 'hx:meds' }] }, verify: { any: ['ord:cbc', 'pe:abd', 'pe:chest'] } },
       tx: [
         { l: ['血行動力學不穩:晶體液快速輸注', 'Hemodynamic instability: crystalloid bolus'], w: { done: 'fluids' }, src: 'R78', why: ['血壓 88/52、心搏 124:原文建議 15 分鐘內給 500 mL 晶體液', 'BP 88/52 and HR 124: the source recommends 500 mL of crystalloid in under 15 minutes'] },
         { l: ['疑似靜脈瘤出血:給 terlipressin', 'Suspected variceal bleeding: terlipressin given'], w: { done: 'terli' }, src: 'R78', why: ['肝硬化病人吐血,不用等內視鏡確認就給;有缺血性心臟病或周邊血管疾病要小心', 'Hematemesis in cirrhosis: give it without waiting for endoscopy; take care with ischemic heart or peripheral vascular disease'] },

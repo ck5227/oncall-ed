@@ -766,7 +766,9 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     const u2 = zr((X, b) => { ask(X, b, 'pt'); ord(X, b, 'cbc', 'coag', 'cxr'); a(X, { type: 'wait', m: 16 }); q2 = gv(X, b); return { working: 'varix', resp: 'worse', dispo: 'icu', esc: ['bleed'] }; });
     ok(!u2.pass && q2.sbp === 74 && q2.hr === 138, '只抽血照 X 光、沒有輸液:15 分鐘後再吐血,血壓 74,不過關');
     const u3 = zr((X, b) => { ask(X, b, 'pt'); exam(X, b, 'abd'); ord(X, b, 'fluids', 'monitor', 'cbc', 'coag', 'npo'); con(X, b, 'gi'); a(X, { type: 'wait', m: 12 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'pud', resp: 'improved', dispo: 'ward', esc: ['bleed', 'ams'] }; });
-    ok(!u3.pass && !u3.crit, '當成潰瘍出血、沒給 terlipressin 與抗生素:不過關,但不是重大錯誤(' + u3.total + ' 分)');
+    ok(!u3.pass && !u3.crit, '當成潰瘍出血、沒給 terlipressin 與抗生素:診斷算對,但治療門檻不過,也不是重大錯誤(' + u3.total + ' 分)');
+    const u5 = zr((X, b) => { good(X, b); return { working: 'pud', resp: 'improved', dispo: 'icu', esc: ['bleed', 'ams'] }; });
+    ok(u5.pass && !u5.crit && u5.total === u1.total, '診斷選「疑似消化性潰瘍」但處置都做到:診斷也算對,一樣過關(' + u5.total + ' 分;內視鏡前無法確定出血來源)');
     const u4 = zr((X, b) => { good(X, b); return { working: 'varix', resp: 'improved', dispo: 'home', esc: ['bleed', 'ams'] }; });
     ok(u4.crit && !u4.pass, '血壓回來就讓他返家:列為重大安全錯誤');
     const c = OC.cases.ugib_varix, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
