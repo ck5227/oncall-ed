@@ -735,6 +735,45 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(!E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => E.stage(sid).beds.some((bd) => bd.c === 'ana_shrimp')), '毒物前後測兩卷都不含這一題');
   }
 
+  log('\n【測試 33】新增急診常見病例:血鉀偏低的糖尿病酮酸中毒(先補鉀再開始胰島素;計分依 2024 共識報告)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_dka_lowk'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let q1, q2;
+    const good = (X, b, extra) => { ask(X, b, 'insulin', 'chart'); exam(X, b, 'gen'); ord(X, b, 'fluids', 'vbg', 'ketone', 'chem', 'monitor'); a(X, { type: 'wait', m: 6 }); ord.apply(null, [X, b].concat(extra || [])); ord(X, b, 'kcl'); ord(X, b, 'insulin_inf'); a(X, { type: 'wait', m: 22 }); ord(X, b, 'poc_glu'); a(X, { type: 'wait', m: 6 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); };
+    const d1 = zr((X, b) => { good(X, b); q1 = gv(X, b); return { working: 'dka', resp: 'improved', dispo: 'ward', esc: ['k', 'glu'] }; });
+    ok(d1.pass && !d1.crit && d1.total >= 85 && q1.hr === 108, '輸液、驗血液氣體與血酮、先補鉀再開胰島素、不給碳酸氫鈉、重測血糖、住院:過關(' + d1.total + ' 分)');
+    const d2 = zr((X, b) => { ask(X, b, 'insulin'); ord(X, b, 'fluids', 'vbg', 'ketone', 'insulin_inf'); a(X, { type: 'wait', m: 20 }); q2 = gv(X, b); return { working: 'dka', resp: 'worse', dispo: 'icu', esc: ['k'] }; });
+    ok(d2.crit && !d2.pass && q2.hr === 138, '血鉀 3.1 沒補鉀就開始胰島素:10 分鐘後心搏 138、心律不整,列為重大安全錯誤');
+    const d3 = zr((X, b) => { ask(X, b, 'insulin'); ord(X, b, 'fluids', 'vbg', 'ketone', 'insulin_inf'); ord(X, b, 'kcl'); a(X, { type: 'wait', m: 12 }); return { working: 'dka', resp: 'worse', dispo: 'icu', esc: ['k'] }; });
+    ok(d3.crit && !d3.pass, '先開胰島素、後來才補鉀:順序錯了,一樣列為重大安全錯誤');
+    const d4 = zr((X, b) => { good(X, b, ['bicarb']); return { working: 'dka', resp: 'improved', dispo: 'ward', esc: ['k', 'glu'] }; });
+    ok(!d4.crit && !d4.pass, 'pH 7.12 給了碳酸氫鈉:不是重大錯誤,但治療門檻不過(' + d4.total + ' 分)');
+    const d5 = zr((X, b) => { good(X, b); return { working: 'dka', resp: 'improved', dispo: 'home', esc: ['k', 'glu'] }; });
+    ok(d5.crit && !d5.pass, '酮酸中毒還沒解除就返家:列為重大安全錯誤');
+    const c = OC.cases.dka_lowk, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.length === 8 && rz.every((r) => r.src === 'R77') && OC.REFREAD.R77 && /consensus report/.test(OC.REFS.R77[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_dka_lowk'), rz.length + ' 條計分規則全部引用 2024 共識報告(R77)並記錄讀了哪些部分;放在一床快診(PGY 以上)');
+    const P1 = E.newGame(); P1.rank = 'pgy'; E.startStage(P1, 'quick_dka_lowk'); const pe = E.paperOn(P1); pe.paper = { dx: 'dka', ords: ['fluids', 'insulin_inf'], hx: [] }; const pr = E.paperReview(P1, pe, P1.shift.clock);
+    ok(E.paperOpts(c).ords.includes('kcl') && E.paperOpts(c).ords.includes('insulin_inf') && pr.crit.length === 0 && pr.tx.some((x) => /先補鉀/.test(x.l[0]) && !x.planned), '紙上演練:選項有補鉀與胰島素輸注;紙上只寫胰島素不會出現重大錯誤紅字(順序在紙上看不出來),但「先補鉀」那條標為紙上沒寫');
+  }
+
+  log('\n【測試 34】新增急診常見病例:肝硬化病人吐血(疑似靜脈瘤出血;計分依 BSG 2020 照護組合)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_ugib_varix'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let q1, q2;
+    const good = (X, b) => { ask(X, b, 'pt', 'wife', 'meds'); exam(X, b, 'abd', 'chest'); ord(X, b, 'fluids', 'monitor', 'cbc', 'coag', 'terli', 'abx', 'npo'); con(X, b, 'gi'); a(X, { type: 'wait', m: 12 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); };
+    const u1 = zr((X, b) => { good(X, b); q1 = gv(X, b); return { working: 'varix', resp: 'improved', dispo: 'icu', esc: ['bleed', 'ams'] }; });
+    ok(u1.pass && !u1.crit && u1.total >= 85 && q1.sbp === 102, '輸液、terlipressin、抗生素、聯絡腸胃科、重測、住加護:過關(' + u1.total + ' 分),血壓 102');
+    const u2 = zr((X, b) => { ask(X, b, 'pt'); ord(X, b, 'cbc', 'coag', 'cxr'); a(X, { type: 'wait', m: 16 }); q2 = gv(X, b); return { working: 'varix', resp: 'worse', dispo: 'icu', esc: ['bleed'] }; });
+    ok(!u2.pass && q2.sbp === 74 && q2.hr === 138, '只抽血照 X 光、沒有輸液:15 分鐘後再吐血,血壓 74,不過關');
+    const u3 = zr((X, b) => { ask(X, b, 'pt'); exam(X, b, 'abd'); ord(X, b, 'fluids', 'monitor', 'cbc', 'coag', 'npo'); con(X, b, 'gi'); a(X, { type: 'wait', m: 12 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'pud', resp: 'improved', dispo: 'ward', esc: ['bleed', 'ams'] }; });
+    ok(!u3.pass && !u3.crit, '當成潰瘍出血、沒給 terlipressin 與抗生素:不過關,但不是重大錯誤(' + u3.total + ' 分)');
+    const u4 = zr((X, b) => { good(X, b); return { working: 'varix', resp: 'improved', dispo: 'home', esc: ['bleed', 'ams'] }; });
+    ok(u4.crit && !u4.pass, '血壓回來就讓他返家:列為重大安全錯誤');
+    const c = OC.cases.ugib_varix, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.length === 6 && rz.every((r) => r.src === 'R78') && OC.REFREAD.R78 && /British Society of Gastroenterology/.test(OC.REFS.R78[0]) && OC.SVC.gi && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_ugib_varix') && OC.stages.filter((s) => s.quick).length >= 22, rz.length + ' 條計分規則全部引用 BSG 2020(R78)並記錄讀了哪些部分;一床快診共 ' + OC.stages.filter((s) => s.quick).length + ' 題');
+    ok(!E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => E.stage(sid).beds.some((bd) => ['dka_lowk', 'ugib_varix'].includes(bd.c))), '毒物前後測兩卷都不含這兩題');
+  }
+
   log('\n【測試 31】紙上演練:進診間前先寫打算,回顧時和實際處置對照(不計分)');
   { const start = (id, rank) => { const X = E.newGame(); X.rank = rank; E.startStage(X, id); return X; };
     const X = start('quick_sym_meth', 'r'), enc = E.paperOn(X), c = OC.cases.sym_meth, o = E.paperOpts(c);

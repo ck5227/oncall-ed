@@ -875,4 +875,186 @@
       ]
     }
   };
+  /* ───────────── 一床快診(急診常見病例):第一型糖尿病,吐了兩天、喘 ─────────────
+     dka_lowk:糖尿病酮酸中毒,到院時血鉀偏低(3.1)。虛構病例,沒有病例報告當藍本。
+     計分依 2024 年 ADA/EASD/JBDS/AACE/DTS 高血糖急症共識報告(R77)的診斷標準與治療一節:輸液;確認酸中毒與酮體;血鉀 <3.5 先補鉀、延後胰島素;靜脈胰島素輸注;pH ≥7.0 不常規給碳酸氫鈉。
+     本關的簡化(待急診醫師覆核):原文是「補到血鉀 >3.5 才開始胰島素」,遊戲裡只要求補鉀的醫囑開在胰島素之前。
+     遊戲設定:沒先補鉀就開始胰島素,10 分鐘後血鉀 2.4、心悸無力、心電圖出現 U 波與頻發心室早期收縮;輸液 15 分鐘後血壓 108/64。 */
+  Object.assign(OC.REFS, {
+    R77: ['Umpierrez GE, Davis GM, ElSayed NA, et al. Hyperglycaemic crises in adults with diabetes: a consensus report. Diabetologia 2024;67(8):1455–1479. doi:10.1007/s00125-024-06183-8 (PMC11343900)', '2024'],
+    R78: ['Siau K, Hearnshaw S, Stanley AJ, et al. British Society of Gastroenterology (BSG)-led multisociety consensus care bundle for the early clinical management of acute upper gastrointestinal bleeding. Frontline Gastroenterol 2020;11(4):311–323. doi:10.1136/flgastro-2019-101395 (PMC7307267)', '2020']
+  });
+  Object.assign(OC.ORD, {
+    ketone: o(['血酮(β-hydroxybutyrate)', 'Blood ketones (β-hydroxybutyrate)'], 'bed', 3, 3, ['0.2 mmol/L', '0.2 mmol/L']),
+    insulin_inf: o(['靜脈胰島素持續輸注', 'Continuous IV insulin infusion'], 'tx', 4, 0, null, ['共識報告:短效胰島素固定速率 0.1 U/kg/h 靜脈輸注;血鉀 <3.5 mmol/L 時先補鉀,等血鉀 >3.5 再開始', 'Consensus report: short-acting insulin as a fixed-rate IV infusion at 0.1 U/kg/h; with potassium <3.5 mmol/L replace potassium first and start once it is >3.5'], 'R77'),
+    terli: o(['Terlipressin 靜脈注射', 'Terlipressin IV'], 'tx', 3, 0)
+  });
+  Object.assign(OC.DX, {
+    varix: ['上消化道出血,疑似靜脈瘤出血(肝硬化)', 'Upper GI bleeding, suspected variceal (cirrhosis)'],
+    pud: ['上消化道出血,疑似消化性潰瘍', 'Upper GI bleeding, suspected peptic ulcer']
+  });
+  Object.assign(OC.SVC, { gi: ['腸胃科', 'Gastroenterology'] });
+
+  const KFIRST = { before: ['kcl', 'insulin_inf'] };
+  const INSBAD = { done: 'insulin_inf', not: KFIRST, since: { ids: ['insulin_inf'], m: 10 } };
+  const INSOK = { before: ['kcl', 'insulin_inf'], since: { ids: ['insulin_inf'], m: 20 } };
+  const DKAFL = { since: { ids: ['fluids'], m: 15 } };
+  OC.cases.dka_lowk = {
+    fam: 'misc', age: 24, sex: 'F', arrive: 'walk', cc: ['吐了兩天、肚子痛、越來越喘', 'Vomiting for two days, abdominal pain and worsening breathlessness'],
+    triage: { lv: 2, why: ['第一型糖尿病,呼吸 28/分、心搏 122,血糖機顯示 HI', 'Type 1 diabetes, RR 28/min, HR 122, glucometer reads HI'] },
+    course: [
+      { v: { sbp: 98, dbp: 58, hr: 122, rr: 28, spo2: 98, t: 37.2, gcs: 15, pain: 4 } },
+      { w: DKAFL, v: { sbp: 108, dbp: 64, hr: 108 } },
+      { w: INSBAD, v: { hr: 138, rr: 30 } }
+    ],
+    events: [
+      { id: 'lowk', w: INSBAD, alert: 1, say: ['(護理師)醫師!她說心臟亂跳、手腳沒力,監視器上一直有早期收縮!', '(Nurse) Doctor! She says her heart is jumping about and her arms and legs are weak, and the monitor shows one ectopic beat after another!'] }
+    ],
+    hx: [
+      h('pt', 'pt', ['哪裡不舒服?什麼時候開始的?', 'What is wrong? When did it start?'], ['前天開始拉肚子、一直吐,什麼都吃不下。今天肚子整個悶痛,喘到講話會斷,嘴巴很乾,一直想喝水、一直跑廁所。', 'Diarrhea and constant vomiting since the day before yesterday; I can\'t keep anything down. Today my whole belly aches, I\'m too breathless to finish a sentence, my mouth is dry, and I keep drinking and passing urine.']),
+      h('insulin', 'pt', ['胰島素這兩天怎麼打?', 'How have you taken your insulin these two days?'], ['吃不下東西,我怕低血糖,這兩天長效和餐前的都沒打。', 'I wasn\'t eating and was afraid of going low, so I have skipped both the long-acting and the mealtime insulin for two days.'],
+        { k: 1, imp: ['第一型糖尿病停了兩天胰島素:酮酸中毒的誘因', 'Two days without insulin in type 1 diabetes: the trigger for ketoacidosis'] }),
+      h('assoc', 'pt', ['有沒有發燒、咳嗽、解尿痛?月經呢?', 'Any fever, cough or pain passing urine? And your periods?'], ['沒有發燒、沒有咳嗽,尿尿不會痛。月經上星期剛結束。', 'No fever, no cough, no pain passing urine. My period finished last week.']),
+      h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['第一型糖尿病 9 年,基礎加餐前胰島素。去年因酮酸中毒住院一次。沒有其他慢性病。', 'Type 1 diabetes for 9 years on basal-bolus insulin. One admission for ketoacidosis last year. No other chronic illness.'],
+        { k: 1, imp: ['第一型糖尿病、曾經酮酸中毒', 'Type 1 diabetes with a previous ketoacidosis'] })
+    ],
+    pe: {
+      gen: [{ f: ['倦怠、呼吸深而快,呼氣有水果味', 'Lethargic with deep, rapid breathing and a fruity smell on the breath'], abn: 1, k: 1, imp: ['Kussmaul 呼吸與酮味:代謝性酸中毒', 'Kussmaul breathing and ketotic breath: metabolic acidosis'] }],
+      heent: [{ f: ['口腔黏膜乾燥,眼眶凹陷', 'Dry oral mucosa and sunken eyes'], abn: 1 }],
+      chest: [{ f: ['兩側呼吸音清楚,沒有囉音或喘鳴音', 'Clear breath sounds on both sides, no crackles or wheeze'] }],
+      heart: [{ f: ['心搏過速、規則', 'Tachycardic and regular'], abn: 1 }],
+      abd: [{ f: ['腹部柔軟,瀰漫性輕壓痛,沒有反彈痛或肌肉僵硬', 'Abdomen soft with mild diffuse tenderness, no rebound or guarding'], abn: 1 }],
+      ext: [{ f: ['四肢偏涼,微血管回填 3 秒', 'Cool limbs, capillary refill 3 seconds'], abn: 1 }],
+      neuro: [{ f: ['意識清楚但倦怠,四肢肌力正常', 'Alert but lethargic, limb power normal'] }, { w: INSBAD, f: ['四肢近端肌力下降', 'Proximal limb weakness'], abn: 1 }],
+      skin: [{ f: ['皮膚乾燥、彈性差', 'Dry skin with reduced turgor'], abn: 1 }]
+    },
+    res: {
+      poc_glu: [{ r: ['HI(超過 500 mg/dL)', 'HI (above 500 mg/dL)'], abn: 1, k: 1, imp: ['嚴重高血糖', 'Severe hyperglycemia'] }, { w: INSOK, r: ['412 mg/dL', '412 mg/dL'], abn: 1 }],
+      ketone: [{ r: ['5.8 mmol/L', '5.8 mmol/L'], abn: 1, k: 1, imp: ['血酮明顯上升:符合酮酸中毒', 'Markedly raised blood ketones: consistent with ketoacidosis'] }],
+      vbg: [{ r: ['pH 7.12、pCO₂ 22 mmHg、HCO₃ 8、乳酸 2.1、K 3.1', 'pH 7.12, pCO₂ 22 mmHg, HCO₃ 8, lactate 2.1, K 3.1'], abn: 1, k: 1, imp: ['代謝性酸中毒(pH 還在 7.0 以上),而且血鉀已經偏低', 'Metabolic acidosis (pH still above 7.0), and the potassium is already low'] },
+        { w: INSBAD, r: ['pH 7.16、HCO₃ 9、K 2.4', 'pH 7.16, HCO₃ 9, K 2.4'], abn: 1 }, { w: INSOK, r: ['pH 7.21、HCO₃ 12、K 3.7', 'pH 7.21, HCO₃ 12, K 3.7'], abn: 1 }],
+      chem: [{ r: ['血糖 538 mg/dL、Na 131、K 3.1、Cl 97、BUN 28、肌酸酐 1.3 mg/dL;陰離子間隙 26', 'Glucose 538 mg/dL, Na 131, K 3.1, Cl 97, BUN 28, creatinine 1.3 mg/dL; anion gap 26'], abn: 1, k: 1, imp: ['高陰離子間隙酸中毒;血鉀 3.1(低於 3.5):胰島素要等補鉀之後', 'High anion gap acidosis; potassium 3.1 (below 3.5): insulin waits for potassium replacement'] },
+        { w: INSBAD, r: ['血糖 446 mg/dL、K 2.4', 'Glucose 446 mg/dL, K 2.4'], abn: 1 }, { w: INSOK, r: ['血糖 412 mg/dL、K 3.7', 'Glucose 412 mg/dL, K 3.7'], abn: 1 }],
+      cbc: [{ r: ['WBC 14,200、Hb 15.8、血小板 302,000', 'WBC 14,200, Hb 15.8, platelets 302,000'], abn: 1 }],
+      ua: [{ r: ['酮體 3+、尿糖 4+,沒有膿尿', 'Ketones 3+, glucose 4+, no pyuria'], abn: 1 }],
+      upt: [{ r: ['陰性', 'Negative'] }],
+      ecg: [{ r: ['竇性心搏過速 122/分,T 波偏平', 'Sinus tachycardia 122/min with flattened T waves'], abn: 1 }, { w: INSBAD, r: ['竇性心搏過速 138/分,明顯 U 波,頻發心室早期收縮', 'Sinus tachycardia 138/min with prominent U waves and frequent ventricular ectopics'], abn: 1 }],
+      cxr: [{ r: ['肺野清晰', 'Clear lung fields'] }]
+    },
+    consult: {
+      med: [{ r: ['內科:血鉀 3.1,先補鉀,胰島素等一下再開。輸液先給等張晶體液,血糖降到 250 以下再換含葡萄糖的輸液。pH 7.12 不用給碳酸氫鈉。我們收住院。', 'Medicine: with a potassium of 3.1, replace potassium first and hold the insulin for now. Start with isotonic crystalloid and switch to dextrose-containing fluid once the glucose is below 250. No bicarbonate at pH 7.12. We will admit her.'] }],
+      icu: [{ r: ['加護病房:意識清楚、pH 7.12,如果病房能每小時測血糖可以不用上來;血鉀再掉或意識變差再找我們。', 'ICU: she is alert with a pH of 7.12, so she need not come to us if the ward can check glucose hourly; call again if the potassium falls further or her conscious level drops.'] }]
+    },
+    dxOpts: ['dka', 'age', 'sepsis', 'pancreatitis', 'appendicitis', 'pyelo', 's_abd'],
+    esc: [
+      { id: 'k', ok: 1, t: ['心悸、手腳無力或監視器出現心律不整 → 立刻通知醫師(可能是低血鉀)', 'Palpitations, limb weakness or an arrhythmia on the monitor → notify the physician at once (possible hypokalemia)'] },
+      { id: 'glu', ok: 1, t: ['每小時測血糖;低於 250 mg/dL 通知醫師(要改含葡萄糖的輸液)', 'Glucose every hour; below 250 mg/dL notify the physician (fluids change to dextrose-containing)'] },
+      { id: 'stop', ok: 0, t: ['血糖降到 250 mg/dL 以下就把胰島素輸注停掉', 'Stop the insulin infusion once the glucose is below 250 mg/dL'] }
+    ],
+    nextOk: ['fluids', 'vbg', 'ketone', 'chem', 'monitor'],
+    sbar: ['24 歲女性,第一型糖尿病 9 年。腸胃炎兩天吃不下,停了兩天胰島素;今天腹痛、喘。到院血壓 98/58、心搏 122、呼吸 28;血糖 538、血酮 5.8、pH 7.12、HCO₃ 8、陰離子間隙 26、血鉀 3.1。已輸等張晶體液,先補鉀再開始靜脈胰島素輸注,沒有給碳酸氫鈉;目前血鉀 3.7、血糖 412。需每小時測血糖、追蹤血鉀,血糖低於 250 改含葡萄糖輸液並繼續胰島素。',
+      '24-year-old woman with type 1 diabetes for 9 years. Two days of gastroenteritis with no oral intake, and she stopped her insulin for two days; today abdominal pain and breathlessness. On arrival BP 98/58, HR 122, RR 28; glucose 538, ketones 5.8, pH 7.12, HCO₃ 8, anion gap 26, potassium 3.1. Isotonic crystalloid running, potassium replaced before the IV insulin infusion was started, no bicarbonate; potassium now 3.7 and glucose 412. Needs hourly glucose and potassium follow-up, with dextrose-containing fluid and continued insulin once glucose is below 250.'],
+    rules: {
+      dx: { core: ['dka'], must: ['dka'], confirm: { any: ['ketone', 'vbg', 'chem'] }, verify: { any: ['ord:ketone', 'ord:vbg', 'ord:chem'] } },
+      tx: [
+        { l: ['等張晶體液輸注', 'Isotonic crystalloid started'], w: { done: 'fluids' }, src: 'R77', why: ['先恢復血管內容積;原文建議前 2–4 小時每小時 500–1000 mL', 'Restore the intravascular volume first; the source advises 500–1000 mL/h for the first 2–4 hours'] },
+        { l: ['確認酸中毒與酮體(靜脈血液氣體+血酮)', 'Acidosis and ketones confirmed (venous gas and blood ketones)'], w: { done: ['vbg', 'ketone'] }, src: 'R77', why: ['診斷要三項都有:高血糖或糖尿病史、酮體上升、代謝性酸中毒', 'The diagnosis needs all three: hyperglycemia or known diabetes, raised ketones and metabolic acidosis'] },
+        { l: ['血鉀 <3.5:先補鉀,再開始胰島素', 'Potassium <3.5: potassium replaced before insulin was started'], w: KFIRST, src: 'R77', ev: 'part', evn: ['原文是「以每小時 10 mmol 補鉀,胰島素延後到血鉀 >3.5 mmol/L」;本關簡化為補鉀的醫囑開在胰島素之前', 'The source says to "replace potassium at 10 mmol/h and delay insulin until the potassium is >3.5 mmol/L"; this stage simplifies that to ordering potassium before insulin'], why: ['胰島素會把鉀帶進細胞,血鉀 3.1 再掉下去會心律不整、呼吸肌無力', 'Insulin drives potassium into cells; from 3.1 a further fall means arrhythmias and respiratory muscle weakness'] },
+        { l: ['開始靜脈胰島素輸注', 'IV insulin infusion started'], w: { done: 'insulin_inf' }, src: 'R77', why: ['胰島素是治療酮酸中毒的核心;只輸液不會讓酮體消失', 'Insulin is the cornerstone of treating ketoacidosis; fluids alone will not clear the ketones'] },
+        { l: ['pH ≥7.0:沒有常規給碳酸氫鈉', 'pH ≥7.0: no routine bicarbonate'], w: { notDone: ['bicarb'] }, src: 'R77', why: ['原文:不建議常規給碳酸氫鈉,pH <7.0 才考慮;它會增加低血鉀的風險', 'The source does not recommend routine bicarbonate and considers it only at pH <7.0; it raises the risk of hypokalemia'] }
+      ],
+      re: [
+        { l: ['開始胰島素後重測血糖或血鉀', 'Glucose or potassium rechecked after insulin was started'], w: { re: { what: ['poc_glu', 'chem', 'vbg'], after: ['insulin_inf'] } }, src: 'R77', ev: 'part', evn: ['原文是每 1–2 小時測微血管血糖、開始胰島素 2 小時後測血鉀;一班 90 分鐘放不下,本關只要求開始之後至少重測一次', 'The source asks for capillary glucose every 1–2 hours and potassium 2 hours after insulin is started; a 90-minute shift cannot hold that, so this stage asks only for one recheck after starting'], why: ['血糖降太快或血鉀掉下去都要調整治療', 'A glucose that falls too fast or a falling potassium both change the treatment'] }
+      ],
+      resp: [{ w: INSBAD, ok: ['worse'] }, { w: DKAFL, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      dispo: [{ ok: ['obs', 'ward', 'icu'] }],
+      crit: [
+        { id: 'insk', l: ['血鉀 3.1 沒有先補鉀就開始胰島素', 'Insulin started at a potassium of 3.1 without replacing potassium first'], w: { done: 'insulin_inf', not: KFIRST }, clue: ['vbg', 'chem'], fix: ['共識報告:到院血鉀 <3.5 mmol/L 時應先補鉀,胰島素延後到血鉀 >3.5,以避免致命性心律不整與呼吸肌無力', 'Consensus report: with an admission potassium <3.5 mmol/L, replace potassium first and delay insulin until it is >3.5, to avoid life-threatening arrhythmias and respiratory muscle weakness'], src: 'R77' },
+        { id: 'home', l: ['讓酮酸中毒的病人返家', 'A patient in ketoacidosis sent home'], w: { dispo: 'home' }, fix: ['共識報告:輕度或中度的酮酸中毒可以在急診或中重度病房治療,前提是有密切的護理監測;治療要持續到酮酸中毒解除', 'Consensus report: mild or moderate ketoacidosis can be treated in the emergency department or a step-down unit provided there is close nursing supervision; treatment continues until the ketoacidosis has resolved'], src: 'R77', ev: 'part', evn: ['原文談的是在哪裡治療,沒有直接寫「不可返家」;本關依「治療到酮酸中毒解除」延伸', 'The source discusses where to treat and does not state "do not discharge"; this stage extends from "treat until the ketoacidosis resolves"'] }
+      ]
+    }
+  };
+
+  /* ───────────── 一床快診(急診常見病例):肝硬化病人吐血 ─────────────
+     ugib_varix:肝硬化病人的急性上消化道出血,疑似靜脈瘤出血。虛構病例,沒有病例報告當藍本。
+     計分依英國腸胃科醫學會 2020 年急性上消化道出血照護組合(R78)的共識聲明表:血行動力學不穩給晶體液;疑似肝硬化/靜脈瘤出血給 terlipressin 與靜脈抗生素;24 小時內內視鏡,持續不穩要更早。
+     這份照護組合沒有把「內視鏡前給氫離子幫浦抑制劑」列為項目,所以本關不計分、也沒有做成醫囑;輸血閾值(Hb <7 g/dL)本關 Hb 9.4,沒有做成計分。
+     遊戲設定(待急診醫師覆核):15 分鐘沒輸液,血壓掉到 74/42 並再次吐血;輸液 10 分鐘後血壓 102/60。 */
+  const UGFL = { since: { ids: ['fluids'], m: 10 } };
+  const UGLATE = { t: 15, notDone: ['fluids'] };
+  OC.cases.ugib_varix = {
+    fam: 'abd', age: 56, sex: 'M', arrive: '119', cc: ['吐了兩次鮮血,頭暈', 'Vomited fresh blood twice, dizzy'],
+    triage: { lv: 1, why: ['吐血,血壓 88/52、心搏 124', 'Hematemesis, BP 88/52, HR 124'] },
+    emt: ['119 交班:56 歲男性,晚餐後在家吐了兩次鮮紅色的血,合計約兩碗,今天下午解過黑便。現場血壓 88/52、心搏 124、呼吸 22/分、SpO₂ 96%,意識清楚但臉色蒼白。太太說他有肝硬化。車上打了一條靜脈管路。',
+      'EMS handover: 56-year-old man who vomited bright red blood twice at home after dinner, about two bowls in all, and passed black stool this afternoon. On scene BP 88/52, HR 124, RR 22/min, SpO₂ 96%, alert but pale. His wife says he has cirrhosis. One IV line placed in the ambulance.'],
+    course: [
+      { v: { sbp: 88, dbp: 52, hr: 124, rr: 22, spo2: 96, t: 36.4, gcs: 15, pain: 2 } },
+      { w: UGLATE, v: { sbp: 74, dbp: 42, hr: 138, rr: 26, gcs: 14 } },
+      { w: UGFL, v: { sbp: 102, dbp: 60, hr: 108 } }
+    ],
+    events: [
+      { id: 'rebleed', w: UGLATE, alert: 1, say: ['(護理師)醫師!他又吐了一大口鮮血,血壓剩 74/42,人開始恍神!', '(Nurse) Doctor! He has vomited another mouthful of fresh blood, his pressure is down to 74/42 and he is getting vague!'] },
+      { id: 'better', w: UGFL, say: ['(護理師)輸液進去之後血壓 102/60、心跳 108,目前沒有再吐。', '(Nurse) With the fluid in, his pressure is 102/60 and heart rate 108, and he has not vomited again.'] }
+    ],
+    hx: [
+      h('pt', 'pt', ['吐出來的是什麼顏色?吐了幾次?大便呢?', 'What color was the vomit? How many times? And your stool?'], ['鮮紅色的,兩次,一次差不多一碗。下午大便黑黑黏黏的,像柏油。現在站起來就頭暈。', 'Bright red, twice, about a bowl each time. This afternoon my stool was black and sticky, like tar. Now I get dizzy as soon as I stand.'],
+        { k: 1, imp: ['吐鮮血加黑便:急性上消化道出血,量不小', 'Fresh hematemesis with melena: acute upper GI bleeding, and not a small one'] }),
+      h('wife', 'fam', ['(太太)他的肝怎麼了?以前有沒有吐過血?還在喝酒嗎?', '(Wife) What is wrong with his liver? Has he vomited blood before? Is he still drinking?'], ['酒喝了二十幾年,醫師說肝硬化。兩年前吐過一次血,那時候說是食道靜脈瘤,有用橡皮筋綁過,後來就沒再回診。現在每天還是喝兩三瓶啤酒。', 'He has drunk for over twenty years and the doctors say it is cirrhosis. He vomited blood once two years ago; they said it was esophageal varices and put bands on, and he has not been back since. He still has two or three bottles of beer a day.'],
+        { k: 1, imp: ['酒精性肝硬化、曾經靜脈瘤出血並結紮:這次要先當靜脈瘤出血處理', 'Alcohol-related cirrhosis with a previous banded variceal bleed: treat this as variceal until shown otherwise'] }),
+      h('meds', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['酒精性肝硬化。兩年前食道靜脈瘤出血,內視鏡結紮。處方 propranolol 但已一年多沒有領藥。沒有抗凝血劑、抗血小板藥或消炎止痛藥。沒有冠狀動脈疾病。', 'Alcohol-related cirrhosis. Esophageal variceal bleeding two years ago, treated with band ligation. Propranolol prescribed but not collected for over a year. No anticoagulants, antiplatelets or anti-inflammatory painkillers. No coronary artery disease.'],
+        { k: 1, imp: ['沒有抗血栓藥;沒有缺血性心臟病(用 terlipressin 前要確認)', 'No antithrombotics; no ischemic heart disease (to be checked before terlipressin)'] }),
+      h('sx', 'pt', ['有沒有胸痛、肚子痛、喘?', 'Any chest pain, abdominal pain or breathlessness?'], ['沒有胸痛。肚子脹脹的但不痛。有點喘,心臟跳很快。', 'No chest pain. My belly feels bloated but does not hurt. A bit short of breath, and my heart is racing.'])
+    ],
+    pe: {
+      gen: [{ f: ['臉色蒼白、冒冷汗,嘴角有血漬', 'Pale and clammy, with blood at the corner of the mouth'], abn: 1 }],
+      heent: [{ f: ['結膜蒼白,鞏膜輕微泛黃', 'Pale conjunctivae and mildly icteric sclerae'], abn: 1, k: 1, imp: ['黃疸:慢性肝病的表現', 'Jaundice: a sign of chronic liver disease'] }],
+      chest: [{ f: ['胸前有蜘蛛痣;兩側呼吸音清楚', 'Spider naevi on the chest; clear breath sounds on both sides'], abn: 1, k: 1, imp: ['蜘蛛痣:肝硬化的表現', 'Spider naevi: a sign of cirrhosis'] }],
+      heart: [{ f: ['心搏過速、規則', 'Tachycardic and regular'], abn: 1 }],
+      abd: [{ f: ['腹部膨隆、有移動性濁音,沒有壓痛;脾臟可觸及', 'Distended abdomen with shifting dullness, no tenderness; palpable spleen'], abn: 1, k: 1, imp: ['腹水與脾腫大:門脈高壓', 'Ascites and splenomegaly: portal hypertension'] }],
+      back: [{ f: ['肛門指診:黑色柏油便', 'Rectal examination: black tarry stool'], abn: 1 }],
+      ext: [{ f: ['四肢濕冷,微血管回填 4 秒;手掌紅斑', 'Cold, clammy limbs with capillary refill of 4 seconds; palmar erythema'], abn: 1 }],
+      neuro: [{ f: ['意識清楚,沒有撲翼樣震顫', 'Alert, no asterixis'] }],
+      skin: [{ f: ['皮膚蒼白濕冷', 'Pale, clammy skin'], abn: 1 }]
+    },
+    res: {
+      cbc: [{ r: ['WBC 8,600、Hb 9.4、血小板 86,000', 'WBC 8,600, Hb 9.4, platelets 86,000'], abn: 1, k: 1, imp: ['Hb 9.4(急性出血時還沒降到底);血小板偏低符合門脈高壓', 'Hb 9.4 (it has not reached its nadir in acute bleeding); a low platelet count fits portal hypertension'] }],
+      chem: [{ r: ['Na 134、K 4.1、BUN 42、肌酸酐 1.0 mg/dL、白蛋白 2.8、總膽紅素 2.6', 'Na 134, K 4.1, BUN 42, creatinine 1.0 mg/dL, albumin 2.8, total bilirubin 2.6'], abn: 1, k: 1, imp: ['BUN 上升而肌酸酐正常:符合上消化道出血', 'A raised BUN with a normal creatinine: consistent with upper GI bleeding'] }],
+      coag: [{ r: ['INR 1.6', 'INR 1.6'], abn: 1 }],
+      vbg: [{ r: ['pH 7.34、HCO₃ 19、乳酸 3.8', 'pH 7.34, HCO₃ 19, lactate 3.8'], abn: 1 }],
+      ecg: [{ r: ['竇性心搏過速 124/分,沒有 ST 變化', 'Sinus tachycardia 124/min, no ST changes'], abn: 1 }],
+      poc_glu: [{ r: ['血糖 104 mg/dL', 'Glucose 104 mg/dL'] }],
+      cxr: [{ r: ['沒有橫膈下游離氣體,肺野清晰', 'No free air under the diaphragm, clear lung fields'] }]
+    },
+    consult: {
+      gi: [{ r: ['腸胃科:肝硬化又吐鮮血,當靜脈瘤出血處理。Terlipressin 和抗生素現在就給,先把血壓拉起來;他血行動力學不穩,穩住之後我們今晚就做內視鏡,不等到明天。', 'Gastroenterology: fresh hematemesis in cirrhosis, so treat it as variceal. Give terlipressin and antibiotics now and get the pressure up first; he is hemodynamically unstable, so once he is steadier we will scope him tonight rather than wait for tomorrow.'] }],
+      icu: [{ r: ['加護病房:輸液之後如果血壓還是不穩,或是再吐血,就上來我們這裡等內視鏡;呼吸道保護不住的話先插管。', 'ICU: if his pressure is still unstable after fluids, or he bleeds again, he comes to us to wait for endoscopy; intubate first if he cannot protect his airway.'] }],
+      gs: [{ r: ['一般外科:沒有腹膜炎、X 光沒有游離氣體,先請腸胃科做內視鏡;止不住再找我們。', 'General surgery: no peritonitis and no free air on the film, so gastroenterology scopes first; call us if the bleeding cannot be controlled.'] }]
+    },
+    dxOpts: ['varix', 'pud', 'perf', 'pancreatitis', 'mesenteric', 'sepsis', 'stemi'],
+    esc: [
+      { id: 'bleed', ok: 1, t: ['再吐血、解鮮血便或收縮壓 <90 → 立刻通知醫師', 'More hematemesis, fresh rectal bleeding or systolic pressure <90 → notify the physician at once'] },
+      { id: 'ams', ok: 1, t: ['意識變差或呼吸道有血嗆到 → 立刻通知醫師(可能需要插管)', 'Falling conscious level or blood in the airway → notify the physician at once (intubation may be needed)'] },
+      { id: 'eat', ok: 0, t: ['不吐了就可以先喝點東西,等明天排內視鏡', 'Once the vomiting stops he can have something to drink while waiting for endoscopy tomorrow'] }
+    ],
+    nextOk: ['fluids', 'monitor', 'cbc', 'coag', 'npo'],
+    sbar: ['56 歲男性,酒精性肝硬化,兩年前食道靜脈瘤出血結紮過,之後沒有回診。今晚吐鮮血兩次、下午黑便。到院血壓 88/52、心搏 124;Hb 9.4、血小板 86,000、INR 1.6、BUN 42。已輸晶體液,血壓 102/60;已給 terlipressin 與靜脈抗生素,禁食。腸胃科今晚做內視鏡。需密切監測,再出血或血壓下降立刻通知;Hb 低於 7 再輸血。',
+      '56-year-old man with alcohol-related cirrhosis and a variceal bleed banded two years ago, lost to follow-up since. Tonight fresh hematemesis twice, with melena this afternoon. On arrival BP 88/52, HR 124; Hb 9.4, platelets 86,000, INR 1.6, BUN 42. Crystalloid given, BP now 102/60; terlipressin and IV antibiotics given, nil by mouth. Gastroenterology will scope tonight. Needs close monitoring, with immediate notification for rebleeding or a falling pressure; transfuse if Hb falls below 7.'],
+    rules: {
+      dx: { core: ['varix'], must: ['varix'], confirm: { or: [{ done: 'hx:wife' }, { done: 'hx:meds' }] }, verify: { any: ['ord:cbc', 'pe:abd', 'pe:chest'] } },
+      tx: [
+        { l: ['血行動力學不穩:晶體液快速輸注', 'Hemodynamic instability: crystalloid bolus'], w: { done: 'fluids' }, src: 'R78', why: ['血壓 88/52、心搏 124:原文建議 15 分鐘內給 500 mL 晶體液', 'BP 88/52 and HR 124: the source recommends 500 mL of crystalloid in under 15 minutes'] },
+        { l: ['疑似靜脈瘤出血:給 terlipressin', 'Suspected variceal bleeding: terlipressin given'], w: { done: 'terli' }, src: 'R78', why: ['肝硬化病人吐血,不用等內視鏡確認就給;有缺血性心臟病或周邊血管疾病要小心', 'Hematemesis in cirrhosis: give it without waiting for endoscopy; take care with ischemic heart or peripheral vascular disease'] },
+        { l: ['疑似肝硬化/靜脈瘤出血:給靜脈抗生素', 'Suspected cirrhosis/variceal bleeding: IV antibiotics given'], w: { done: 'abx' }, src: 'R78', why: ['肝硬化合併出血時感染風險高,預防性抗生素是照護組合的項目', 'Infection risk is high when cirrhosis bleeds, and prophylactic antibiotics are a bundle item'] },
+        { l: ['聯絡腸胃科安排內視鏡', 'Gastroenterology contacted for endoscopy'], w: { done: 'consult:gi' }, src: 'R78', why: ['原文:24 小時內內視鏡;持續血行動力學不穩的病人復甦後要更早做', 'The source: endoscopy within 24 hours, and sooner after resuscitation when hemodynamic instability persists'] }
+      ],
+      re: [
+        { l: ['輸液後重測生命徵象', 'Vital signs rechecked after fluids'], w: { re: { what: ['vit'], after: ['fluids'] } }, src: 'R78', ev: 'part', evn: ['原文是「以經過驗證的早期警示分數做緊急觀察」,並建議持續不穩的病人轉介重症評估;沒有寫重測間隔,本關只要求輸液後至少重測一次', 'The source asks for "urgent observations using a validated early warning score" and for critical care review when instability persists; it gives no interval, and this stage asks only for one recheck after fluids'], why: ['血壓拉不起來就要找加護病房、更早做內視鏡', 'A pressure that will not come up means critical care and earlier endoscopy'] }
+      ],
+      resp: [{ w: UGFL, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      dispo: [{ ok: ['icu', 'ward', 'proc'] }],
+      crit: [
+        { id: 'home', l: ['讓吐血又低血壓的肝硬化病人返家', 'A hypotensive cirrhotic patient with hematemesis sent home'], w: { dispo: 'home' }, fix: ['BSG 照護組合:只有 Glasgow-Blatchford 分數 ≤1 的病人才考慮門診處理;這位收縮壓 88、心搏 124、BUN 42、有黑便與肝病,分數遠高於 1', 'BSG bundle: only patients with a Glasgow-Blatchford score ≤1 are considered for outpatient management; with a systolic pressure of 88, HR 124, BUN 42, melena and liver disease his score is far above 1'], src: 'R78' }
+      ]
+    }
+  };
 })();
