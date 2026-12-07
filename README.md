@@ -6,6 +6,8 @@ On Call: ED is a bilingual (Traditional Chinese / English) emergency-medicine cl
 
 Ask in your own words (Grok) lets the player type a history question. Grok only decides which of the history questions still available for that bed the player is asking (or that none fits); the game then shows the answer already written in the case, so the model cannot add facts or reveal other answers. The game engine still runs the clock and the score, and the feature is off in pre/post-tests. The player's xAI API key stays only in their browser and is sent only to api.x.ai. `grok.proxy` in `js/config.js` can point to a backend of your own instead; the repo ships only a local mock (`backend/mock-server.js`).
 
+![Ask in your own words: the player types history questions and the patient answers with the case's scripted answers](docs/img/grok-ask.jpg)
+
 Every case is fictional. This game is not a clinical guideline.
 
 繁體中文／英文雙語、以台灣醫學中心急診為背景的臨床推理養成遊戲。首章可從 Clerk 序章一路玩到 VS 督導考核。
