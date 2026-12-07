@@ -202,4 +202,97 @@
       ]
     }
   };
+
+  /* ───────────── 一床快診:吃完自製香腸後嘴唇發紫 ─────────────
+     methb_nitrite:亞硝酸鹽造成的變性血紅素血症。情境改編自開放取用(CC BY 4.0)的病例報告 R69:
+     52 歲女性,食物中毒後喘與發紺,血氧 85%、給氧不改善,動脈 pO₂ 正常,變性血紅素升高,用甲烯藍治療。
+     本病例的暴露來源(自製香腸)、時間、生命徵象、變性血紅素 38% 與病程都是為教學重寫的虛構內容;原報告是 16.8%。
+     計分依據是 AHA 2025(R33,變性血紅素血症一節)與解毒劑儲備網 Methylene Blue 條目(R68)。
+     遊戲設定(待毒物科醫師覆核):30 分鐘沒給甲烯藍就惡化、給藥 20 分鐘後血氧回到 96%、追蹤的變性血紅素 6%;「抽出來的血偏褐色」是常見描述,沒有另外引用出處。 */
+  Object.assign(OC.REFS, {
+    R68: ['衛生福利部全國解毒劑儲備網(臺北榮民總醫院毒藥物防治諮詢中心). 解毒劑如何使用:Methylene Blue 條目(最後更新 2025/2/11). pcc-vghtpe.tw/stocking', '2025'],
+    R69: ['Tabrah A. Methemoglobinemia Preceded by Food Poisoning: A Case Report. Cureus 2024;16(11):e73412. doi:10.7759/cureus.73412 (PMC11551528; CC BY 4.0)', '2024']
+  });
+  Object.assign(OC.ORD, {
+    methb: o(['變性血紅素濃度(血液氣體 CO-oximetry)', 'Methemoglobin level (blood gas co-oximetry)'], 'lab', 3, 10, ['MetHb 0.8%', 'MetHb 0.8%']),
+    mb: o(['甲烯藍(methylene blue)靜脈注射', 'IV methylene blue'], 'tx', 6, 0, null, ['解毒劑儲備網(R68):成人 1–2 mg/kg(1% 注射液 5–10 mL),靜脈注射 5–30 分鐘;給藥後 1 小時內重新評估,必要時 30–60 分鐘內可重複,總量不超過 7 mg/kg。治療前後都要測變性血紅素濃度。尿液、唾液會變藍綠色。AHA 2025(R33):G6PD 缺乏的病人可能無效並造成溶血', 'Antidote network (R68): adults 1–2 mg/kg (5–10 mL of the 1% solution) IV over 5–30 minutes; reassess within 1 hour and repeat within 30–60 minutes if needed, to a total of no more than 7 mg/kg. Measure methemoglobin before and after treatment. Urine and saliva turn blue-green. AHA 2025 (R33): in G6PD deficiency it may not work and may cause hemolysis'], 'R68')
+  });
+  Object.assign(OC.DX, { methb: ['變性血紅素血症(亞硝酸鹽)', 'Methemoglobinemia (nitrite)'] });
+
+  const MBLATE = { t: 30, notDone: ['mb'] };
+  const MBOK = { since: { ids: ['mb'], m: 20 } };
+  OC.cases.methb_nitrite = {
+    fam: 'misc', age: 52, sex: 'F', arrive: 'walk', basis: 'R69', cc: ['午餐後頭痛、嘔吐、喘,嘴唇發紫', 'Headache, vomiting and breathlessness after lunch, with blue lips'],
+    triage: { lv: 2, why: ['發紺、SpO₂ 85%,呼吸 24/分', 'Cyanosis, SpO₂ 85%, respiratory rate 24/min'] },
+    course: [
+      { v: { sbp: 102, dbp: 60, hr: 118, rr: 24, spo2: 85, t: 36.6, gcs: 15, pain: 3 } },
+      { w: { any: ['o2', 'o2_100'] }, v: { spo2: 86 } },
+      { w: MBLATE, v: { sbp: 88, dbp: 52, hr: 132, rr: 28, spo2: 84, gcs: 13 } },
+      { w: MBOK, v: { sbp: 112, dbp: 68, hr: 92, rr: 18, spo2: 96, gcs: 15, pain: 1 } }
+    ],
+    events: [
+      { id: 'o2', w: { since: { ids: ['o2', 'o2_100'], m: 3 }, notDone: ['mb'] }, say: ['(護理師)醫師,氧氣開到最大了,血氧還是 86%,嘴唇一樣紫。剛剛抽出來的血顏色很深,偏褐色。', '(Nurse) Doctor, the oxygen is turned right up and her saturation is still 86% with the same blue lips. The blood I just drew is very dark, almost brown.'] },
+      { id: 'worse', w: MBLATE, alert: 1, say: ['(護理師)醫師!她開始恍神、答話變慢,心跳 132、血壓 88/52!', '(Nurse) Doctor! She is getting vague and slow to answer, heart rate 132 and BP 88/52!'] },
+      { id: 'better', w: MBOK, say: ['(護理師)甲烯藍打完之後嘴唇變紅了,血氧 96%。她的尿是藍綠色的。', '(Nurse) Her lips have pinked up since the methylene blue and her saturation is 96%. Her urine is blue-green.'] }
+    ],
+    hx: [
+      h('sx', 'pt', ['什麼時候開始不舒服?怎麼個不舒服?', 'When did this start, and what does it feel like?'], ['中午吃完飯大概半小時就頭痛、想吐,吐了兩次。後來越來越喘,頭很暈,我先生說我嘴唇變紫色。', 'About half an hour after lunch I got a headache and felt sick, and vomited twice. Then I got more and more breathless and dizzy, and my husband said my lips had gone blue.'],
+        { k: 1 }),
+      h('food', 'pt', ['中午吃了什麼?有沒有別人一起吃?', 'What did you eat at lunch, and did anyone else eat it?'], ['吃親戚自己灌的香腸,這批顏色特別紅。我先生只吃一小塊,他現在也說頭暈,人在外面等。', 'Sausages a relative made at home; this batch was unusually red. My husband had only a small piece and now says he is dizzy too. He is waiting outside.'],
+        { k: 1, imp: ['自製醃肉、顏色特別紅、同桌的人也不舒服:想到亞硝酸鹽', 'Home-cured meat, unusually red, and a second person unwell: think of nitrite'] }),
+      h('resp', 'pt', ['以前有氣喘、心臟病或肺的問題嗎?有沒有胸痛?', 'Any asthma, heart or lung disease before? Any chest pain?'], ['都沒有。不會胸痛,就是喘、頭暈。', 'None. No chest pain, just breathless and dizzy.']),
+      h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['高血壓,服用 amlodipine。沒有蠶豆症(G6PD 缺乏)的紀錄,家族也沒有。體重 55 公斤。無藥物過敏。', 'Hypertension on amlodipine. No record of G6PD deficiency (favism), and none in the family. Weight 55 kg. No drug allergies.'],
+        { k: 1, imp: ['沒有 G6PD 缺乏:可以用甲烯藍', 'No G6PD deficiency: methylene blue can be used'] })
+    ],
+    pe: {
+      gen: [{ f: ['清醒、焦慮、呼吸偏快;嘴唇與指甲床呈藍灰色', 'Alert, anxious, breathing fast; lips and nail beds are blue-grey'], abn: 1, k: 1 },
+        { w: MBLATE, f: ['反應變慢;發紺更明顯', 'Slower to respond; the cyanosis is more marked'], abn: 1, k: 1 },
+        { w: MBOK, f: ['清醒;嘴唇與指甲床恢復紅潤', 'Alert; lips and nail beds are pink again'] }],
+      chest: [{ f: ['兩側呼吸音清楚對稱,無喘鳴、無囉音;講話可以講完整句', 'Clear, symmetrical breath sounds with no wheeze or crackles; speaks in full sentences'], k: 1, imp: ['肺聽起來是好的,發紺卻這麼明顯:問題不在肺', 'The lungs sound normal yet she is this cyanosed: the lungs are not the problem'] }],
+      heart: [{ f: ['心搏過速約 118/分,規則,無雜音', 'Tachycardia about 118/min, regular, no murmur'], abn: 1 }],
+      abd: [{ f: ['腹部柔軟,上腹輕壓不適', 'Soft abdomen with mild epigastric discomfort'] }],
+      neuro: [{ f: ['GCS E4V5M6;無局部神經學缺損', 'GCS E4V5M6; no focal neurological deficit'] }],
+      skin: [{ f: ['皮膚藍灰色,四肢溫暖,微血管回填 2 秒', 'Blue-grey skin, warm extremities, capillary refill 2 seconds'], abn: 1 }]
+    },
+    res: {
+      poc_glu: [{ r: ['血糖 112 mg/dL', 'Glucose 112 mg/dL'] }],
+      ecg: [{ r: ['竇性心搏過速 118/分,無 ST 變化', 'Sinus tachycardia 118/min, no ST changes'] }],
+      cxr: [{ r: ['肺野清晰,心臟大小正常', 'Clear lung fields, normal heart size'] }],
+      cbc: [{ r: ['WBC 7,000、Hb 13.9 g/dL、血小板 180,000', 'WBC 7,000, Hb 13.9 g/dL, platelets 180,000'] }],
+      chem: [{ r: ['Na 136、K 3.6、肌酸酐 0.7 mg/dL', 'Na 136, K 3.6, creatinine 0.7 mg/dL'] }],
+      vbg: [{ r: ['pH 7.36、pCO₂ 32 mmHg、乳酸 3.4', 'pH 7.36, pCO₂ 32 mmHg, lactate 3.4'], abn: 1 }],
+      cohb: [{ r: ['COHb 1%;同一份報告:變性血紅素 MetHb 38%', 'COHb 1%; the same report shows methemoglobin (MetHb) 38%'], abn: 1, k: 1, imp: ['不是一氧化碳;是變性血紅素 38%', 'Not carbon monoxide: methemoglobin is 38%'] }],
+      methb: [{ r: ['MetHb 38%;動脈 pO₂ 92 mmHg(和指尖血氧 85% 不符)', 'MetHb 38%; arterial pO₂ 92 mmHg (at odds with the pulse oximeter reading of 85%)'], abn: 1, k: 1, imp: ['pO₂ 正常、指尖血氧卻低、給氧不改善:變性血紅素血症;超過 30% 會有明顯症狀', 'Normal pO₂ with a low pulse oximeter reading that oxygen does not fix: methemoglobinemia; above 30% it causes obvious symptoms'] },
+        { w: MBOK, r: ['MetHb 6%', 'MetHb 6%'], abn: 1 }]
+    },
+    consult: {
+      tox: [{ r: ['毒物科:自製香腸、兩個人都不舒服、給氧無效的發紺,MetHb 38% 又有症狀,給甲烯藍 1–2 mg/kg,靜脈注射 5–30 分鐘。1 小時內重測 MetHb,沒降下來可以再給,總量不要超過 7 mg/kg。她先生也要抽血。尿變藍綠色是藥的顏色。剩下的香腸請留著,並通報衛生單位。', 'Toxicology: home-made sausages, two people unwell and cyanosis that oxygen does not fix, with a MetHb of 38% and symptoms: give methylene blue 1–2 mg/kg IV over 5–30 minutes. Repeat the MetHb within 1 hour and give more if it has not come down, to a total of no more than 7 mg/kg. Her husband needs a blood test as well. Blue-green urine is just the drug. Keep the remaining sausages and notify public health.'] }],
+      icu: [{ r: ['加護病房:如果甲烯藍給完還是不穩定再通知我們;穩定的話先在急診觀察追蹤就可以。', 'ICU: Call us back if she is still unstable after the methylene blue; if she settles, observation and follow-up in the ED is fine.'] }]
+    },
+    dxOpts: ['methb', 'co', 'pe', 'asthma', 'pneumonia', 'chf', 'age', 's_tox'],
+    esc: [
+      { id: 'cy', ok: 1, t: ['嘴唇再變紫、血氧再掉或意識改變 → 立刻通知醫師', 'Lips turning blue again, falling saturation or a change in consciousness → notify the physician at once'] },
+      { id: 'lv', ok: 1, t: ['給藥後 1 小時內重測變性血紅素,結果通知醫師', 'Repeat the methemoglobin within 1 hour of the dose and report the result'] },
+      { id: 'urine', ok: 0, t: ['尿液變成藍綠色 → 代表溶血,立刻停藥', 'Blue-green urine → means hemolysis, stop the drug at once'] }
+    ],
+    nextOk: ['o2', 'o2_100', 'methb', 'cohb', 'monitor'],
+    sbar: ['52 歲女性,午餐吃自製香腸後約半小時開始頭痛、嘔吐、喘與發紺,同桌先生也頭暈。到院 SpO₂ 85%,給氧不改善,肺部聽診與胸部 X 光正常;變性血紅素 38%、動脈 pO₂ 92 mmHg。沒有 G6PD 缺乏。已給甲烯藍 1–2 mg/kg,之後 SpO₂ 96%、變性血紅素 6%。需留觀並追蹤變性血紅素;先生也要檢查。',
+      '52-year-old woman with headache, vomiting, breathlessness and cyanosis starting about half an hour after a lunch of home-made sausages; her husband is dizzy too. SpO₂ 85% on arrival, unchanged by oxygen, with a normal chest examination and chest X-ray; methemoglobin 38% and arterial pO₂ 92 mmHg. No G6PD deficiency. Methylene blue 1–2 mg/kg given, after which SpO₂ 96% and methemoglobin 6%. Needs observation with repeat methemoglobin levels; her husband needs checking as well.'],
+    rules: {
+      dx: { core: ['methb'], syn: ['s_tox'], must: ['methb'], confirm: { or: [{ done: 'methb' }, { done: 'cohb' }] }, verify: { any: ['ord:methb', 'ord:cohb'] } },
+      tx: [
+        { l: ['問出吃了什麼、有沒有其他人也不舒服', 'What she ate, and whether anyone else is unwell, established'], w: { done: 'hx:food' }, src: 'R33', why: ['後天性變性血紅素血症來自氧化性物質的暴露,常見來源是硝酸鹽、亞硝酸鹽與多種藥物(如 benzocaine、dapsone)', 'Acquired methemoglobinemia follows exposure to an oxidant; common sources are nitrates, nitrites and many pharmaceuticals (such as benzocaine and dapsone)'] },
+        { l: ['給氧不改善的發紺:送 CO-oximetry 測變性血紅素', 'Cyanosis that oxygen does not fix: co-oximetry sent for methemoglobin'], w: { any: ['methb', 'cohb'] }, src: 'R68', evx: ['AHA 2025(R33):常可見脈搏血氧與動脈血液氣體的血氧飽和度不一致', 'AHA 2025 (R33): a difference between the saturation by pulse oximetry and by arterial blood gas is frequently seen'], why: ['治療前後都要測血中變性血紅素濃度;超過 15% 可以有無症狀的發紺,超過 30% 會有明顯症狀', 'The methemoglobin level must be measured before and after treatment; above 15% there may be cyanosis without symptoms, and above 30% obvious symptoms'] },
+        { l: ['有症狀的嚴重變性血紅素血症:給甲烯藍', 'Severe symptomatic methemoglobinemia: methylene blue given'], w: { done: 'mb' }, src: 'R33', evx: ['劑量依解毒劑儲備網(R68):成人 1–2 mg/kg 靜脈注射 5–30 分鐘,總量不超過 7 mg/kg', 'Dose per the antidote network (R68): adults 1–2 mg/kg IV over 5–30 minutes, to a total of no more than 7 mg/kg'], why: ['AHA 2025(Class 1):危及生命的變性血紅素血症,成人與兒童都應給甲烯藍;G6PD 缺乏者可能無效並造成溶血', 'AHA 2025 (Class 1): methylene blue should be administered to adults and children with life-threatening methemoglobinemia; in G6PD deficiency it may not work and may cause hemolysis'] }
+      ],
+      re: [
+        { l: ['給甲烯藍後重測變性血紅素或重新評估生命徵象', 'Methemoglobin repeated or vital signs reassessed after methylene blue'], w: { re: { what: ['methb', 'cohb', 'vit'], after: ['mb'] } }, src: 'R68', why: ['給藥後 1 小時內必須重新評估,必要時 30–60 分鐘內可重複給藥;治療前後都要測變性血紅素濃度', 'Reassessment within 1 hour of the dose is required, and the dose can be repeated within 30–60 minutes if needed; methemoglobin is measured before and after treatment'] }
+      ],
+      resp: [{ w: MBOK, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      dispo: [{ ok: ['obs', 'ward', 'icu'] }],
+      crit: [
+        { id: 'home', l: ['嘴唇變紅就讓她返家', 'Sent home as soon as her lips were pink'], w: { dispo: 'home' }, clue: ['hx:food', 'methb'], ev: 'part', evn: ['原文寫的是:給藥後 1 小時內須重新評估,必要時可重複給藥。「不可立刻返家」是由此延伸', 'The source says reassessment within 1 hour is required and the dose may need repeating. "Not straight home" is an extension of that'], fix: ['甲烯藍給藥後 1 小時內要重新評估並重測變性血紅素,可能需要再給一劑;腸道裡的亞硝酸鹽也可能還在吸收', 'Reassessment and a repeat methemoglobin are required within 1 hour of methylene blue, and a second dose may be needed; nitrite may also still be absorbing from the gut'], src: 'R68' }
+      ]
+    }
+  };
 })();

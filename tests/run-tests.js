@@ -629,6 +629,20 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(d3.crit && !d3.pass, '給完解毒劑心跳回來就讓她回家:重大安全錯誤');
     const c = OC.cases.od_digoxin, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
     ok(rz.every((r) => OC.REFS[r.src] && OC.REFREAD[r.src] && r.src !== 'R67') && c.basis === 'R67' && /CC BY/.test(OC.REFS.R67[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('r').some((s) => s.id === 'quick_od_digoxin') && !E.quickPool('pgy').some((s) => s.id === 'quick_od_digoxin'), '情境改編自開放授權的病例報告(R67),但 ' + rz.length + ' 條計分規則都引用指引,不引用病例報告;放在一床快診(R 以上)'); }
+  log('\n【測試 25】新增練習病例:亞硝酸鹽造成的變性血紅素血症(改編自開放取用病例報告)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_methb_nitrite'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, sub: sc.parts, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let vO2, v1, v2, lv;
+    const m1 = zr((X, b) => { ask(X, b, 'sx', 'food', 'chart'); exam(X, b, 'gen', 'chest'); ord(X, b, 'o2_100', 'monitor', 'methb'); a(X, { type: 'wait', m: 5 }); vO2 = gv(X, b); allDone(X, b); seeAll(X, b); ord(X, b, 'mb'); a(X, { type: 'wait', m: 30 }); a(X, { type: 'vitals', bed: b }); ord(X, b, 'methb'); allDone(X, b); seeAll(X, b); v1 = gv(X, b); lv = E.bed(X, b).orders.filter((o2) => o2.id === 'methb').map((o2) => OC.cases.methb_nitrite.res.methb[o2.ri].r[0]).join(' '); return { working: 'methb', resp: 'improved', dispo: 'obs', esc: ['cy', 'lv'] }; });
+    ok(vO2.spo2 === 86 && m1.pass && !m1.crit && m1.total >= 85 && v1.spo2 === 96 && /38%/.test(lv) && /6%/.test(lv), '給 100% 氧氣血氧只到 86%;測出變性血紅素 38%、給甲烯藍後血氧 96%、重測 6%:過關(' + m1.total + ' 分)');
+    const m2 = zr((X, b) => { ask(X, b, 'sx'); ord(X, b, 'o2_100', 'cxr', 'intubate'); a(X, { type: 'wait', m: 35 }); v2 = gv(X, b); return { working: 'pneumonia', resp: 'worse', dispo: 'icu', esc: ['cy'] }; });
+    ok(v2.spo2 === 84 && v2.gcs === 13 && !m2.pass && m2.sub[1] < 10, '當成肺的問題,只給氧、插管而沒測變性血紅素:30 分鐘後惡化,不過關(' + m2.total + ' 分)');
+    const m3 = zr((X, b) => { ask(X, b, 'food'); ord(X, b, 'methb', 'mb'); a(X, { type: 'wait', m: 25 }); return { working: 'methb', resp: 'improved', dispo: 'home', esc: ['cy'] }; });
+    ok(m3.crit && !m3.pass, '甲烯藍打完嘴唇變紅就讓她回家、沒有重新評估:重大安全錯誤');
+    const m4 = zr((X, b) => { ask(X, b, 'food'); ord(X, b, 'methb', 'mb'); a(X, { type: 'wait', m: 25 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'methb', resp: 'improved', dispo: 'obs', esc: ['urine'] }; });
+    ok(m4.sub[2] < m1.sub[2], '把「尿變藍綠色」當成溶血要停藥:升級條件錯,追蹤那一項被扣分');
+    const c = OC.cases.methb_nitrite, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.every((r) => OC.REFS[r.src] && OC.REFREAD[r.src] && r.src !== 'R69') && c.basis === 'R69' && /CC BY/.test(OC.REFS.R69[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_methb_nitrite') && OC.stages.filter((s) => s.quick).length === 14, '情境改編自開放授權的病例報告(R69),' + rz.length + ' 條計分規則都引用指引;一床快診題庫共 14 題'); }
 }
 
 log('\n【資料檢查】');
