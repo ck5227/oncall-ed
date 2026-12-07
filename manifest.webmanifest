@@ -1,0 +1,14 @@
+{
+  "name": "急診室小醫師｜On Call: ED",
+  "short_name": "On Call: ED",
+  "description": "急診臨床推理遊戲:先查、先說、再確認。虛構病例,不是臨床指引。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12343b",
+  "theme_color": "#12343b",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

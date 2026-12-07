@@ -880,6 +880,8 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !S.ui.view && S.ui.guide && S.ui.screen === 'shift') { S.ui.guide = false; render(); } });
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && S.ui.view) { S.ui.view = null; render(); return; } if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('g[data-a]')) { ev.preventDefault(); onClick(ev); } });
     render();
+    /* 離線快取(sw.js):正式網站才啟用;本機開發預設不啟用,要測試時在網址加 ?sw=1 */
+    try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw=1/.test(location.search))) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); } catch (e) { /* ignore */ }
   }
   OC.ui = { boot, get state() { return S; }, render };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

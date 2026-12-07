@@ -60,6 +60,16 @@ for (const id in OC.cases) {
 }
 for (const id in OC.ORD) { const o = OC.ORD[id]; if (o.dose && !(o.dsrc && OC.REFS[o.dsrc])) errors.push(['ORD.' + id, '劑量備註沒有有效出處', '']); }
 
+/* 首頁:每個本站檔案都要存在,而且版本號要一致(版本號不一致時,離線快取與瀏覽器會混用新舊檔) */
+{
+  const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'); const vs = new Set();
+  html.replace(/(?:src|href)="([^":]+?)(?:\?v=([0-9a-z]+))?"/g, (m, f, v) => { if (!fs.existsSync(path.join(root, f))) errors.push(['index.html', '找不到檔案 ' + f, '']); if (/\.(js|css)$/.test(f)) vs.add(v || '(無)'); return m; });
+  if (vs.size !== 1) errors.push(['index.html', '版本號不一致:' + [...vs].join(','), '']);
+  for (const f of ['sw.js', 'manifest.webmanifest']) if (!fs.existsSync(path.join(root, f))) errors.push(['index.html', '找不到檔案 ' + f, '']);
+  try { for (const i of JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8')).icons) if (!fs.existsSync(path.join(root, i.src))) errors.push(['manifest', '找不到圖示 ' + i.src, '']); } catch (e) { errors.push(['manifest', '不是有效的 JSON', '']); }
+}
+
 const byKind = (k) => warns.filter((w) => w[0] === k);
 console.log(`內容檢查:錯誤 ${errors.length}|英文混入中文 ${byKind('EN').length}|中英數字不同 ${byKind('NUM').length}`);
 errors.forEach((e) => console.log('  ✗ ' + e.join('|')));
