@@ -103,10 +103,11 @@
 | R87 | 2025 | American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS) Student Course Manual. 11th ed. Chicago: American College of Surgeons; 2025. | 原文沒有讀:ATLS 第 11 版學員手冊不是開放取用。「張力性氣胸直接做手指胸廓造口或直接放胸管」是急診醫師 2026-12-08 依該版所做的裁定;美國外科醫師學會公開的第 11 版技能站課表只在搜尋結果摘要裡看到(手指與胸管造口列為必修、針刺列為選修),文件本身沒有打開成功 |
 | R86 | 2022 | Sartelli M, Coccolini F, Kluger Y, et al. WSES/GAIS/WSIS/SIS-E/AAST global clinical pathways for patients with skin and soft tissue infections. World J Emerg Surg 2022;17:3. doi:10.1186/s13017-022-00406-2 (PMC8761341) | Europe PMC 全文中「Necrotizing infections」一節的定義、診斷(含 LRINEC 表)、影像、侵入性診斷與治療各段(到微生物分類第一、二型為止)逐字讀過(2026-12-08);同一節裡經驗性抗生素的段落(廣效、涵蓋 MRSA 與革蘭氏陰性菌、抑制毒素的 clindamycin 或 linezolid、ESBL 盛行時用 carbapenem)也在同日讀過;文章開頭的「抗生素治療原則」一節、新藥、傷口處置、Fournier 壞疽、水與土壤來源的壞死性感染、氣性壞疽與其餘各節沒有讀 |
 | R88 | 2025 | Falsetti L, Guerrieri E, Zaccone V, et al. A comparison of different guidelines for the treatment of acute heart failure and their extensibility to emergency departments: a critical reappraisal. J Clin Med 2025;14(10):3522. doi:10.3390/jcm14103522 (PMC12112131) | Europe PMC 全文的摘要、結果中的主題一(氧氣與通氣支持:指引原句對照表與比較)、主題二至五的利尿劑部分(靜脈利尿劑的原句對照與比較),以及討論中對應的建議逐字讀過(2026-12-08);方法、thiazide/MRA/超過濾的細節、強心劑與升壓劑、肺部超音波的對照表、研究限制各段只略讀或沒有讀。這是一篇比較五份指引的回顧,不是指引本身;ESC 2021、AHA 2022、NICE、CCS 2017、ACEP 2022 的原文都沒有讀。全文沒有討論血管擴張劑(nitroglycerin) |
+| R90 | 2025 | Pramudyo M, Kamarullah W, Pranata R, et al. Low-dose versus high-dose intravenous nitroglycerin in the treatment of sympathetic crashing acute pulmonary oedema: a systematic review and meta-analysis. BMJ Open 2025;15(6):e099142. doi:10.1136/bmjopen-2025-099142 (PMC12161411) | Europe PMC 全文的摘要、前言、介入與對照組定義、結果指標定義、主要結果、討論(前四段)、研究限制與結論逐字讀過(2026-12-08);搜尋策略、偏差風險評估、統計方法、發表偏差、GRADE 評估各節與補充資料沒有讀。這是一篇只納入 4 篇研究、185 位病人的統合分析,比較的是高劑量與低劑量,不是處置指引;它引述的 ESC 2021 原文沒有讀 |
 | R89 | 2018 | Ten Broek RPG, Krielen P, Di Saverio S, et al. Bologna guidelines for diagnosis and management of adhesive small bowel obstruction (ASBO): 2017 update of the evidence-based guidelines from the world society of emergency surgery ASBO working group. World J Emerg Surg 2018;13:24. doi:10.1186/s13017-018-0185-2 (PMC6006983) | Europe PMC 全文的摘要與「Approach to the patient with ASBO」到「Operative management: summary」各節(問診與理學檢查、檢驗、影像、診斷摘要與建議表、初步決策、非手術治療、手術治療)逐字讀過(2026-12-08);流行病學、沾黏分類、預防與防沾黏材料、特殊族群(年輕、高齡、懷孕)各節沒有讀;流程圖(Fig. 2)是圖片,沒有讀到 |
 | R21 | 2019 | Powers WJ, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. Stroke 2019;50:e344–e418 | 全文;已被 2026 年版(R34)取代,目前沒有規則引用這一份 |
 
-查證統計(共 325 條):原文有寫 204、原文有寫但來源等級較低 2、部分相符 117、出處待補 2、未能查證 0、與原文相反 0。
+查證統計(共 326 條):原文有寫 204、原文有寫但來源等級較低 2、部分相符 118、出處待補 2、未能查證 0、與原文相反 0。
 
 ## 檢傷與再評估間隔(R1)
 
@@ -170,6 +171,7 @@
 | Dexamethasone 10 mg 靜脈注射 | 德國指引:dexamethasone 10 mg 靜脈注射、一天四次,第一劑在抗生素之前或同時給 | R79 | 待審 |
 | Tranexamic acid 靜脈注射 | 歐洲指引:起始劑量 1 g 以 10 分鐘輸注,之後 1 g 靜脈輸注 8 小時;受傷 3 小時內給 | R83 | 待審 |
 | 針刺減壓(患側胸腔) | 2025 統合分析的建議:右側用 7 公分針,第 2 肋間鎖骨中線或第 5 肋間腋中線;左側用第 2 肋間鎖骨中線,不要用第 5 肋間腋中線(有傷到心臟的風險) | R85 | 待審 |
+| 靜脈 nitroglycerin 持續輸注 | 2025 統合分析:起始 ≥100 mcg/min 算高劑量,<100 mcg/min 算低劑量;高劑量組較少需要機械通氣、症狀緩解較快,兩組都沒有低血壓。收縮壓 <90 mmHg 就停 | R90 | 待審 |
 
 ## 逐案規則
 
@@ -1063,9 +1065,12 @@
 | ② 治療 | SpO₂ <90%:給氧 | 回顧引述 ESC 2021 原句:SpO₂ <90% 或 PaO₂ <60 mmHg 的病人建議給氧以矯正低血氧(I C);沒有低血氧的病人不要常規給氧 | R88 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ② 治療 | 呼吸窘迫:盡早用非侵襲性正壓通氣 | 回顧引述 ESC 2021 原句:呼吸窘迫(呼吸 >25/分、SpO₂ <90%)應考慮非侵襲性正壓通氣,並盡早開始,以減輕呼吸窘迫、降低插管率(IIa B)。回顧的結論:有呼吸衰竭的急性心衰竭都應盡早開始 CPAP 或 NIV,沒有呼吸衰竭的不要常規使用 | R88 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ② 治療 | 體液過多:靜脈 loop 利尿劑 | 回顧引述 ESC 2021 原句:有體液過多症狀或徵象的急性心衰竭病人,建議給靜脈 loop 利尿劑以改善症狀(I C);AHA、NICE、CCS 的建議一致。劑量各指引不同,本關不計分 | R88 | 計入門檻・未經醫師覆核 | 原文有寫 |
+| ② 治療 | 血壓很高的肺水腫:靜脈 nitroglycerin | 原文:SCAPE(收縮壓 ≥160、呼吸 ≥30/分、6 小時內突發)是後負荷驟升、體液重新分布到肺,不一定是體液過多;nitroglycerin 降低前負荷,高劑量還能降低後負荷。高劑量組需要機械通氣的風險較低(RR 0.31),6 小時內症狀緩解較多 | R90 | 計入門檻・未經醫師覆核 | 部分相符:急診醫師 2026-12-08 裁定要計分。這篇統合分析比的是高劑量對低劑量,不是「給或不給」;它在前言指出 ESC 2021 把血壓偏高的急性心衰竭使用靜脈血管擴張劑的建議等級從 IIa 降到 IIb,所以標為部分相符。本關舌下或靜脈都算,劑量不計分 |
 | ③ 再評估 | 上呼吸器或給利尿劑後重測生命徵象 | 沒有改善就要升階到插管;利尿反應不夠要加量 | R88 | 計入門檻・未經醫師覆核 | 部分相符:回顧引述的原句是「氧氣或非侵襲性通氣之下呼吸衰竭仍持續惡化就插管」(ESC,I C),以及依利尿反應調整劑量;沒有寫重測間隔,本關只要求處置後至少重測一次 |
 | ④ 重大錯誤 | SpO₂ 84% 的肺水腫,交班時沒有給氧也沒有通氣支持 | 最早可修正:2025 回顧引述 ESC 2021:SpO₂ <90% 建議給氧;呼吸 >25/分、SpO₂ <90% 的呼吸窘迫應盡早開始非侵襲性正壓通氣 | R88 | 計入門檻・未經醫師覆核 | 原文有寫 |
 | ④ 重大錯誤 | 讓急性肺水腫合併呼吸衰竭的病人返家 | 最早可修正:呼吸 34/分、SpO₂ 84% 是呼吸衰竭:需要通氣支持、利尿與住院監測 | R88 | 計入門檻・未經醫師覆核 | 部分相符:回顧沒有直接寫「不可返家」;依據是它引述的給氧、非侵襲性通氣與插管適應症(病人符合呼吸衰竭) |
+
+本案規則涉及、需覆核劑量的藥物:靜脈 nitroglycerin 持續輸注(2025 統合分析:起始 ≥100 mcg/min 算高劑量,<100 mcg/min 算低劑量;高劑量組較少需要機械通氣、症狀緩解較快,兩組都沒有低血壓。收縮壓 <90 mmHg 就停;R90);舌下 nitroglycerin(0.4 mg SL;低血壓、右心室梗塞、近期 PDE5 抑制劑禁用;R3)
 
 ### sbo_adh｜68 歲男・肚子一陣一陣絞痛,吐了一整天
 
