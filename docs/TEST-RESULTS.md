@@ -1150,3 +1150,28 @@
 ### 驗證
 
 - 引擎測試新增 11 項(共 320 項全過);內容檢查 0 錯誤;EBM 稽核 0 錯誤(計分規則 282 → 293 條)。
+
+## 二之八十三、急診醫師裁定兩項:張力性氣胸的減壓方式、壞死性筋膜炎的抗生素(2026-12-08)
+
+### 張力性氣胸(`tptx`)
+
+- **已裁定**:實際做法依最新版 ATLS 是直接做手指胸廓造口或直接放胸管。
+- **改了什麼**:新增醫囑 `finger_thor`(手指胸廓造口);「立刻減壓」與重大錯誤兩條規則改引 ATLS 第 11 版(R87);外傷科會診回覆、交班範例、護理師台詞、升級條件都改成手指胸廓造口/胸管。針刺減壓的醫囑保留,仍算通過但註明不是首選。
+- **出處**:American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS) Student Course Manual. 11th ed. Chicago: American College of Surgeons; 2025.
+- **誠實註記**:ATLS 手冊不是開放取用,**原文沒有讀**;這兩條規則是依急診醫師的裁定寫的,所以仍標為部分相符。美國外科醫師學會公開的第 11 版技能站課表(手指與胸管造口必修、針刺選修)只在搜尋結果摘要裡看到,文件本身因網站憑證錯誤沒有打開。若手邊有手冊,請提供章節與頁碼,我再把引用補完整。
+- **輔助出處**:Ahmad SJS, et al. World J Emerg Surg 2025;20:39(R85):針刺減壓約三成進不到胸腔。
+
+### 壞死性軟組織感染(`nsti`)
+
+- **已裁定**:要用後線廣效抗生素,例如 meropenem 加 vancomycin;重點還是開刀清創。
+- **改了什麼**:抗生素規則的標題改為「後線廣效抗生素(例如 meropenem 加 vancomycin)」;感染科會診回覆改成 meropenem 加 vancomycin、再加 clindamycin 抑制毒素,培養出來再降階;外科會診回覆與規則說明都強調清創才是關鍵、抗生素不能取代手術;交班範例同步修改。遊戲只有一個「經驗性廣效抗生素」醫囑,所以藥物種類不計分,計分條件沒有變。
+- **出處**:Sartelli M, et al. WSES/GAIS/WSIS/SIS-E/AAST global clinical pathways for patients with skin and soft tissue infections. World J Emerg Surg 2022;17:3(R86)。今天補讀了壞死性感染一節的抗生素段落,原文的說法是:
+  - 無法排除多重菌種感染,起始要用積極的廣效經驗性治療,涵蓋革蘭氏陽性、革蘭氏陰性與厭氧菌。
+  - 組合裡一定要有涵蓋 MRSA 的藥,並加入抑制毒素的 clindamycin 或 linezolid。
+  - ESBL 盛行的地方可用 carbapenem(meropenem、imipenem-cilastatin 或 doripenem);不盛行的地方用 piperacillin-tazobactam 即可。
+  - 清創是決定預後最重要的因素,應盡快進行,至少在入院 6 小時內。
+- **和裁定的差異,請知悉**:原文沒有逐字寫「meropenem 加 vancomycin」這個組合;它寫的是「涵蓋 MRSA(vancomycin 有列劑量)加上涵蓋革蘭氏陰性菌(ESBL 盛行時用 carbapenem)」。把兩者合成「meropenem 加 vancomycin」是依急診醫師的裁定。
+
+### 驗證
+
+- 引擎測試新增 1 項(共 321 項全過);內容檢查 0 錯誤;EBM 稽核 0 錯誤。

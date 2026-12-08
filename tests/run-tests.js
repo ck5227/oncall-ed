@@ -887,20 +887,22 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(!E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => E.stage(sid).beds.some((bd) => ['tr_pelvis', 'ap_gall'].includes(bd.c))), '毒物前後測兩卷都不含這兩題');
   }
 
-  log('\n【測試 41】新增急診常見病例:張力性氣胸(臨床診斷、立刻減壓、接著放胸管;依 2025 統合分析的背景敘述)');
+  log('\n【測試 41】新增急診常見病例:張力性氣胸(臨床診斷、立刻做手指胸廓造口或放胸管;依急診醫師裁定採 ATLS 第 11 版)');
   { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_tptx'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
       const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
     let q1, q2;
-    const x1 = zr((X, b) => { exam(X, b, 'chest', 'heent'); ord(X, b, 'needle_decomp', 'o2_100', 'monitor'); a(X, { type: 'wait', m: 3 }); ord(X, b, 'chest_tube'); ask(X, b, 'pt'); a(X, { type: 'wait', m: 10 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); q1 = gv(X, b); return { working: 'tptx', resp: 'improved', dispo: 'icu', esc: ['again', 'drain'] }; });
-    ok(x1.pass && !x1.crit && x1.total >= 85 && q1.sbp === 112 && q1.spo2 === 96, '理學檢查後立刻針刺減壓、接著放胸管、重測:過關(' + x1.total + ' 分),血壓 112、SpO₂ 96%');
+    const x1 = zr((X, b) => { exam(X, b, 'chest', 'heent'); ord(X, b, 'finger_thor', 'o2_100', 'monitor'); a(X, { type: 'wait', m: 3 }); ord(X, b, 'chest_tube'); ask(X, b, 'pt'); a(X, { type: 'wait', m: 10 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); q1 = gv(X, b); return { working: 'tptx', resp: 'improved', dispo: 'icu', esc: ['again', 'drain'] }; });
+    ok(x1.pass && !x1.crit && x1.total >= 85 && q1.sbp === 112 && q1.spo2 === 96, '理學檢查後立刻做手指胸廓造口、接著放胸管、重測:過關(' + x1.total + ' 分),血壓 112、SpO₂ 96%');
     const x2 = zr((X, b) => { ask(X, b, 'pt'); ord(X, b, 'cxr', 'o2_100', 'vbg', 'cbc'); a(X, { type: 'wait', m: 9 }); q2 = gv(X, b); return { working: 'tptx', resp: 'worse', dispo: 'icu', esc: ['again', 'drain'] }; });
     ok(x2.crit && !x2.pass && q2.sbp === 62 && q2.spo2 === 74, '先照 X 光等片子、沒有減壓:8 分鐘後血壓 62、SpO₂ 74%,列為重大安全錯誤');
-    const x3 = zr((X, b) => { exam(X, b, 'chest'); ord(X, b, 'needle_decomp', 'o2_100'); a(X, { type: 'wait', m: 8 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'tptx', resp: 'improved', dispo: 'icu', esc: ['again', 'drain'] }; });
-    ok(!x3.crit && !x3.pass, '只做針刺減壓、沒有接著放胸管:不是重大錯誤,治療門檻不過(' + x3.total + ' 分)');
+    const x3 = zr((X, b) => { exam(X, b, 'chest'); ord(X, b, 'finger_thor', 'o2_100'); a(X, { type: 'wait', m: 8 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'tptx', resp: 'improved', dispo: 'icu', esc: ['again', 'drain'] }; });
+    ok(!x3.crit && !x3.pass, '只做手指胸廓造口、沒有接著放胸管:不是重大錯誤,治療門檻不過(' + x3.total + ' 分)');
     const x4 = zr((X, b) => { exam(X, b, 'chest', 'heent'); ord(X, b, 'chest_tube', 'o2_100', 'monitor'); a(X, { type: 'wait', m: 12 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'tptx', resp: 'improved', dispo: 'icu', esc: ['again', 'drain'] }; });
-    ok(x4.pass && !x4.crit, '不做針刺、直接放胸管:也過關');
+    ok(x4.pass && !x4.crit, '直接放胸管:也過關');
+    const x5 = zr((X, b) => { exam(X, b, 'chest', 'heent'); ord(X, b, 'needle_decomp', 'o2_100', 'monitor'); a(X, { type: 'wait', m: 3 }); ord(X, b, 'chest_tube'); a(X, { type: 'wait', m: 10 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'tptx', resp: 'improved', dispo: 'icu', esc: ['again', 'drain'] }; });
+    ok(x5.pass && !x5.crit, '針刺減壓後接著放胸管:仍算通過(不是首選,但不扣分)');
     const c = OC.cases.tptx, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
-    ok(rz.length === 4 && rz.every((r) => r.src === 'R85' && r.ev === 'part') && OC.REFREAD.R85 && /needle length/.test(OC.REFS.R85[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_tptx'), rz.length + ' 條計分規則都引用 R85 且全部標為部分相符(依據只是背景敘述);放在一床快診(PGY 以上)');
+    ok(rz.length === 4 && rz.every((r) => (r.src === 'R85' || r.src === 'R87') && r.ev === 'part') && rz.filter((r) => r.src === 'R87').length === 2 && OC.REFREAD.R85 && OC.REFREAD.R87 && /11th ed/.test(OC.REFS.R87[0]) && OC.ORD.finger_thor && /needle length/.test(OC.REFS.R85[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_tptx'), rz.length + ' 條計分規則引用 ATLS 第 11 版(R87,原文未讀)或 R85,全部標為部分相符;放在一床快診(PGY 以上)');
   }
 
   log('\n【測試 42】新增急診常見病例:壞死性軟組織感染(早期照會外科、抗生素、血液培養、輸液;計分依 WSES 2022 臨床路徑)');
@@ -917,7 +919,7 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     const n4 = zr((X, b) => { good(X, b); return { working: 'cellulitis', resp: 'partial', dispo: 'home', esc: ['spread', 'shock'] }; });
     ok(n4.crit && !n4.pass, '當成蜂窩性組織炎返家:列為重大安全錯誤');
     const c = OC.cases.nsti, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
-    ok(rz.length === 7 && rz.every((r) => r.src === 'R86') && OC.REFREAD.R86 && /skin and soft tissue infections/.test(OC.REFS.R86[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_nsti') && OC.stages.filter((s) => s.quick).length >= 30, rz.length + ' 條計分規則全部引用 WSES 2022 臨床路徑(R86)並記錄讀了哪些部分;一床快診共 ' + OC.stages.filter((s) => s.quick).length + ' 題');
+    ok(rz.length === 7 && rz.every((r) => r.src === 'R86') && OC.REFREAD.R86 && /skin and soft tissue infections/.test(OC.REFS.R86[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && /meropenem/.test(c.rules.tx[1].l[1]) && /meropenem/.test(c.consult.med[0].r[1]) && E.quickPool('pgy').some((s) => s.id === 'quick_nsti') && OC.stages.filter((s) => s.quick).length >= 30, rz.length + ' 條計分規則全部引用 WSES 2022 臨床路徑(R86)並記錄讀了哪些部分;一床快診共 ' + OC.stages.filter((s) => s.quick).length + ' 題');
     ok(!E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => E.stage(sid).beds.some((bd) => ['tptx', 'nsti'].includes(bd.c))), '毒物前後測兩卷都不含這兩題');
   }
 

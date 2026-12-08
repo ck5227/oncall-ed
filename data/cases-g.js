@@ -1622,13 +1622,16 @@
      tptx:鈍性胸部外傷後的右側張力性氣胸。虛構病例,沒有病例報告當藍本。
      計分依 2025 年一篇針刺減壓的統合分析與共識建議(R85)。這篇的主題是針的長度與位置;「張力性氣胸要立刻針刺減壓,接著放胸管」只出現在它的背景敘述裡,
      所以相關規則都標為部分相符。位置與針長(右側:第 2 肋間鎖骨中線或第 5 肋間腋中線、7 公分針;左側不要用第 5 肋間腋中線)寫在醫囑備註裡,不計分。
+     急診醫師 2026-12-08 裁定:實際做法依最新版 ATLS(第 11 版,R87)是直接做手指胸廓造口或直接放胸管;針刺減壓仍可通過但不是首選。ATLS 第 11 版手冊不是開放取用,原文沒有讀。
      遊戲設定(待急診醫師覆核):8 分鐘沒有減壓,血壓 62/38、SpO₂ 74%;減壓 2 分鐘後血壓 112/70、SpO₂ 96%。 */
   Object.assign(OC.REFS, {
     R85: ['Ahmad SJS, Degiannis JR, Head M, et al. Meta-analysis of the optimal needle length and decompression site for tension pneumothorax and consensus recommendations on current ATLS and ETC guidelines. World J Emerg Surg 2025;20:39. doi:10.1186/s13017-025-00613-7 (PMC12087068)', '2025'],
+    R87: ['American College of Surgeons Committee on Trauma. Advanced Trauma Life Support (ATLS) Student Course Manual. 11th ed. Chicago: American College of Surgeons; 2025.', '2025'],
     R86: ['Sartelli M, Coccolini F, Kluger Y, et al. WSES/GAIS/WSIS/SIS-E/AAST global clinical pathways for patients with skin and soft tissue infections. World J Emerg Surg 2022;17:3. doi:10.1186/s13017-022-00406-2 (PMC8761341)', '2022']
   });
   Object.assign(OC.ORD, {
     needle_decomp: o(['針刺減壓(患側胸腔)', 'Needle decompression (affected side)'], 'tx', 1, 0, null, ['2025 統合分析的建議:右側用 7 公分針,第 2 肋間鎖骨中線或第 5 肋間腋中線;左側用第 2 肋間鎖骨中線,不要用第 5 肋間腋中線(有傷到心臟的風險)', '2025 meta-analysis: on the right, a 7 cm needle at the 2nd intercostal space in the midclavicular line or the 5th in the midaxillary line; on the left, the 2nd intercostal space in the midclavicular line and not the 5th midaxillary line (risk of cardiac injury)'], 'R85'),
+    finger_thor: o(['手指胸廓造口(患側第 5 肋間腋前線至腋中線)', 'Finger thoracostomy (affected side, 5th intercostal space, anterior to mid-axillary line)'], 'tx', 2, 0),
     chest_tube: o(['胸管置放(患側)', 'Chest drain insertion (affected side)'], 'tx', 8, 0)
   });
   Object.assign(OC.DX, {
@@ -1636,8 +1639,8 @@
     nsti: ['壞死性軟組織感染(壞死性筋膜炎)', 'Necrotizing soft tissue infection (necrotizing fasciitis)']
   });
 
-  const PTLATE = { t: 8, notDone: ['needle_decomp', 'chest_tube'] };
-  const PTOK = { since: { ids: ['needle_decomp', 'chest_tube'], m: 2 } };
+  const PTLATE = { t: 8, notDone: ['finger_thor', 'needle_decomp', 'chest_tube'] };
+  const PTOK = { since: { ids: ['finger_thor', 'needle_decomp', 'chest_tube'], m: 2 } };
   OC.cases.tptx = {
     fam: 'cp', age: 35, sex: 'M', arrive: '119', cc: ['從鷹架摔下來,右胸痛、越來越喘', 'Fell from scaffolding with right chest pain and worsening breathlessness'],
     triage: { lv: 1, why: ['呼吸 36/分、SpO₂ 84%、血壓 84/50', 'RR 36/min, SpO₂ 84%, BP 84/50'] },
@@ -1650,7 +1653,7 @@
     ],
     events: [
       { id: 'peri', w: PTLATE, alert: 1, say: ['(護理師)醫師!血壓量到 62/38,SpO₂ 74%,他眼睛往上翻、叫不太醒了!X 光機還在路上。', '(Nurse) Doctor! Pressure 62/38, SpO₂ 74%, his eyes are rolling and he is barely rousable! The X-ray machine is still on its way.'] },
-      { id: 'hiss', w: PTOK, say: ['(護理師)針一進去有一陣氣衝出來。血壓 112/70、SpO₂ 96%,他說吸得到氣了。', '(Nurse) There was a rush of air as the needle went in. Pressure 112/70, SpO₂ 96%, and he says he can breathe again.'] }
+      { id: 'hiss', w: PTOK, say: ['(護理師)胸腔一打開就有一陣氣衝出來。血壓 112/70、SpO₂ 96%,他說吸得到氣了。', '(Nurse) There was a rush of air as soon as the chest was opened. Pressure 112/70, SpO₂ 96%, and he says he can breathe again.'] }
     ],
     hx: [
       h('pt', 'pt', ['哪裡痛?還有哪裡不舒服?', 'Where does it hurt? Anything else?'], ['(講話斷斷續續)右邊胸口……很痛……吸不到氣……越來越喘……', '(In broken phrases) Right side of my chest… really hurts… cannot get air… getting worse…'],
@@ -1679,31 +1682,31 @@
       cta_chest: [{ r: ['(減壓後)右側殘餘氣胸、右下肺挫傷;沒有主動脈損傷', '(After decompression) residual right pneumothorax and right lower lobe contusion; no aortic injury'], abn: 1 }]
     },
     consult: {
-      gs: [{ r: ['外傷科:臨床就是張力性氣胸,不要等片子。現在就針刺減壓,右邊用長針,第 2 肋間鎖骨中線或第 5 肋間腋中線都可以;針只是暫時的,接著放胸管。我馬上下來。', 'Trauma surgery: clinically this is a tension pneumothorax, so do not wait for a film. Decompress with a needle now; on the right use a long needle at the 2nd intercostal space in the midclavicular line or the 5th in the midaxillary line. The needle is only temporary, so follow it with a chest drain. I am on my way down.'] }],
+      gs: [{ r: ['外傷科:臨床就是張力性氣胸,不要等片子。現在就在右邊第 5 肋間做手指胸廓造口,或直接放胸管;針刺減壓常常進不到胸腔,不要當首選。造口之後接著把胸管放好。我馬上下來。', 'Trauma surgery: clinically this is a tension pneumothorax, so do not wait for a film. Do a finger thoracostomy in the right 5th intercostal space now, or put a chest drain straight in; needles often fail to reach the pleural cavity and should not be the first choice. Follow the thoracostomy with a chest drain. I am on my way down.'] }],
       icu: [{ r: ['加護病房:胸管放好、穩定之後再評估要不要上來;多根肋骨骨折加肺挫傷,要注意止痛和呼吸。', 'ICU: once the drain is in and he is stable we will see whether he needs to come up; with several rib fractures and a lung contusion, watch his pain control and breathing.'] }]
     },
     dxOpts: ['tptx', 'hemo_shock', 'pe', 'stemi', 'asthma', 'anaphylaxis', 'dissection'],
     esc: [
-      { id: 'again', ok: 1, t: ['又變喘、SpO₂ 或血壓下降 → 立刻通知醫師(針可能阻塞,張力性氣胸會復發)', 'Breathless again, or a falling SpO₂ or pressure → notify the physician at once (the needle may block and tension can recur)'] },
+      { id: 'again', ok: 1, t: ['又變喘、SpO₂ 或血壓下降 → 立刻通知醫師(胸管可能阻塞或滑脫,張力性氣胸會復發)', 'Breathless again, or a falling SpO₂ or pressure → notify the physician at once (the drain may block or dislodge and tension can recur)'] },
       { id: 'drain', ok: 1, t: ['胸管沒有水柱波動、持續大量冒氣或引流出大量血 → 通知醫師', 'No swing in the drain, a persistent large air leak or heavy bloody drainage → notify the physician'] },
       { id: 'film', ok: 0, t: ['再喘的話先照一張胸部 X 光,確定是氣胸再處理', 'If he becomes breathless again, get a chest X-ray first and treat once a pneumothorax is confirmed'] }
     ],
-    nextOk: ['needle_decomp', 'chest_tube', 'o2_100', 'monitor', 'pocus'],
-    sbar: ['35 歲男性,從三公尺鷹架摔下、右胸撞擊。到院呼吸 36/分、SpO₂ 84%、血壓 84/50,氣管左偏、頸靜脈怒張、右側無呼吸音。臨床診斷右側張力性氣胸,立刻針刺減壓,血壓 112/70、SpO₂ 96%,接著放右側胸管。X 光:右側第 5–7 肋骨骨折,肺已部分張開。需觀察胸管功能與呼吸,注意止痛;再喘或血壓下降立刻通知。',
-      '35-year-old man who fell three meters from scaffolding onto his right chest. On arrival RR 36/min, SpO₂ 84%, BP 84/50, trachea deviated left, distended neck veins and no breath sounds on the right. Right tension pneumothorax diagnosed clinically and decompressed by needle at once, with BP 112/70 and SpO₂ 96%, followed by a right chest drain. X-ray: fractures of right ribs 5–7 with the lung partly re-expanded. Needs observation of the drain and his breathing, with attention to analgesia; notify at once for further breathlessness or a falling pressure.'],
+    nextOk: ['finger_thor', 'chest_tube', 'needle_decomp', 'o2_100', 'monitor', 'pocus'],
+    sbar: ['35 歲男性,從三公尺鷹架摔下、右胸撞擊。到院呼吸 36/分、SpO₂ 84%、血壓 84/50,氣管左偏、頸靜脈怒張、右側無呼吸音。臨床診斷右側張力性氣胸,立刻做手指胸廓造口減壓,血壓 112/70、SpO₂ 96%,接著放右側胸管。X 光:右側第 5–7 肋骨骨折,肺已部分張開。需觀察胸管功能與呼吸,注意止痛;再喘或血壓下降立刻通知。',
+      '35-year-old man who fell three meters from scaffolding onto his right chest. On arrival RR 36/min, SpO₂ 84%, BP 84/50, trachea deviated left, distended neck veins and no breath sounds on the right. Right tension pneumothorax diagnosed clinically and decompressed at once by finger thoracostomy, with BP 112/70 and SpO₂ 96%, followed by a right chest drain. X-ray: fractures of right ribs 5–7 with the lung partly re-expanded. Needs observation of the drain and his breathing, with attention to analgesia; notify at once for further breathlessness or a falling pressure.'],
     rules: {
       dx: { core: ['tptx'], must: ['tptx'], confirm: { or: [{ done: 'pe:chest' }, { done: 'pocus' }, { done: 'cxr' }] }, verify: { any: ['pe:chest', 'pe:heent', 'ord:pocus'] } },
       tx: [
-        { l: ['立刻減壓(針刺減壓,或直接放胸管)', 'Immediate decompression (needle, or a chest drain straight away)'], w: { any: ['needle_decomp', 'chest_tube'] }, src: 'R85', ev: 'part', evn: ['這篇統合分析的主題是針的長度與位置;「張力性氣胸危及生命,建議立刻針刺減壓,接著放胸管」是它背景段落的敘述,不是它自己的研究結論。本關直接放胸管也算通過', 'The meta-analysis is about needle length and site; "tension pneumothorax is life-threatening and the immediate recommended management is needle decompression followed by an intercostal chest drain" is a statement in its background, not a finding of its own. Going straight to a chest drain also passes here'], why: ['張力性氣胸是臨床診斷;縱膈被推擠、回心血流受阻,不減壓會心跳停止', 'Tension pneumothorax is a clinical diagnosis; with the mediastinum shifted and venous return obstructed, cardiac arrest follows without decompression'] },
-        { l: ['減壓後放胸管', 'Chest drain placed after decompression'], w: { done: 'chest_tube' }, src: 'R85', ev: 'part', evn: ['同上:出自背景段落「針刺減壓之後接著放胸管」', 'As above: from the background statement that needle decompression is followed by an intercostal chest drain'], why: ['針只是暫時的,會阻塞或滑脫;這篇統合分析裡針刺減壓進不到胸腔的比例約三成', 'A needle is only temporary and can block or dislodge; in this meta-analysis about a third of needles failed to reach the pleural cavity'] }
+        { l: ['立刻減壓:手指胸廓造口或直接放胸管', 'Immediate decompression: finger thoracostomy or a chest drain straight away'], w: { any: ['finger_thor', 'chest_tube', 'needle_decomp'] }, src: 'R87', ev: 'part', evn: ['急診醫師 2026-12-08 裁定:依最新版 ATLS(第 11 版),實際做法是直接做手指胸廓造口或直接放胸管。ATLS 手冊不是開放取用,原文沒有讀,所以標為部分相符。針刺減壓在本關仍算通過,但不是首選(2025 統合分析:約三成的針進不到胸腔,R85)', 'Ruling by the emergency physician on 2026-12-08: under the latest ATLS (11th edition), practice is a finger thoracostomy or a chest drain straight away. The ATLS manual is not open access and its text was not read, hence "partial match". Needle decompression still passes here but is not the first choice (2025 meta-analysis: about a third of needles fail to reach the pleural cavity, R85)'], why: ['張力性氣胸是臨床診斷;縱膈被推擠、回心血流受阻,不減壓會心跳停止', 'Tension pneumothorax is a clinical diagnosis; with the mediastinum shifted and venous return obstructed, cardiac arrest follows without decompression'] },
+        { l: ['減壓後放胸管', 'Chest drain placed after decompression'], w: { done: 'chest_tube' }, src: 'R85', ev: 'part', evn: ['出自 2025 統合分析背景段落的一句話「減壓之後接著放胸管」,不是它自己的研究結論', 'From one sentence in the background of the 2025 meta-analysis, that decompression is followed by an intercostal chest drain; it is not a finding of the study itself'], why: ['手指胸廓造口或針刺都只是暫時的減壓,確定處置是胸管', 'A finger thoracostomy or a needle is only temporary decompression; the definitive treatment is a chest drain'] }
       ],
       re: [
-        { l: ['減壓後重測生命徵象', 'Vital signs rechecked after decompression'], w: { re: { what: ['vit'], after: ['needle_decomp', 'chest_tube'] } }, src: 'R85', ev: 'part', evn: ['原文把針刺減壓的臨床成功定義為症狀與生命徵象改善,並報告了相當比例的失敗;沒有寫重測間隔,本關只要求減壓後至少重測一次', 'The source defines clinical success of needle decompression by improvement in symptoms and vital signs and reports a substantial failure rate; it gives no interval, and this stage asks only for one recheck after decompression'], why: ['針刺減壓失敗並不少見:沒有改善就要換位置或直接放胸管', 'Needle decompression often fails: without improvement, change the site or go straight to a chest drain'] }
+        { l: ['減壓後重測生命徵象', 'Vital signs rechecked after decompression'], w: { re: { what: ['vit'], after: ['finger_thor', 'needle_decomp', 'chest_tube'] } }, src: 'R85', ev: 'part', evn: ['原文把針刺減壓的臨床成功定義為症狀與生命徵象改善,並報告了相當比例的失敗;沒有寫重測間隔,本關只要求減壓後至少重測一次', 'The source defines clinical success of needle decompression by improvement in symptoms and vital signs and reports a substantial failure rate; it gives no interval, and this stage asks only for one recheck after decompression'], why: ['減壓失敗並不少見(尤其是針刺):沒有改善就要重新評估、直接放胸管', 'Decompression often fails, needles especially: without improvement, reassess and go straight to a chest drain'] }
       ],
       resp: [{ w: PTOK, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
       dispo: [{ ok: ['icu', 'ward', 'proc'] }],
       crit: [
-        { id: 'nodecomp', l: ['張力性氣胸,交班時仍沒有減壓', 'Tension pneumothorax handed over without decompression'], w: { notDone: ['needle_decomp', 'chest_tube'] }, clue: ['cxr', 'cta_chest'], ev: 'part', evn: ['依據同樣是這篇統合分析背景段落的一句話(「立刻針刺減壓」);這是各外傷課程的共通做法,但今天沒有讀 ATLS 或 ETC 的原文', 'This too rests on one sentence in the background of the meta-analysis ("immediate needle decompression"); it is common to the trauma courses, but the ATLS and ETC texts themselves were not read today'], fix: ['張力性氣胸危及生命,要立刻針刺減壓、接著放胸管;不要等 X 光或 CT 確認', 'Tension pneumothorax is life-threatening and needs immediate needle decompression followed by a chest drain; do not wait for an X-ray or CT to confirm it'], src: 'R85' }
+        { id: 'nodecomp', l: ['張力性氣胸,交班時仍沒有減壓', 'Tension pneumothorax handed over without decompression'], w: { notDone: ['finger_thor', 'needle_decomp', 'chest_tube'] }, clue: ['cxr', 'cta_chest'], ev: 'part', evn: ['急診醫師 2026-12-08 裁定依 ATLS 第 11 版處理;ATLS 手冊原文沒有讀。另有 2025 統合分析背景段落的一句話(「立刻減壓」,R85)', 'The emergency physician ruled on 2026-12-08 that the ATLS 11th edition applies; the ATLS manual itself was not read. There is also one sentence in the background of the 2025 meta-analysis ("immediate decompression", R85)'], fix: ['張力性氣胸危及生命,是臨床診斷:立刻做手指胸廓造口或直接放胸管,不要等 X 光或 CT 確認', 'Tension pneumothorax is life-threatening and a clinical diagnosis: do a finger thoracostomy or put a chest drain in at once, without waiting for an X-ray or CT to confirm it'], src: 'R87' }
       ]
     }
   };
@@ -1712,7 +1715,8 @@
      nsti:糖尿病病人的下肢壞死性軟組織感染。虛構病例,沒有病例報告當藍本。
      計分依 WSES 等五個學會 2022 年的皮膚軟組織感染臨床路徑(R86)「Necrotizing infections」一節:腫、紅、與外觀不成比例的劇痛要懷疑;
      LRINEC 分數低不能排除;診斷主要靠臨床,影像不可延誤手術;一懷疑就早期照會外科,入院 6 小時內清創;經驗性抗生素、血液培養與器官支持。
-     「水與土壤來源的壞死性感染」一節(含弧菌的抗生素選擇)今天沒有讀,所以抗生素種類不計分,會診回覆裡的用藥是遊戲設定。
+     經驗性抗生素要用後線廣效組合(急診醫師 2026-12-08 裁定:例如 meropenem 加 vancomycin),重點仍是開刀清創。原文:起始組合要廣效,涵蓋 MRSA 與革蘭氏陰性菌,並加入抑制毒素的 clindamycin 或 linezolid;ESBL 盛行的地方可用 carbapenem(含 meropenem)。
+     遊戲只有一個「經驗性廣效抗生素」醫囑,所以藥物種類不計分。「水與土壤來源的壞死性感染」一節(含弧菌的抗生素選擇)沒有讀。
      遊戲設定(待急診醫師覆核):25 分鐘沒有照會外科,紅腫往上擴、血壓 78/44;輸液 10 分鐘後血壓 104/60。 */
   const NFLATE = { t: 25, not: { done: 'consult:gs' } };
   const NFFL = { since: { ids: ['fluids'], m: 10 }, not: NFLATE };
@@ -1763,8 +1767,8 @@
       cxr: [{ r: ['肺野清晰', 'Clear lung fields'] }]
     },
     consult: {
-      gs: [{ r: ['外科:快速擴散、痛得不成比例、有出血性水泡又休克,這是壞死性筋膜炎,不用再排 CT 或 MRI。抗生素、輸液、血液培養先做,我現在聯絡開刀房,一小時內進去清創。', 'Surgery: rapid spread, pain out of proportion, hemorrhagic bullae and shock make this necrotizing fasciitis, with no need for a CT or MRI. Get antibiotics, fluids and blood cultures going; I am calling theatre now and he goes in for debridement within the hour.'] }],
-      med: [{ r: ['感染科:廣效抗生素現在就打,要涵蓋革蘭氏陽性菌、陰性菌與厭氧菌;他有肝硬化又被魚鰭刺到,要把創傷弧菌算進去。重點還是盡快清創,抗生素不能取代手術。', 'Infectious diseases: broad-spectrum antibiotics now, covering Gram-positive, Gram-negative and anaerobic organisms; with cirrhosis and a fish-fin injury, include Vibrio vulnificus. Early debridement is still the point, and antibiotics do not replace surgery.'] }],
+      gs: [{ r: ['外科:快速擴散、痛得不成比例、有出血性水泡又休克,這是壞死性筋膜炎,不用再排 CT 或 MRI。救他的是開刀清創,不是抗生素;抗生素、輸液、血液培養你們先做,我現在聯絡開刀房,一小時內進去清創。', 'Surgery: rapid spread, pain out of proportion, hemorrhagic bullae and shock make this necrotizing fasciitis, with no need for a CT or MRI. What saves him is surgical debridement, not antibiotics; get antibiotics, fluids and blood cultures going, and I am calling theatre now so he goes in for debridement within the hour.'] }],
+      med: [{ r: ['感染科:直接用後線廣效抗生素,meropenem 加 vancomycin,再加 clindamycin 抑制毒素;他有肝硬化又被魚鰭刺到,要把創傷弧菌算進去。培養出來再降階。重點還是盡快開刀清創,抗生素不能取代手術。', 'Infectious diseases: go straight to last-line broad-spectrum antibiotics, meropenem plus vancomycin, with clindamycin to inhibit toxins; with cirrhosis and a fish-fin injury, include Vibrio vulnificus. De-escalate once cultures are back. Early surgical debridement is still the point, and antibiotics do not replace surgery.'] }],
       icu: [{ r: ['加護病房:敗血性休克,清創之後收我們這裡;輸液後血壓還是不夠就上升壓劑。', 'ICU: septic shock, so he comes to us after debridement; start a vasopressor if the pressure stays low after fluids.'] }]
     },
     dxOpts: ['nsti', 'cellulitis', 'sepsis', 'msk', 'snake_h', 'zoster', 'pe'],
@@ -1774,13 +1778,13 @@
       { id: 'wait', ok: 0, t: ['先打抗生素觀察一晚,明天沒有改善再找外科', 'Give antibiotics and observe overnight, calling surgery tomorrow if there is no improvement'] }
     ],
     nextOk: ['fluids', 'abx', 'bcx', 'cbc', 'chem', 'vbg'],
-    sbar: ['58 歲男性,糖尿病(HbA1c 9.4%)、B 肝肝硬化。三天前腳踝被魚鰭刺傷,右小腿紅腫兩天、快速擴大,疼痛與外觀不成比例,有出血性水泡與皮膚發紫。到院體溫 38.6°C、血壓 92/54、心搏 124;WBC 16,800、Na 131、乳酸 4.6(LRINEC 4 分,不能排除)。已抽血液培養、給廣效抗生素與輸液,血壓 104/60。外科判斷為壞死性筋膜炎,一小時內進開刀房清創,術後入加護病房。紅腫邊界已畫線。',
-      '58-year-old man with diabetes (HbA1c 9.4%) and hepatitis B cirrhosis. A fish-fin puncture at the ankle three days ago, then two days of rapidly spreading redness and swelling of the right calf with pain out of proportion, hemorrhagic bullae and dusky skin. On arrival temperature 38.6°C, BP 92/54, HR 124; WBC 16,800, Na 131, lactate 4.6 (LRINEC 4, which does not exclude it). Blood cultures taken, broad-spectrum antibiotics and fluids given, BP now 104/60. Surgery judges this to be necrotizing fasciitis and he goes to theatre for debridement within the hour, then to intensive care. The margin of redness has been marked.'],
+    sbar: ['58 歲男性,糖尿病(HbA1c 9.4%)、B 肝肝硬化。三天前腳踝被魚鰭刺傷,右小腿紅腫兩天、快速擴大,疼痛與外觀不成比例,有出血性水泡與皮膚發紫。到院體溫 38.6°C、血壓 92/54、心搏 124;WBC 16,800、Na 131、乳酸 4.6(LRINEC 4 分,不能排除)。已抽血液培養、給後線廣效抗生素(meropenem 加 vancomycin)與輸液,血壓 104/60。外科判斷為壞死性筋膜炎,一小時內進開刀房清創,術後入加護病房。紅腫邊界已畫線。',
+      '58-year-old man with diabetes (HbA1c 9.4%) and hepatitis B cirrhosis. A fish-fin puncture at the ankle three days ago, then two days of rapidly spreading redness and swelling of the right calf with pain out of proportion, hemorrhagic bullae and dusky skin. On arrival temperature 38.6°C, BP 92/54, HR 124; WBC 16,800, Na 131, lactate 4.6 (LRINEC 4, which does not exclude it). Blood cultures taken, last-line broad-spectrum antibiotics (meropenem plus vancomycin) and fluids given, BP now 104/60. Surgery judges this to be necrotizing fasciitis and he goes to theatre for debridement within the hour, then to intensive care. The margin of redness has been marked.'],
     rules: {
       dx: { core: ['nsti'], syn: ['sepsis'], must: ['nsti'], confirm: { or: [{ done: 'pe:ext' }, { done: 'pocus' }] }, verify: { any: ['pe:ext', 'ord:pocus', 'consult:gs'] } },
       tx: [
         { l: ['一懷疑就照會外科', 'Surgery consulted as soon as it is suspected'], w: { done: 'consult:gs' }, src: 'R86', why: ['原文:一旦懷疑壞死性感染,一定要早期照會外科;清創應盡快,至少在入院 6 小時內;影像不可延誤或阻礙手術', 'The source: once a necrotizing infection is suspected, early consultation with a surgeon is always warranted; debridement as soon as possible and at least within 6 hours of admission; imaging must neither delay nor deter surgery'] },
-        { l: ['經驗性廣效抗生素', 'Empiric broad-spectrum antibiotics'], w: { done: 'abx' }, src: 'R86', why: ['原文:早期感染源控制、抗生素與器官支持是壞死性感染合併敗血症的治療基石', 'The source: early source control, antibiotic therapy and organ support are the cornerstone of treatment in sepsis from a necrotizing infection'] },
+        { l: ['後線廣效抗生素(例如 meropenem 加 vancomycin)', 'Last-line broad-spectrum antibiotics (meropenem plus vancomycin, for example)'], w: { done: 'abx' }, src: 'R86', why: ['原文:無法排除多重菌種感染,起始要用積極的廣效組合,涵蓋革蘭氏陽性(含 MRSA)、革蘭氏陰性與厭氧菌,並加入抑制毒素的 clindamycin 或 linezolid;ESBL 盛行的地方用 carbapenem(含 meropenem)。抗生素不能取代清創', 'The source: as a polymicrobial infection cannot be excluded, start an aggressive broad-spectrum regimen covering Gram-positive (including MRSA), Gram-negative and anaerobic organisms, with clindamycin or linezolid to inhibit toxins; carbapenems, meropenem included, where ESBL producers are prevalent. Antibiotics do not replace debridement'] },
         { l: ['抽血液培養', 'Blood cultures taken'], w: { done: 'bcx' }, src: 'R86', why: ['原文:清創時的深部檢體加上血液培養,多數病例可以找出致病菌', 'The source: deep samples at debridement together with blood cultures identify the causative pathogens in most cases'] },
         { l: ['休克:輸液復甦', 'Shock: fluid resuscitation'], w: { done: 'fluids' }, src: 'R86', ev: 'part', evn: ['原文只寫「復甦、(器官)支持措施與重症評估是必要的」,沒有寫輸液的量或種類', 'The source says only that resuscitation, organ supportive measures and critical care evaluation are necessary, without fluid volumes or types'], why: ['血壓 92/54、乳酸 4.6:敗血性休克', 'A pressure of 92/54 with a lactate of 4.6: septic shock'] }
       ],
