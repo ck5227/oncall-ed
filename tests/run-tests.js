@@ -923,6 +923,14 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(!E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => E.stage(sid).beds.some((bd) => ['tptx', 'nsti'].includes(bd.c))), '毒物前後測兩卷都不含這兩題');
   }
 
+  log('\n【測試 43】首頁「急診常見病例」選單');
+  { const q = E.commonStages();
+    ok(q.length === 11 && q.every((s) => s.quick && s.rank === 'pgy' && s.beds.length === 1 && OC.cases[s.beds[0].c] && OC.cases[s.beds[0].c].cc), '選單列出 ' + q.length + ' 題,都是一床快診裡的單床病例,每題都有主訴可以當按鈕文字');
+    ok(new Set(q.map((s) => s.beds[0].c)).size === 11 && !q.some((s) => /^(tox_|od_)/.test(s.beds[0].c)) && !E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => q.some((s) => s.id === sid)), '選單裡沒有重複、沒有毒物題,也沒有前後測的關卡');
+    const X = E.newGame(); const r = E.startStage(X, q[0].id);
+    ok(X.rank === 'clerk' && !r.err && X.shift && X.shift.stage === q[0].id && E.quickPool('clerk').every((s) => s.set !== 'common'), '階級是 Clerk 也能從選單直接開始(每日一題與「再來一題」仍照階級,Clerk 抽不到這些題)');
+  }
+
   log('\n【測試 31】紙上演練:進診間前先寫打算,回顧時和實際處置對照(不計分)');
   { const start = (id, rank) => { const X = E.newGame(); X.rank = rank; E.startStage(X, id); return X; };
     const X = start('quick_sym_meth', 'r'), enc = E.paperOn(X), c = OC.cases.sym_meth, o = E.paperOpts(c);

@@ -238,6 +238,9 @@
     n: ['一床快診', 'One-bed quick round'], d: ['只有一位病人。把這一床從接手看到動向,通常三到五分鐘。', 'One patient only. Take this bed from first contact to disposition; usually three to five minutes.'],
     beds: [{ c: 'nsti', bed: 4, at: 0, wait: 0, carry: 0 }] });
 
+  /* 急診常見病例選單:這十一題除了留在一床快診題庫,也列在首頁的選單裡,可以直接點選(不受階級限制)。 */
+  ['ana_shrimp', 'dka_lowk', 'ugib_varix', 'men_bact', 'se_convulsive', 'copd_co2', 'heat_exert', 'tr_pelvis', 'ap_gall', 'tptx', 'nsti'].forEach((c) => { const st = OC.stages.find((x) => x.id === 'quick_' + c); if (st) st.set = 'common'; });
+
   /* 第二種抗血小板藥:STEMI 為過關必要條件(ticagrelor 或 clopidogrel 皆可);NSTE-ACS 的給藥時機各院不同,維持待審 */
   const P2 = { l: ['給予第二種抗血小板藥(ticagrelor、prasugrel 或 clopidogrel)', 'Second antiplatelet given (ticagrelor, prasugrel or clopidogrel)'], w: { any: ['ticagrelor', 'prasugrel', 'clopidogrel'] }, src: 'R3' };
   for (const id of ['cp_evolving', 'cp_stemi']) OC.cases[id].rules.tx.push(Object.assign({}, P2, { why: ['STEMI 走 primary PCI:aspirin 之外再加一種 P2Y12 抑制劑。指引優先建議 ticagrelor 或 prasugrel;clopidogrel 用於前兩者不可得、不耐受或禁忌時', 'STEMI going to primary PCI: add a P2Y12 inhibitor to aspirin. The guideline prefers ticagrelor or prasugrel; clopidogrel is for when those are unavailable, not tolerated or contraindicated'] }));

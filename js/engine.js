@@ -609,6 +609,7 @@
   /* ── 今日一床與連續天數。引擎不讀時鐘:「第幾天」(dayNum,當地日期換算的整數)由畫面傳進來 ── */
   const RK = ['clerk', 'pgy', 'r', 'vs', 'done'];
   /* 只出不高於玩家目前職級的題目(沒給職級就是全部) */
+  E.commonStages = () => OC.stages.filter((s) => s.quick && s.set === 'common');   // 首頁「急診常見病例」選單
   E.quickPool = (rank) => OC.stages.filter((s) => s.quick && (rank == null || RK.indexOf(s.rank) <= RK.indexOf(rank)));
   /* ── 紙上演練:進診間之前,先依考生指引寫下打算(不計分);回顧時和實際處置對照 ──
      選項由病例自己的資料組出來:診斷用 dxOpts;處置用計分規則、重大錯誤、建議下一步與檢查結果裡出現過的醫囑,依醫囑目錄的順序排,看不出哪些是必要的。 */

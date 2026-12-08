@@ -570,3 +570,12 @@ button.link{border:none;background:none;min-height:0;padding:2px 4px;color:var(-
 .icard.paper .checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
 @media(max-width:560px){.icard.paper .checks{grid-template-columns:1fr}}
 .icard.paper button{min-height:40px}
+/* 首頁:急診常見病例選單 */
+details.card.common{margin:12px 0;padding:12px 18px}
+details.card.common>summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style-position:inside;padding:4px 0}
+details.card.common>summary .small{font-weight:400;margin-left:6px}
+details.card.common[open]>summary{margin-bottom:6px}
+.commonlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:8px}
+.commonlist button{text-align:left;min-height:44px;font-size:.95rem;line-height:1.35;white-space:normal}
+.commonlist .cbest{opacity:.75;margin-left:4px;white-space:nowrap}
+@media(max-width:560px){.commonlist{grid-template-columns:1fr}}
