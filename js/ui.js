@@ -163,10 +163,10 @@
   }
   const dayNum = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
   function dailyCard() {
-    if (S.shift || !S.history.length) return ''; const dn = dayNum(); const id = E.dailyStage(dn, S.rank); if (!id) return '';   /* 第一次玩先走序章,玩過一班後才出現 */ const st = E.stage(id); const c = OC.cases[st.beds[0].c];
+    const busy = !!(S.shift && (E.stage(S.shift.stage) || {}).test); const dn = dayNum(); const id = E.dailyStage(dn, S.rank); if (!id) return '';   /* 一直顯示(新玩家、有一班進行中也看得到);只有前後測進行中不能按 */ const st = E.stage(id); const c = OC.cases[st.beds[0].c];
     const today = ((S.days || {}).daily || {})[dn]; const n = E.streak(S, dn); const dots = Array.from({ length: 7 }, (_, i) => `<i class="${i < Math.min(n, 7) ? 'on' : ''}"></i>`).join('');
     return `<div class="daily ${today && today.pass ? 'done' : ''}"><div class="dl"><div class="small">📅 ${t('dailyT')} ${chip(st.rank.toUpperCase(), 'rk')}</div><b>${T(c.cc)}</b><div class="small">${today ? (today.pass ? '✓ ' + t('dailyDone') : t('dailyTried')).replace('{s}', today.score) : t('dailyD')}</div></div>
-      <div class="dr"><div class="streak" title="${tp('streakT')}">🔥 ${t('streakL').replace('{n}', '<b>' + n + '</b>')}<span class="dots" aria-hidden="true">${dots}</span></div><button class="${today && today.pass ? '' : 'pri'}" data-a="startStage" data-id="${id}">${today ? t('dailyAgain') : '▶ ' + t('start')}</button></div></div>`;
+      <div class="dr"><div class="streak" title="${tp('streakT')}">🔥 ${t('streakL').replace('{n}', '<b>' + n + '</b>')}<span class="dots" aria-hidden="true">${dots}</span></div><button class="${today && today.pass ? '' : 'pri'}" data-a="startStage" data-id="${id}" ${busy ? 'disabled' : ''}>${today ? t('dailyAgain') : '▶ ' + t('start')}</button></div></div>`;
   }
   /* 急診常見病例選單:直接點選一床快診裡的急診常見病例(不看階級)。按鈕只寫主訴,不透露診斷。 */
   function commonCard() {
