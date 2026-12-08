@@ -1617,4 +1617,182 @@
       ]
     }
   };
+
+  /* ───────────── 一床快診(急診常見病例):從鷹架摔下來,越來越喘 ─────────────
+     tptx:鈍性胸部外傷後的右側張力性氣胸。虛構病例,沒有病例報告當藍本。
+     計分依 2025 年一篇針刺減壓的統合分析與共識建議(R85)。這篇的主題是針的長度與位置;「張力性氣胸要立刻針刺減壓,接著放胸管」只出現在它的背景敘述裡,
+     所以相關規則都標為部分相符。位置與針長(右側:第 2 肋間鎖骨中線或第 5 肋間腋中線、7 公分針;左側不要用第 5 肋間腋中線)寫在醫囑備註裡,不計分。
+     遊戲設定(待急診醫師覆核):8 分鐘沒有減壓,血壓 62/38、SpO₂ 74%;減壓 2 分鐘後血壓 112/70、SpO₂ 96%。 */
+  Object.assign(OC.REFS, {
+    R85: ['Ahmad SJS, Degiannis JR, Head M, et al. Meta-analysis of the optimal needle length and decompression site for tension pneumothorax and consensus recommendations on current ATLS and ETC guidelines. World J Emerg Surg 2025;20:39. doi:10.1186/s13017-025-00613-7 (PMC12087068)', '2025'],
+    R86: ['Sartelli M, Coccolini F, Kluger Y, et al. WSES/GAIS/WSIS/SIS-E/AAST global clinical pathways for patients with skin and soft tissue infections. World J Emerg Surg 2022;17:3. doi:10.1186/s13017-022-00406-2 (PMC8761341)', '2022']
+  });
+  Object.assign(OC.ORD, {
+    needle_decomp: o(['針刺減壓(患側胸腔)', 'Needle decompression (affected side)'], 'tx', 1, 0, null, ['2025 統合分析的建議:右側用 7 公分針,第 2 肋間鎖骨中線或第 5 肋間腋中線;左側用第 2 肋間鎖骨中線,不要用第 5 肋間腋中線(有傷到心臟的風險)', '2025 meta-analysis: on the right, a 7 cm needle at the 2nd intercostal space in the midclavicular line or the 5th in the midaxillary line; on the left, the 2nd intercostal space in the midclavicular line and not the 5th midaxillary line (risk of cardiac injury)'], 'R85'),
+    chest_tube: o(['胸管置放(患側)', 'Chest drain insertion (affected side)'], 'tx', 8, 0)
+  });
+  Object.assign(OC.DX, {
+    tptx: ['張力性氣胸', 'Tension pneumothorax'],
+    nsti: ['壞死性軟組織感染(壞死性筋膜炎)', 'Necrotizing soft tissue infection (necrotizing fasciitis)']
+  });
+
+  const PTLATE = { t: 8, notDone: ['needle_decomp', 'chest_tube'] };
+  const PTOK = { since: { ids: ['needle_decomp', 'chest_tube'], m: 2 } };
+  OC.cases.tptx = {
+    fam: 'cp', age: 35, sex: 'M', arrive: '119', cc: ['從鷹架摔下來,右胸痛、越來越喘', 'Fell from scaffolding with right chest pain and worsening breathlessness'],
+    triage: { lv: 1, why: ['呼吸 36/分、SpO₂ 84%、血壓 84/50', 'RR 36/min, SpO₂ 84%, BP 84/50'] },
+    emt: ['119 交班:35 歲男性,工地從約三公尺高的鷹架摔下來,右胸撞到鋼管。現場清醒,喊右胸痛、吸不到氣。上車時 SpO₂ 92%,這五分鐘越來越喘,現在面罩氧氣下 SpO₂ 84%、血壓 84/50、心搏 138、呼吸 36/分。右胸壁摸起來有沙沙的感覺。',
+      'EMS handover: 35-year-old man who fell about three meters from scaffolding at a building site, striking his right chest on a steel pole. Awake on scene with right chest pain and unable to get his breath. SpO₂ was 92% when we loaded him, but he has become more breathless over five minutes and is now 84% on a mask, BP 84/50, HR 138, RR 36/min. The right chest wall feels crackly.'],
+    course: [
+      { v: { sbp: 84, dbp: 50, hr: 138, rr: 36, spo2: 84, t: 36.5, gcs: 14, pain: 8 } },
+      { w: PTLATE, v: { sbp: 62, dbp: 38, hr: 152, rr: 40, spo2: 74, gcs: 9 } },
+      { w: PTOK, v: { sbp: 112, dbp: 70, hr: 108, rr: 24, spo2: 96, gcs: 15 } }
+    ],
+    events: [
+      { id: 'peri', w: PTLATE, alert: 1, say: ['(護理師)醫師!血壓量到 62/38,SpO₂ 74%,他眼睛往上翻、叫不太醒了!X 光機還在路上。', '(Nurse) Doctor! Pressure 62/38, SpO₂ 74%, his eyes are rolling and he is barely rousable! The X-ray machine is still on its way.'] },
+      { id: 'hiss', w: PTOK, say: ['(護理師)針一進去有一陣氣衝出來。血壓 112/70、SpO₂ 96%,他說吸得到氣了。', '(Nurse) There was a rush of air as the needle went in. Pressure 112/70, SpO₂ 96%, and he says he can breathe again.'] }
+    ],
+    hx: [
+      h('pt', 'pt', ['哪裡痛?還有哪裡不舒服?', 'Where does it hurt? Anything else?'], ['(講話斷斷續續)右邊胸口……很痛……吸不到氣……越來越喘……', '(In broken phrases) Right side of my chest… really hurts… cannot get air… getting worse…'],
+        { k: 1, imp: ['胸部外傷後呼吸困難快速惡化:要立刻排除張力性氣胸', 'Rapidly worsening breathlessness after chest trauma: tension pneumothorax must be excluded at once'] }),
+      h('mate', 'fam', ['(同事)怎麼摔的?有沒有撞到頭、昏過去?', '(Workmate) How did he fall? Did he hit his head or pass out?'], ['他踩空,從二樓的鷹架掉下來,右邊胸口撞到下面的鋼管。有戴安全帽,沒有昏過去,一開始還能自己坐起來。', 'He lost his footing and came off the second-floor scaffolding, hitting the right side of his chest on a steel pole below. He had his helmet on and did not pass out; he could sit up by himself at first.']),
+      h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['沒有慢性病,沒有用藥,沒有藥物過敏。', 'No chronic illness, no medication, no drug allergies.'])
+    ],
+    pe: {
+      gen: [{ f: ['端坐、極度呼吸困難、冒冷汗、嘴唇發紺', 'Sitting upright in extreme respiratory distress, sweating, with cyanosed lips'], abn: 1 }],
+      heent: [{ f: ['氣管偏向左側;頸靜脈怒張', 'Trachea deviated to the left; distended neck veins'], abn: 1, k: 1, imp: ['氣管偏移加頸靜脈怒張:縱膈被推擠,阻塞性休克', 'Tracheal deviation with distended neck veins: a shifted mediastinum and obstructive shock'] }],
+      chest: [{ f: ['右胸起伏變小、聽不到呼吸音,叩診鼓音;右側第 5–7 肋有壓痛與皮下氣腫', 'Reduced movement and absent breath sounds on the right with a hyperresonant percussion note; tenderness and surgical emphysema over right ribs 5–7'], abn: 1, k: 1, imp: ['單側沒有呼吸音、叩診鼓音,加上休克:張力性氣胸是臨床診斷,不必等 X 光', 'Absent breath sounds and hyperresonance on one side with shock: tension pneumothorax is a clinical diagnosis that does not wait for an X-ray'] }],
+      heart: [{ f: ['心搏過速,心音清楚', 'Tachycardic with clear heart sounds'], abn: 1 }],
+      abd: [{ f: ['腹部柔軟,沒有壓痛', 'Soft abdomen, no tenderness'] }],
+      back: [{ f: ['脊椎沒有壓痛;骨盆穩定', 'No spinal tenderness; stable pelvis'] }],
+      ext: [{ f: ['四肢濕冷;沒有變形', 'Cold, clammy limbs; no deformity'], abn: 1 }],
+      neuro: [{ f: ['GCS E4V4M6;四肢都會動', 'GCS E4V4M6; all four limbs move'], abn: 1 }],
+      skin: [{ f: ['右胸壁瘀青;沒有開放性傷口', 'Bruising over the right chest wall; no open wound'], abn: 1 }]
+    },
+    res: {
+      pocus: [{ r: ['右側沒有肺滑動;左側肺滑動正常;沒有心包膜積液;腹腔沒有游離液體', 'No lung sliding on the right; normal sliding on the left; no pericardial effusion; no free abdominal fluid'], abn: 1, k: 1, imp: ['右側沒有肺滑動:支持氣胸;沒有心包填塞或腹內出血', 'No right lung sliding: this supports a pneumothorax; no tamponade or intra-abdominal bleeding'] }],
+      cxr: [{ r: ['右側大量氣胸、右肺塌陷,縱膈向左偏移;右側第 5–7 肋骨骨折', 'Large right pneumothorax with a collapsed right lung and mediastinal shift to the left; fractures of right ribs 5–7'], abn: 1, k: 1, imp: ['這張片子不該是減壓之前照的:張力性氣胸等 X 光會來不及', 'This film should not have come before decompression: waiting for an X-ray in tension pneumothorax is too late'] },
+        { w: PTOK, r: ['右肺已部分張開,縱膈回到中線;右側第 5–7 肋骨骨折', 'Right lung partly re-expanded with the mediastinum back in the midline; fractures of right ribs 5–7'], abn: 1 }],
+      vbg: [{ r: ['pH 7.24、pCO₂ 56、HCO₃ 23、乳酸 4.2', 'pH 7.24, pCO₂ 56, HCO₃ 23, lactate 4.2'], abn: 1 }],
+      cbc: [{ r: ['WBC 12,400、Hb 14.6、血小板 248,000', 'WBC 12,400, Hb 14.6, platelets 248,000'], abn: 1 }],
+      ecg: [{ r: ['竇性心搏過速 138/分,沒有 ST 變化', 'Sinus tachycardia 138/min, no ST changes'], abn: 1 }],
+      cta_chest: [{ r: ['(減壓後)右側殘餘氣胸、右下肺挫傷;沒有主動脈損傷', '(After decompression) residual right pneumothorax and right lower lobe contusion; no aortic injury'], abn: 1 }]
+    },
+    consult: {
+      gs: [{ r: ['外傷科:臨床就是張力性氣胸,不要等片子。現在就針刺減壓,右邊用長針,第 2 肋間鎖骨中線或第 5 肋間腋中線都可以;針只是暫時的,接著放胸管。我馬上下來。', 'Trauma surgery: clinically this is a tension pneumothorax, so do not wait for a film. Decompress with a needle now; on the right use a long needle at the 2nd intercostal space in the midclavicular line or the 5th in the midaxillary line. The needle is only temporary, so follow it with a chest drain. I am on my way down.'] }],
+      icu: [{ r: ['加護病房:胸管放好、穩定之後再評估要不要上來;多根肋骨骨折加肺挫傷,要注意止痛和呼吸。', 'ICU: once the drain is in and he is stable we will see whether he needs to come up; with several rib fractures and a lung contusion, watch his pain control and breathing.'] }]
+    },
+    dxOpts: ['tptx', 'hemo_shock', 'pe', 'stemi', 'asthma', 'anaphylaxis', 'dissection'],
+    esc: [
+      { id: 'again', ok: 1, t: ['又變喘、SpO₂ 或血壓下降 → 立刻通知醫師(針可能阻塞,張力性氣胸會復發)', 'Breathless again, or a falling SpO₂ or pressure → notify the physician at once (the needle may block and tension can recur)'] },
+      { id: 'drain', ok: 1, t: ['胸管沒有水柱波動、持續大量冒氣或引流出大量血 → 通知醫師', 'No swing in the drain, a persistent large air leak or heavy bloody drainage → notify the physician'] },
+      { id: 'film', ok: 0, t: ['再喘的話先照一張胸部 X 光,確定是氣胸再處理', 'If he becomes breathless again, get a chest X-ray first and treat once a pneumothorax is confirmed'] }
+    ],
+    nextOk: ['needle_decomp', 'chest_tube', 'o2_100', 'monitor', 'pocus'],
+    sbar: ['35 歲男性,從三公尺鷹架摔下、右胸撞擊。到院呼吸 36/分、SpO₂ 84%、血壓 84/50,氣管左偏、頸靜脈怒張、右側無呼吸音。臨床診斷右側張力性氣胸,立刻針刺減壓,血壓 112/70、SpO₂ 96%,接著放右側胸管。X 光:右側第 5–7 肋骨骨折,肺已部分張開。需觀察胸管功能與呼吸,注意止痛;再喘或血壓下降立刻通知。',
+      '35-year-old man who fell three meters from scaffolding onto his right chest. On arrival RR 36/min, SpO₂ 84%, BP 84/50, trachea deviated left, distended neck veins and no breath sounds on the right. Right tension pneumothorax diagnosed clinically and decompressed by needle at once, with BP 112/70 and SpO₂ 96%, followed by a right chest drain. X-ray: fractures of right ribs 5–7 with the lung partly re-expanded. Needs observation of the drain and his breathing, with attention to analgesia; notify at once for further breathlessness or a falling pressure.'],
+    rules: {
+      dx: { core: ['tptx'], must: ['tptx'], confirm: { or: [{ done: 'pe:chest' }, { done: 'pocus' }, { done: 'cxr' }] }, verify: { any: ['pe:chest', 'pe:heent', 'ord:pocus'] } },
+      tx: [
+        { l: ['立刻減壓(針刺減壓,或直接放胸管)', 'Immediate decompression (needle, or a chest drain straight away)'], w: { any: ['needle_decomp', 'chest_tube'] }, src: 'R85', ev: 'part', evn: ['這篇統合分析的主題是針的長度與位置;「張力性氣胸危及生命,建議立刻針刺減壓,接著放胸管」是它背景段落的敘述,不是它自己的研究結論。本關直接放胸管也算通過', 'The meta-analysis is about needle length and site; "tension pneumothorax is life-threatening and the immediate recommended management is needle decompression followed by an intercostal chest drain" is a statement in its background, not a finding of its own. Going straight to a chest drain also passes here'], why: ['張力性氣胸是臨床診斷;縱膈被推擠、回心血流受阻,不減壓會心跳停止', 'Tension pneumothorax is a clinical diagnosis; with the mediastinum shifted and venous return obstructed, cardiac arrest follows without decompression'] },
+        { l: ['減壓後放胸管', 'Chest drain placed after decompression'], w: { done: 'chest_tube' }, src: 'R85', ev: 'part', evn: ['同上:出自背景段落「針刺減壓之後接著放胸管」', 'As above: from the background statement that needle decompression is followed by an intercostal chest drain'], why: ['針只是暫時的,會阻塞或滑脫;這篇統合分析裡針刺減壓進不到胸腔的比例約三成', 'A needle is only temporary and can block or dislodge; in this meta-analysis about a third of needles failed to reach the pleural cavity'] }
+      ],
+      re: [
+        { l: ['減壓後重測生命徵象', 'Vital signs rechecked after decompression'], w: { re: { what: ['vit'], after: ['needle_decomp', 'chest_tube'] } }, src: 'R85', ev: 'part', evn: ['原文把針刺減壓的臨床成功定義為症狀與生命徵象改善,並報告了相當比例的失敗;沒有寫重測間隔,本關只要求減壓後至少重測一次', 'The source defines clinical success of needle decompression by improvement in symptoms and vital signs and reports a substantial failure rate; it gives no interval, and this stage asks only for one recheck after decompression'], why: ['針刺減壓失敗並不少見:沒有改善就要換位置或直接放胸管', 'Needle decompression often fails: without improvement, change the site or go straight to a chest drain'] }
+      ],
+      resp: [{ w: PTOK, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      dispo: [{ ok: ['icu', 'ward', 'proc'] }],
+      crit: [
+        { id: 'nodecomp', l: ['張力性氣胸,交班時仍沒有減壓', 'Tension pneumothorax handed over without decompression'], w: { notDone: ['needle_decomp', 'chest_tube'] }, clue: ['cxr', 'cta_chest'], ev: 'part', evn: ['依據同樣是這篇統合分析背景段落的一句話(「立刻針刺減壓」);這是各外傷課程的共通做法,但今天沒有讀 ATLS 或 ETC 的原文', 'This too rests on one sentence in the background of the meta-analysis ("immediate needle decompression"); it is common to the trauma courses, but the ATLS and ETC texts themselves were not read today'], fix: ['張力性氣胸危及生命,要立刻針刺減壓、接著放胸管;不要等 X 光或 CT 確認', 'Tension pneumothorax is life-threatening and needs immediate needle decompression followed by a chest drain; do not wait for an X-ray or CT to confirm it'], src: 'R85' }
+      ]
+    }
+  };
+
+  /* ───────────── 一床快診(急診常見病例):腳紅腫才兩天,痛到不能碰 ─────────────
+     nsti:糖尿病病人的下肢壞死性軟組織感染。虛構病例,沒有病例報告當藍本。
+     計分依 WSES 等五個學會 2022 年的皮膚軟組織感染臨床路徑(R86)「Necrotizing infections」一節:腫、紅、與外觀不成比例的劇痛要懷疑;
+     LRINEC 分數低不能排除;診斷主要靠臨床,影像不可延誤手術;一懷疑就早期照會外科,入院 6 小時內清創;經驗性抗生素、血液培養與器官支持。
+     「水與土壤來源的壞死性感染」一節(含弧菌的抗生素選擇)今天沒有讀,所以抗生素種類不計分,會診回覆裡的用藥是遊戲設定。
+     遊戲設定(待急診醫師覆核):25 分鐘沒有照會外科,紅腫往上擴、血壓 78/44;輸液 10 分鐘後血壓 104/60。 */
+  const NFLATE = { t: 25, not: { done: 'consult:gs' } };
+  const NFFL = { since: { ids: ['fluids'], m: 10 }, not: NFLATE };
+  OC.cases.nsti = {
+    fam: 'misc', age: 58, sex: 'M', arrive: 'walk', cc: ['右小腿紅腫兩天,痛到不能碰', 'Two days of redness and swelling of the right calf, too painful to touch'],
+    triage: { lv: 2, why: ['體溫 38.6°C、心搏 124、血壓 92/54,右小腿紅腫劇痛', 'Temperature 38.6°C, HR 124, BP 92/54, with a red, swollen, extremely painful right calf'] },
+    emt: ['檢傷:58 歲男性,坐輪椅進來。右小腿前天開始紅腫,今天痛到腳不能踩地。體溫 38.6°C、血壓 92/54、心搏 124、呼吸 24/分、SpO₂ 96%。有糖尿病。血糖 268。',
+      'Triage: 58-year-old man brought in by wheelchair. His right calf became red and swollen the day before yesterday and today he cannot put the foot to the ground. Temperature 38.6°C, BP 92/54, HR 124, RR 24/min, SpO₂ 96%. Diabetic. Glucose 268.'],
+    course: [
+      { v: { sbp: 92, dbp: 54, hr: 124, rr: 24, spo2: 96, t: 38.6, gcs: 15, pain: 10 } },
+      { w: { since: { ids: ['fluids'], m: 10 } }, v: { sbp: 104, dbp: 60, hr: 112 } },
+      { w: NFLATE, v: { sbp: 78, dbp: 44, hr: 136, rr: 28, gcs: 14 } }
+    ],
+    events: [
+      { id: 'spread', w: NFLATE, alert: 1, say: ['(護理師)醫師!他腳上的紅腫半小時內又往上擴了五公分,水泡變成紫黑色,血壓剩 78/44!外科到現在都還沒有人知道這個病人。', '(Nurse) Doctor! The redness on his leg has spread another five centimeters in half an hour, the blisters have turned purple-black and his pressure is down to 78/44! Nobody in surgery knows about him yet.'] },
+      { id: 'bp', w: NFFL, say: ['(護理師)輸液之後血壓 104/60、心跳 112。他還是痛得一直叫。', '(Nurse) With the fluids his pressure is 104/60 and heart rate 112. He is still crying out with the pain.'] }
+    ],
+    hx: [
+      h('pt', 'pt', ['腳怎麼了?什麼時候開始的?', 'What happened to your leg, and when did it start?'], ['前天下午開始腳踝上面一點點紅,昨天整個小腿都腫起來,今天痛到不能碰,連被子蓋到都受不了。從來沒有這麼痛過。', 'A small red patch above the ankle the afternoon before last; yesterday the whole calf swelled, and today I cannot bear it being touched, not even by the bedsheet. I have never had pain like this.'],
+        { k: 1, imp: ['兩天內快速進展,疼痛越來越劇烈:快速惡化的軟組織感染從一開始就要當壞死性感染處理', 'Rapid progression over two days with crescendo pain: a rapidly progressive soft tissue infection is treated as necrotizing from the start'] }),
+      h('wound', 'pt', ['那隻腳之前有沒有受傷?', 'Was that leg injured beforehand?'], ['三天前在魚市場搬貨,腳踝被魚鰭刺了一下,只有一個小洞,沒有理它。', 'Three days ago I was shifting crates at the fish market and a fish fin pricked my ankle. It was only a tiny hole, so I ignored it.'],
+        { k: 1, imp: ['小傷口也可以是壞死性感染的入口;有海鮮/海水接觸史', 'Even a minor wound can be the portal for a necrotizing infection; note the seafood and seawater exposure'] }),
+      h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['第二型糖尿病十二年,HbA1c 9.4%,口服降血糖藥,常常漏吃。B 型肝炎帶原、肝硬化(Child-Pugh A)。沒有藥物過敏。', 'Type 2 diabetes for twelve years with an HbA1c of 9.4% on oral agents, often missed. Hepatitis B carrier with cirrhosis (Child-Pugh A). No drug allergies.'],
+        { k: 1, imp: ['糖尿病與肝病都是壞死性軟組織感染的相關因子', 'Diabetes and liver disease are both associated with necrotizing soft tissue infection'] }),
+      h('sx', 'pt', ['有沒有畏寒、想吐、喘、胸痛?', 'Any chills, nausea, breathlessness or chest pain?'], ['昨晚開始發冷發抖,今天早上吐了一次,全身沒力。不喘,沒有胸痛。', 'Shivering since last night, vomited once this morning and I feel weak all over. Not breathless, no chest pain.'])
+    ],
+    pe: {
+      gen: [{ f: ['痛苦面容、冒冷汗,右腳不敢動', 'In distress and sweating, holding the right leg still'], abn: 1 }],
+      heent: [{ f: ['口腔黏膜乾;鞏膜輕微泛黃', 'Dry mucous membranes; mildly icteric sclerae'], abn: 1 }],
+      chest: [{ f: ['兩側呼吸音清楚', 'Clear breath sounds on both sides'] }],
+      heart: [{ f: ['心搏過速、規則,沒有雜音', 'Tachycardic and regular, no murmur'], abn: 1 }],
+      abd: [{ f: ['腹部柔軟,沒有壓痛', 'Soft abdomen, no tenderness'] }],
+      back: [{ f: ['沒有敲痛', 'No percussion tenderness'] }],
+      ext: [{ f: ['右小腿從腳踝到膝下紅腫發燙,腫脹的範圍比發紅的範圍大,硬得像木頭;輕碰就劇痛,連沒有紅的地方也痛;腳踝上方有兩顆出血性水泡、一小塊皮膚發紫;足背動脈摸得到;沒有捻髮音', 'Right calf red, hot and swollen from ankle to below the knee, with the swelling extending beyond the redness and woody hard; exquisite pain on light touch, even where the skin is not red; two hemorrhagic bullae and a small dusky patch above the ankle; pedal pulse present; no crepitus'], abn: 1, k: 1, imp: ['腫、紅、與外觀不成比例的劇痛,加上出血性水泡與皮膚發紫:高度懷疑壞死性感染', 'Swelling, erythema and pain out of proportion, with hemorrhagic bullae and dusky skin: highly suspicious of a necrotizing infection'] }],
+      neuro: [{ f: ['意識清楚;右腳背有一塊皮膚感覺變鈍', 'Alert; a patch of reduced sensation over the dorsum of the right foot'], abn: 1 }],
+      skin: [{ f: ['腳踝有一個已結痂的小刺傷', 'A small scabbed puncture wound at the ankle'], abn: 1 }]
+    },
+    res: {
+      cbc: [{ r: ['WBC 16,800(嗜中性球 88%)、Hb 13.9、血小板 98,000', 'WBC 16,800 (88% neutrophils), Hb 13.9, platelets 98,000'], abn: 1 }],
+      chem: [{ r: ['Na 131、K 4.6、肌酸酐 1.5 mg/dL、血糖 248、CRP 12 mg/dL', 'Na 131, K 4.6, creatinine 1.5 mg/dL, glucose 248, CRP 12 mg/dL'], abn: 1, k: 1, imp: ['算起來 LRINEC 只有 4 分:原文明說這個分數敏感度不足,分數低不能排除壞死性感染', 'The LRINEC score comes to only 4: the source says it lacks sensitivity, and a low score does not rule out a necrotizing infection'] }],
+      vbg: [{ r: ['pH 7.31、HCO₃ 17、乳酸 4.6', 'pH 7.31, HCO₃ 17, lactate 4.6'], abn: 1, k: 1, imp: ['乳酸上升加低血壓:敗血性休克', 'A raised lactate with hypotension: septic shock'] }],
+      ck: [{ r: ['CK 1,240 U/L', 'CK 1,240 U/L'], abn: 1 }],
+      coag: [{ r: ['INR 1.4', 'INR 1.4'], abn: 1 }],
+      bcx: [{ r: ['已抽兩套,培養中', 'Two sets taken, cultures pending'] }],
+      poc_glu: [{ r: ['血糖 262 mg/dL', 'Glucose 262 mg/dL'], abn: 1 }],
+      pocus: [{ r: ['右小腿皮下組織呈鵝卵石樣,筋膜增厚不規則,沿筋膜有一層液體;深部靜脈可壓縮,沒有血栓', 'Cobblestoning of the subcutaneous tissue of the right calf, with a thickened, irregular fascia and a layer of fluid along it; compressible deep veins without thrombus'], abn: 1, k: 1, imp: ['沿筋膜的積液支持壞死性感染;但超音波不是確診工具,也不能因為等影像延誤手術', 'Fluid along the fascia supports a necrotizing infection; ultrasound is not definitive, however, and imaging must not delay surgery'] }],
+      ecg: [{ r: ['竇性心搏過速 124/分', 'Sinus tachycardia 124/min'], abn: 1 }],
+      cxr: [{ r: ['肺野清晰', 'Clear lung fields'] }]
+    },
+    consult: {
+      gs: [{ r: ['外科:快速擴散、痛得不成比例、有出血性水泡又休克,這是壞死性筋膜炎,不用再排 CT 或 MRI。抗生素、輸液、血液培養先做,我現在聯絡開刀房,一小時內進去清創。', 'Surgery: rapid spread, pain out of proportion, hemorrhagic bullae and shock make this necrotizing fasciitis, with no need for a CT or MRI. Get antibiotics, fluids and blood cultures going; I am calling theatre now and he goes in for debridement within the hour.'] }],
+      med: [{ r: ['感染科:廣效抗生素現在就打,要涵蓋革蘭氏陽性菌、陰性菌與厭氧菌;他有肝硬化又被魚鰭刺到,要把創傷弧菌算進去。重點還是盡快清創,抗生素不能取代手術。', 'Infectious diseases: broad-spectrum antibiotics now, covering Gram-positive, Gram-negative and anaerobic organisms; with cirrhosis and a fish-fin injury, include Vibrio vulnificus. Early debridement is still the point, and antibiotics do not replace surgery.'] }],
+      icu: [{ r: ['加護病房:敗血性休克,清創之後收我們這裡;輸液後血壓還是不夠就上升壓劑。', 'ICU: septic shock, so he comes to us after debridement; start a vasopressor if the pressure stays low after fluids.'] }]
+    },
+    dxOpts: ['nsti', 'cellulitis', 'sepsis', 'msk', 'snake_h', 'zoster', 'pe'],
+    esc: [
+      { id: 'spread', ok: 1, t: ['紅腫範圍擴大(用筆畫線標記)、水泡變黑或皮膚發紫 → 立刻通知醫師', 'Spreading redness beyond the marked line, blackening bullae or dusky skin → notify the physician at once'] },
+      { id: 'shock', ok: 1, t: ['收縮壓 <90 或意識變差 → 立刻通知醫師', 'Systolic pressure <90 or a falling conscious level → notify the physician at once'] },
+      { id: 'wait', ok: 0, t: ['先打抗生素觀察一晚,明天沒有改善再找外科', 'Give antibiotics and observe overnight, calling surgery tomorrow if there is no improvement'] }
+    ],
+    nextOk: ['fluids', 'abx', 'bcx', 'cbc', 'chem', 'vbg'],
+    sbar: ['58 歲男性,糖尿病(HbA1c 9.4%)、B 肝肝硬化。三天前腳踝被魚鰭刺傷,右小腿紅腫兩天、快速擴大,疼痛與外觀不成比例,有出血性水泡與皮膚發紫。到院體溫 38.6°C、血壓 92/54、心搏 124;WBC 16,800、Na 131、乳酸 4.6(LRINEC 4 分,不能排除)。已抽血液培養、給廣效抗生素與輸液,血壓 104/60。外科判斷為壞死性筋膜炎,一小時內進開刀房清創,術後入加護病房。紅腫邊界已畫線。',
+      '58-year-old man with diabetes (HbA1c 9.4%) and hepatitis B cirrhosis. A fish-fin puncture at the ankle three days ago, then two days of rapidly spreading redness and swelling of the right calf with pain out of proportion, hemorrhagic bullae and dusky skin. On arrival temperature 38.6°C, BP 92/54, HR 124; WBC 16,800, Na 131, lactate 4.6 (LRINEC 4, which does not exclude it). Blood cultures taken, broad-spectrum antibiotics and fluids given, BP now 104/60. Surgery judges this to be necrotizing fasciitis and he goes to theatre for debridement within the hour, then to intensive care. The margin of redness has been marked.'],
+    rules: {
+      dx: { core: ['nsti'], syn: ['sepsis'], must: ['nsti'], confirm: { or: [{ done: 'pe:ext' }, { done: 'pocus' }] }, verify: { any: ['pe:ext', 'ord:pocus', 'consult:gs'] } },
+      tx: [
+        { l: ['一懷疑就照會外科', 'Surgery consulted as soon as it is suspected'], w: { done: 'consult:gs' }, src: 'R86', why: ['原文:一旦懷疑壞死性感染,一定要早期照會外科;清創應盡快,至少在入院 6 小時內;影像不可延誤或阻礙手術', 'The source: once a necrotizing infection is suspected, early consultation with a surgeon is always warranted; debridement as soon as possible and at least within 6 hours of admission; imaging must neither delay nor deter surgery'] },
+        { l: ['經驗性廣效抗生素', 'Empiric broad-spectrum antibiotics'], w: { done: 'abx' }, src: 'R86', why: ['原文:早期感染源控制、抗生素與器官支持是壞死性感染合併敗血症的治療基石', 'The source: early source control, antibiotic therapy and organ support are the cornerstone of treatment in sepsis from a necrotizing infection'] },
+        { l: ['抽血液培養', 'Blood cultures taken'], w: { done: 'bcx' }, src: 'R86', why: ['原文:清創時的深部檢體加上血液培養,多數病例可以找出致病菌', 'The source: deep samples at debridement together with blood cultures identify the causative pathogens in most cases'] },
+        { l: ['休克:輸液復甦', 'Shock: fluid resuscitation'], w: { done: 'fluids' }, src: 'R86', ev: 'part', evn: ['原文只寫「復甦、(器官)支持措施與重症評估是必要的」,沒有寫輸液的量或種類', 'The source says only that resuscitation, organ supportive measures and critical care evaluation are necessary, without fluid volumes or types'], why: ['血壓 92/54、乳酸 4.6:敗血性休克', 'A pressure of 92/54 with a lactate of 4.6: septic shock'] }
+      ],
+      re: [
+        { l: ['輸液後重測生命徵象', 'Vital signs rechecked after fluids'], w: { re: { what: ['vit'], after: ['fluids'] } }, src: 'R86', ev: 'part', evn: ['原文是「臨床狀況可能在幾小時內很快惡化」;沒有寫重測間隔,本關只要求輸液後至少重測一次', 'The source says the clinical picture may worsen very quickly, sometimes within a few hours; it gives no interval, and this stage asks only for one recheck after fluids'], why: ['惡化得很快:血壓和紅腫範圍都要追', 'It worsens fast: follow both the pressure and the margin of redness'] }
+      ],
+      resp: [{ w: NFLATE, ok: ['worse'] }, { w: NFFL, ok: ['improved', 'partial'] }, { ok: ['partial', 'worse', 'na'] }],
+      dispo: [{ ok: ['proc', 'icu'] }],
+      crit: [
+        { id: 'nosurg', l: ['懷疑壞死性軟組織感染,交班時仍沒有照會外科', 'Suspected necrotizing soft tissue infection handed over without a surgical consultation'], w: { not: { done: 'consult:gs' } }, clue: ['chem', 'pocus'], fix: ['WSES 2022 臨床路徑:一旦懷疑壞死性感染,一定要早期照會外科;延遲診斷或延遲手術明確增加死亡率,6 小時內清創的死亡率 19%、超過 6 小時 32%。LRINEC 分數低不能排除', 'WSES 2022 pathway: once a necrotizing infection is suspected, early consultation with a surgeon is always warranted; delayed diagnosis or surgery clearly increases mortality, at 19% with debridement within 6 hours against 32% beyond it. A low LRINEC score does not rule it out'], src: 'R86' },
+        { id: 'home', l: ['當成蜂窩性組織炎,開口服抗生素返家', 'Treated as cellulitis and sent home on oral antibiotics'], w: { dispo: 'home' }, fix: ['WSES 2022 臨床路徑:多數壞死性感染一開始被診斷成蜂窩性組織炎;腫、紅、與外觀不成比例的劇痛要懷疑,快速惡化的軟組織感染從一開始就當壞死性感染處理', 'WSES 2022 pathway: most necrotizing infections are first diagnosed as cellulitis; the triad of swelling, erythema and disproportionately severe pain should raise suspicion, and a rapidly progressive soft tissue infection is treated as necrotizing from the beginning'], src: 'R86' }
+      ]
+    }
+  };
 })();
