@@ -852,6 +852,41 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(!E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => E.stage(sid).beds.some((bd) => ['copd_co2', 'heat_exert'].includes(bd.c))), '毒物前後測兩卷都不含這兩題');
   }
 
+  log('\n【測試 39】新增急診常見病例:骨盆骨折合併出血性休克(固定帶、FAST、tranexamic acid、輸血、找外科;計分依歐洲指引第六版)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_tr_pelvis'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let q1, q2;
+    const good = (X, b, skip) => { ask(X, b, 'pt', 'ems'); exam(X, b, 'back', 'abd'); ord.apply(null, [X, b].concat(['pelvic_binder', 'pocus', 'txa', 'mtp', 'xr_pelvis', 'monitor'].filter((x) => x !== skip))); con(X, b, 'gs'); a(X, { type: 'wait', m: 16 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); };
+    const t1 = zr((X, b) => { good(X, b); q1 = gv(X, b); return { working: 'hemo_shock', resp: 'improved', dispo: 'proc', esc: ['bp', 'cold'] }; });
+    ok(t1.pass && !t1.crit && t1.total >= 85 && q1.sbp === 92, '骨盆固定帶、FAST、tranexamic acid、輸血、聯絡外傷科、重測、送去止血:過關(' + t1.total + ' 分),血壓 92');
+    const t2 = zr((X, b) => { ask(X, b, 'pt'); ord(X, b, 'fluids', 'cbc', 'ct_abd', 'xr_pelvis'); a(X, { type: 'wait', m: 16 }); q2 = gv(X, b); return { working: 'hemo_shock', resp: 'worse', dispo: 'icu', esc: ['bp', 'cold'] }; });
+    ok(t2.crit && !t2.pass && q2.sbp === 68, '只輸晶體液、排 CT 等報告,沒輸血也沒找外科:15 分鐘後血壓 68,列為重大安全錯誤');
+    const t3 = zr((X, b) => { good(X, b, 'txa'); return { working: 'hemo_shock', resp: 'improved', dispo: 'proc', esc: ['bp', 'cold'] }; });
+    ok(!t3.crit && !t3.pass, '其他都做了但沒給 tranexamic acid:不是重大錯誤,治療門檻不過(' + t3.total + ' 分)');
+    const t4 = zr((X, b) => { good(X, b, 'pelvic_binder'); return { working: 'hemo_shock', resp: 'partial', dispo: 'proc', esc: ['bp', 'cold'] }; });
+    ok(!t4.crit && !t4.pass, '沒上骨盆固定帶:治療門檻不過(' + t4.total + ' 分)');
+    const c = OC.cases.tr_pelvis, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.length === 8 && rz.every((r) => r.src === 'R83') && OC.REFREAD.R83 && /sixth edition/.test(OC.REFS.R83[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_tr_pelvis'), rz.length + ' 條計分規則全部引用歐洲指引第六版(R83)並記錄讀了哪些部分;放在一床快診(PGY 以上)');
+  }
+
+  log('\n【測試 40】新增急診常見病例:膽結石急性胰臟炎(lipase、輸液、止痛、不給預防性抗生素;計分依 2026 伊比利–拉丁美洲指引)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_ap_gall'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let q1;
+    const good = (X, b, extra) => { ask(X, b, 'pain', 'etio', 'chart'); exam(X, b, 'abd', 'heent'); ord.apply(null, [X, b, 'lipase', 'chem', 'ecg', 'fluids', 'opioid', 'pocus'].concat(extra || [])); a(X, { type: 'wait', m: 28 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); };
+    const p1 = zr((X, b) => { good(X, b); q1 = gv(X, b); return { working: 'pancreatitis', resp: 'improved', dispo: 'ward', esc: ['worse', 'fever'] }; });
+    ok(p1.pass && !p1.crit && p1.total >= 85 && q1.pain === 4 && q1.hr === 96, 'Lipase、輸液、止痛、不給抗生素、重測、住院:過關(' + p1.total + ' 分),疼痛 4、心搏 96');
+    const p2 = zr((X, b) => { good(X, b, ['abx']); return { working: 'pancreatitis', resp: 'improved', dispo: 'ward', esc: ['worse', 'fever'] }; });
+    ok(!p2.crit && !p2.pass, '沒有感染證據卻給了預防性抗生素:不是重大錯誤,治療門檻不過(' + p2.total + ' 分)');
+    const p3 = zr((X, b) => { ask(X, b, 'pain', 'etio'); exam(X, b, 'abd'); ord(X, b, 'lipase', 'chem', 'fluids'); a(X, { type: 'wait', m: 28 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'pancreatitis', resp: 'partial', dispo: 'ward', esc: ['worse', 'fever'] }; });
+    ok(!p3.crit && !p3.pass, '疼痛 9 分卻沒給止痛藥:治療門檻不過(' + p3.total + ' 分)');
+    const p4 = zr((X, b) => { good(X, b); return { working: 'pancreatitis', resp: 'improved', dispo: 'home', esc: ['worse', 'fever'] }; });
+    ok(p4.crit && !p4.pass, '急性胰臟炎還有低血容徵象就返家:列為重大安全錯誤');
+    const c = OC.cases.ap_gall, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.length === 6 && rz.every((r) => r.src === 'R84') && OC.REFREAD.R84 && /iLATAM-AP/.test(OC.REFS.R84[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_ap_gall') && OC.stages.filter((s) => s.quick).length >= 28, rz.length + ' 條計分規則全部引用 2026 伊比利–拉丁美洲指引(R84)並記錄讀了哪些部分;一床快診共 ' + OC.stages.filter((s) => s.quick).length + ' 題');
+    ok(!E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => E.stage(sid).beds.some((bd) => ['tr_pelvis', 'ap_gall'].includes(bd.c))), '毒物前後測兩卷都不含這兩題');
+  }
+
   log('\n【測試 31】紙上演練:進診間前先寫打算,回顧時和實際處置對照(不計分)');
   { const start = (id, rank) => { const X = E.newGame(); X.rank = rank; E.startStage(X, id); return X; };
     const X = start('quick_sym_meth', 'r'), enc = E.paperOn(X), c = OC.cases.sym_meth, o = E.paperOpts(c);

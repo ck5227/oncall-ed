@@ -1431,4 +1431,190 @@
       ]
     }
   };
+
+  /* ───────────── 一床快診(急診常見病例):機車車禍,骨盆痛、血壓掉 ─────────────
+     tr_pelvis:骨盆骨折合併出血性休克。虛構病例,沒有病例報告當藍本。
+     計分依歐洲外傷大出血與凝血病變處置指引第六版(R83)的建議句:疑似骨盆骨折用骨盆固定帶(建議 20);胸腹部外傷做 POCUS/FAST(建議 8);
+     出血或有明顯出血風險的病人盡快、受傷 3 小時內給 tranexamic acid(建議 23);預期大量出血時紅血球合併血漿或纖維蛋白原(建議 25);
+     出血來源不明就立刻進一步找、休克瀕危就立刻止血(建議 6、7)。
+     「大出血止住前採限制性輸液、目標收縮壓 80–90 mmHg」(建議 13)遊戲裡量不出輸液量,沒有做成計分,只寫在說明與會診回覆裡。
+     遊戲設定(待急診醫師覆核):15 分鐘沒啟動輸血,血壓 68/40;骨盆固定帶加輸血 10 分鐘後血壓 92/58。 */
+  Object.assign(OC.REFS, {
+    R83: ['Rossaint R, Afshari A, Bouillon B, et al. The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition. Crit Care 2023;27(1):80. doi:10.1186/s13054-023-04327-7 (PMC9977110)', '2023'],
+    R84: ['Cárdenas-Jaén K, Guilabert L, Martínez-Moneo E, et al. AEG-AESPANC-OPGE-SIED-SPG Ibero-Latin American Guidelines on Acute Pancreatitis (iLATAM-AP). United European Gastroenterol J 2026;14(5):e70190. doi:10.1002/ueg2.70190 (PMC13240590)', '2026']
+  });
+  Object.assign(OC.ORD, {
+    pelvic_binder: o(['骨盆固定帶', 'Pelvic binder'], 'tx', 2, 0),
+    txa: o(['Tranexamic acid 靜脈注射', 'Tranexamic acid IV'], 'tx', 3, 0, null, ['歐洲指引:起始劑量 1 g 以 10 分鐘輸注,之後 1 g 靜脈輸注 8 小時;受傷 3 小時內給', 'European guideline: a 1 g loading dose over 10 minutes, then 1 g infused over 8 hours; given within 3 hours of injury'], 'R83'),
+    mtp: o(['啟動大量輸血(紅血球合併血漿)', 'Massive transfusion activated (red cells with plasma)'], 'tx', 5, 0),
+    xr_pelvis: o(['骨盆 X 光(床邊)', 'Pelvic X-ray (portable)'], 'img', 3, 6, ['骨盆環完整,沒有骨折', 'Intact pelvic ring, no fracture']),
+    lipase: o(['血清 lipase', 'Serum lipase'], 'lab', 3, 25, ['Lipase 38 U/L', 'Lipase 38 U/L'])
+  });
+  Object.assign(OC.DX, { hemo_shock: ['外傷出血性休克(骨盆骨折)', 'Traumatic hemorrhagic shock (pelvic fracture)'] });
+
+  const TRLATE = { t: 15, notDone: ['mtp'] };
+  const TROK = { done: ['pelvic_binder'], since: { ids: ['mtp'], m: 10 } };
+  OC.cases.tr_pelvis = {
+    fam: 'misc', age: 28, sex: 'M', arrive: '119', cc: ['機車車禍,骨盆很痛、頭暈', 'Motorcycle crash with severe pelvic pain and dizziness'],
+    triage: { lv: 1, why: ['高能量外傷,血壓 78/46、心搏 136', 'High-energy trauma, BP 78/46, HR 136'] },
+    emt: ['119 交班:28 歲男性,40 分鐘前騎機車被轎車從側面撞上,人飛出去約五公尺,有戴全罩安全帽。現場清醒,一直喊下腹部和骨盆痛。血壓 78/46、心搏 136、呼吸 26/分、SpO₂ 96%,GCS 15。頸圈、長背板固定,打了一條靜脈管路、輸了 250 mL 生理食鹽水。沒有上骨盆固定帶。',
+      'EMS handover: 28-year-old man whose motorcycle was hit from the side by a car 40 minutes ago; he was thrown about five meters and was wearing a full-face helmet. Awake on scene and complaining of lower abdominal and pelvic pain. BP 78/46, HR 136, RR 26/min, SpO₂ 96%, GCS 15. Collar and long board applied, one IV line with 250 mL of saline given. No pelvic binder applied.'],
+    course: [
+      { v: { sbp: 78, dbp: 46, hr: 136, rr: 26, spo2: 96, t: 35.6, gcs: 15, pain: 9 } },
+      { w: TRLATE, v: { sbp: 68, dbp: 40, hr: 150, rr: 30, gcs: 13 } },
+      { w: TROK, v: { sbp: 92, dbp: 58, hr: 118, rr: 22, gcs: 15 } }
+    ],
+    events: [
+      { id: 'crash', w: TRLATE, alert: 1, say: ['(護理師)醫師!血壓剩 68/40、心跳 150,他開始恍神、臉色發白!血還沒有來。', '(Nurse) Doctor! His pressure is down to 68/40 with a heart rate of 150, and he is going vague and white! No blood has arrived yet.'] },
+      { id: 'hold', w: TROK, say: ['(護理師)固定帶綁好、血在輸了,血壓 92/58、心跳 118,人清醒。', '(Nurse) The binder is on and the blood is running; pressure 92/58, heart rate 118, and he is alert.'] }
+    ],
+    hx: [
+      h('pt', 'pt', ['哪裡最痛?有沒有昏過去?手腳會不會麻?', 'Where does it hurt most? Did you black out? Any numbness in your limbs?'], ['骨盆這邊和下腹部最痛,一動就痛得受不了。沒有昏過去,事情都記得。手腳不麻,只是很冷、很暈。', 'My pelvis and lower belly hurt most, and any movement is unbearable. I did not black out and I remember everything. No numbness, but I feel very cold and dizzy.'],
+        { k: 1, imp: ['沒有失去意識、GCS 15:沒有腦傷的臨床證據;骨盆痛加休克要先想到骨盆出血', 'No loss of consciousness and GCS 15: no clinical evidence of brain injury; pelvic pain with shock points to pelvic bleeding'] }),
+      h('ample', 'pt', ['有沒有什麼病、在吃什麼藥、對藥過敏?最後一次吃東西是什麼時候?', 'Any illnesses, medication or drug allergies? When did you last eat?'], ['沒有病,沒有吃藥,沒有過敏。兩個小時前吃過晚餐。', 'No illnesses, no medication, no allergies. I had dinner two hours ago.'],
+        { k: 1, imp: ['沒有抗凝血劑或抗血小板藥', 'No anticoagulants or antiplatelets'] }),
+      h('ems', 'chart', ['查閱:119 救護紀錄', 'Review: EMS run sheet'], ['受傷時間 21:10。現場機車車頭全毀。到院前共輸 250 mL 生理食鹽水。到院時間 21:50。', 'Time of injury 21:10. The front of the motorcycle was destroyed. 250 mL of saline given before arrival. Arrival time 21:50.'],
+        { k: 1, imp: ['受傷到現在 40 分鐘:還在 tranexamic acid 的 3 小時時間窗內', 'Forty minutes since injury: still inside the 3-hour window for tranexamic acid'] })
+    ],
+    pe: {
+      gen: [{ f: ['臉色蒼白、冒冷汗、焦躁', 'Pale, clammy and anxious'], abn: 1 }],
+      heent: [{ f: ['頭部沒有外傷;瞳孔等大、對光有反應;頸圈固定中,頸椎沒有壓痛', 'No head injury; pupils equal and reactive; collar in place, no cervical tenderness'] }],
+      chest: [{ f: ['胸廓起伏對稱,兩側呼吸音清楚;沒有壓痛或皮下氣腫', 'Symmetrical chest movement with clear breath sounds on both sides; no tenderness or surgical emphysema'] }],
+      heart: [{ f: ['心搏過速,心音清楚;頸靜脈塌陷', 'Tachycardic with clear heart sounds; collapsed neck veins'], abn: 1 }],
+      abd: [{ f: ['下腹部有壓痛,沒有腹膜徵象;恥骨上方有瘀青', 'Lower abdominal tenderness without peritonism; bruising above the pubis'], abn: 1 }],
+      back: [{ f: ['骨盆兩側輕壓有疼痛與不穩定感(只檢查一次);會陰部瘀血;尿道口沒有血', 'Pain and instability on gentle compression of the pelvis (examined once only); perineal bruising; no blood at the urethral meatus'], abn: 1, k: 1, imp: ['骨盆不穩定:骨盆環骨折,現在就上骨盆固定帶,不要反覆搖', 'An unstable pelvis: a pelvic ring fracture, so apply a binder now and do not rock it again'] }],
+      ext: [{ f: ['四肢濕冷,微血管回填 4 秒;左大腿擦傷,四肢沒有明顯變形;足背動脈摸得到', 'Cold, clammy limbs with capillary refill of 4 seconds; abrasion on the left thigh, no limb deformity; pedal pulses present'], abn: 1 }],
+      neuro: [{ f: ['GCS E4V5M6;四肢活動與感覺正常', 'GCS E4V5M6; normal limb movement and sensation'] }],
+      skin: [{ f: ['沒有活動性外出血', 'No active external bleeding'] }]
+    },
+    res: {
+      pocus: [{ r: ['FAST:肝腎間、脾腎間與骨盆腔沒有游離液體;沒有心包膜積液;兩側肺滑動正常', 'FAST: no free fluid in the hepatorenal, splenorenal or pelvic views; no pericardial effusion; normal lung sliding on both sides'], k: 1, imp: ['腹腔、心包膜、胸腔都不像出血來源:休克最可能來自骨盆與後腹腔', 'The abdomen, pericardium and chest do not look like the source: the shock most likely comes from the pelvis and retroperitoneum'] }],
+      xr_pelvis: [{ r: ['恥骨聯合分離 4 公分,右側薦髂關節變寬(開書型骨盆骨折)', 'Pubic symphysis diastasis of 4 cm with a widened right sacroiliac joint (open-book pelvic fracture)'], abn: 1, k: 1, imp: ['開書型骨盆骨折:骨盆容積變大、出血多,固定帶可以把骨盆環合起來', 'An open-book pelvic fracture: a larger pelvic volume and heavy bleeding, and a binder closes the ring'] }],
+      cxr: [{ r: ['沒有氣胸、血胸或縱膈變寬', 'No pneumothorax, hemothorax or widened mediastinum'] }],
+      cbc: [{ r: ['WBC 15,200、Hb 12.1、血小板 236,000', 'WBC 15,200, Hb 12.1, platelets 236,000'], abn: 1, k: 1, imp: ['Hb 12.1 看起來還好:出血早期的血紅素可能正常,不能拿來排除大出血', 'An Hb of 12.1 looks fine: hemoglobin can be normal early in bleeding and does not exclude major hemorrhage'] }],
+      vbg: [{ r: ['pH 7.26、HCO₃ 16、鹼基缺失 −9、乳酸 6.8', 'pH 7.26, HCO₃ 16, base deficit −9, lactate 6.8'], abn: 1, k: 1, imp: ['乳酸與鹼基缺失明顯異常:組織灌流不足,出血量大', 'A markedly abnormal lactate and base deficit: tissue hypoperfusion from heavy bleeding'] }],
+      coag: [{ r: ['INR 1.3', 'INR 1.3'], abn: 1 }],
+      chem: [{ r: ['Na 139、K 4.0、肌酸酐 1.0 mg/dL', 'Na 139, K 4.0, creatinine 1.0 mg/dL'] }],
+      ecg: [{ r: ['竇性心搏過速 136/分', 'Sinus tachycardia 136/min'], abn: 1 }],
+      ua: [{ r: ['尿液清澈,潛血陰性', 'Clear urine, negative for blood'] }],
+      ct_abd: [{ r: ['骨盆環骨折合併骨盆腔血腫,右側內髂動脈分支有顯影劑外滲;肝脾完整,沒有腹腔內出血', 'Pelvic ring fracture with a pelvic hematoma and contrast extravasation from a branch of the right internal iliac artery; intact liver and spleen, no intraperitoneal bleeding'], abn: 1, k: 1, imp: ['動脈性出血:需要栓塞或手術止血', 'Arterial bleeding: needs embolization or surgical control'] }]
+    },
+    consult: {
+      gs: [{ r: ['外傷科:開書型骨盆骨折加休克、FAST 陰性,出血在骨盆。固定帶綁在大轉子的高度,tranexamic acid 現在給,血先輸;止血之前輸液不要灌太多,他沒有頭部外傷,收縮壓有 80 到 90 就夠。我現在聯絡血管攝影室做栓塞,不穩就直接進開刀房做骨盆填塞。', 'Trauma surgery: an open-book pelvis with shock and a negative FAST means the bleeding is pelvic. Put the binder at the level of the greater trochanters, give tranexamic acid now and get blood in; do not pour in crystalloid before the bleeding is controlled, and as he has no head injury a systolic of 80 to 90 is enough. I am calling the angiography suite for embolization, and if he is unstable he goes straight to theatre for pelvic packing.'] }],
+      icu: [{ r: ['加護病房:止血之後收我們這裡。現在先保溫、追蹤乳酸和凝血。', 'ICU: he comes to us after the bleeding is controlled. For now keep him warm and follow the lactate and clotting.'] }]
+    },
+    dxOpts: ['hemo_shock', 'ptx', 'perf', 'sepsis', 'stemi', 'pe', 'alcohol'],
+    esc: [
+      { id: 'bp', ok: 1, t: ['收縮壓 <80、心搏更快或意識變差 → 立刻通知醫師', 'Systolic pressure <80, a faster heart rate or a falling conscious level → notify the physician at once'] },
+      { id: 'cold', ok: 1, t: ['體溫低於 36°C 要保溫;每 30 分鐘追蹤血紅素與乳酸,異常通知醫師', 'Warm him if the temperature is below 36°C; follow hemoglobin and lactate every 30 minutes and report abnormal values'] },
+      { id: 'flood', ok: 0, t: ['血壓低於 120 就再灌 2,000 mL 生理食鹽水,拉到正常為止', 'If the pressure is under 120, run in another 2,000 mL of saline until it is normal'] }
+    ],
+    nextOk: ['pelvic_binder', 'pocus', 'mtp', 'txa', 'xr_pelvis', 'monitor'],
+    sbar: ['28 歲男性,機車被轎車側撞,受傷時間 21:10。到院血壓 78/46、心搏 136、GCS 15,沒有頭部外傷。骨盆不穩定,X 光為開書型骨盆骨折;FAST 陰性;Hb 12.1、乳酸 6.8、鹼基缺失 −9。已上骨盆固定帶、給 tranexamic acid、啟動大量輸血,目前血壓 92/58。外傷科安排血管栓塞或骨盆填塞。止血前採限制性輸液(收縮壓 80–90),注意保溫,追蹤血紅素、乳酸與凝血。',
+      '28-year-old man whose motorcycle was hit from the side by a car; time of injury 21:10. On arrival BP 78/46, HR 136, GCS 15, no head injury. Unstable pelvis with an open-book fracture on X-ray; negative FAST; Hb 12.1, lactate 6.8, base deficit −9. Pelvic binder applied, tranexamic acid given and massive transfusion activated; BP now 92/58. Trauma surgery is arranging embolization or pelvic packing. Restricted fluids until the bleeding is controlled (systolic 80–90), keep him warm, and follow hemoglobin, lactate and clotting.'],
+    rules: {
+      dx: { core: ['hemo_shock'], must: ['hemo_shock'], confirm: { or: [{ done: 'pe:back' }, { done: 'xr_pelvis' }] }, verify: { any: ['pe:back', 'ord:xr_pelvis', 'ord:pocus'] } },
+      tx: [
+        { l: ['疑似骨盆骨折:上骨盆固定帶', 'Suspected pelvic fracture: pelvic binder applied'], w: { done: 'pelvic_binder' }, src: 'R83', why: ['建議 20:疑似骨盆骨折時用骨盆固定帶限制致命性出血;骨盆環破壞合併出血性休克要盡早閉合固定', 'Recommendation 20: a pelvic binder to limit life-threatening bleeding with a suspected pelvic fracture, and early closure and stabilization of a disrupted ring in hemorrhagic shock'] },
+        { l: ['床邊超音波(FAST)找出血來源', 'Bedside ultrasound (FAST) to look for the source'], w: { done: 'pocus' }, src: 'R83', why: ['建議 8:胸腹部外傷建議做包含 FAST 的 POCUS;出血來源不明要立刻進一步檢查', 'Recommendation 8: POCUS including FAST in thoracoabdominal injury; an unidentified source needs immediate further investigation'] },
+        { l: ['給 tranexamic acid(受傷 3 小時內)', 'Tranexamic acid given (within 3 hours of injury)'], w: { done: 'txa' }, src: 'R83', why: ['建議 23(1A):出血或有明顯出血風險的外傷病人盡快給,不必等凝血檢查結果', 'Recommendation 23 (1A): give it as soon as possible to the bleeding or at-risk trauma patient, without waiting for coagulation results'] },
+        { l: ['啟動輸血(紅血球合併血漿)', 'Transfusion started (red cells with plasma)'], w: { done: 'mtp' }, src: 'R83', ev: 'part', evn: ['建議 25 是「預期大量出血時,紅血球合併纖維蛋白原濃縮劑/冷凍沉澱品,或血漿與紅血球至少 1:2」;遊戲裡只有「啟動大量輸血」一個醫囑,沒有分比例與製劑', 'Recommendation 25 offers red cells with fibrinogen concentrate or cryoprecipitate, or plasma to red cells at a ratio of at least 1:2, when massive hemorrhage is expected; the game has a single "massive transfusion" order without ratios or products'], why: ['Hb 12.1 是出血早期的假象;休克加乳酸 6.8 就是大出血', 'An Hb of 12.1 is an early illusion; shock with a lactate of 6.8 is major hemorrhage'] },
+        { l: ['聯絡外傷科安排止血', 'Trauma surgery contacted for bleeding control'], w: { done: 'consult:gs' }, src: 'R83', why: ['建議 1、6:受傷到止血的時間要盡量縮短;休克瀕危且有疑似出血來源要立刻做止血處置', 'Recommendations 1 and 6: minimize the time from injury to bleeding control; shock in extremis with a suspected source needs an immediate bleeding control procedure'] }
+      ],
+      re: [
+        { l: ['處置後重測生命徵象', 'Vital signs rechecked after treatment'], w: { re: { what: ['vit'], after: ['mtp', 'pelvic_binder'] } }, src: 'R83', ev: 'part', evn: ['原文是用病人對初步復甦的反應評估出血程度(建議 5),並建議重複測血紅素(建議 9)與乳酸(建議 10);沒有寫生命徵象的重測間隔,本關只要求處置後至少重測一次', 'The source uses the response to initial resuscitation to assess the extent of hemorrhage (recommendation 5) and asks for repeated hemoglobin (recommendation 9) and lactate (recommendation 10); it gives no interval for vital signs, and this stage asks only for one recheck after treatment'], why: ['對復甦沒有反應就要立刻止血,不能再等', 'No response to resuscitation means bleeding control now, with no more waiting'] }
+      ],
+      resp: [{ w: TROK, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      dispo: [{ ok: ['proc', 'icu'] }],
+      crit: [
+        { id: 'noblood', l: ['出血性休克,交班時既沒有輸血也沒有聯絡外科止血', 'Hemorrhagic shock handed over with neither transfusion nor a surgical call for bleeding control'], w: { notDone: ['mtp'], not: { done: 'consult:gs' } }, clue: ['cbc', 'vbg'], ev: 'part', evn: ['原文沒有「重大錯誤」這種說法;依據是建議 1(縮短受傷到止血的時間)與建議 6(休克瀕危立刻止血)', 'The source has no notion of a "critical error"; this rests on recommendation 1 (minimize the time to bleeding control) and recommendation 6 (immediate bleeding control for shock in extremis)'], fix: ['歐洲指引第六版:受傷到止血的時間要盡量縮短;初始血紅素正常可能掩蓋早期出血,乳酸與鹼基缺失才是敏感指標。這位血壓 78/46、乳酸 6.8,不能只輸晶體液等報告', 'European guideline, sixth edition: minimize the time from injury to bleeding control; a normal initial hemoglobin may mask early bleeding, and lactate and base deficit are the sensitive markers. With a pressure of 78/46 and a lactate of 6.8 he cannot be left on crystalloid waiting for results'], src: 'R83' },
+        { id: 'home', l: ['讓骨盆骨折合併休克的病人返家', 'A patient with a pelvic fracture and shock sent home'], w: { dispo: 'home' }, ev: 'part', evn: ['原文沒有談返家;依據是建議 20(骨盆環破壞合併出血性休克要盡早閉合固定)與建議 6', 'The source does not discuss discharge; this rests on recommendation 20 (early closure and stabilization of a disrupted pelvic ring in hemorrhagic shock) and recommendation 6'], fix: ['歐洲指引第六版:骨盆環破壞合併出血性休克要盡早閉合固定,並立刻做止血處置', 'European guideline, sixth edition: a disrupted pelvic ring with hemorrhagic shock needs early closure and stabilization and an immediate bleeding control procedure'], src: 'R83' }
+      ]
+    }
+  };
+
+  /* ───────────── 一床快診(急診常見病例):吃完大餐後上腹痛到背後 ─────────────
+     ap_gall:膽結石引起的急性胰臟炎。虛構病例,沒有病例報告當藍本。
+     計分依 2026 年伊比利–拉丁美洲急性胰臟炎指引(R84)的聲明句:三項診斷標準取兩項(典型腹痛、lipase/amylase 超過正常上限 3 倍、影像);
+     中等量輸液(1.5 mL/kg/h,到院有低血容徵象先給 10 mL/kg 於 2 小時內)、首選乳酸林格氏液;止痛用非類固醇消炎藥和/或鴉片類;不常規給預防性抗生素。
+     病因評估(Q3)、嚴重度預測的說明、膽道處置(Q13、Q18、Q19)今天沒有讀,所以腹部超音波與 BISAP 不計分。
+     遊戲設定(待急診醫師覆核):止痛 10 分鐘後疼痛 9 → 4;輸液 15 分鐘後心搏 112 → 96。 */
+  const APPAIN = { since: { ids: ['opioid', 'ketorolac', 'apap_iv'], m: 10 } };
+  const APFL = { since: { ids: ['fluids'], m: 15 } };
+  OC.cases.ap_gall = {
+    fam: 'abd', age: 46, sex: 'F', arrive: 'walk', cc: ['上腹痛到背後,吐了好幾次', 'Upper abdominal pain through to the back, with repeated vomiting'],
+    triage: { lv: 2, why: ['劇烈上腹痛(9 分),心搏 112', 'Severe upper abdominal pain (score 9), HR 112'] },
+    emt: ['檢傷:46 歲女性,昨晚吃完喜酒後開始上腹痛,痛到背後,彎著腰比較好。吐了五六次。血壓 108/66、心搏 112、呼吸 20/分、SpO₂ 98%、體溫 37.4°C。',
+      'Triage: 46-year-old woman with upper abdominal pain since a wedding banquet last night, going through to the back and eased by bending forward. Vomited five or six times. BP 108/66, HR 112, RR 20/min, SpO₂ 98%, temperature 37.4°C.'],
+    course: [
+      { v: { sbp: 108, dbp: 66, hr: 112, rr: 20, spo2: 98, t: 37.4, gcs: 15, pain: 9 } },
+      { w: APPAIN, v: { pain: 4, hr: 104 } },
+      { w: APFL, v: { sbp: 118, dbp: 70, hr: 96 } }
+    ],
+    events: [
+      { id: 'pain', w: APPAIN, say: ['(病人)打了止痛藥之後好多了,剩下悶悶的痛。', '(Patient) Much better since the painkiller. Just a dull ache left.'] }
+    ],
+    hx: [
+      h('pain', 'pt', ['痛在哪裡?怎麼個痛法?', 'Where is the pain, and what is it like?'], ['心窩這邊,像一條帶子勒住,一直痛到背後,躺平更痛、彎著腰比較好。從昨晚吃完喜酒大概兩小時開始,越來越痛,吐了五六次,吐完也沒有比較好。', 'Right here in the pit of my stomach, like a band tightening, going straight through to my back; worse lying flat and better bent over. It started about two hours after the banquet last night and has kept building. I have vomited five or six times and it does not help.'],
+        { k: 1, imp: ['上腹帶狀痛、痛到背後:符合胰臟炎的典型腹痛(診斷標準之一)', 'Band-like epigastric pain through to the back: the typical pain of pancreatitis (one diagnostic criterion)'] }),
+      h('etio', 'pt', ['平常喝酒嗎?有沒有膽結石?以前這樣痛過嗎?', 'Do you drink? Any gallstones? Have you had this pain before?'], ['不喝酒,昨天也只喝果汁。兩年前健康檢查說有膽結石,沒有處理。之前吃油的東西偶爾右上腹悶痛,半小時就好。', 'I do not drink, and yesterday I only had juice. A health check two years ago found gallstones that were never dealt with. I sometimes get a dull ache under my right ribs after greasy food that settles in half an hour.'],
+        { k: 1, imp: ['已知膽結石、不喝酒:最可能是膽結石引起', 'Known gallstones and no alcohol: gallstones are the likely cause'] }),
+      h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['沒有慢性病,沒有長期用藥。腎功能去年正常。沒有藥物過敏。', 'No chronic illness and no regular medication. Normal renal function last year. No drug allergies.'],
+        { k: 1, imp: ['腎功能正常、沒有過敏:止痛藥選擇沒有限制', 'Normal renal function and no allergies: no restriction on the choice of analgesic'] }),
+      h('sx', 'pt', ['有沒有發燒、畏寒、皮膚變黃、胸悶或喘?最後一次月經?', 'Any fever, chills, yellow skin, chest tightness or breathlessness? Your last period?'], ['沒有發燒畏寒,沒有變黃。沒有胸悶,不會喘。月經上週剛結束。', 'No fever or chills, and I have not turned yellow. No chest tightness or breathlessness. My period finished last week.'])
+    ],
+    pe: {
+      gen: [{ f: ['痛苦面容,彎腰抱著肚子', 'In distress, bent forward holding her abdomen'], abn: 1 }],
+      heent: [{ f: ['鞏膜沒有黃疸;口腔黏膜乾', 'No scleral icterus; dry mucous membranes'], abn: 1, k: 1, imp: ['黏膜乾加上心搏快:有低血容的徵象', 'Dry mucous membranes with tachycardia: signs of hypovolemia'] }],
+      chest: [{ f: ['兩側呼吸音清楚', 'Clear breath sounds on both sides'] }],
+      heart: [{ f: ['心搏過速、規則', 'Tachycardic and regular'], abn: 1 }],
+      abd: [{ f: ['上腹部明顯壓痛,輕微肌肉緊繃,沒有反彈痛;Murphy 徵象陰性;腸音減少', 'Marked epigastric tenderness with mild guarding and no rebound; Murphy sign negative; reduced bowel sounds'], abn: 1, k: 1, imp: ['上腹壓痛但沒有腹膜炎,Murphy 陰性:比較不像穿孔或膽囊炎', 'Epigastric tenderness without peritonitis and a negative Murphy sign: perforation and cholecystitis are less likely'] }],
+      back: [{ f: ['沒有肋脊角敲痛', 'No costovertebral angle tenderness'] }],
+      ext: [{ f: ['四肢溫暖,微血管回填 2 秒', 'Warm limbs with capillary refill of 2 seconds'] }],
+      neuro: [{ f: ['意識清楚', 'Alert'] }],
+      skin: [{ f: ['沒有黃疸;腰側與肚臍周圍沒有瘀斑', 'No jaundice; no flank or periumbilical bruising'] }]
+    },
+    res: {
+      lipase: [{ r: ['Lipase 2,140 U/L(正常上限 60)', 'Lipase 2,140 U/L (upper limit of normal 60)'], abn: 1, k: 1, imp: ['超過正常上限 3 倍,加上典型腹痛:三項標準符合兩項,診斷成立,不需要靠 CT', 'More than 3 times the upper limit, with typical pain: two of three criteria are met and the diagnosis is made without a CT'] }],
+      chem: [{ r: ['Na 138、K 3.8、BUN 24、肌酸酐 0.9 mg/dL、Ca 8.9、AST 168、ALT 212、總膽紅素 1.4、三酸甘油酯 148', 'Na 138, K 3.8, BUN 24, creatinine 0.9 mg/dL, Ca 8.9, AST 168, ALT 212, total bilirubin 1.4, triglycerides 148'], abn: 1, k: 1, imp: ['ALT 上升支持膽結石病因;腎功能正常', 'A raised ALT supports a gallstone cause; renal function is normal'] }],
+      cbc: [{ r: ['WBC 13,200、Hb 15.2、Hct 46%、血小板 264,000', 'WBC 13,200, Hb 15.2, Hct 46%, platelets 264,000'], abn: 1 }],
+      vbg: [{ r: ['pH 7.38、HCO₃ 22、乳酸 1.8', 'pH 7.38, HCO₃ 22, lactate 1.8'] }],
+      ecg: [{ r: ['竇性心搏過速 112/分,沒有 ST 變化', 'Sinus tachycardia 112/min, no ST changes'], abn: 1 }],
+      trop: [{ r: ['高敏感度 troponin 正常範圍', 'High-sensitivity troponin within the normal range'] }],
+      upt: [{ r: ['陰性', 'Negative'] }],
+      cxr: [{ r: ['沒有橫膈下游離氣體,肺野清晰', 'No free air under the diaphragm, clear lung fields'] }],
+      pocus: [{ r: ['膽囊內多顆結石,膽囊壁不厚;總膽管 5 mm;沒有腹水', 'Several stones in the gallbladder with a normal wall; common bile duct 5 mm; no ascites'], abn: 1, k: 1, imp: ['膽結石、總膽管沒有擴張、膽囊壁不厚:沒有膽管炎或膽囊炎的證據', 'Gallstones with a normal duct and gallbladder wall: no evidence of cholangitis or cholecystitis'] }],
+      ct_abd: [{ r: ['胰臟瀰漫性腫大、周圍脂肪浸潤;沒有壞死或積液;膽囊結石', 'Diffusely swollen pancreas with peripancreatic stranding; no necrosis or collections; gallbladder stones'], abn: 1 }]
+    },
+    consult: {
+      gi: [{ r: ['腸胃科:膽結石胰臟炎,目前看起來是輕症。乳酸林格氏液先給一個 10 mL/kg 的量,之後用中等速度,不要猛灌;止痛給足。沒有膽管炎、沒有感染證據,不用抗生素。想吃就可以早點開始吃,不必禁食到 lipase 正常。住院後再安排膽囊切除。', 'Gastroenterology: gallstone pancreatitis that looks mild so far. Give a 10 mL/kg bolus of lactated Ringer and then a moderate rate, not aggressive fluids; treat the pain properly. With no cholangitis and no evidence of infection she needs no antibiotics. She can start eating early if she feels able, without fasting until the lipase is normal. We will arrange cholecystectomy after admission.'] }],
+      gs: [{ r: ['一般外科:沒有腹膜炎、沒有游離氣體,不需要緊急手術。這次住院期間再安排膽囊切除。', 'General surgery: no peritonitis and no free air, so no emergency surgery. We will arrange cholecystectomy during this admission.'] }]
+    },
+    dxOpts: ['pancreatitis', 'cholecystitis', 'cholangitis', 'perf', 'pud', 'stemi', 'mesenteric'],
+    esc: [
+      { id: 'worse', ok: 1, t: ['血壓下降、尿量變少、喘或血氧下降 → 立刻通知醫師(可能轉為重症)', 'A falling pressure, less urine, breathlessness or a falling saturation → notify the physician at once (it may be turning severe)'] },
+      { id: 'fever', ok: 1, t: ['發燒畏寒或皮膚變黃 → 通知醫師(要想到膽管炎)', 'Fever with chills or yellow skin → notify the physician (think of cholangitis)'] },
+      { id: 'npo', ok: 0, t: ['嚴格禁食,等 lipase 降到正常才可以吃東西', 'Strictly nil by mouth until the lipase is back to normal'] }
+    ],
+    nextOk: ['lipase', 'fluids', 'opioid', 'chem', 'ecg', 'pocus'],
+    sbar: ['46 歲女性,已知膽結石、不喝酒。昨晚大餐後上腹帶狀痛到背後,嘔吐多次。到院血壓 108/66、心搏 112、體溫 37.4°C,上腹壓痛但沒有腹膜炎。Lipase 2,140(正常上限 60),ALT 212、總膽紅素 1.4、肌酸酐 0.9;超音波膽囊結石、總膽管 5 mm。已給乳酸林格氏液與止痛,疼痛 9 → 4、心搏 96。沒有感染證據,未給抗生素。收住院,可早期進食,住院期間安排膽囊切除。',
+      '46-year-old woman with known gallstones who does not drink. Band-like epigastric pain through to the back after a large meal last night, with repeated vomiting. On arrival BP 108/66, HR 112, temperature 37.4°C, epigastric tenderness without peritonitis. Lipase 2,140 (upper limit 60), ALT 212, total bilirubin 1.4, creatinine 0.9; ultrasound shows gallbladder stones and a 5 mm common bile duct. Lactated Ringer and analgesia given, pain 9 → 4 and HR 96. No evidence of infection and no antibiotics given. For admission, early feeding, and cholecystectomy during this stay.'],
+    rules: {
+      dx: { core: ['pancreatitis'], must: ['pancreatitis'], confirm: { any: ['lipase', 'ct_abd'] }, verify: { any: ['ord:lipase', 'ord:ct_abd'] } },
+      tx: [
+        { l: ['驗 lipase 確立診斷', 'Lipase checked to establish the diagnosis'], w: { done: 'lipase' }, src: 'R84', why: ['三項標準取兩項:典型腹痛、lipase 或 amylase 超過正常上限 3 倍、影像;影像保留給診斷有疑問的時候', 'Two of three criteria: typical pain, lipase or amylase more than 3 times the upper limit, or imaging; imaging is kept for diagnostic doubt'] },
+        { l: ['輸液(中等量,首選乳酸林格氏液)', 'Fluids (moderate, lactated Ringer preferred)'], w: { done: 'fluids' }, src: 'R84', ev: 'part', evn: ['原文是 1.5 mL/kg/h,到院有低血容徵象時先給 10 mL/kg 於 2 小時內,並以乳酸林格氏液為首選;遊戲的醫囑是「等張晶體液快速輸注」,沒有分速度與溶液種類', 'The source is 1.5 mL/kg/h, preceded by a 10 mL/kg bolus over 2 hours when there are signs of hypovolemia on admission, with lactated Ringer as the fluid of choice; the game order is an "isotonic crystalloid bolus" without rates or fluid types'], why: ['她心搏 112、黏膜乾,有低血容徵象;但積極大量輸液已不建議', 'With a heart rate of 112 and dry mucous membranes she shows hypovolemia; aggressive high-volume fluids, however, are no longer recommended'] },
+        { l: ['給止痛藥', 'Analgesia given'], w: { any: ['opioid', 'ketorolac', 'apap_iv'] }, src: 'R84', why: ['原文:多模式止痛,以非類固醇消炎藥和/或鴉片類為基礎;腎衰竭時非類固醇消炎藥要小心或避免(她的腎功能正常)', 'The source: multimodal analgesia based on NSAIDs and/or opioids; NSAIDs are used carefully or avoided in renal failure (her renal function is normal)'] },
+        { l: ['沒有感染證據:不給預防性抗生素', 'No evidence of infection: no prophylactic antibiotics'], w: { notDone: ['abx'] }, src: 'R84', why: ['原文:不建議常規預防性抗生素;抗生素保留給疑似或確定的感染性胰臟壞死、急性膽管炎或其他胰外感染', 'The source: routine prophylactic antibiotics are not recommended; antibiotics are reserved for suspected or confirmed infected necrosis, acute cholangitis or other extrapancreatic infection'] }
+      ],
+      re: [
+        { l: ['止痛後重新評估', 'Reassessed after analgesia'], w: { re: { what: ['vit'], after: ['opioid', 'ketorolac', 'apap_iv'] } }, src: 'R84', ev: 'part', evn: ['原文是依疼痛控制與臨床進展逐步調整止痛藥,並在低血容持續或出現時重複輸液;沒有寫重測間隔,本關只要求止痛後至少重測一次', 'The source adjusts analgesia stepwise by pain control and clinical progress and repeats the bolus if hypovolemia persists or appears; it gives no interval, and this stage asks only for one recheck after analgesia'], why: ['痛沒有壓下來要升階;血壓、尿量變差要想到重症', 'Pain that is not controlled needs escalation; a falling pressure or urine output suggests severe disease'] }
+      ],
+      resp: [{ w: APPAIN, ok: ['improved', 'partial'] }, { ok: ['partial', 'na', 'worse'] }],
+      dispo: [{ ok: ['ward', 'obs'] }],
+      crit: [
+        { id: 'home', l: ['讓急性胰臟炎、還有低血容徵象的病人返家', 'A patient with acute pancreatitis and signs of hypovolemia sent home'], w: { dispo: 'home' }, ev: 'part', evn: ['今天讀到的聲明句沒有直接寫「不可返家」;依據是輸液建議(住院期間依低血容與否重複給)與嚴重度要依器官衰竭與併發症的出現來判定', 'The statements read today do not say "do not discharge" in so many words; this rests on the fluid statement (boluses repeated during hospitalization as hypovolemia dictates) and on severity being judged by organ failure and complications as they appear'], fix: ['2026 伊比利–拉丁美洲指引:嚴重度要依器官衰竭與局部/全身併發症的有無來判定,早期預測的準確度有限;輸液在住院期間依低血容與否調整', '2026 Ibero-Latin American guideline: severity is judged by organ failure and local or systemic complications, early prediction has limited accuracy, and fluids are adjusted during hospitalization according to hypovolemia'], src: 'R84' }
+      ]
+    }
+  };
 })();
