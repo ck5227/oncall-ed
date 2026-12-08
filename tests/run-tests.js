@@ -805,12 +805,51 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     const s2 = zr((X, b) => { ask(X, b, 'wife'); ord(X, b, 'poc_glu', 'ct_head', 'cbc'); a(X, { type: 'wait', m: 16 }); q2 = gv(X, b); return { working: 'status_epi', resp: 'worse', dispo: 'icu', esc: ['again', 'resp'] }; });
     ok(s2.crit && !s2.pass && q2.spo2 === 82, '只抽血、排 CT,15 分鐘沒給 benzodiazepine:SpO₂ 82%,列為重大安全錯誤');
     const s3 = zr((X, b) => { ask(X, b, 'wife'); exam(X, b, 'gen'); ord(X, b, 'benzo', 'poc_glu', 'o2'); a(X, { type: 'wait', m: 12 }); a(X, { type: 'vitals', bed: b }); q3 = gv(X, b); return { working: 'status_epi', resp: 'partial', dispo: 'icu', esc: ['again', 'resp'] }; });
-    ok(!s3.crit && !s3.pass && q3.gcs === 3, '只打 benzodiazepine、還在抽卻沒接第二線:不是重大錯誤,但不過關(病人仍在抽搐)');
+    ok(!s3.crit && !s3.pass && q3.gcs === 3, '只打一劑 benzodiazepine、還在抽卻沒有再打也沒接第二線:不是重大錯誤,但不過關(病人仍在抽搐)');
     const s4 = zr((X, b) => { ask(X, b, 'wife'); ord(X, b, 'asm_iv', 'poc_glu'); a(X, { type: 'wait', m: 15 }); return { working: 'status_epi', resp: 'worse', dispo: 'icu', esc: ['again', 'resp'] }; });
     ok(s4.crit && !s4.pass, '跳過 benzodiazepine 直接給第二線藥:列為重大安全錯誤');
+    let q5; const s5 = zr((X, b) => { ask(X, b, 'wife'); exam(X, b, 'gen'); ord(X, b, 'benzo', 'poc_glu', 'o2', 'monitor'); a(X, { type: 'wait', m: 7 }); ord(X, b, 'benzo2'); a(X, { type: 'wait', m: 15 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); q5 = gv(X, b); return { working: 'status_epi', resp: 'improved', dispo: 'icu', esc: ['again', 'resp'] }; });
+    ok(s5.pass && !s5.crit && s5.total === s1.total && q5.spo2 === 97, '第一劑之後還在抽,足量再打一次 benzodiazepine(不接第二線):一樣過關,抽搐停止');
     const c = OC.cases.se_convulsive, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
     ok(rz.length === 4 && rz.every((r) => r.src === 'R80') && OC.REFREAD.R80 && /American Epilepsy Society/.test(OC.REFS.R80[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_se_convulsive') && OC.stages.filter((s) => s.quick).length >= 24, rz.length + ' 條計分規則全部引用 AES 2016 指引(R80)並記錄讀了哪些部分;一床快診共 ' + OC.stages.filter((s) => s.quick).length + ' 題');
     ok(!E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => E.stage(sid).beds.some((bd) => ['men_bact', 'se_convulsive'].includes(bd.c))), '毒物前後測兩卷都不含這兩題');
+  }
+
+  log('\n【測試 37】新增急診常見病例:COPD 急性惡化合併高碳酸血症(氧氣滴定到 88–92%、NIV;計分依 GOLD 2023)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_copd_co2'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let q1, q2;
+    const good = (X, b, skip) => { ask(X, b, 'dau', 'chart'); exam(X, b, 'chest', 'neuro'); ord.apply(null, [X, b].concat(['o2_ctrl', 'vbg', 'neb', 'steroid', 'abx', 'niv', 'monitor', 'cxr'].filter((x) => x !== skip))); a(X, { type: 'wait', m: 22 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); };
+    const c1 = zr((X, b) => { good(X, b); q1 = gv(X, b); return { working: 'copd', resp: 'improved', dispo: 'icu', esc: ['drowsy', 'gas'] }; });
+    ok(c1.pass && !c1.crit && c1.total >= 85 && q1.gcs === 15 && q1.spo2 === 91, '控制性氧氣、血液氣體、支氣管擴張劑、類固醇、抗生素、NIV、重測、住加護:過關(' + c1.total + ' 分),意識恢復、SpO₂ 91%');
+    const c2 = zr((X, b) => { ask(X, b, 'dau'); ord(X, b, 'vbg', 'cxr', 'neb', 'steroid'); a(X, { type: 'wait', m: 16 }); q2 = gv(X, b); return { working: 'copd', resp: 'worse', dispo: 'icu', esc: ['drowsy', 'gas'] }; });
+    ok(c2.crit && !c2.pass && q2.gcs === 10 && q2.rr === 12 && q2.spo2 === 100, '面罩氧氣 15 L 一直沒調:15 分鐘後 GCS 10、呼吸 12/分(SpO₂ 仍 100%),列為重大安全錯誤');
+    const c3 = zr((X, b) => { good(X, b, 'niv'); return { working: 'copd', resp: 'partial', dispo: 'icu', esc: ['drowsy', 'gas'] }; });
+    ok(!c3.crit && !c3.pass, 'pH 7.25 又嗜睡卻沒有開始 NIV:不是重大錯誤,但治療門檻不過(' + c3.total + ' 分)');
+    const c4 = zr((X, b) => { good(X, b); return { working: 'copd', resp: 'improved', dispo: 'home', esc: ['drowsy', 'gas'] }; });
+    ok(c4.crit && !c4.pass, '急性呼吸衰竭返家:列為重大安全錯誤');
+    const c = OC.cases.copd_co2, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.length === 9 && rz.every((r) => r.src === 'R81') && OC.REFREAD.R81 && /GOLD Executive Summary/.test(OC.REFS.R81[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_copd_co2'), rz.length + ' 條計分規則全部引用 GOLD 2023 執行摘要(R81)並記錄讀了哪些部分;放在一床快診(PGY 以上)');
+  }
+
+  log('\n【測試 38】新增急診常見病例:勞動型熱中暑(量肛溫、快速降溫、輸液;計分依 2020 專家共識)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_heat_exert'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let q1, q2, q3;
+    const good = (X, b, how, extra) => { ask(X, b, 'friend', 'pmh'); exam(X, b, 'skin', 'heent'); ord.apply(null, [X, b, 'temp_core', how, 'fluids', 'monitor', 'poc_glu'].concat(extra || [])); a(X, { type: 'wait', m: 20 }); ord(X, b, 'temp_core'); a(X, { type: 'wait', m: 3 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); };
+    const h1 = zr((X, b) => { good(X, b, 'cool_ice'); q1 = gv(X, b); return { working: 'heatstroke', resp: 'improved', dispo: 'icu', esc: ['rehot', 'cns'] }; });
+    ok(h1.pass && !h1.crit && h1.total >= 85 && q1.t === 38.2 && q1.gcs === 13, '量肛溫、冷水浸泡、輸液、重量肛溫、住加護:過關(' + h1.total + ' 分),GCS 13');
+    const h2 = zr((X, b) => { good(X, b, 'cool_evap'); return { working: 'heatstroke', resp: 'improved', dispo: 'icu', esc: ['rehot', 'cns'] }; });
+    ok(h2.pass && !h2.crit && h2.total === h1.total, '改用噴水加風扇的蒸散降溫:一樣過關');
+    const h3 = zr((X, b) => { good(X, b, 'cool_pack'); q3 = gv(X, b); return { working: 'heatstroke', resp: 'partial', dispo: 'icu', esc: ['rehot', 'cns'] }; });
+    ok(!h3.pass && !h3.crit && q3.gcs === 6, '只放冰袋:降溫太慢,20 分鐘後仍抽搐、GCS 6;不是重大錯誤,但不過關');
+    const h4 = zr((X, b) => { ask(X, b, 'friend'); ord(X, b, 'ct_head', 'cbc', 'chem', 'fluids', 'apap_iv'); a(X, { type: 'wait', m: 22 }); q2 = gv(X, b); return { working: 'heatstroke', resp: 'worse', dispo: 'icu', esc: ['rehot', 'cns'] }; });
+    ok(h4.crit && !h4.pass && q2.gcs === 6, '只排檢查、打退燒藥,完全沒有主動降溫:抽搐、GCS 6,列為重大安全錯誤');
+    const h5 = zr((X, b) => { good(X, b, 'cool_ice', ['ketorolac']); return { working: 'heatstroke', resp: 'improved', dispo: 'icu', esc: ['rehot', 'cns'] }; });
+    ok(!h5.crit && !h5.pass, '降溫都做了但加打退燒藥:不是重大錯誤,治療門檻不過(' + h5.total + ' 分)');
+    const c = OC.cases.heat_exert, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.length === 7 && rz.every((r) => r.src === 'R82') && OC.REFREAD.R82 && /heat stroke in China/.test(OC.REFS.R82[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_heat_exert') && OC.stages.filter((s) => s.quick).length >= 26, rz.length + ' 條計分規則全部引用 2020 專家共識(R82)並記錄讀了哪些部分;一床快診共 ' + OC.stages.filter((s) => s.quick).length + ' 題');
+    ok(!E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => E.stage(sid).beds.some((bd) => ['copd_co2', 'heat_exert'].includes(bd.c))), '毒物前後測兩卷都不含這兩題');
   }
 
   log('\n【測試 31】紙上演練:進診間前先寫打算,回顧時和實際處置對照(不計分)');

@@ -1062,7 +1062,7 @@
      men_bact:成人社區型急性細菌性腦膜炎。虛構病例,沒有病例報告當藍本。
      計分依德國 2023 年 S2k 指引英文節譯版(R79):抗生素盡早(到院 1 小時內)、給抗生素前先抽兩套血液培養、合併 dexamethasone 10 mg;
      嚴重意識障礙、新的局部神經學缺損或新發抽搐的病人,先做頭部 CT 再做腰椎穿刺,而且抽完血液培養就先給 dexamethasone 與抗生素,不等 CT 與腰椎穿刺。
-     原文的經驗性抗生素是 ceftriaxone 加 ampicillin(台灣常見做法可能不同,待覆核);aciclovir(建議 18)與隔離措施本關不計分。
+     原文的經驗性抗生素是 ceftriaxone 加 ampicillin,頭孢子菌素抗藥性肺炎鏈球菌比例高的地區再加 vancomycin 或 rifampicin;台灣會加 vancomycin(急診醫師 2026-12-08 裁定);aciclovir(建議 18)與隔離措施本關不計分。
      遊戲設定(待急診醫師覆核):40 分鐘還沒給抗生素,再抽搐一次、GCS 掉到 9。 */
   Object.assign(OC.REFS, {
     R79: ['Klein M, Abdel-Hadi C, Bühler R, et al. German guidelines on community-acquired acute bacterial meningitis in adults. Neurol Res Pract 2023;5:44. doi:10.1186/s42466-023-00264-6 (PMC10470134)', '2023'],
@@ -1071,6 +1071,7 @@
   Object.assign(OC.ORD, {
     dexa: o(['Dexamethasone 10 mg 靜脈注射', 'Dexamethasone 10 mg IV'], 'tx', 3, 0, null, ['德國指引:dexamethasone 10 mg 靜脈注射、一天四次,第一劑在抗生素之前或同時給', 'German guideline: dexamethasone 10 mg IV four times a day, the first dose immediately before or with the antibiotic'], 'R79'),
     lp: o(['腰椎穿刺(腦脊髓液檢查)', 'Lumbar puncture (CSF analysis)'], 'bed', 15, 20, ['腦脊髓液清澈;白血球 2/µL、蛋白 30 mg/dL、葡萄糖 65 mg/dL', 'Clear CSF; white cells 2/µL, protein 30 mg/dL, glucose 65 mg/dL']),
+    benzo2: o(['再給一次靜脈 benzodiazepine(第一劑之後還在抽)', 'Repeat IV benzodiazepine (still convulsing after the first dose)'], 'tx', 2, 0),
     asm_iv: o(['第二線抗癲癇藥靜脈輸注(levetiracetam、fosphenytoin 或 valproate)', 'Second-line IV antiseizure drug (levetiracetam, fosphenytoin or valproate)'], 'tx', 5, 0)
   });
   Object.assign(OC.DX, {
@@ -1127,7 +1128,7 @@
     consult: {
       neuro: [{ r: ['神經內科:聽起來是細菌性腦膜炎。她意識不好又抽搐過,腰椎穿刺前先照 CT;血液培養抽完,dexamethasone 和抗生素現在就打,不要等 CT 和腦脊髓液。還不能排除疱疹病毒腦炎之前,aciclovir 也一起加。', 'Neurology: this sounds like bacterial meningitis. With her conscious level and the seizure, get a CT before the lumbar puncture; once the blood cultures are drawn, give dexamethasone and antibiotics now and do not wait for the CT or the CSF. Add aciclovir as well until herpes encephalitis is excluded.'] }],
       icu: [{ r: ['加護病房:細菌性腦膜炎又有意識障礙,初期併發症多,收到我們這裡觀察。', 'ICU: bacterial meningitis with impaired consciousness has many early complications, so she comes to us for observation.'] }],
-      med: [{ r: ['感染科:經驗性抗生素先用第三代頭孢子菌素加 ampicillin(她 58 歲,要涵蓋李斯特菌),合併 dexamethasone;耳朵那邊請耳鼻喉科看要不要引流。', 'Infectious diseases: start a third-generation cephalosporin plus ampicillin empirically (at 58 she needs Listeria cover), with dexamethasone; ask ENT whether the ear needs drainage.'] }]
+      med: [{ r: ['感染科:經驗性抗生素用 ceftriaxone 加 vancomycin,再加 ampicillin(她 58 歲,要涵蓋李斯特菌),合併 dexamethasone;耳朵那邊請耳鼻喉科看要不要引流。', 'Infectious diseases: give ceftriaxone plus vancomycin empirically, with ampicillin as well (at 58 she needs Listeria cover), and dexamethasone; ask ENT whether the ear needs drainage.'] }]
     },
     dxOpts: ['meningitis', 'sepsis', 'stroke', 'ich', 'seizure', 'alcohol', 'hypo'],
     esc: [
@@ -1141,7 +1142,7 @@
     rules: {
       dx: { core: ['meningitis'], syn: ['sepsis'], must: ['meningitis'], confirm: { or: [{ done: 'pe:heent' }, { done: 'hx:husband' }] }, verify: { any: ['pe:heent', 'pe:neuro', 'ord:lp', 'ord:ct_head'] } },
       tx: [
-        { l: ['到院 60 分鐘內給經驗性抗生素', 'Empiric antibiotics within 60 minutes of arrival'], w: { within: { abx: 60 } }, src: 'R79', why: ['延後給抗生素與預後不良有關;原文的經驗性組合是 ceftriaxone 加 ampicillin', 'Delayed antibiotics are associated with a worse outcome; the source regimen is ceftriaxone plus ampicillin'] },
+        { l: ['到院 60 分鐘內給經驗性抗生素', 'Empiric antibiotics within 60 minutes of arrival'], w: { within: { abx: 60 } }, src: 'R79', why: ['延後給抗生素與預後不良有關;原文的經驗性組合是 ceftriaxone 加 ampicillin,抗藥性肺炎鏈球菌比例高的地區再加 vancomycin。台灣會加 vancomycin', 'Delayed antibiotics are associated with a worse outcome; the source regimen is ceftriaxone plus ampicillin, with vancomycin added where resistant pneumococci are common. In Taiwan vancomycin is added'] },
         { l: ['給抗生素之前先抽血液培養', 'Blood cultures drawn before the antibiotics'], w: { done: 'bcx', before: ['bcx', 'abx'] }, src: 'R79', why: ['原文:所有疑似病人在開始抗生素前至少抽兩套血液培養', 'The source: at least two sets of blood cultures from every suspected patient before antibiotics are started'] },
         { l: ['合併 dexamethasone', 'Dexamethasone given as well'], w: { done: 'dexa' }, src: 'R79', why: ['原文:dexamethasone 10 mg 在抗生素之前或同時給;已經先打抗生素的話,幾小時內補上仍可考慮', 'The source: dexamethasone 10 mg immediately before or with the antibiotic; if antibiotics went in first it may still be considered within a few hours'] },
         { l: ['意識障礙又新發抽搐:腰椎穿刺前先做頭部 CT', 'Impaired consciousness and a new seizure: CT head before any lumbar puncture'], w: { or: [{ notDone: ['lp'] }, { done: 'ct_head', before: ['ct_head', 'lp'] }] }, src: 'R79', ev: 'part', evn: ['原文是「嚴重意識障礙、新的局部神經學缺損或新發癲癇發作的病人,建議腰椎穿刺前先做頭部 CT,沒有禁忌就立刻做腰椎穿刺」;一班 90 分鐘不一定做得到腰椎穿刺,本關沒做腰椎穿刺也算通過', 'The source recommends CT before lumbar puncture in patients with severely impaired consciousness, new focal deficits or new seizures, followed at once by the puncture if nothing contraindicates it; a 90-minute shift may not reach the puncture, so this stage also passes when no puncture is done'], why: ['這三種情況可能有顱內壓升高,直接穿刺理論上有風險', 'These three settings may mean raised intracranial pressure, where a puncture is a theoretical risk'] }
@@ -1162,11 +1163,11 @@
      se_convulsive:已知癲癇、斷藥三天的成人癲癇重積狀態。虛構病例,沒有病例報告當藍本。
      計分依美國癲癇學會 2016 年指引(R80)的處置流程段落:抽搐滿 5 分鐘給 benzodiazepine(A 級);滿 20 分鐘還在抽進入第二線(fosphenytoin、valproate 或 levetiracetam,三者沒有證據分出優劣)。
      流程圖本身(含穩定期的處置項目與各藥劑量)今天沒有讀到文字,所以測血糖、給氧、劑量都不以這份指引計分。
-     本關的簡化:原文允許靜脈 lorazepam/diazepam 以足量重複一次,遊戲沒有做「再打一次」,benzodiazepine 打了還在抽就接第二線。
-     遊戲設定(待急診醫師覆核):benzodiazepine 5 分鐘後仍在抽;第二線藥 8 分鐘後停止;15 分鐘沒給 benzodiazepine,SpO₂ 掉到 82%。 */
+     第一劑 benzodiazepine 之後還在抽:足量再打一次(原文:靜脈 lorazepam/diazepam 可足量重複一次,A 級)或接第二線藥,兩者都算對(急診醫師 2026-12-08 裁定)。
+     遊戲設定(待急診醫師覆核):第一劑 benzodiazepine 5 分鐘後仍在抽;再打一次或第二線藥 8 分鐘後停止;15 分鐘沒給 benzodiazepine,SpO₂ 掉到 82%。 */
   const SELATE = { t: 15, notDone: ['benzo'] };
-  const SESTILL = { since: { ids: ['benzo'], m: 5 }, not: { done: ['benzo'], since: { ids: ['asm_iv'], m: 8 } } };
-  const SESTOP = { done: ['benzo'], since: { ids: ['asm_iv'], m: 8 } };
+  const SESTILL = { since: { ids: ['benzo'], m: 5 }, not: { done: ['benzo'], since: { ids: ['benzo2', 'asm_iv'], m: 8 } } };
+  const SESTOP = { done: ['benzo'], since: { ids: ['benzo2', 'asm_iv'], m: 8 } };
   OC.cases.se_convulsive = {
     fam: 'ams', age: 34, sex: 'M', arrive: '119', cc: ['全身抽搐停不下來', 'A generalized seizure that will not stop'],
     triage: { lv: 1, why: ['持續全身抽搐超過 10 分鐘', 'Continuous generalized seizure for over 10 minutes'] },
@@ -1179,8 +1180,8 @@
     ],
     events: [
       { id: 'hypox', w: SELATE, alert: 1, say: ['(護理師)醫師!他還在抽,嘴唇發紫,SpO₂ 掉到 82%!到現在什麼藥都還沒給。', '(Nurse) Doctor! He is still convulsing, his lips are blue and the SpO₂ is down to 82%! He still has not been given anything.'] },
-      { id: 'still', w: SESTILL, alert: 1, say: ['(護理師)Benzodiazepine 打完五分鐘了,他還在抽,沒有停。', '(Nurse) It is five minutes since the benzodiazepine and he is still convulsing. It has not stopped.'] },
-      { id: 'stop', w: SESTOP, say: ['(護理師)第二線藥滴完,抽搐停了。現在呼吸平順、SpO₂ 97%,人還沒醒,痛刺激會縮手。', '(Nurse) The second-line drug is in and the seizure has stopped. He is breathing evenly with an SpO₂ of 97%; not awake yet, but he withdraws to pain.'] }
+      { id: 'still', w: SESTILL, alert: 1, say: ['(護理師)Benzodiazepine 打完五分鐘了,他還在抽,沒有停。要再打一次,還是接第二線藥?', '(Nurse) It is five minutes since the benzodiazepine and he is still convulsing. It has not stopped. Do you want a repeat dose or a second-line drug?'] },
+      { id: 'stop', w: SESTOP, say: ['(護理師)藥打完之後,抽搐停了。現在呼吸平順、SpO₂ 97%,人還沒醒,痛刺激會縮手。', '(Nurse) After that dose the seizure has stopped. He is breathing evenly with an SpO₂ of 97%; not awake yet, but he withdraws to pain.'] }
     ],
     hx: [
       h('wife', 'fam', ['(太太)他的癲癇平常怎麼樣?最近藥有沒有吃?', '(Wife) How is his epilepsy usually? Has he been taking his medicine?'], ['他十幾歲就有癲癇,吃 levetiracetam,平常一年發作不到一次,每次一兩分鐘就停。這禮拜藥吃完了還沒回診,已經三天沒吃。這次抽了十幾分鐘都沒停,從來沒有這樣過。', 'He has had epilepsy since his teens and takes levetiracetam; usually less than one seizure a year, each over in a minute or two. He ran out this week and has not been back to clinic, so he has missed three days. This time it has gone on for more than ten minutes without stopping, which has never happened before.'],
@@ -1212,7 +1213,7 @@
       ct_head: [{ r: ['沒有顱內出血或腫塊', 'No intracranial hemorrhage or mass'] }]
     },
     consult: {
-      neuro: [{ r: ['神經內科:抽超過 5 分鐘就是重積狀態。Benzodiazepine 足量先打;還在抽就接第二線,levetiracetam、fosphenytoin、valproate 都可以,不要只是一直等。再不停就要插管、上麻醉藥,收加護病房做腦波。', 'Neurology: more than 5 minutes is status. Give a full dose of benzodiazepine first; if he is still convulsing go on to a second-line drug, and levetiracetam, fosphenytoin or valproate will all do. Do not just wait. If that fails he needs intubation, anesthetic doses and intensive care with EEG.'] }],
+      neuro: [{ r: ['神經內科:抽超過 5 分鐘就是重積狀態。Benzodiazepine 足量先打;還在抽可以足量再打一次,或直接接第二線,levetiracetam、fosphenytoin、valproate 都可以,不要只是一直等。再不停就要插管、上麻醉藥,收加護病房做腦波。', 'Neurology: more than 5 minutes is status. Give a full dose of benzodiazepine first; if he is still convulsing, either repeat the full dose once or go straight to a second-line drug, and levetiracetam, fosphenytoin or valproate will all do. Do not just wait. If that fails he needs intubation, anesthetic doses and intensive care with EEG.'] }],
       icu: [{ r: ['加護病房:重積狀態停了也要觀察,還沒醒之前收我們這裡;第二線藥也壓不下來就先插管再上來。', 'ICU: even when status has stopped he needs watching, so he comes to us until he wakes; if the second-line drug fails, intubate first and then send him up.'] }]
     },
     dxOpts: ['status_epi', 'seizure', 'hypo', 'ich', 'meningitis', 'alcohol', 'sympath'],
@@ -1221,22 +1222,212 @@
       { id: 'resp', ok: 1, t: ['呼吸變淺、SpO₂ <92% → 立刻通知醫師(benzodiazepine 之後要注意呼吸)', 'Shallow breathing or SpO₂ <92% → notify the physician at once (watch respiration after a benzodiazepine)'] },
       { id: 'bite', ok: 0, t: ['再抽的話先塞壓舌板、把人壓住,等它自己停', 'If he seizes again, put in a tongue depressor, hold him down and wait for it to stop'] }
     ],
-    nextOk: ['benzo', 'poc_glu', 'o2', 'monitor'],
-    sbar: ['34 歲男性,已知癲癇,levetiracetam 斷藥三天。在家全身抽搐,到院時已持續約 12 分鐘。血糖 118。給靜脈 benzodiazepine 後仍在抽,接第二線抗癲癇藥後停止,全程約 30 分鐘。目前 GCS 8、SpO₂ 97%、呼吸平順。需觀察意識恢復與呼吸,再抽搐立刻通知;恢復原本的抗癲癇藥。',
-      '34-year-old man with known epilepsy who has missed levetiracetam for three days. Generalized seizure at home, ongoing for about 12 minutes on arrival. Glucose 118. Still convulsing after an IV benzodiazepine; stopped after a second-line antiseizure drug, about 30 minutes in all. Now GCS 8, SpO₂ 97%, breathing evenly. Needs observation of recovery and respiration, with immediate notification for any further seizure; restart his usual antiseizure medication.'],
+    nextOk: ['benzo', 'benzo2', 'asm_iv', 'poc_glu', 'o2', 'monitor'],
+    sbar: ['34 歲男性,已知癲癇,levetiracetam 斷藥三天。在家全身抽搐,到院時已持續約 12 分鐘。血糖 118。給靜脈 benzodiazepine 後仍在抽,再給一劑(或接第二線抗癲癇藥)後停止,全程約 30 分鐘。目前 GCS 8、SpO₂ 97%、呼吸平順。需觀察意識恢復與呼吸,再抽搐立刻通知;恢復原本的抗癲癇藥。',
+      '34-year-old man with known epilepsy who has missed levetiracetam for three days. Generalized seizure at home, ongoing for about 12 minutes on arrival. Glucose 118. Still convulsing after an IV benzodiazepine; stopped after a repeat dose (or a second-line antiseizure drug), about 30 minutes in all. Now GCS 8, SpO₂ 97%, breathing evenly. Needs observation of recovery and respiration, with immediate notification for any further seizure; restart his usual antiseizure medication.'],
     rules: {
       dx: { core: ['status_epi'], must: ['status_epi'], confirm: { or: [{ done: 'hx:wife' }, { done: 'pe:gen' }] }, verify: { any: ['pe:gen', 'ord:poc_glu', 'ord:benzo'] } },
       tx: [
-        { l: ['抽搐超過 5 分鐘:給 benzodiazepine', 'Seizure beyond 5 minutes: benzodiazepine given'], w: { done: 'benzo' }, src: 'R80', why: ['原文:肌肉注射 midazolam、靜脈 lorazepam 或靜脈 diazepam 是首選的第一線治療(A 級),要一次給足量', 'The source: IM midazolam, IV lorazepam or IV diazepam is the initial therapy of choice (level A), given as one adequate full dose'] },
-        { l: ['Benzodiazepine 之後還在抽:接第二線抗癲癇藥', 'Still convulsing after the benzodiazepine: second-line antiseizure drug given'], w: { done: 'asm_iv', before: ['benzo', 'asm_iv'] }, src: 'R80', ev: 'part', evn: ['原文是抽搐滿 20 分鐘進入第二線(fosphenytoin、valproate 或 levetiracetam),並允許靜脈 lorazepam/diazepam 先足量重複一次;遊戲沒有「再打一次」,benzodiazepine 之後還在抽就接第二線', 'The source moves to second therapy (fosphenytoin, valproate or levetiracetam) when the seizure reaches 20 minutes and allows IV lorazepam or diazepam to be repeated once at full dose first; the game has no repeat dose, so second-line follows a benzodiazepine that has not stopped the seizure'], why: ['到院時已抽 12 分鐘,benzodiazepine 之後早就超過 20 分鐘;三種第二線藥沒有證據分出優劣', 'He had been convulsing for 12 minutes on arrival, so he is well past 20 minutes after the benzodiazepine; no evidence favors one of the three options'] }
+        { l: ['抽搐超過 5 分鐘:給 benzodiazepine', 'Seizure beyond 5 minutes: benzodiazepine given'], w: { any: ['benzo', 'benzo2'] }, src: 'R80', why: ['原文:肌肉注射 midazolam、靜脈 lorazepam 或靜脈 diazepam 是首選的第一線治療(A 級),要一次給足量', 'The source: IM midazolam, IV lorazepam or IV diazepam is the initial therapy of choice (level A), given as one adequate full dose'] },
+        { l: ['第一劑之後還在抽:再打一次 benzodiazepine 或接第二線抗癲癇藥', 'Still convulsing after the first dose: repeat benzodiazepine or a second-line antiseizure drug given'], w: { done: 'benzo', or: [{ done: 'benzo2', before: ['benzo', 'benzo2'] }, { done: 'asm_iv', before: ['benzo', 'asm_iv'] }] }, src: 'R80', ev: 'part', evn: ['原文是靜脈 lorazepam/diazepam 可足量重複一次(A 級),抽搐滿 20 分鐘進入第二線(fosphenytoin、valproate 或 levetiracetam);本關兩條路都算對,沒有要求先重複再接第二線,也沒有檢查是否滿 20 分鐘', 'The source allows IV lorazepam or diazepam to be repeated once at full dose (level A) and moves to second therapy (fosphenytoin, valproate or levetiracetam) when the seizure reaches 20 minutes; this stage accepts either route, without requiring the repeat dose first or checking the 20-minute mark'], why: ['到院時已抽 12 分鐘;第一劑沒有效就要馬上有下一步,三種第二線藥沒有證據分出優劣', 'He had been convulsing for 12 minutes on arrival; a first dose that fails needs an immediate next step, and no evidence favors one of the three second-line options'] }
       ],
       re: [
-        { l: ['給第二線藥後重新評估生命徵象', 'Vital signs reassessed after the second-line drug'], w: { re: { what: ['vit'], after: ['asm_iv'] } }, src: 'R80', ev: 'part', evn: ['原文是「第二線治療應在 40 分鐘前看出有沒有反應」;沒有寫重測生命徵象的間隔,本關只要求給藥後至少重測一次', 'The source says the response to second therapy should be apparent by the 40-minute mark; it gives no interval for vital signs, and this stage asks only for one recheck after the drug'], why: ['沒停就要進第三線(麻醉劑量的藥物加上腦波監測)', 'If it has not stopped, third therapy follows (anesthetic doses with EEG monitoring)'] }
+        { l: ['再次給藥後重新評估生命徵象', 'Vital signs reassessed after the next dose'], w: { re: { what: ['vit'], after: ['benzo2', 'asm_iv'] } }, src: 'R80', ev: 'part', evn: ['原文是「第二線治療應在 40 分鐘前看出有沒有反應」;沒有寫重測生命徵象的間隔,本關只要求再次給藥後至少重測一次', 'The source says the response to second therapy should be apparent by the 40-minute mark; it gives no interval for vital signs, and this stage asks only for one recheck after the drug'], why: ['沒停就要進第三線(麻醉劑量的藥物加上腦波監測)', 'If it has not stopped, third therapy follows (anesthetic doses with EEG monitoring)'] }
       ],
       resp: [{ w: SESTOP, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
       dispo: [{ ok: ['icu', 'ward'] }],
       crit: [
-        { id: 'nobzd', l: ['抽搐超過 5 分鐘,始終沒有給 benzodiazepine', 'A seizure of over 5 minutes never treated with a benzodiazepine'], w: { notDone: ['benzo'] }, clue: ['poc_glu', 'ct_head'], fix: ['AES 2016 指引:抽搐滿 5 分鐘就開始第一線治療,benzodiazepine 是首選(A 級);不要先等檢查或等它自己停', 'AES 2016 guideline: initial therapy begins when the seizure reaches 5 minutes, and a benzodiazepine is the drug of choice (level A); do not wait for tests or for it to stop by itself'], src: 'R80' }
+        { id: 'nobzd', l: ['抽搐超過 5 分鐘,始終沒有給 benzodiazepine', 'A seizure of over 5 minutes never treated with a benzodiazepine'], w: { notDone: ['benzo', 'benzo2'] }, clue: ['poc_glu', 'ct_head'], fix: ['AES 2016 指引:抽搐滿 5 分鐘就開始第一線治療,benzodiazepine 是首選(A 級);不要先等檢查或等它自己停', 'AES 2016 guideline: initial therapy begins when the seizure reaches 5 minutes, and a benzodiazepine is the drug of choice (level A); do not wait for tests or for it to stop by itself'], src: 'R80' }
+      ]
+    }
+  };
+
+  /* ───────────── 一床快診(急診常見病例):老菸槍喘了三天,戴上氧氣後越來越想睡 ─────────────
+     copd_co2:慢性阻塞性肺病急性惡化合併高碳酸血症。虛構病例,沒有病例報告當藍本。
+     計分依 GOLD 2023 報告的執行摘要(R81)「Management of ECOPD」一節:氧氣滴定到 SpO₂ 88–92%;短效支氣管擴張劑;全身性類固醇;
+     痰量增加且變膿給抗生素;評估是否需要非侵襲性通氣(NIV 是首選的初始通氣方式);有急性呼吸衰竭、嗜睡就要住院。
+     NIV 的血液氣體門檻在原文的圖表裡,今天沒有讀到,所以 NIV 那條標為部分相符。遊戲只有靜脈血液氣體,原文寫的是動脈。
+     遊戲設定(待急診醫師覆核):15 分鐘沒有改成控制性氧氣,GCS 掉到 10、呼吸 12/分;控制性氧氣加 NIV 15 分鐘後 pH 7.33、pCO₂ 62。 */
+  Object.assign(OC.REFS, {
+    R81: ['Agustí A, Celli BR, Criner GJ, et al. Global Initiative for Chronic Obstructive Lung Disease 2023 Report: GOLD Executive Summary. Eur Respir J 2023;61(4):2300239. doi:10.1183/13993003.00239-2023 (PMC10066569)', '2023'],
+    R82: ['Liu SY, Song JC, Mao HD, et al. Expert consensus on the diagnosis and treatment of heat stroke in China. Mil Med Res 2020;7(1):1. doi:10.1186/s40779-019-0229-2 (PMC6956553)', '2020']
+  });
+  Object.assign(OC.ORD, {
+    o2_ctrl: o(['控制性氧氣(Venturi 面罩,目標 SpO₂ 88–92%)', 'Controlled oxygen (Venturi mask, target SpO₂ 88–92%)'], 'tx', 1, 0),
+    niv: o(['非侵襲性正壓通氣(BiPAP)', 'Noninvasive ventilation (BiPAP)'], 'tx', 5, 0),
+    cool_evap: o(['快速體外降溫:全身噴水加風扇(蒸散降溫)', 'Rapid external cooling: water spray with fanning (evaporative cooling)'], 'tx', 3, 0)
+  });
+  Object.assign(OC.DX, { copd: ['慢性阻塞性肺病急性惡化(合併高碳酸血症)', 'COPD exacerbation (with hypercapnia)'] });
+
+  const CPLATE = { t: 15, notDone: ['o2_ctrl'] };
+  const CPO2 = { since: { ids: ['o2_ctrl'], m: 5 } };
+  const CPNIV = { done: ['o2_ctrl'], since: { ids: ['niv'], m: 15 } };
+  OC.cases.copd_co2 = {
+    fam: 'misc', age: 72, sex: 'M', arrive: '119', cc: ['喘了三天,今天更喘、一直想睡', 'Breathless for three days, worse today and very drowsy'],
+    triage: { lv: 1, why: ['呼吸 28/分、嗜睡;119 面罩氧氣 15 L/分下 SpO₂ 100%', 'RR 28/min and drowsy; SpO₂ 100% on 15 L/min by mask from EMS'] },
+    emt: ['119 交班:72 歲男性,有慢性阻塞性肺病,喘了三天、痰變多變黃。現場 SpO₂ 82%,我們給非再吸入面罩 15 L/分,現在 SpO₂ 100%。血壓 148/86、心搏 112、呼吸 28/分。上車時還會講話,這十分鐘越來越想睡,要叫才睜眼。',
+      'EMS handover: 72-year-old man with COPD, breathless for three days with more and yellower sputum. SpO₂ was 82% on scene, so we put him on a non-rebreather at 15 L/min and it is now 100%. BP 148/86, HR 112, RR 28/min. He was talking when we loaded him, but over the last ten minutes he has become drowsier and only opens his eyes when called.'],
+    course: [
+      { v: { sbp: 148, dbp: 86, hr: 112, rr: 28, spo2: 100, t: 37.6, gcs: 13, pain: 0 } },
+      { w: CPLATE, v: { rr: 12, spo2: 100, gcs: 10, hr: 104 } },
+      { w: CPO2, v: { rr: 26, spo2: 90, gcs: 13 } },
+      { w: CPNIV, v: { sbp: 136, dbp: 80, hr: 98, rr: 20, spo2: 91, gcs: 15 } }
+    ],
+    events: [
+      { id: 'narc', w: CPLATE, alert: 1, say: ['(護理師)醫師!他叫不太醒了,呼吸變得很慢、一分鐘才 12 下,可是 SpO₂ 還是 100%。面罩氧氣一直是 15 L 沒有動過。', '(Nurse) Doctor! He is hard to rouse now and his breathing has slowed right down to 12 a minute, yet the SpO₂ is still 100%. The mask has been on 15 L all along.'] },
+      { id: 'niv', w: CPNIV, say: ['(護理師)BiPAP 戴了十五分鐘,他醒多了、會回話,呼吸 20/分,SpO₂ 91%。', '(Nurse) Fifteen minutes on BiPAP and he is much more awake and answering, RR 20/min, SpO₂ 91%.'] }
+    ],
+    hx: [
+      h('pt', 'pt', ['現在哪裡不舒服?', 'What is bothering you now?'], ['(要叫才睜眼,講話斷斷續續)喘……很累……想睡……', '(Opens his eyes only when called, in broken phrases) Breathless… so tired… sleepy…'],
+        { k: 1, imp: ['戴上高流量氧氣後越來越嗜睡:要想到二氧化碳滯留', 'Increasing drowsiness after high-flow oxygen: think of carbon dioxide retention'] }),
+      h('dau', 'fam', ['(女兒)他平常的肺怎麼樣?這幾天呢?', '(Daughter) How are his lungs usually? And over the last few days?'], ['抽菸四十幾年,醫師說是肺氣腫,平常用兩種吸入劑,走一層樓就喘。三天前感冒之後更喘,痰變多、變成黃綠色。去年也是這樣住院,那次有戴呼吸器面罩。家裡沒有用氧氣。', 'He smoked for over forty years and the doctors call it emphysema. He uses two inhalers and gets breathless on one flight of stairs. Since a cold three days ago he has been worse, with more sputum that has turned yellow-green. He was admitted like this last year and needed a mask ventilator then. He has no oxygen at home.'],
+        { k: 1, imp: ['已知慢性阻塞性肺病,喘、痰量增加且變膿:急性惡化;去年用過 NIV', 'Known COPD with breathlessness and more, purulent sputum: an exacerbation; he needed NIV last year'] }),
+      h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['慢性阻塞性肺病(FEV₁ 預測值 38%),使用長效支氣管擴張劑吸入。去年因急性惡化住院,當時 pCO₂ 68,用過 BiPAP。高血壓。心臟超音波左心室收縮功能正常。沒有藥物過敏。', 'COPD (FEV₁ 38% predicted) on long-acting inhaled bronchodilators. Admitted last year for an exacerbation with a pCO₂ of 68, treated with BiPAP. Hypertension. Normal left ventricular systolic function on echocardiography. No drug allergies.'],
+        { k: 1, imp: ['去年就有高碳酸血症:這次給氧要滴定,不能一路 15 L', 'Hypercapnia last year: oxygen must be titrated this time, not left at 15 L'] }),
+      h('sx', 'fam', ['(女兒)有沒有胸痛、發燒、腳腫?', '(Daughter) Any chest pain, fever or leg swelling?'], ['沒有說胸痛。昨天量有一點燒,37 度多。腳沒有腫。', 'He has not mentioned chest pain. A slight temperature yesterday, a little over 37. No leg swelling.'])
+    ],
+    pe: {
+      gen: [{ f: ['嗜睡,叫了會睜眼;噘嘴吐氣、使用呼吸輔助肌', 'Drowsy, opens eyes to voice; pursed-lip breathing with accessory muscle use'], abn: 1 }],
+      heent: [{ f: ['嘴唇沒有發紺(高流量氧氣下);頸靜脈沒有怒張', 'No cyanosis of the lips (on high-flow oxygen); no jugular venous distension'] }],
+      chest: [{ f: ['桶狀胸;兩側呼吸音減弱,呼氣延長,瀰漫性喘鳴', 'Barrel chest; reduced breath sounds on both sides, prolonged expiration and diffuse wheeze'], abn: 1, k: 1, imp: ['呼氣延長加喘鳴:氣道阻塞', 'Prolonged expiration with wheeze: airflow obstruction'] }],
+      heart: [{ f: ['心搏過速、規則,沒有奔馬律', 'Tachycardic and regular, no gallop'], abn: 1 }],
+      abd: [{ f: ['腹部柔軟', 'Soft abdomen'] }],
+      back: [{ f: ['兩側肺底沒有囉音', 'No crackles at either base'] }],
+      ext: [{ f: ['四肢溫暖;沒有下肢水腫或單側腫脹', 'Warm limbs; no leg edema or unilateral swelling'] }],
+      neuro: [{ f: ['GCS E3V4M6;雙手平舉有撲翼樣震顫', 'GCS E3V4M6; flapping tremor with the arms outstretched'], abn: 1, k: 1, imp: ['嗜睡加撲翼樣震顫:符合二氧化碳滯留', 'Drowsiness with a flapping tremor: consistent with carbon dioxide retention'] }],
+      skin: [{ f: ['皮膚溫熱、潮紅', 'Warm, flushed skin'], abn: 1 }]
+    },
+    res: {
+      vbg: [{ r: ['pH 7.25、pCO₂ 82、HCO₃ 35、乳酸 1.4', 'pH 7.25, pCO₂ 82, HCO₃ 35, lactate 1.4'], abn: 1, k: 1, imp: ['急性加上慢性的呼吸性酸中毒:要調降氧氣並評估 NIV', 'Acute-on-chronic respiratory acidosis: turn the oxygen down and assess for NIV'] },
+        { w: CPNIV, r: ['pH 7.33、pCO₂ 62、HCO₃ 33、乳酸 1.1', 'pH 7.33, pCO₂ 62, HCO₃ 33, lactate 1.1'], abn: 1, k: 1, imp: ['NIV 之後酸中毒改善', 'The acidosis is improving on NIV'] }],
+      cxr: [{ r: ['肺過度充氣、橫膈變平;沒有浸潤、氣胸或肺水腫', 'Hyperinflated lungs with flat diaphragms; no infiltrate, pneumothorax or pulmonary edema'], abn: 1, k: 1, imp: ['沒有肺炎、氣胸或肺水腫', 'No pneumonia, pneumothorax or pulmonary edema'] }],
+      ecg: [{ r: ['竇性心搏過速 112/分,P 波高尖;沒有 ST 變化', 'Sinus tachycardia 112/min with peaked P waves; no ST changes'], abn: 1 }],
+      cbc: [{ r: ['WBC 13,800、Hb 16.2、血小板 228,000', 'WBC 13,800, Hb 16.2, platelets 228,000'], abn: 1 }],
+      chem: [{ r: ['Na 138、K 4.4、肌酸酐 1.1 mg/dL、CRP 6.8 mg/dL', 'Na 138, K 4.4, creatinine 1.1 mg/dL, CRP 6.8 mg/dL'], abn: 1 }],
+      trop: [{ r: ['高敏感度 troponin 正常範圍', 'High-sensitivity troponin within the normal range'] }],
+      poc_glu: [{ r: ['血糖 142 mg/dL', 'Glucose 142 mg/dL'] }]
+    },
+    consult: {
+      icu: [{ r: ['加護病房:pH 7.25、pCO₂ 82 又嗜睡,先把氧氣調到 SpO₂ 88–92%,BiPAP 現在就戴;戴上一小時沒有改善或意識更差就插管。床位我們準備。', 'ICU: with a pH of 7.25, a pCO₂ of 82 and drowsiness, bring the oxygen down to an SpO₂ of 88–92% and start BiPAP now; if he is no better in an hour or his conscious level falls, intubate. We will get a bed ready.'] }],
+      med: [{ r: ['胸腔內科:急性惡化合併高碳酸血症。支氣管擴張劑、類固醇都給,痰變膿所以抗生素也要;氧氣用 Venturi 面罩滴定,不要再用 15 L。', 'Chest medicine: an exacerbation with hypercapnia. Give bronchodilators and steroid, and antibiotics too because the sputum is purulent; titrate oxygen with a Venturi mask and stop the 15 L.'] }]
+    },
+    dxOpts: ['copd', 'asthma', 'chf', 'pneumonia', 'pe', 'ptx', 'opioid'],
+    esc: [
+      { id: 'drowsy', ok: 1, t: ['更嗜睡、呼吸變慢,或 SpO₂ <88% → 立刻通知醫師', 'More drowsy, slower breathing, or SpO₂ <88% → notify the physician at once'] },
+      { id: 'gas', ok: 1, t: ['NIV 一小時後重驗血液氣體;pH 沒有改善 → 通知醫師(可能要插管)', 'Repeat the blood gas after an hour of NIV; no improvement in pH → notify the physician (intubation may be needed)'] },
+      { id: 'more', ok: 0, t: ['SpO₂ 掉到 90% 就把氧氣開回 15 L', 'If the SpO₂ falls to 90%, turn the oxygen back up to 15 L'] }
+    ],
+    nextOk: ['o2_ctrl', 'vbg', 'neb', 'monitor', 'cxr'],
+    sbar: ['72 歲男性,慢性阻塞性肺病(FEV₁ 38%),去年因高碳酸血症用過 BiPAP。喘三天、痰變膿。119 給 15 L 面罩氧氣後 SpO₂ 100% 但越來越嗜睡;血液氣體 pH 7.25、pCO₂ 82。已改 Venturi 面罩(目標 SpO₂ 88–92%),給支氣管擴張劑、全身性類固醇與抗生素,並開始 BiPAP;15 分鐘後 pH 7.33、pCO₂ 62,意識恢復。需監測意識與血液氣體,NIV 無效要插管。',
+      '72-year-old man with COPD (FEV₁ 38%) who needed BiPAP for hypercapnia last year. Three days of breathlessness with purulent sputum. After 15 L of mask oxygen from EMS his SpO₂ was 100% but he grew drowsier; blood gas pH 7.25, pCO₂ 82. Changed to a Venturi mask (target SpO₂ 88–92%), given bronchodilators, systemic steroid and antibiotics, and started on BiPAP; after 15 minutes pH 7.33, pCO₂ 62 and alert again. Needs monitoring of conscious level and blood gases, with intubation if NIV fails.'],
+    rules: {
+      dx: { core: ['copd'], must: ['copd'], confirm: { or: [{ done: 'hx:dau' }, { done: 'hx:chart' }] }, verify: { any: ['ord:vbg', 'pe:chest', 'ord:cxr'] } },
+      tx: [
+        { l: ['氧氣滴定到 SpO₂ 88–92%', 'Oxygen titrated to an SpO₂ of 88–92%'], w: { done: 'o2_ctrl' }, src: 'R81', why: ['原文:低血氧時補充氧氣要滴定到目標飽和度 88–92%;Venturi 面罩比鼻導管更能準確控制吸入氧濃度', 'The source: supplemental oxygen for hypoxemia is titrated to a target saturation of 88–92%, and a Venturi mask controls the inspired concentration more accurately than nasal prongs'] },
+        { l: ['驗血液氣體,評估是否需要通氣支持', 'Blood gas checked to assess the need for ventilatory support'], w: { done: 'vbg' }, src: 'R81', ev: 'part', evn: ['原文寫的是動脈血液氣體;遊戲裡只有靜脈血液氣體這個醫囑', 'The source specifies arterial blood gases; the game only has a venous gas order'], why: ['SpO₂ 100% 看不出二氧化碳滯留,要靠血液氣體', 'An SpO₂ of 100% says nothing about carbon dioxide retention; the gas does'] },
+        { l: ['短效支氣管擴張劑吸入', 'Inhaled short-acting bronchodilator'], w: { done: 'neb' }, src: 'R81', why: ['原文:短效 β2 致效劑(可合併短效抗膽鹼藥)是急性惡化的起始支氣管擴張劑;用噴霧器時以空氣驅動較好,避免 pCO₂ 上升', 'The source: a short-acting β2-agonist, with or without a short-acting anticholinergic, is the initial bronchodilator; air-driven nebulization is preferable to avoid a rising pCO₂'] },
+        { l: ['全身性類固醇', 'Systemic glucocorticoid'], w: { done: 'steroid' }, src: 'R81', why: ['原文:建議相當於 prednisone 40 mg/天、共 5 天;口服與靜脈效果相同', 'The source: 40 mg prednisone-equivalent a day for 5 days is recommended, and oral is as effective as intravenous'] },
+        { l: ['痰量增加且變膿:給抗生素', 'More, purulent sputum: antibiotics given'], w: { done: 'abx' }, src: 'R81', why: ['原文:痰量增加且變膿的病人,以及多數需要機械通氣(含非侵襲性)的病人,應給抗生素', 'The source: antibiotics for patients with increased sputum volume and purulence, and for most of those needing mechanical ventilation, invasive or noninvasive'] },
+        { l: ['呼吸性酸中毒又嗜睡:開始非侵襲性通氣', 'Respiratory acidosis with drowsiness: noninvasive ventilation started'], w: { any: ['niv', 'intubate'] }, src: 'R81', ev: 'part', evn: ['原文正文只寫「評估呼吸功增加或氣體交換障礙是否需要 NIV」與「NIV 是首選的初始通氣方式」;NIV 的血液氣體門檻在圖表裡,2026-12-08 沒有讀到。本關直接插管也算通過', 'The text read says only that patients are "assessed to determine if the increased work of breathing or impaired gas exchange require noninvasive ventilation" and that NIV is the preferred initial mode; the blood gas thresholds for NIV are in a table that was not read on 2026-12-08. Intubating straight away also passes here'], why: ['NIV 可改善氣體交換、降低插管率與死亡率', 'NIV improves gas exchange and lowers intubation rates and mortality'] }
+      ],
+      re: [
+        { l: ['開始通氣支持後重驗血液氣體或重測生命徵象', 'Blood gas or vital signs rechecked after ventilatory support'], w: { re: { what: ['vbg', 'vit'], after: ['niv', 'intubate'] } }, src: 'R81', ev: 'part', evn: ['原文是「嚴重急性惡化要經常或依臨床需要檢查血液氣體,監測二氧化碳滯留與酸中毒惡化」,沒有寫間隔;本關只要求開始之後至少重測一次', 'The source says blood gases should be checked frequently or as clinically indicated in severe exacerbations to monitor for carbon dioxide retention and worsening acidosis, without an interval; this stage asks only for one recheck after starting'], why: ['NIV 失敗的病人要改侵襲性通氣', 'Patients who fail NIV need invasive ventilation'] }
+      ],
+      resp: [{ w: CPNIV, ok: ['improved', 'partial'] }, { w: CPLATE, ok: ['worse'] }, { ok: ['partial', 'worse', 'na'] }],
+      dispo: [{ ok: ['icu', 'ward'] }],
+      crit: [
+        { id: 'hio2', l: ['已知高碳酸血症,交班時仍沒有把氧氣改成滴定(目標 88–92%)', 'Known hypercapnia handed over without titrating the oxygen (target 88–92%)'], w: { notDone: ['o2_ctrl'] }, clue: ['vbg'], ev: 'part', evn: ['原文寫的是「氧氣應滴定到 88–92%」以及監測二氧化碳滯留;沒有用「高流量氧氣是錯誤」這樣的字句', 'The source says oxygen "should be titrated to a target saturation of 88–92%" and asks for monitoring of carbon dioxide retention; it does not call high-flow oxygen an error in so many words'], fix: ['GOLD 2023:低血氧時的氧氣要滴定到目標飽和度 88–92%,嚴重惡化要追蹤血液氣體看二氧化碳滯留與酸中毒;他 pCO₂ 82、越來越嗜睡,不能繼續 15 L', 'GOLD 2023: oxygen for hypoxemia is titrated to a target saturation of 88–92%, with blood gases followed for carbon dioxide retention and acidosis in severe exacerbations; with a pCO₂ of 82 and increasing drowsiness he cannot stay on 15 L'], src: 'R81' },
+        { id: 'home', l: ['讓急性呼吸衰竭又嗜睡的病人返家', 'A drowsy patient in acute respiratory failure sent home'], w: { dispo: 'home' }, fix: ['GOLD 2023 的住院適應症包括:嚴重症狀(休息時呼吸困難突然惡化、呼吸快、血氧下降、意識混亂、嗜睡)與急性呼吸衰竭', 'GOLD 2023 indications for hospitalization include severe symptoms (sudden worsening of resting dyspnea, high respiratory rate, decreased saturation, confusion, drowsiness) and acute respiratory failure'], src: 'R81' }
+      ]
+    }
+  };
+
+  /* ───────────── 一床快診(急診常見病例):大熱天跑步倒下,又燙又亂 ─────────────
+     heat_exert:勞動型熱中暑。虛構病例,沒有病例報告當藍本。
+     計分依 2020 年中國熱中暑診治專家共識(R82):量核心體溫(肛溫),體表溫度不能取代;快速、有效、持續降溫是最重要的治療(30 分鐘內降到 39°C 以下);
+     冷水浸泡主要用於勞動型熱中暑、蒸散降溫適用各型,冰敷效果不理想;第一小時含鈉輸液 30 mL/kg;降到 38.5°C 就停止或減弱降溫;不建議用藥物降溫。
+     遊戲設定(待急診醫師覆核):20 分鐘沒有快速降溫,抽搐、GCS 6;冷水浸泡或蒸散降溫 15 分鐘後肛溫 38.8°C;只用冰袋 15 分鐘後肛溫 40.9°C。 */
+  const HXHOT = { t: 20, notDone: ['cool_ice', 'cool_evap'] };
+  const HXCOOL = { since: { ids: ['cool_ice', 'cool_evap'], m: 15 } };
+  const HXPACK = { since: { ids: ['cool_pack'], m: 15 }, notDone: ['cool_ice', 'cool_evap'] };
+  OC.cases.heat_exert = {
+    fam: 'ams', age: 22, sex: 'M', arrive: '119', cc: ['下午路跑時倒下,胡言亂語、全身發燙', 'Collapsed during an afternoon road race, delirious and burning hot'],
+    triage: { lv: 1, why: ['意識混亂、耳溫 40.1°C、心搏 148', 'Confusion, tympanic temperature 40.1°C, HR 148'] },
+    emt: ['119 交班:22 歲男性,下午兩點在 10 公里路跑的第 8 公里倒下,今天氣溫 34 度、很悶。現場胡言亂語、不認得人,途中手腳抽了大約半分鐘。耳溫 40.1°C、血壓 92/50、心搏 148、呼吸 30/分、SpO₂ 95%,血糖 92。車上開了冷氣、脫掉上衣,打了一條靜脈管路。',
+      'EMS handover: 22-year-old man who collapsed at 2 pm at the 8 km mark of a 10 km road race; it is 34 degrees and humid today. On scene he was delirious and did not recognize people, and his limbs jerked for about half a minute on the way. Tympanic temperature 40.1°C, BP 92/50, HR 148, RR 30/min, SpO₂ 95%, glucose 92. We ran the air conditioning, took his top off and placed one IV line.'],
+    course: [
+      { v: { sbp: 92, dbp: 50, hr: 148, rr: 30, spo2: 95, t: 40.1, gcs: 10, pain: 0 } },
+      { w: HXHOT, v: { sbp: 84, dbp: 44, hr: 156, rr: 34, t: 40.4, gcs: 6 } },
+      { w: HXPACK, v: { t: 39.8, hr: 144 } },
+      { w: HXCOOL, v: { sbp: 104, dbp: 60, hr: 118, rr: 22, t: 38.2, gcs: 13 } }
+    ],
+    events: [
+      { id: 'fit', w: HXHOT, alert: 1, say: ['(護理師)醫師!他全身抽起來了,人整個叫不醒,摸起來還是很燙!到現在都還沒有開始快速降溫。', '(Nurse) Doctor! He is convulsing all over and cannot be roused, and he is still burning to the touch! Rapid cooling still has not been started.'] },
+      { id: 'slow', w: HXPACK, say: ['(護理師)冰袋放了十五分鐘,肛溫只從 41.6 降到 40.9。這樣太慢了。', '(Nurse) Fifteen minutes with ice packs and the rectal temperature has only gone from 41.6 to 40.9. This is too slow.'] },
+      { id: 'cool', w: HXCOOL, say: ['(護理師)降溫十五分鐘,肛溫 38.8°C,他會睜眼、叫得出自己的名字了。要繼續降,還是可以停了?', '(Nurse) Fifteen minutes of cooling and the rectal temperature is 38.8°C; he opens his eyes and can say his name. Do we keep cooling, or can we stop?'] }
+    ],
+    hx: [
+      h('friend', 'fam', ['(同行跑友)他倒下之前怎麼了?', '(Running partner) What happened before he collapsed?'], ['他平常很少跑,這次是臨時報名。跑到七公里就說頭暈、想吐,還硬撐,後來腳步歪歪的,突然倒下去。倒下之後就一直亂講話、不認得我。他中途沒喝什麼水。', 'He hardly ever runs and signed up at the last minute. At seven kilometers he said he felt dizzy and sick but pushed on, then started weaving and suddenly went down. Since then he has been talking nonsense and does not know me. He drank very little on the way.'],
+        { k: 1, imp: ['濕熱天高強度運動後意識改變:先當熱中暑處理,不必等其他檢查', 'Altered consciousness after intense exercise in humid heat: treat as heat stroke without waiting for other tests'] }),
+      h('pmh', 'fam', ['(同行跑友)他有沒有什麼病?有吃藥、喝酒或用其他東西嗎?這幾天有沒有感冒發燒?', '(Running partner) Any illnesses? Any medication, alcohol or other substances? A cold or fever in the last few days?'], ['沒有什麼病,沒在吃藥。昨晚沒喝酒,也不會用那些東西。這幾天沒有感冒。昨天熬夜到兩三點。', 'No illnesses and no medication. No alcohol last night, and he does not use anything like that. No cold recently. He was up until two or three last night.'],
+        { k: 1, imp: ['沒有前驅感染、藥物或酒精:支持熱中暑而不是腦膜炎或中毒', 'No preceding infection, drugs or alcohol: this supports heat stroke over meningitis or poisoning'] }),
+      h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['沒有就醫紀錄。沒有藥物過敏。', 'No previous attendances. No drug allergies.'])
+    ],
+    pe: {
+      gen: [{ f: ['躁動、胡言亂語,不能配合指令', 'Agitated and delirious, unable to follow commands'], abn: 1 }],
+      heent: [{ f: ['瞳孔等大 3 mm、對光有反應;頸部不僵硬;口腔黏膜乾', 'Pupils equal at 3 mm and reactive; no neck stiffness; dry mucous membranes'], abn: 1, k: 1, imp: ['頸部不僵硬:腦膜炎的可能性較低', 'No neck stiffness: meningitis is less likely'] }],
+      chest: [{ f: ['呼吸急促,兩側呼吸音清楚', 'Tachypneic with clear breath sounds on both sides'], abn: 1 }],
+      heart: [{ f: ['心搏過速、規則', 'Tachycardic and regular'], abn: 1 }],
+      abd: [{ f: ['腹部柔軟', 'Soft abdomen'] }],
+      back: [{ f: ['沒有外傷', 'No injury'] }],
+      ext: [{ f: ['四肢肌肉緊繃、有壓痛;沒有僵直或陣攣', 'Tense, tender limb muscles; no rigidity or clonus'], abn: 1 }],
+      neuro: [{ f: ['GCS E3V3M4;四肢都會動,沒有偏癱', 'GCS E3V3M4; all four limbs move, no hemiparesis'], abn: 1 }],
+      skin: [{ f: ['皮膚滾燙、潮紅,仍在大量流汗', 'Burning hot, flushed skin, still sweating heavily'], abn: 1, k: 1, imp: ['勞動型熱中暑的皮膚常常還在流汗:有流汗不能排除', 'The skin is often still sweating in exertional heat stroke: sweating does not exclude it'] }]
+    },
+    res: {
+      temp_core: [{ r: ['肛溫 41.6°C', 'Rectal temperature 41.6°C'], abn: 1, k: 1, imp: ['核心體溫 41.6°C,比耳溫高 1.5 度:體表溫度不能取代核心體溫', 'A core temperature of 41.6°C, 1.5 degrees above the tympanic reading: surface temperature cannot replace core temperature'] },
+        { w: HXPACK, r: ['肛溫 40.9°C', 'Rectal temperature 40.9°C'], abn: 1, k: 1, imp: ['冰袋降溫太慢:要改用冷水浸泡或蒸散降溫', 'Ice packs are too slow: change to cold-water immersion or evaporative cooling'] },
+        { w: HXCOOL, r: ['肛溫 38.8°C', 'Rectal temperature 38.8°C'], abn: 1, k: 1, imp: ['已降到 39°C 以下;到 38.5°C 就停止或減弱降溫,避免體溫過低', 'Now below 39°C; stop or ease the cooling at 38.5°C to avoid hypothermia'] }],
+      poc_glu: [{ r: ['血糖 88 mg/dL', 'Glucose 88 mg/dL'] }],
+      chem: [{ r: ['Na 148、K 4.9、BUN 28、肌酸酐 1.9 mg/dL、AST 186、ALT 142', 'Na 148, K 4.9, BUN 28, creatinine 1.9 mg/dL, AST 186, ALT 142'], abn: 1, k: 1, imp: ['急性腎損傷與肝指數上升:多重器官受損', 'Acute kidney injury and raised liver enzymes: multiple organs are involved'] }],
+      ck: [{ r: ['CK 9,800 U/L', 'CK 9,800 U/L'], abn: 1, k: 1, imp: ['橫紋肌溶解:要積極輸液、追蹤腎功能與尿量', 'Rhabdomyolysis: fluids, and follow renal function and urine output'] }],
+      cbc: [{ r: ['WBC 14,600、Hb 16.8、血小板 122,000', 'WBC 14,600, Hb 16.8, platelets 122,000'], abn: 1 }],
+      coag: [{ r: ['INR 1.5', 'INR 1.5'], abn: 1, k: 1, imp: ['凝血異常:熱中暑常見,要追蹤', 'Coagulopathy: common in heat stroke and needs follow-up'] }],
+      vbg: [{ r: ['pH 7.29、HCO₃ 15、乳酸 6.4', 'pH 7.29, HCO₃ 15, lactate 6.4'], abn: 1 }],
+      ua: [{ r: ['茶色尿;潛血 3+,鏡檢紅血球 0–2/HPF', 'Tea-colored urine; blood 3+ on dipstick with 0–2 red cells/HPF'], abn: 1 }],
+      ecg: [{ r: ['竇性心搏過速 148/分,沒有 ST 變化', 'Sinus tachycardia 148/min, no ST changes'], abn: 1 }],
+      tox: [{ r: ['尿液藥物篩檢陰性', 'Urine drug screen negative'] }],
+      ct_head: [{ r: ['沒有顱內出血或腫塊', 'No intracranial hemorrhage or mass'] }]
+    },
+    consult: {
+      icu: [{ r: ['加護病房:勞動型熱中暑,腎、肝、凝血都有變化,收我們這裡。現在最要緊的是降溫,肛溫每十分鐘量一次,降到 38.5 就停,不要降過頭;輸液繼續。', 'ICU: exertional heat stroke with kidney, liver and clotting involvement, so he comes to us. Cooling is what matters now; take a rectal temperature every ten minutes, stop at 38.5 and do not overshoot; keep the fluids going.'] }],
+      nephro: [{ r: ['腎臟科:CK 9,800 加上急性腎損傷,先積極輸液、追蹤尿量和鉀;目前還不需要透析。', 'Nephrology: with a CK of 9,800 and acute kidney injury, give fluids and follow urine output and potassium; no dialysis needed for now.'] }]
+    },
+    dxOpts: ['heatstroke', 'meningitis', 'sepsis', 'sympath', 'status_epi', 'hypo', 'ich'],
+    esc: [
+      { id: 'rehot', ok: 1, t: ['肛溫回升超過 39°C → 通知醫師,重新開始降溫', 'Rectal temperature back above 39°C → notify the physician and restart cooling'] },
+      { id: 'cns', ok: 1, t: ['再抽搐、意識變差,或尿量變少、尿色變深 → 立刻通知醫師', 'Another seizure, a falling conscious level, or less and darker urine → notify the physician at once'] },
+      { id: 'low', ok: 0, t: ['繼續冰水浸泡,直到肛溫降到 36°C 以下才停', 'Keep him in the ice bath until the rectal temperature is below 36°C'] }
+    ],
+    nextOk: ['temp_core', 'cool_ice', 'cool_evap', 'fluids', 'monitor', 'poc_glu'],
+    sbar: ['22 歲男性,無慢性病。34°C 濕熱天路跑 8 公里倒下,意識混亂並短暫抽搐。到院耳溫 40.1°C、肛溫 41.6°C、血壓 92/50、心搏 148、GCS 10。已快速降溫,15 分鐘後肛溫 38.8°C、GCS 13;已輸含鈉晶體液。肌酸酐 1.9、CK 9,800、INR 1.5、AST 186。肛溫到 38.5°C 停止降溫,每 10 分鐘量一次;需追蹤腎功能、CK、凝血與尿量。',
+      '22-year-old man with no chronic illness. Collapsed 8 km into a road race at 34°C in humid weather, with confusion and a brief seizure. On arrival tympanic 40.1°C, rectal 41.6°C, BP 92/50, HR 148, GCS 10. Rapidly cooled, with a rectal temperature of 38.8°C and GCS 13 after 15 minutes; sodium-containing crystalloid given. Creatinine 1.9, CK 9,800, INR 1.5, AST 186. Stop cooling at a rectal temperature of 38.5°C and measure it every 10 minutes; follow renal function, CK, clotting and urine output.'],
+    rules: {
+      dx: { core: ['heatstroke'], must: ['heatstroke'], confirm: { or: [{ done: 'hx:friend' }, { done: 'temp_core' }] }, verify: { any: ['ord:temp_core', 'ord:cool_ice', 'ord:cool_evap'] } },
+      tx: [
+        { l: ['量核心體溫(肛溫)', 'Core (rectal) temperature measured'], w: { done: 'temp_core' }, src: 'R82', why: ['原文:應量核心體溫而不是體表溫度,首選肛溫;腋溫或耳溫低於門檻不能排除熱中暑', 'The source: measure core rather than surface temperature, preferably rectal; an axillary or tympanic reading below the threshold does not exclude heat stroke'] },
+        { l: ['快速降溫:冷水浸泡或蒸散降溫', 'Rapid cooling: cold-water immersion or evaporative cooling'], w: { any: ['cool_ice', 'cool_evap'] }, src: 'R82', why: ['原文:快速、有效、持續的降溫是首要治療,建議 30 分鐘內把核心體溫降到 39°C 以下;冷水浸泡是最有效的現場降溫方法,冰敷的降溫速度只有約 0.034°C/分', 'The source: rapid, effective and continuous cooling is the primary treatment, with the core temperature below 39°C within 30 minutes; cold-water immersion is the most effective on-site method, while ice packs cool at only about 0.034°C/min'] },
+        { l: ['含鈉晶體液輸注', 'Sodium-containing crystalloid infused'], w: { done: 'fluids' }, src: 'R82', why: ['原文:第一小時輸注含鈉溶液 30 mL/kg 或 1,500–2,000 mL,之後依血壓、脈搏與尿量調整', 'The source: 30 mL/kg or 1,500–2,000 mL of sodium-containing fluid in the first hour, then adjusted to blood pressure, pulse and urine output'] },
+        { l: ['不用退燒藥降溫', 'No antipyretic drugs used for cooling'], w: { notDone: ['ketorolac', 'apap_iv'] }, src: 'R82', ev: 'part', evn: ['原文點名的是非類固醇消炎藥(aspirin、indomethacin)與人工冬眠藥物,理由是早期體溫調節中樞失能而且增加肝毒性風險;acetaminophen 沒有被點名,本關一併列入', 'The source names nonsteroidal drugs (aspirin, indomethacin) and artificial hibernation compounds, because the thermoregulatory center is failing early on and the liver toxicity risk rises; acetaminophen is not named and is included here by extension'], why: ['熱中暑的高體溫不是發燒,退燒藥沒有效', 'The hyperthermia of heat stroke is not a fever, and antipyretics do not work'] }
+      ],
+      re: [
+        { l: ['降溫後重新量核心體溫', 'Core temperature rechecked after cooling'], w: { re: { what: ['temp_core'], after: ['cool_ice', 'cool_evap'] } }, src: 'R82', why: ['原文:病況穩定前,核心體溫要持續監測或至少每 10 分鐘量一次;降到 38.5°C 就停止或減弱降溫', 'The source: until the patient is stable, core temperature is monitored continuously or at least every 10 minutes; cooling is stopped or eased at 38.5°C'] }
+      ],
+      resp: [{ w: HXCOOL, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      dispo: [{ ok: ['icu', 'ward'] }],
+      crit: [
+        { id: 'nocool', l: ['熱中暑,交班時完全沒有做主動降溫', 'Heat stroke handed over with no active cooling at all'], w: { notDone: ['cool_ice', 'cool_evap', 'cool_pack'] }, clue: ['temp_core'], fix: ['2020 專家共識:快速、有效、持續的降溫是熱中暑最重要的治療;起始降溫延遲 30 分鐘,即使之後達到目標體溫,體內的損傷仍會持續', '2020 expert consensus: rapid, effective and continuous cooling is the most important treatment for heat stroke; if initial cooling is delayed by 30 minutes, internal damage continues even when the target temperature is later reached'], src: 'R82' },
+        { id: 'home', l: ['讓熱中暑合併器官損傷的病人返家', 'A patient with heat stroke and organ injury sent home'], w: { dispo: 'home' }, ev: 'part', evn: ['原文沒有直接寫「不可返家」;原文是住院期間全程做目標體溫管理並監測各器官功能', 'The source does not say "do not discharge" in so many words; it describes targeted temperature management and organ monitoring throughout hospitalization'], fix: ['2020 專家共識:熱中暑病人住院期間要全程做目標體溫管理,核心體溫在穩定前持續監測;這位已有腎、肝、凝血與肌肉的損傷', '2020 expert consensus: patients with heat stroke need targeted temperature management throughout hospitalization, with continuous core temperature monitoring until stable; this patient already has kidney, liver, clotting and muscle injury'], src: 'R82' }
       ]
     }
   };
