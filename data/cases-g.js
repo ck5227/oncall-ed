@@ -1799,4 +1799,189 @@
       ]
     }
   };
+
+  /* ───────────── 一床快診(急診常見病例):半夜突然喘到坐起來 ─────────────
+     ahf_apo:高血壓病人的急性心因性肺水腫,合併呼吸衰竭。虛構病例,沒有病例報告當藍本。
+     計分依 2025 年一篇比較五份急性心衰竭指引的回顧(R88,義大利急診醫師工作小組)。這篇把 ESC 2021、AHA 2022、NICE、CCS 2017、ACEP 2022 的原句逐條並列;
+     本關用到的是它引述的三句:SpO₂ <90% 給氧(ESC,I C)、呼吸窘迫(呼吸 >25/分、SpO₂ <90%)盡早用非侵襲性正壓通氣(ESC,IIa B)、有體液過多就給靜脈 loop 利尿劑(ESC,I C)。
+     五份指引的原文都沒有讀。這篇回顧沒有討論血管擴張劑,所以 nitroglycerin 不計分(待急診醫師覆核:台灣實務上高血壓型肺水腫常會給)。
+     遊戲設定(待急診醫師覆核):15 分鐘沒上非侵襲性正壓通氣,SpO₂ 80%、呼吸 40/分;上機 5 分鐘後 SpO₂ 95%、呼吸 24/分、血壓 162/94。 */
+  Object.assign(OC.REFS, {
+    R88: ['Falsetti L, Guerrieri E, Zaccone V, et al. A comparison of different guidelines for the treatment of acute heart failure and their extensibility to emergency departments: a critical reappraisal. J Clin Med 2025;14(10):3522. doi:10.3390/jcm14103522 (PMC12112131)', '2025'],
+    R89: ['Ten Broek RPG, Krielen P, Di Saverio S, et al. Bologna guidelines for diagnosis and management of adhesive small bowel obstruction (ASBO): 2017 update of the evidence-based guidelines from the world society of emergency surgery ASBO working group. World J Emerg Surg 2018;13:24. doi:10.1186/s13017-018-0185-2 (PMC6006983)', '2018']
+  });
+  Object.assign(OC.ORD, {
+    diuretic: o(['靜脈 loop 利尿劑(furosemide)', 'IV loop diuretic (furosemide)'], 'tx', 2, 0),
+    ntg_iv: o(['靜脈 nitroglycerin 持續輸注', 'IV nitroglycerin infusion'], 'tx', 3, 0),
+    bnp: o(['NT-proBNP', 'NT-proBNP'], 'lab', 3, 30, ['NT-proBNP 85 pg/mL', 'NT-proBNP 85 pg/mL']),
+    ng_tube: o(['鼻胃管減壓', 'Nasogastric tube decompression'], 'tx', 5, 0)
+  });
+
+  const HFLATE = { t: 15, notDone: ['niv', 'intubate'] };
+  const HFO2 = { since: { ids: ['o2', 'o2_100'], m: 3 }, notDone: ['niv', 'intubate'] };
+  const HFOK = { since: { ids: ['niv'], m: 5 } };
+  OC.cases.ahf_apo = {
+    fam: 'cp', age: 72, sex: 'F', arrive: '119', cc: ['半夜突然喘到坐起來,不能躺', 'Woke in the night suddenly breathless, unable to lie down'],
+    triage: { lv: 1, why: ['呼吸 34/分、SpO₂ 84%、血壓 198/112', 'RR 34/min, SpO₂ 84%, BP 198/112'] },
+    emt: ['119 交班:72 歲女性,凌晨睡到一半突然喘醒,坐在床邊喘、講不出完整的句子。到場時 SpO₂ 82%,給面罩氧氣後 84%,血壓 198/112、心搏 118、呼吸 34/分。咳出粉紅色泡沫痰。有高血壓。',
+      'EMS handover: 72-year-old woman who woke in the early hours suddenly breathless, sitting on the edge of the bed and unable to finish a sentence. SpO₂ 82% on our arrival and 84% on a mask, BP 198/112, HR 118, RR 34/min. Coughing up pink frothy sputum. She has hypertension.'],
+    course: [
+      { v: { sbp: 198, dbp: 112, hr: 118, rr: 34, spo2: 84, t: 36.4, gcs: 15, pain: 0 } },
+      { w: HFO2, v: { spo2: 89, rr: 32 } },
+      { w: HFLATE, v: { sbp: 204, dbp: 118, hr: 128, rr: 40, spo2: 80, gcs: 13 } },
+      { w: HFOK, v: { sbp: 162, dbp: 94, hr: 100, rr: 24, spo2: 95, gcs: 15 } }
+    ],
+    events: [
+      { id: 'tire', w: HFLATE, alert: 1, say: ['(護理師)醫師!她 SpO₂ 掉到 80%、呼吸 40 下,開始點頭式呼吸,叫她反應變慢了!只靠面罩撐不住。', '(Nurse) Doctor! Her SpO₂ is down to 80% with a rate of 40, she is head-bobbing and slower to respond! The mask alone is not holding her.'] },
+      { id: 'better', w: HFOK, say: ['(護理師)正壓呼吸器戴上之後 SpO₂ 95%、呼吸 24 下、血壓 162/94。她說比較吸得到氣了。', '(Nurse) On the ventilator mask her SpO₂ is 95%, rate 24 and pressure 162/94. She says she can get her breath now.'] }
+    ],
+    hx: [
+      h('pt', 'pt', ['怎麼了?什麼時候開始喘的?', 'What happened? When did the breathlessness start?'], ['(一次只能講幾個字)睡到……半夜……突然……喘……躺不下去……', '(A few words at a time) Asleep… middle of the night… suddenly… cannot breathe… cannot lie down…'],
+        { k: 1, imp: ['夜間突發、不能平躺的呼吸困難:要想到急性肺水腫', 'Sudden nocturnal breathlessness with orthopnea: think of acute pulmonary edema'] }),
+      h('fam', 'fam', ['(女兒)她最近幾天有什麼不一樣?', '(Daughter) Has anything been different over the last few days?'], ['這個禮拜腳比較腫,晚上要墊兩個枕頭才睡得著。前天去吃喜酒,吃得很鹹。血壓藥這幾天好像沒有按時吃。', 'Her legs have been more swollen this week and she has needed two pillows to sleep. She went to a wedding banquet the day before yesterday and ate a lot of salty food. I do not think she has taken her blood pressure tablets regularly these few days.'],
+        { k: 1, imp: ['腳腫、端坐呼吸、高鹽飲食加上漏吃藥:體液過多的誘因', 'Leg swelling, orthopnea, a salt load and missed tablets: triggers for fluid overload'] }),
+      h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['高血壓二十年、第二型糖尿病、慢性腎臟病第 3 期。去年心臟超音波:左心室肥厚,射出分率 55%。用藥:amlodipine、valsartan、metformin。沒有藥物過敏。', 'Hypertension for twenty years, type 2 diabetes and stage 3 chronic kidney disease. Echocardiogram last year: left ventricular hypertrophy with an ejection fraction of 55%. Medication: amlodipine, valsartan, metformin. No drug allergies.']),
+      h('cp', 'pt', ['有沒有胸痛、發燒、咳黃痰?', 'Any chest pain, fever or yellow sputum?'], ['(搖頭)沒有……胸痛……沒有發燒……', '(Shakes her head) No… chest pain… no fever…'])
+    ],
+    pe: {
+      gen: [{ f: ['端坐、極度呼吸困難、冒冷汗,講話只能幾個字', 'Sitting upright in extreme respiratory distress, sweating, speaking a few words at a time'], abn: 1 }],
+      heent: [{ f: ['頸靜脈怒張;嘴唇發紺', 'Distended neck veins; cyanosed lips'], abn: 1, k: 1, imp: ['頸靜脈怒張:右心充填壓上升,支持心衰竭', 'Distended neck veins: raised right-sided filling pressure, supporting heart failure'] }],
+      chest: [{ f: ['兩側肺野從下到上都是濕囉音,合併少許哮鳴;使用呼吸輔助肌', 'Crackles throughout both lungs from the bases upward, with a little wheeze; accessory muscles in use'], abn: 1, k: 1, imp: ['兩側瀰漫性濕囉音加粉紅色泡沫痰:急性肺水腫。哮鳴不代表是氣喘', 'Diffuse bilateral crackles with pink frothy sputum: acute pulmonary edema. The wheeze does not make it asthma'] }],
+      heart: [{ f: ['心搏過速、規則;聽到第三心音', 'Tachycardic and regular; a third heart sound is heard'], abn: 1 }],
+      abd: [{ f: ['腹部柔軟,沒有壓痛', 'Soft abdomen, no tenderness'] }],
+      back: [{ f: ['沒有敲痛', 'No percussion tenderness'] }],
+      ext: [{ f: ['兩側小腿凹陷性水腫;四肢濕冷', 'Pitting edema of both calves; cold, clammy limbs'], abn: 1 }],
+      neuro: [{ f: ['意識清楚,焦躁;四肢都會動', 'Alert but agitated; all four limbs move'], abn: 1 }],
+      skin: [{ f: ['沒有皮疹或蕁麻疹', 'No rash or urticaria'] }]
+    },
+    res: {
+      pocus: [{ r: ['兩側肺野瀰漫性 B-lines;下腔靜脈擴張、不隨呼吸塌陷;左心室肥厚、收縮還可以;沒有心包膜積液', 'Diffuse B-lines over both lungs; a dilated inferior vena cava that does not collapse with breathing; left ventricular hypertrophy with fair contraction; no pericardial effusion'], abn: 1, k: 1, imp: ['兩側瀰漫性 B-lines 加下腔靜脈擴張:肺水腫合併體液過多', 'Diffuse bilateral B-lines with a dilated vena cava: pulmonary edema with fluid overload'] }],
+      cxr: [{ r: ['兩側肺門周圍蝶翼狀浸潤、Kerley B lines、兩側少量肋膜積液;心臟擴大', 'Bilateral perihilar butterfly infiltrates, Kerley B lines and small bilateral pleural effusions; cardiomegaly'], abn: 1, k: 1, imp: ['典型的肺水腫', 'Typical pulmonary edema'] }],
+      ecg: [{ r: ['竇性心搏過速 118/分,左心室肥厚合併 strain;沒有 ST 段上升', 'Sinus tachycardia 118/min with left ventricular hypertrophy and strain; no ST elevation'], abn: 1 }],
+      vbg: [{ r: ['pH 7.28、pCO₂ 52、HCO₃ 24、乳酸 2.8', 'pH 7.28, pCO₂ 52, HCO₃ 24, lactate 2.8'], abn: 1, k: 1, imp: ['酸血症合併二氧化碳上升:已經累了,需要正壓通氣', 'Acidemia with a rising CO₂: she is tiring and needs positive pressure ventilation'] }],
+      bnp: [{ r: ['NT-proBNP 8,640 pg/mL', 'NT-proBNP 8,640 pg/mL'], abn: 1 }],
+      trop: [{ r: ['高敏感度 troponin I 38 ng/L(參考值 <16)', 'High-sensitivity troponin I 38 ng/L (reference <16)'], abn: 1 }],
+      cbc: [{ r: ['WBC 9,800、Hb 11.2、血小板 232,000', 'WBC 9,800, Hb 11.2, platelets 232,000'], abn: 1 }],
+      chem: [{ r: ['Na 136、K 4.4、肌酸酐 1.6 mg/dL、血糖 212', 'Na 136, K 4.4, creatinine 1.6 mg/dL, glucose 212'], abn: 1 }]
+    },
+    consult: {
+      cv: [{ r: ['心臟科:高血壓加上吃太鹹、漏吃藥引起的急性肺水腫。先把正壓呼吸器戴上,靜脈 furosemide 給下去;血壓這麼高,nitroglycerin 可以滴。troponin 三小時後再追一次,穩定後收加護病房。', 'Cardiology: acute pulmonary edema from hypertension with a salt load and missed tablets. Get her onto the ventilator mask and give IV furosemide; with a pressure this high a nitroglycerin infusion is reasonable. Repeat the troponin in three hours and admit to intensive care once she is stable.'] }],
+      icu: [{ r: ['加護病房:正壓呼吸器戴上、有改善就可以上來;越來越累或意識變差就直接插管。', 'ICU: once she is on the ventilator mask and improving she can come up; if she tires further or her conscious level falls, intubate.'] }]
+    },
+    dxOpts: ['chf', 'pneumonia', 'copd', 'asthma', 'pe', 'stemi', 'anaphylaxis'],
+    esc: [
+      { id: 'tire', ok: 1, t: ['SpO₂ <90%、呼吸越來越費力或意識變差 → 立刻通知醫師(可能需要插管)', 'SpO₂ <90%, increasing work of breathing or a falling conscious level → notify the physician at once (she may need intubation)'] },
+      { id: 'urine', ok: 1, t: ['利尿劑後兩小時尿量很少,或血壓掉到收縮壓 <100 → 通知醫師', 'Little urine two hours after the diuretic, or a systolic pressure falling below 100 → notify the physician'] },
+      { id: 'flat', ok: 0, t: ['戴上呼吸器後讓她平躺休息,氧氣可以先拿掉', 'Once she is on the ventilator mask let her lie flat to rest, and the oxygen can come off'] }
+    ],
+    nextOk: ['niv', 'o2_100', 'o2', 'diuretic', 'monitor', 'ecg', 'pocus'],
+    sbar: ['72 歲女性,高血壓、糖尿病、慢性腎臟病第 3 期。半夜突發呼吸困難、端坐呼吸,咳粉紅色泡沫痰。到院呼吸 34/分、SpO₂ 84%、血壓 198/112,兩側濕囉音、頸靜脈怒張、腳腫。超音波兩側瀰漫性 B-lines;心電圖無 ST 段上升;NT-proBNP 8,640。診斷急性心因性肺水腫合併呼吸衰竭,已上非侵襲性正壓通氣、給靜脈 furosemide,SpO₂ 95%、呼吸 24/分、血壓 162/94。troponin 38,三小時後要再追。需追蹤尿量、血壓與呼吸;越來越累要插管。',
+      '72-year-old woman with hypertension, diabetes and stage 3 chronic kidney disease. Sudden nocturnal breathlessness and orthopnea with pink frothy sputum. On arrival RR 34/min, SpO₂ 84%, BP 198/112, with bilateral crackles, distended neck veins and leg edema. Ultrasound shows diffuse bilateral B-lines; ECG without ST elevation; NT-proBNP 8,640. Acute cardiogenic pulmonary edema with respiratory failure, now on noninvasive ventilation with IV furosemide given: SpO₂ 95%, RR 24/min, BP 162/94. Troponin 38, to be repeated in three hours. Follow urine output, pressure and breathing; intubate if she tires.'],
+    rules: {
+      dx: { core: ['chf'], must: ['chf'], confirm: { or: [{ done: 'pe:chest' }, { done: 'pocus' }, { done: 'cxr' }] }, verify: { any: ['pe:chest', 'ord:pocus', 'ord:cxr'] } },
+      tx: [
+        { l: ['SpO₂ <90%:給氧', 'SpO₂ <90%: oxygen'], w: { any: ['o2', 'o2_100', 'niv', 'intubate'] }, src: 'R88', why: ['回顧引述 ESC 2021 原句:SpO₂ <90% 或 PaO₂ <60 mmHg 的病人建議給氧以矯正低血氧(I C);沒有低血氧的病人不要常規給氧', 'The review quotes ESC 2021: oxygen is recommended in patients with SpO₂ <90% or PaO₂ <60 mmHg to correct hypoxemia (I C); it should not be used routinely in non-hypoxemic patients'] },
+        { l: ['呼吸窘迫:盡早用非侵襲性正壓通氣', 'Respiratory distress: early noninvasive ventilation'], w: { any: ['niv', 'intubate'] }, src: 'R88', why: ['回顧引述 ESC 2021 原句:呼吸窘迫(呼吸 >25/分、SpO₂ <90%)應考慮非侵襲性正壓通氣,並盡早開始,以減輕呼吸窘迫、降低插管率(IIa B)。回顧的結論:有呼吸衰竭的急性心衰竭都應盡早開始 CPAP 或 NIV,沒有呼吸衰竭的不要常規使用', 'The review quotes ESC 2021: noninvasive positive pressure ventilation should be considered in respiratory distress (RR >25/min, SpO₂ <90%) and started as soon as possible to decrease distress and reduce intubation (IIa B). Its own conclusion: CPAP or NIV should be started early in all acute heart failure with respiratory failure, and not routinely without it'] },
+        { l: ['體液過多:靜脈 loop 利尿劑', 'Fluid overload: IV loop diuretic'], w: { done: 'diuretic' }, src: 'R88', why: ['回顧引述 ESC 2021 原句:有體液過多症狀或徵象的急性心衰竭病人,建議給靜脈 loop 利尿劑以改善症狀(I C);AHA、NICE、CCS 的建議一致。劑量各指引不同,本關不計分', 'The review quotes ESC 2021: IV loop diuretics are recommended for all patients with acute heart failure and signs or symptoms of fluid overload to improve symptoms (I C); AHA, NICE and CCS agree. The guidelines differ on dose, which is not scored here'] }
+      ],
+      re: [
+        { l: ['上呼吸器或給利尿劑後重測生命徵象', 'Vital signs rechecked after ventilation or the diuretic'], w: { re: { what: ['vit'], after: ['niv', 'diuretic', 'intubate'] } }, src: 'R88', ev: 'part', evn: ['回顧引述的原句是「氧氣或非侵襲性通氣之下呼吸衰竭仍持續惡化就插管」(ESC,I C),以及依利尿反應調整劑量;沒有寫重測間隔,本關只要求處置後至少重測一次', 'The quoted statements are that intubation is recommended for progressive respiratory failure persisting despite oxygen or noninvasive ventilation (ESC, I C) and that the dose is adjusted to the diuretic response; no interval is given, and this stage asks only for one recheck after treatment'], why: ['沒有改善就要升階到插管;利尿反應不夠要加量', 'Without improvement, escalate to intubation; an inadequate diuretic response needs a higher dose'] }
+      ],
+      resp: [{ w: HFLATE, ok: ['worse'] }, { w: HFOK, ok: ['improved', 'partial'] }, { ok: ['partial', 'worse', 'na'] }],
+      dispo: [{ ok: ['icu', 'ward'] }],
+      crit: [
+        { id: 'noo2', l: ['SpO₂ 84% 的肺水腫,交班時沒有給氧也沒有通氣支持', 'Pulmonary edema with an SpO₂ of 84% handed over without oxygen or ventilatory support'], w: { notDone: ['o2', 'o2_100', 'niv', 'intubate', 'bvm'] }, clue: ['vbg', 'cxr'], fix: ['2025 回顧引述 ESC 2021:SpO₂ <90% 建議給氧;呼吸 >25/分、SpO₂ <90% 的呼吸窘迫應盡早開始非侵襲性正壓通氣', 'The 2025 review quoting ESC 2021: oxygen is recommended for an SpO₂ <90%, and noninvasive ventilation should be started as soon as possible for respiratory distress with RR >25/min and SpO₂ <90%'], src: 'R88' },
+        { id: 'home', l: ['讓急性肺水腫合併呼吸衰竭的病人返家', 'A patient with acute pulmonary edema and respiratory failure sent home'], w: { dispo: 'home' }, ev: 'part', evn: ['回顧沒有直接寫「不可返家」;依據是它引述的給氧、非侵襲性通氣與插管適應症(病人符合呼吸衰竭)', 'The review does not say "do not discharge" in so many words; this rests on the quoted indications for oxygen, noninvasive ventilation and intubation, which this patient with respiratory failure meets'], fix: ['呼吸 34/分、SpO₂ 84% 是呼吸衰竭:需要通氣支持、利尿與住院監測', 'A rate of 34/min with an SpO₂ of 84% is respiratory failure: she needs ventilatory support, diuresis and inpatient monitoring'], src: 'R88' }
+      ]
+    }
+  };
+
+  /* ───────────── 一床快診(急診常見病例):肚子一陣一陣絞痛,吐了一整天 ─────────────
+     sbo_adh:開過腹部手術的病人,沾黏性小腸阻塞,沒有絞扼徵象。虛構病例,沒有病例報告當藍本。
+     計分依 WSES 的 Bologna 指引 2017 年更新版(R89):非手術治療的基礎是禁食與鼻胃管(或長管)減壓,加上輸液、矯正電解質(低血鉀常見,要補);
+     CT 是首選影像,用來排除其他原因並評估要不要緊急手術;沒有腹膜炎、絞扼或缺血徵象就先試非手術治療(72 小時內安全)。
+     陷阱:不完全阻塞可以有水瀉,會被當成腸胃炎(原文明寫);延遲診斷佔沾黏性腸阻塞醫療糾紛的 70%。
+     水溶性顯影劑(24 小時後追 X 光)只寫在外科會診回覆裡,不計分。
+     遊戲設定(待急診醫師覆核):30 分鐘沒放鼻胃管,大量嘔吐、SpO₂ 92%;輸液 10 分鐘後血壓 118/70、心搏 96。 */
+  const SBLATE = { t: 30, notDone: ['ng_tube'] };
+  const SBFL = { since: { ids: ['fluids'], m: 10 } };
+  const SBNG = { since: { ids: ['ng_tube'], m: 3 } };
+  OC.cases.sbo_adh = {
+    fam: 'abd', age: 68, sex: 'M', arrive: 'walk', cc: ['肚子一陣一陣絞痛,吐了一整天', 'Cramping abdominal pain in waves, vomiting all day'],
+    triage: { lv: 2, why: ['心搏 112、血壓 104/62,腹脹、持續嘔吐', 'HR 112, BP 104/62, with a distended abdomen and persistent vomiting'] },
+    emt: ['檢傷:68 歲男性,家人扶著走進來。昨天晚上開始肚子一陣一陣絞痛,今天吐了六、七次,肚子越來越脹。體溫 37.2°C、血壓 104/62、心搏 112、呼吸 20/分、SpO₂ 97%。肚子上有一條直的舊手術疤。',
+      'Triage: 68-year-old man who walked in supported by family. Cramping abdominal pain in waves since last night, six or seven vomits today and increasing distension. Temperature 37.2°C, BP 104/62, HR 112, RR 20/min, SpO₂ 97%. An old vertical surgical scar on the abdomen.'],
+    course: [
+      { v: { sbp: 104, dbp: 62, hr: 112, rr: 20, spo2: 97, t: 37.2, gcs: 15, pain: 7 } },
+      { w: SBFL, v: { sbp: 118, dbp: 70, hr: 96 } },
+      { w: SBNG, v: { pain: 4 } },
+      { w: SBLATE, v: { hr: 120, rr: 26, spo2: 92 } }
+    ],
+    events: [
+      { id: 'vomit', w: SBLATE, alert: 1, say: ['(護理師)醫師!他剛剛又吐了一大盆,墨綠色、有糞臭味,吐完一直嗆咳,SpO₂ 掉到 92%!肚子比剛來的時候更脹。', '(Nurse) Doctor! He has just vomited a whole basin of dark green, foul-smelling fluid and has been coughing and spluttering since, with his SpO₂ down to 92%! His abdomen is more distended than when he arrived.'] },
+      { id: 'drain', w: SBNG, say: ['(護理師)鼻胃管放好了,一下子引流出 800 mL 墨綠色的液體。他說肚子沒有那麼脹了。', '(Nurse) The nasogastric tube is in and 800 mL of dark green fluid drained straight away. He says his abdomen feels less tight.'] }
+    ],
+    hx: [
+      h('pt', 'pt', ['肚子怎麼痛?吐的是什麼?', 'What is the pain like, and what have you been bringing up?'], ['一陣一陣的絞痛,痛起來整個肚子都在滾,過幾分鐘又好一點。一開始吐吃的東西,後來吐黃綠色的苦水。', 'It comes in waves of cramping with the whole abdomen churning, then eases after a few minutes. At first I brought up food, and later bitter yellow-green fluid.'],
+        { k: 1, imp: ['陣發性絞痛加膽汁性嘔吐:要想到腸阻塞', 'Colicky pain with bilious vomiting: think of bowel obstruction'] }),
+      h('stool', 'pt', ['有沒有排便、放屁?', 'Have you opened your bowels or passed wind?'], ['昨天下午拉了兩次水水的,量不多。從昨天晚上到現在都沒有放屁,也沒有大便。', 'Two small watery stools yesterday afternoon. Since last night I have not passed any wind or stool.'],
+        { k: 1, imp: ['不完全阻塞或阻塞早期可以有水瀉,不要因此當成腸胃炎;之後不排氣才是重點', 'Watery stool can occur in incomplete or early obstruction and should not lead to a label of gastroenteritis; the absence of flatus since then is the point'] }),
+      h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['六年前因大腸癌做右半結腸切除(開腹手術),之後沒有復發。三年前因為腸沾黏阻塞住院一次,沒有開刀就好了。高血壓,用藥:amlodipine。沒有藥物過敏。', 'Open right hemicolectomy for colon cancer six years ago, with no recurrence. One admission three years ago for adhesive bowel obstruction that settled without surgery. Hypertension on amlodipine. No drug allergies.'],
+        { k: 1, imp: ['開腹手術史加上以前發生過:沾黏性小腸阻塞的可能性最高', 'Previous open surgery and an earlier episode: adhesive small bowel obstruction is the most likely cause'] }),
+      h('sx', 'pt', ['有沒有發燒、痛到不能動,或大便有血?', 'Any fever, pain so bad you cannot move, or blood in the stool?'], ['沒有發燒。痛是一陣一陣的,不痛的時候還可以翻身。沒有血便。嘴巴很乾,今天幾乎沒有尿。', 'No fever. The pain comes and goes, and between waves I can still turn over. No blood in the stool. My mouth is very dry and I have passed almost no urine today.'])
+    ],
+    pe: {
+      gen: [{ f: ['痛的時候縮著身體;嘴唇乾裂', 'Curls up with each wave of pain; dry, cracked lips'], abn: 1 }],
+      heent: [{ f: ['口腔黏膜很乾;眼窩凹陷', 'Very dry mucous membranes; sunken eyes'], abn: 1 }],
+      chest: [{ f: ['兩側呼吸音清楚', 'Clear breath sounds on both sides'] }],
+      heart: [{ f: ['心搏過速、規則,沒有雜音', 'Tachycardic and regular, no murmur'], abn: 1 }],
+      abd: [{ f: ['腹部明顯鼓脹,叩診鼓音;腸音亢進、有高頻金屬音;瀰漫性輕壓痛,沒有反彈痛或肌肉僵硬;正中有開腹手術疤;兩側鼠蹊與疤痕處都沒有摸到疝氣', 'Markedly distended and tympanitic abdomen; hyperactive, high-pitched tinkling bowel sounds; mild diffuse tenderness without rebound or rigidity; a midline laparotomy scar; no hernia at either groin or along the scar'], abn: 1, k: 1, imp: ['腹脹、腸音亢進、有手術疤:機械性小腸阻塞。沒有腹膜炎徵象,但理學檢查找絞扼的敏感度不到五成,不能只靠它', 'Distension, hyperactive bowel sounds and a surgical scar: mechanical small bowel obstruction. There are no peritoneal signs, but examination detects strangulation less than half the time and cannot be relied on alone'] }],
+      back: [{ f: ['兩側腰部沒有敲痛', 'No flank percussion tenderness'] }],
+      ext: [{ f: ['皮膚彈性差;微血管回填 3 秒', 'Poor skin turgor; capillary refill 3 seconds'], abn: 1 }],
+      neuro: [{ f: ['意識清楚', 'Alert'] }],
+      skin: [{ f: ['沒有黃疸或皮疹', 'No jaundice or rash'] }]
+    },
+    res: {
+      ct_abd: [{ r: ['小腸擴張(最寬 4.2 公分)、有液氣界面;右下腹舊手術處附近有一個移行點,遠端小腸與大腸塌陷;沒有封閉環、沒有腸壁顯影不良、沒有腹內游離氣體,只有少量腸間積液', 'Dilated small bowel (up to 4.2 cm) with air-fluid levels; a transition point in the right lower abdomen near the previous operative site, with collapsed distal small bowel and colon; no closed loop, no reduced bowel wall enhancement, no free air, and only a little fluid between loops'], abn: 1, k: 1, imp: ['有移行點的小腸阻塞;沒有封閉環或缺血徵象,可以先試非手術治療', 'Small bowel obstruction with a transition point; without a closed loop or signs of ischemia, a trial of non-operative management is appropriate'] }],
+      xr_abd: [{ r: ['多處小腸擴張與階梯狀液氣界面;大腸幾乎沒有氣體', 'Multiple dilated small bowel loops with stepladder air-fluid levels; almost no gas in the colon'], abn: 1 }],
+      pocus: [{ r: ['小腸擴張、充滿液體,腸內容物來回擺動;腸間少量游離液體;下腔靜脈扁塌', 'Dilated, fluid-filled small bowel with to-and-fro movement of contents; a little free fluid between loops; a collapsed inferior vena cava'], abn: 1 }],
+      cbc: [{ r: ['WBC 11,800、Hb 16.2、血小板 286,000', 'WBC 11,800, Hb 16.2, platelets 286,000'], abn: 1 }],
+      chem: [{ r: ['Na 132、K 3.0、Cl 90、BUN 42、肌酸酐 1.7 mg/dL(半年前 0.9)、CRP 2.4 mg/dL、lipase 正常', 'Na 132, K 3.0, Cl 90, BUN 42, creatinine 1.7 mg/dL (0.9 six months ago), CRP 2.4 mg/dL, normal lipase'], abn: 1, k: 1, imp: ['低血鉀加急性腎損傷:嘔吐造成的脫水與電解質流失,要輸液、補鉀', 'Hypokalemia with acute kidney injury: dehydration and electrolyte loss from vomiting, needing fluids and potassium'] }],
+      vbg: [{ r: ['pH 7.47、HCO₃ 31、乳酸 1.8', 'pH 7.47, HCO₃ 31, lactate 1.8'], abn: 1, k: 1, imp: ['嘔吐造成的代謝性鹼中毒;乳酸正常,目前沒有缺血的證據', 'Metabolic alkalosis from vomiting; a normal lactate gives no evidence of ischemia for now'] }],
+      ecg: [{ r: ['竇性心搏過速 112/分,有 U 波', 'Sinus tachycardia 112/min with U waves'], abn: 1 }],
+      cxr: [{ r: ['肺野清晰;橫膈下沒有游離氣體', 'Clear lung fields; no free air under the diaphragm'] }]
+    },
+    consult: {
+      gs: [{ r: ['外科:沾黏性小腸阻塞,CT 沒有封閉環、沒有缺血,先不開刀。禁食、鼻胃管減壓、輸液、把鉀補起來,收我們病房。我會從鼻胃管灌水溶性顯影劑,24 小時後照一張 X 光看顯影劑有沒有到大腸。肚子變硬、發燒、乳酸上升或痛變成持續性,馬上叫我。', 'Surgery: adhesive small bowel obstruction with no closed loop or ischemia on CT, so no operation for now. Nil by mouth, nasogastric decompression, fluids and potassium replacement, and admit under us. I will give water-soluble contrast down the tube and take an X-ray at 24 hours to see whether it has reached the colon. Call me at once for a rigid abdomen, fever, a rising lactate or pain that becomes constant.'] }],
+      med: [{ r: ['內科:這是機械性腸阻塞,不是腸胃炎,請找外科。急性腎損傷是脫水造成的,輸液之後追腎功能和鉀。', 'Medicine: this is a mechanical obstruction rather than gastroenteritis, so please call surgery. The kidney injury is from dehydration; follow renal function and potassium after fluids.'] }]
+    },
+    dxOpts: ['sbo', 'age', 'constip', 'pancreatitis', 'mesenteric', 'perf', 'appendicitis'],
+    esc: [
+      { id: 'strang', ok: 1, t: ['腹痛變成持續性、肚子變硬、發燒或心跳血壓變差 → 立刻通知醫師(可能絞扼,要緊急手術)', 'Pain becoming constant, a rigid abdomen, fever or worsening pulse and pressure → notify the physician at once (possible strangulation needing urgent surgery)'] },
+      { id: 'tube', ok: 1, t: ['鼻胃管引流量突然變少又更脹,或嘔吐、嗆咳 → 通知醫師', 'A sudden fall in nasogastric drainage with more distension, or vomiting and coughing → notify the physician'] },
+      { id: 'eat', ok: 0, t: ['不吐之後可以先喝水、吃稀飯,有吐再禁食', 'Once the vomiting stops he can start water and rice porridge, going back to nil by mouth if he vomits'] }
+    ],
+    nextOk: ['npo', 'ng_tube', 'fluids', 'cbc', 'chem', 'vbg', 'ct_abd'],
+    sbar: ['68 歲男性,六年前開腹右半結腸切除,三年前曾沾黏性腸阻塞。腹部陣發性絞痛一天、嘔吐多次、腹脹,昨晚起沒有排氣。到院血壓 104/62、心搏 112,腹脹、腸音亢進,沒有腹膜炎徵象。K 3.0、肌酸酐 1.7、乳酸 1.8。CT:小腸阻塞、右下腹有移行點,沒有封閉環或缺血。已禁食、放鼻胃管(引流 800 mL)、輸液、補鉀,血壓 118/70、心搏 96。外科收住院先試非手術治療,會做水溶性顯影劑檢查。腹痛變持續、肚子變硬、發燒要立刻通知外科。',
+      '68-year-old man with an open right hemicolectomy six years ago and an adhesive obstruction three years ago. One day of colicky abdominal pain, repeated vomiting and distension, with no flatus since last night. On arrival BP 104/62, HR 112, distended with hyperactive bowel sounds and no peritoneal signs. K 3.0, creatinine 1.7, lactate 1.8. CT: small bowel obstruction with a transition point in the right lower abdomen and no closed loop or ischemia. Nil by mouth, nasogastric tube placed (800 mL drained), fluids and potassium given, BP now 118/70 and HR 96. Admitted under surgery for a trial of non-operative management with a water-soluble contrast study. Notify surgery at once for constant pain, a rigid abdomen or fever.'],
+    rules: {
+      dx: { core: ['sbo'], must: ['sbo'], confirm: { or: [{ done: 'ct_abd' }, { done: 'xr_abd' }, { done: 'pocus' }] }, verify: { any: ['pe:abd', 'ord:ct_abd', 'ord:xr_abd', 'ord:pocus'] } },
+      tx: [
+        { l: ['禁食', 'Nil by mouth'], w: { done: 'npo' }, src: 'R89', why: ['原文:非手術治療的基礎是禁食,加上鼻胃管或長管減壓', 'The source: the cornerstone of non-operative management is nil per os with decompression by a nasogastric or long intestinal tube'] },
+        { l: ['鼻胃管減壓', 'Nasogastric decompression'], w: { done: 'ng_tube' }, src: 'R89', why: ['原文:非手術治療的基礎是禁食與鼻胃管(或長管)減壓,並要預防吸入;非手術治療對約 70–90% 的病人有效', 'The source: the cornerstone of non-operative management is nil per os and decompression with a nasogastric (or long) tube, with prevention of aspiration; non-operative management works in about 70–90% of patients'] },
+        { l: ['輸液復甦', 'Fluid resuscitation'], w: { done: 'fluids' }, src: 'R89', why: ['原文:非手術治療還要包括輸液復甦與矯正電解質;病人常脫水,會造成急性腎損傷', 'The source: non-operative management should further include fluid resuscitation and correction of electrolyte disturbances; patients are frequently dehydrated, which can cause acute kidney injury'] },
+        { l: ['低血鉀:補鉀', 'Hypokalemia: potassium replacement'], w: { done: 'kcl' }, src: 'R89', why: ['原文:腸阻塞病人電解質常異常,尤其常見低血鉀,需要矯正', 'The source: electrolytes are often disturbed in bowel obstruction, low potassium in particular, and need to be corrected'] },
+        { l: ['腹部 CT:找原因、評估要不要緊急手術', 'Abdominal CT: cause and need for urgent surgery'], w: { done: 'ct_abd' }, src: 'R89', why: ['原文:CT 是首選影像,預測絞扼與緊急手術需求的準確度約 90%;封閉環、腸缺血與游離液體是要盡快手術的徵象。腹部 X 光價值有限,不建議', 'The source: CT is the preferred imaging technique, about 90% accurate in predicting strangulation and the need for urgent surgery; a closed loop, bowel ischemia and free fluid suggest surgery without delay. Plain abdominal X-rays have limited value and are not recommended'] },
+        { l: ['照會外科', 'Surgery consulted'], w: { done: 'consult:gs' }, src: 'R89', ev: 'part', evn: ['這份指引是外科學會寫給處理腸阻塞的外科醫師的,沒有「急診要照會外科」這一句;依據是原文把「評估是否需要緊急手術探查」列為初步評估的主要目標之一', 'The guideline is written by a surgical society for surgeons treating obstruction and has no sentence telling the emergency department to consult surgery; this rests on its listing "assessing the need for urgent surgical exploration" among the primary goals of the initial evaluation'], why: ['要不要開刀、非手術治療能試多久,是外科的決定', 'Whether to operate, and how long to continue non-operative management, are surgical decisions'] }
+      ],
+      re: [
+        { l: ['輸液後重測生命徵象', 'Vital signs rechecked after fluids'], w: { re: { what: ['vit'], after: ['fluids'] } }, src: 'R89', ev: 'part', evn: ['原文要求找出並預防腸阻塞的併發症(脫水、腎損傷、電解質異常、吸入),並注意絞扼;沒有寫重測間隔,本關只要求輸液後至少重測一次', 'The source asks for complications of obstruction (dehydration, kidney injury, electrolyte disturbance, aspiration) to be identified and prevented and for strangulation to be watched for; it gives no interval, and this stage asks only for one recheck after fluids'], why: ['心跳血壓沒有改善要想到絞扼或缺血', 'A pulse and pressure that do not improve should raise strangulation or ischemia'] }
+      ],
+      resp: [{ w: SBLATE, ok: ['worse', 'partial'] }, { w: SBFL, ok: ['improved', 'partial'] }, { ok: ['partial', 'na', 'worse'] }],
+      dispo: [{ ok: ['ward', 'obs'] }],
+      crit: [
+        { id: 'home', l: ['當成腸胃炎或便秘,讓小腸阻塞的病人返家', 'Small bowel obstruction sent home as gastroenteritis or constipation'], w: { dispo: 'home' }, ev: 'part', evn: ['原文沒有直接寫「不可返家」;依據是它指出不完全阻塞可以有水瀉而被誤認為腸胃炎,以及漏診或延遲診斷佔沾黏性小腸阻塞醫療糾紛的 70%', 'The source does not say "do not discharge" in so many words; this rests on its warning that watery diarrhea in incomplete obstruction can be mistaken for gastroenteritis and that failed or delayed diagnosis accounts for 70% of malpractice claims in adhesive small bowel obstruction'], fix: ['Bologna 指引 2017:不完全阻塞可以有水瀉,不要當成腸胃炎;小腸阻塞需要禁食、鼻胃管減壓、輸液並評估是否需要手術', 'Bologna guidelines 2017: incomplete obstruction can present with watery diarrhea and should not be labelled gastroenteritis; small bowel obstruction needs nil by mouth, nasogastric decompression, fluids and assessment of the need for surgery'], src: 'R89' }
+      ]
+    }
+  };
 })();

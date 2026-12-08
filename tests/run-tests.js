@@ -925,10 +925,44 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
 
   log('\n【測試 43】首頁「急診常見病例」選單');
   { const q = E.commonStages();
-    ok(q.length === 11 && q.every((s) => s.quick && s.rank === 'pgy' && s.beds.length === 1 && OC.cases[s.beds[0].c] && OC.cases[s.beds[0].c].cc), '選單列出 ' + q.length + ' 題,都是一床快診裡的單床病例,每題都有主訴可以當按鈕文字');
-    ok(new Set(q.map((s) => s.beds[0].c)).size === 11 && !q.some((s) => /^(tox_|od_)/.test(s.beds[0].c)) && !E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => q.some((s) => s.id === sid)), '選單裡沒有重複、沒有毒物題,也沒有前後測的關卡');
+    ok(q.length === 13 && q.every((s) => s.quick && s.rank === 'pgy' && s.beds.length === 1 && OC.cases[s.beds[0].c] && OC.cases[s.beds[0].c].cc), '選單列出 ' + q.length + ' 題,都是一床快診裡的單床病例,每題都有主訴可以當按鈕文字');
+    ok(new Set(q.map((s) => s.beds[0].c)).size === 13 && !q.some((s) => /^(tox_|od_)/.test(s.beds[0].c)) && !E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => q.some((s) => s.id === sid)), '選單裡沒有重複、沒有毒物題,也沒有前後測的關卡');
     const X = E.newGame(); const r = E.startStage(X, q[0].id);
     ok(X.rank === 'clerk' && !r.err && X.shift && X.shift.stage === q[0].id && E.quickPool('clerk').every((s) => s.set !== 'common'), '階級是 Clerk 也能從選單直接開始(每日一題與「再來一題」仍照階級,Clerk 抽不到這些題)');
+  }
+
+  log('\n【測試 44】新增急診常見病例:急性心因性肺水腫(給氧、盡早非侵襲性正壓通氣、靜脈利尿劑;計分依 2025 指引比較回顧)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_ahf_apo'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let q1, q2;
+    const x1 = zr((X, b) => { exam(X, b, 'chest', 'heent'); ord(X, b, 'niv', 'o2_100', 'diuretic', 'monitor', 'ecg', 'pocus'); ask(X, b, 'pt', 'fam'); a(X, { type: 'wait', m: 8 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); q1 = gv(X, b); return { working: 'chf', resp: 'improved', dispo: 'icu', esc: ['tire', 'urine'] }; });
+    ok(x1.pass && !x1.crit && x1.total >= 85 && q1.spo2 === 95 && q1.sbp === 162, '給氧、上非侵襲性正壓通氣、靜脈利尿劑、重測:過關(' + x1.total + ' 分),SpO₂ 95%、血壓 162');
+    const x2 = zr((X, b) => { ask(X, b, 'pt'); ord(X, b, 'cxr', 'neb', 'steroid'); a(X, { type: 'wait', m: 16 }); q2 = gv(X, b); return { working: 'asthma', resp: 'worse', dispo: 'ward', esc: ['tire', 'urine'] }; });
+    ok(x2.crit && !x2.pass && q2.spo2 === 80 && q2.rr === 40, '聽到哮鳴當成氣喘、沒有給氧也沒有通氣支持:15 分鐘後 SpO₂ 80%、呼吸 40/分,列為重大安全錯誤');
+    const x3 = zr((X, b) => { exam(X, b, 'chest'); ord(X, b, 'o2_100', 'diuretic', 'pocus'); a(X, { type: 'wait', m: 6 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'chf', resp: 'partial', dispo: 'icu', esc: ['tire', 'urine'] }; });
+    ok(!x3.crit && !x3.pass, '只給氧氣和利尿劑、沒有上非侵襲性正壓通氣:不是重大錯誤,治療門檻不過(' + x3.total + ' 分)');
+    const x4 = zr((X, b) => { exam(X, b, 'chest'); ord(X, b, 'niv', 'o2_100', 'diuretic', 'pocus'); a(X, { type: 'wait', m: 8 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'chf', resp: 'improved', dispo: 'home', esc: ['tire', 'urine'] }; });
+    ok(x4.crit && !x4.pass, '改善後讓病人返家:列為重大安全錯誤');
+    const c = OC.cases.ahf_apo, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.length === 6 && rz.every((r) => r.src === 'R88') && OC.REFREAD.R88 && /acute heart failure/.test(OC.REFS.R88[0]) && !rz.some((r) => JSON.stringify(r.w).includes('ntg')) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_ahf_apo'), rz.length + ' 條計分規則都引用 R88;nitroglycerin 不計分(出處沒有討論);放在一床快診(PGY 以上)');
+  }
+
+  log('\n【測試 45】新增急診常見病例:沾黏性小腸阻塞(禁食、鼻胃管減壓、輸液、補鉀、CT、照會外科;計分依 Bologna 指引 2017)');
+  { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_sbo_adh'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+      const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
+    let q1, q2;
+    const good = (X, b, skip) => { ask(X, b, 'pt', 'stool', 'chart'); exam(X, b, 'abd'); ord.apply(null, [X, b].concat(['npo', 'ng_tube', 'fluids', 'kcl', 'ct_abd', 'cbc', 'chem', 'vbg'].filter((x) => x !== skip))); con(X, b, 'gs'); a(X, { type: 'wait', m: 12 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); };
+    const n1 = zr((X, b) => { good(X, b); q1 = gv(X, b); return { working: 'sbo', resp: 'improved', dispo: 'ward', esc: ['strang', 'tube'] }; });
+    ok(n1.pass && !n1.crit && n1.total >= 85 && q1.sbp === 118 && q1.hr === 96, '禁食、鼻胃管、輸液、補鉀、CT、照會外科、重測、收住院:過關(' + n1.total + ' 分),血壓 118、心搏 96');
+    const n2 = zr((X, b) => { ask(X, b, 'pt'); ord(X, b, 'fluids', 'cbc'); a(X, { type: 'wait', m: 32 }); q2 = gv(X, b); return { working: 'age', resp: 'partial', dispo: 'home', esc: ['strang', 'tube'] }; });
+    ok(n2.crit && !n2.pass && q2.spo2 === 92, '當成腸胃炎、打點滴後返家:30 分鐘沒放鼻胃管,大量嘔吐、SpO₂ 92%,列為重大安全錯誤');
+    const n3 = zr((X, b) => { good(X, b, 'ng_tube'); return { working: 'sbo', resp: 'partial', dispo: 'ward', esc: ['strang', 'tube'] }; });
+    ok(!n3.crit && !n3.pass, '其他都做了但沒有放鼻胃管:不是重大錯誤,治療門檻不過(' + n3.total + ' 分)');
+    const n4 = zr((X, b) => { good(X, b); return { working: 'sbo', resp: 'improved', dispo: 'obs', esc: ['strang', 'tube'] }; });
+    ok(n4.pass && !n4.crit, '動向選留觀:也過關');
+    const c = OC.cases.sbo_adh, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
+    ok(rz.length === 8 && rz.every((r) => r.src === 'R89') && OC.REFREAD.R89 && /Bologna guidelines/.test(OC.REFS.R89[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_sbo_adh') && OC.stages.filter((s) => s.quick).length >= 32, rz.length + ' 條計分規則全部引用 Bologna 指引(R89)並記錄讀了哪些部分;一床快診共 ' + OC.stages.filter((s) => s.quick).length + ' 題');
+    ok(!E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => E.stage(sid).beds.some((bd) => ['ahf_apo', 'sbo_adh'].includes(bd.c))) && E.commonStages().some((s) => s.id === 'quick_ahf_apo') && E.commonStages().some((s) => s.id === 'quick_sbo_adh'), '毒物前後測兩卷都不含這兩題;兩題都列在首頁「急診常見病例」選單');
   }
 
   log('\n【測試 31】紙上演練:進診間前先寫打算,回顧時和實際處置對照(不計分)');
