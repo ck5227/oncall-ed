@@ -927,11 +927,12 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
   { const q = E.commonStages();
     ok(q.length === 13 && q.every((s) => s.quick && s.rank === 'pgy' && s.beds.length === 1 && OC.cases[s.beds[0].c] && OC.cases[s.beds[0].c].cc), '選單列出 ' + q.length + ' 題,都是一床快診裡的單床病例,每題都有主訴可以當按鈕文字');
     ok(new Set(q.map((s) => s.beds[0].c)).size === 13 && !q.some((s) => /^(tox_|od_)/.test(s.beds[0].c)) && !E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => q.some((s) => s.id === sid)), '選單裡沒有重複、沒有毒物題,也沒有前後測的關卡');
+    ok(OC.COMMON_GROUPS.reduce((n, g) => n + g.c.length, 0) === q.length && q.every((s) => OC.COMMON_GROUPS.some((g) => g.id === s.grp && g.c.includes(s.beds[0].c))) && OC.COMMON_GROUPS.every((g) => g.n[0] && g.n[1]), '選單分成 ' + OC.COMMON_GROUPS.length + ' 組,每一題都剛好屬於一組');
     const X = E.newGame(); const r = E.startStage(X, q[0].id);
     ok(X.rank === 'clerk' && !r.err && X.shift && X.shift.stage === q[0].id && E.quickPool('clerk').every((s) => s.set !== 'common'), '階級是 Clerk 也能從選單直接開始(每日一題與「再來一題」仍照階級,Clerk 抽不到這些題)');
   }
 
-  log('\n【測試 44】新增急診常見病例:急性心因性肺水腫(給氧、盡早非侵襲性正壓通氣、靜脈利尿劑;計分依 2025 指引比較回顧)');
+  log('\n【測試 44】新增急診常見病例:急性心因性肺水腫(給氧、盡早非侵襲性正壓通氣、nitroglycerin、靜脈利尿劑;計分依 2025 指引比較回顧與統合分析)');
   { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_ahf_apo'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
       const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
     let q1, q2;

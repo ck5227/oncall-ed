@@ -247,7 +247,15 @@
     beds: [{ c: 'sbo_adh', bed: 2, at: 0, wait: 0, carry: 0 }] });
 
   /* 急診常見病例選單:這十三題除了留在一床快診題庫,也列在首頁的選單裡,可以直接點選(不受階級限制)。 */
-  ['ana_shrimp', 'dka_lowk', 'ugib_varix', 'men_bact', 'se_convulsive', 'copd_co2', 'heat_exert', 'tr_pelvis', 'ap_gall', 'tptx', 'nsti', 'ahf_apo', 'sbo_adh'].forEach((c) => { const st = OC.stages.find((x) => x.id === 'quick_' + c); if (st) st.set = 'common'; });
+  /* 選單依系統分組顯示,方便找題;組名只寫大方向,不寫診斷。 */
+  OC.COMMON_GROUPS = [
+    { id: 'resp', n: ['喘與休克', 'Breathlessness and shock'], c: ['ana_shrimp', 'copd_co2', 'ahf_apo'] },
+    { id: 'neuro', n: ['意識與抽搐', 'Consciousness and seizures'], c: ['men_bact', 'se_convulsive', 'heat_exert'] },
+    { id: 'abd', n: ['腹痛與嘔吐', 'Abdominal pain and vomiting'], c: ['dka_lowk', 'ugib_varix', 'ap_gall', 'sbo_adh'] },
+    { id: 'trauma', n: ['外傷', 'Trauma'], c: ['tr_pelvis', 'tptx'] },
+    { id: 'skin', n: ['四肢與皮膚', 'Limbs and skin'], c: ['nsti'] }
+  ];
+  OC.COMMON_GROUPS.forEach((g) => g.c.forEach((c) => { const st = OC.stages.find((x) => x.id === 'quick_' + c); if (st) { st.set = 'common'; st.grp = g.id; } }));
 
   /* 第二種抗血小板藥:STEMI 為過關必要條件(ticagrelor 或 clopidogrel 皆可);NSTE-ACS 的給藥時機各院不同,維持待審 */
   const P2 = { l: ['給予第二種抗血小板藥(ticagrelor、prasugrel 或 clopidogrel)', 'Second antiplatelet given (ticagrelor, prasugrel or clopidogrel)'], w: { any: ['ticagrelor', 'prasugrel', 'clopidogrel'] }, src: 'R3' };
