@@ -278,8 +278,8 @@ tools/make-skin.py    合成皮膚照片風格的帶狀疱疹與經皮貼片影�
 tools/make-vis.py     以物理近似合成 X 光(厚度衰減)、CT(HU 值+窗寬窗位+雜訊)、超音波(回音強度×散斑)(需 Pillow、numpy)
 assets/cast/          角色與病人表情圖(Gemini 產生,原始檔在 assets/src/)
 tools/make-cast.py    角色圖去背、切格,並產生 data/cast.js(需 Pillow、numpy)
-assets/bg_day.jpg     白班場景(以 Gemini 產生,原始檔為 assets/ed_src.jpg)
-assets/bg_night.jpg   夜班場景(由白班圖以 tools/make-scenes.py 後製)
+assets/bg_day.webp    白班場景(網頁載入這張;.jpg 是轉檔前的原圖。以 Gemini 產生,原始檔為 assets/ed_src.jpg)
+assets/bg_night.webp  夜班場景(網頁載入這張;.jpg 由白班圖以 tools/make-scenes.py 後製,再轉成 WebP)
 tools/make-scenes.py  由原始場景圖產生白班/夜班背景(需 Pillow、numpy)
 js/music.js           配樂(平時鋼琴、緊急弦樂,瀏覽器即時演算)
 js/ui.js              介面與雙語字串
