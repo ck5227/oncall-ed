@@ -225,7 +225,7 @@ textarea#rules{width:100%;min-height:420px;font-family:ui-monospace,Menlo,Consol
 .icard h1{font-size:1.35rem;margin:6px 0}
 .icard button{margin-top:12px;text-align:center}
 .mini{width:54px;height:auto;vertical-align:middle;margin-right:8px}
-.home .hero{background:linear-gradient(100deg,rgba(18,52,59,.95) 35%,rgba(15,123,131,.55)),url(../assets/bg_day.jpg) center/cover}
+.home .hero{background:linear-gradient(100deg,rgba(18,52,59,.95) 35%,rgba(15,123,131,.55)),url(../assets/bg_day.webp) center/cover}
 
 /* ── 放大版:鏡頭拉近與較大的場景 ── */
 .cam{transform-origin:0 0;transform:var(--ct);animation:cam .6s cubic-bezier(.4,0,.2,1) forwards}

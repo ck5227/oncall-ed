@@ -1,5 +1,5 @@
 /* On Call: ED — 2.5D 等角急診場景。
-   背景:assets/bg_day.jpg(Gemini 產生)與 bg_night.jpg(由白班圖後製)。
+   背景:assets/bg_day.webp(Gemini 產生)與 bg_night.webp(由白班圖後製);.jpg 是 tools/make-scenes.py 的原始輸出,網頁不載入。
    角色:assets/cast/*.webp(Gemini 產生,tools/make-cast.py 去背切格);表情圖依病況即時切換。缺圖時退回程式繪製的向量小人。聲音關閉時所有資訊仍由畫面傳達。 */
 (function () {
   const OC = window.OC, E = OC.Engine;
@@ -185,7 +185,7 @@
     const wpill = (x, y, k) => { const s2 = lab(k); const w = [...s2].reduce((a, ch) => a + (ch.charCodeAt(0) > 255 ? 17 : 9.5), 0) + 28; return `<g transform="translate(${x},${y})"><rect x="${-w / 2}" y="-15" width="${w}" height="30" rx="15" fill="#12343b" opacity=".88"/><text y="6" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${s2}</text></g>`; };
     return `<svg viewBox="0 0 1376 768" class="scene ${night ? 'night' : 'day'}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Emergency department">
       <defs><linearGradient id="quiltG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfeae4"/><stop offset=".5" stop-color="#93d3cb"/><stop offset="1" stop-color="#72bbb2"/></linearGradient><radialGradient id="vig" cx="50%" cy="46%" r="72%"><stop offset=".62" stop-color="#0b1a20" stop-opacity="0"/><stop offset="1" stop-color="#0b1a20" stop-opacity=".34"/></radialGradient><clipPath id="outsideClip"><polygon points="0,0 500,0 500,10 84,266 84,300 0,330"/><polygon points="500,0 1376,0 1376,420 1322,176 500,10"/><polygon points="533,40 1034,132 1034,222 533,130"/><polygon points="1066,145 1278,185 1278,275 1066,237"/></clipPath></defs>
-      ${CAM}<image href="assets/${night ? 'bg_night' : 'bg_day'}.jpg" x="0" y="0" width="1376" height="768" preserveAspectRatio="none"/>
+      ${CAM}<image href="assets/${night ? 'bg_night' : 'bg_day'}.webp" x="0" y="0" width="1376" height="768" preserveAspectRatio="none"/>
       ${clouds}${rain}${doorGlow}${ambulance}
       </g><g transform="translate(30,26)"><rect width="196" height="62" rx="14" fill="#12343b" stroke="#fff" stroke-width="3"/>${night ? '<path d="M38,16 a16,16 0 1 0 10,28 a13,13 0 1 1 -10,-28z" fill="#ffe08a"/>' : '<circle cx="34" cy="31" r="12" fill="#ffd166"/><g stroke="#ffd166" stroke-width="3" stroke-linecap="round"><path d="M34,10 v-4 M34,56 v-4 M13,31 h-4 M59,31 h-4 M19,16 l-3,-3 M49,46 l3,3 M49,16 l3,-3 M19,46 l-3,3"/></g>'}<text id="sceneClock" x="122" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#7ff0c0" font-family="monospace">${E.fmt(sh.clock)}</text></g>
       ${CAM}<!-- 候診區 -->

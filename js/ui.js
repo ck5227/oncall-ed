@@ -900,10 +900,11 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
   /* 預先載入:首頁只載白天背景與人物;影像判讀圖等開班時才載這一班病例會用到的(手機省流量) */
   const preloaded = {}; let preShift = null;
   const getImg = (src) => { if (preloaded[src]) return; preloaded[src] = 1; const im = new Image(); im.decoding = 'async'; im.src = src; };
-  function preload() { ['assets/bg_day.jpg'].concat(Object.keys(OC.CAST || {}).map((k) => 'assets/cast/' + k + '.webp')).forEach(getImg); }
+  /* 首頁只先抓白班背景(首頁橫幅也用它);角色圖等瀏覽器有空再抓,不和首頁的顯示搶頻寬。省流量模式不預抓。 */
+  function preload() { getImg('assets/bg_day.webp'); const conn = navigator.connection; if (conn && conn.saveData) return; const cast = () => Object.keys(OC.CAST || {}).forEach((k) => getImg('assets/cast/' + k + '.webp')); if (window.requestIdleCallback) window.requestIdleCallback(cast, { timeout: 2000 }); else setTimeout(cast, 600); }
   function preloadShift() {
     const sh = S.shift; if (!sh) return; const conn = navigator.connection; if (conn && conn.saveData) return;
-    if (sh.light === 'night') getImg('assets/bg_night.jpg');
+    if (sh.light === 'night') getImg('assets/bg_night.webp');
     const ras = new Set(OC.VIS_RASTER || []); const ids = new Set();
     for (const e of sh.beds) JSON.stringify(OC.cases[e.caseId] || {}).replace(/"v":"([a-z_0-9]+)"/g, (m, id) => { if (ras.has(id)) ids.add(id); return m; });
     const later = (f) => (window.requestIdleCallback ? window.requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 800));   /* 畫面一直有動畫時不一定等得到閒置,所以設最長等待 */
