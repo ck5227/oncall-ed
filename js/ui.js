@@ -646,7 +646,8 @@
     const btns = [];
     if (st.id === 'first_call') btns.push(`<button class="pri big" data-a="epi">☾ ${t('seeLater')}</button>`, `<button class="big" data-a="offDuty">${t('offDuty')}</button>`);
     else if (st.id === 'pgy_day' && S.carry) btns.push(`<button class="pri big" data-a="contNight">☾ ${t('contNight')}</button>`, `<button class="big" data-a="offDuty">${t('offDuty')}</button>`);
-    else if (D.promoted || (D.pass && idx + 1 < OC.stages.length && idx + 1 <= S.prog)) btns.push(`<button class="pri big" data-a="home">${t('nextStage')}</button>`);
+    else if (D.promoted) btns.push(`<button class="pri big" data-a="home">${t('nextStage')}</button>`);   /* 升等:先回首頁看新解鎖的內容 */
+    else if (D.pass && idx + 1 < OC.stages.length && idx + 1 <= S.prog) btns.push(`<button class="pri big" data-a="startStage" data-id="${OC.stages[idx + 1].id}">${t('nextStage')}</button>`);   /* 按鈕寫「前往下一階段」,就直接開始下一關 */
     if (st.quick) btns.push(`<button class="pri big" data-a="quickNext">${t('quickNext')}</button>`);
     if (st.demo && twBase()) btns.push(twLink((OC.TOXWEB || {})[st.beds[0].c] || '', t('twRead'), 'pri big'), `<button data-a="teacher">${t('demoT')}</button>`);
     if (st.kind === 'practice') { if (canNode && fail) btns.push(`<button class="pri" data-a="retryNode">${t('retryNode')}</button>`); btns.push(`<button data-a="startStage" data-id="${st.id}">${t('retryStage')}</button>`); }
@@ -789,7 +790,7 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
       const sh = S.shift; if (!sh || sh.kind === 'test') return; if (!(opt && opt.quiet)) S.ui.guide = true;
       const open = () => sh.beds.filter((e) => e.status === 'bed' && !e.closed && !e.handed && !e.left); const step = (e) => E.nextStep(S, e);
       const urgent = () => open().find((e) => step(e).k === 'alarm') || open().find((e) => ['result', 'reply', 'overRes'].includes(step(e).k));
-      const waitingPt = () => (sh.over ? null : sh.beds.find((e) => e.status === 'waiting'));
+      const waitingPt = () => sh.beds.find((e) => e.status === 'waiting');   /* 交班後仍要帶到還沒接的候診病人,不然這一班結束不了 */
       const active = (e) => step(e).k !== 'wait';
       /* go:切到那一床的那一步。已經在問診、問過至少一題又按一次:當作問完了,往下一步走 */
       const go = (e, msg) => { const h = step(e); const here = S.ui.sel === 'bed:' + e.bed && S.ui.tab === h.tab; S.ui.sel = 'bed:' + e.bed; S.ui.tab = h.tab; S.ui.view = null;

@@ -207,7 +207,7 @@
     const now = sh ? sh.clock : 0;
     switch (a.type) {
       case 'wait': { const g = guard(state); if (g) return { err: g }; E.tick(state, a.m || 5); return { ok: 1 }; }
-      case 'take': { const g = guard(state, enc); if (g) return { err: g }; if (enc.status !== 'waiting') return { err: 'notwaiting' }; enc.status = 'bed'; touch(enc, now); E.tick(state, COST.take); return { ok: 1 }; }
+      case 'take': { const g = guard(state, enc); if (g && g !== 'over') return { err: g }; if (enc.status !== 'waiting') return { err: 'notwaiting' }; enc.status = 'bed'; touch(enc, now); if (!g) E.tick(state, COST.take); return { ok: 1 }; }   // 交班時間到還在候診的病人仍可接起來寫動向,否則這一班永遠結束不了
       case 'ask': {
         const g = guard(state, enc, true); if (g) return { err: g };
         const q = c.hx.find((x) => x.id === a.id); if (!q) return { err: 'nohx' };

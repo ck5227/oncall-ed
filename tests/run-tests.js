@@ -94,6 +94,19 @@ ok(r.pass, '2 床意識改變結案通過\n' + explain(r));
 E.finishStage(S);
 ok(S.rank === 'pgy' && S.prog === 4, '白班與夜班為練習:完成後解鎖 PGY 考核,但不升階');
 
+// 交班時間到時還有候診病人沒接:仍可接起來寫動向並結束這一班(瀏覽器玩職涯時發現過卡住)
+{
+  const X = E.newGame(); X.prog = 3; X.rank = 'pgy'; E.startStage(X, 'pgy_day');
+  a(X, { type: 'handover', bed: 1, p: { items: own(X, 1, 'night_md'), esc: [] } });
+  until(X, () => X.shift.over, 200);
+  ok(X.shift.over && E.bed(X, 3).status === 'waiting', '前提:交班時間到了,3 床還在候診區沒有接');
+  ok(!E.canFinish(X), '還沒接的候診病人會擋住下班');
+  const tk = E.act(X, { type: 'take', bed: 3 });
+  ok(tk.ok && E.bed(X, 3).status === 'bed', '交班時間到後仍可接起候診病人(才能寫動向)');
+  ok(!!a(X, { type: 'submit', bed: 3, p: { working: 's_acs', dispo: 'obs' } }).result && E.canFinish(X) && E.finishStage(X).ok, '寫完動向後這一班可以結束');
+  ok(X.debrief && X.debrief.pass === false, '候診到交班都沒處理的胸痛病人,這一班不會通過');
+}
+
 // 對照組:CT 無人負責時,夜班不會被主動通知
 {
   let X = E.newGame(); X.prog = 3; X.rank = 'pgy'; E.startStage(X, 'pgy_day'); ord(X, 1, 'ct_abd');
