@@ -175,7 +175,7 @@
     const btn = (st) => { const c = OC.cases[st.beds[0].c], b = (S.best || {})[st.id]; return `<button data-a="pickStage" data-id="${st.id}" class="${b ? 'tried' : ''}" ${busy ? 'disabled' : ''}>${T(c.cc)}${b ? ` <small class="cbest">${starStr(b.stars)} ${b.score}</small>` : ''}</button>`; };
     const tried = q.filter((st) => (S.best || {})[st.id]).length;
     const groups = (OC.COMMON_GROUPS || []).map((g) => { const m = q.filter((st) => st.grp === g.id); return m.length ? `<div class="cgrp"><div class="cgt">${T(g.n)}</div><div class="commonlist">${m.map(btn).join('')}</div></div>` : ''; }).join('') + (q.some((st) => !st.grp) ? `<div class="commonlist">${q.filter((st) => !st.grp).map(btn).join('')}</div>` : '');
-    return `<details class="card common"><summary>🏥 ${t('commonT')} <span class="small">${t('commonN').replace('{n}', q.length)}${tried ? ' · ' + t('commonDone').replace('{d}', tried).replace('{n}', q.length) : ''}</span></summary><p class="small">${t('commonD')}</p>${busy ? `<p class="hintbar">${t('commonBusy')}</p>` : ''}${groups}</details>`;
+    return `<details class="card common" ${S.ui.commonOpen ? 'open' : ''}><summary>🏥 ${t('commonT')} <span class="small">${t('commonN').replace('{n}', q.length)}${tried ? ' · ' + t('commonDone').replace('{d}', tried).replace('{n}', q.length) : ''}</span></summary><p class="small">${t('commonD')}</p>${busy ? `<p class="hintbar">${t('commonBusy')}</p>` : ''}${groups}</details>`;
   }
   function home() {
     const ranks = ['clerk', 'pgy', 'r', 'vs'];
@@ -694,6 +694,8 @@
     const scr = S.ui.screen === 'shift' && !S.shift ? (S.debrief ? 'debrief' : 'home') : S.ui.screen; S.ui.screen = scr;
     if (S.shift && S.shift !== preShift) { preShift = S.shift; preloadShift(); }
     document.documentElement.lang = S.lang === 'en' ? 'en' : 'zh-Hant';
+    /* 重畫前記下鍵盤焦點在哪個按鈕,重畫後放回去(不然每按一次焦點就掉回頁首,用 Tab 鍵操作的人要重新找) */
+    const ae = document.activeElement; let fsel = ''; if (ae && ae.dataset && ae.dataset.a && ae.tagName === 'BUTTON') { try { fsel = 'button' + Object.keys(ae.dataset).map((k) => `[data-${k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}="${CSS.escape(ae.dataset[k])}"]`).join(''); } catch (e) { fsel = ''; } }
     const T1 = (p) => esc(S.lang === 'en' ? p[1] : p[0]);
     $('#top').innerHTML = `<button class="brand" data-a="home">${T1(U.title)}</button><span class="rk">${T1(OC.RANKS[S.rank])} · ${T1(U.xp)} ${S.xp}</span><span class="sp"></span>
       <div class="seg lang">${[['zh', '繁中'], ['en', 'EN'], ['both', '對照']].map(([k, l]) => `<button class="${S.lang === k ? 'on' : ''}" data-a="lang" data-l="${k}">${l}</button>`).join('')}</div>
@@ -710,6 +712,7 @@
       main.querySelector('#panel').scrollTop = keep; toasts();
       const tb = main.querySelector('.tabs'), on = tb && tb.querySelector('.on'); if (on && tb.scrollWidth > tb.clientWidth) tb.scrollLeft = Math.max(0, on.offsetLeft - (tb.clientWidth - on.offsetWidth) / 2);   // 窄畫面:分頁列橫向捲到目前這一步
     } else { sceneSig = ''; $('#toasts').innerHTML = ''; }
+    if (fsel) { let el = null; try { el = document.querySelector(fsel); } catch (e) { el = null; } if (el && !el.disabled && document.activeElement !== el) el.focus({ preventScroll: true }); }
     guideWas = !!main.querySelector('.guide');
     tidyEn(main); tidyEn($('#top'));
     save();
@@ -908,10 +911,10 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
     const ras = new Set(OC.VIS_RASTER || []); const ids = new Set();
     for (const e of sh.beds) JSON.stringify(OC.cases[e.caseId] || {}).replace(/"v":"([a-z_0-9]+)"/g, (m, id) => { if (ras.has(id)) ids.add(id); return m; });
     const later = (f) => (window.requestIdleCallback ? window.requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 800));   /* 畫面一直有動畫時不一定等得到閒置,所以設最長等待 */
-    later(() => ids.forEach((id) => getImg('assets/vis/' + id + '.jpg')));
+    later(() => ids.forEach((id) => getImg('assets/vis/' + id + '.webp')));
   }
   function boot() {
-    preload(); loadSave(); document.addEventListener('click', onClick); document.addEventListener('change', onChange);
+    preload(); loadSave(); document.addEventListener('click', onClick); document.addEventListener('toggle', (ev) => { const d = ev.target; if (d && d.matches && d.matches('details.common')) S.ui.commonOpen = d.open; }, true);   /* 選單開合記下來,重畫(例如切換語言)後維持原狀 */ document.addEventListener('change', onChange);
     document.addEventListener('keydown', onKey);
     document.addEventListener('keydown', (ev) => { if (ev.key !== 'Enter' || ev.isComposing || ev.keyCode === 229 || !ev.target || !ev.target.id) return; if (ev.target.disabled) return; if (ev.target.id === 'grokq') { ev.preventDefault(); run('grokAsk', {}); } else if (ev.target.id === 'grokkey') { ev.preventDefault(); run('grokKey', {}); } });   /* 中文輸入法選字時的 Enter 不送出 */
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !S.ui.view && S.ui.guide && S.ui.screen === 'shift') { S.ui.guide = false; render(); } });

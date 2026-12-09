@@ -273,7 +273,7 @@
   OC.VIS_RASTER = Object.keys(RAS);
   for (const id in RAS) {
     const [w, h, marks, cal, extra] = RAS[id]; const vec = V[id].draw; const k = w / 400;
-    V[id].draw = (m) => (OC.VIS_VECTOR ? vec(m) : `<svg viewBox="0 0 ${w} ${h}" class="vis ras" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ALT[V[id].kind]}"><rect width="${w}" height="${h}" fill="#000"/><image href="assets/vis/${id}.jpg" width="${w}" height="${h}"/>${
+    V[id].draw = (m) => (OC.VIS_VECTOR ? vec(m) : `<svg viewBox="0 0 ${w} ${h}" class="vis ras" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ALT[V[id].kind]}"><rect width="${w}" height="${h}" fill="#000"/><image href="assets/vis/${id}.webp" width="${w}" height="${h}"/>${
       (cal || []).map(([x1, y1, x2, y2, t]) => `<g stroke="#ffe36e" stroke-width="${1.4 * k}"><path d="M${x1 - 7},${y1} h14 M${x1},${y1 - 7} v14 M${x2 - 7},${y2} h14 M${x2},${y2 - 7} v14"/><path d="M${x1},${y1} L${x2},${y2}" stroke-dasharray="4 4"/></g><text x="${x2 + 14}" y="${y2 + 6}" font-size="${13 * k}" fill="#ffe36e" font-family="monospace">${t}</text>`).join('')}${
       m ? (marks || []).map(([cx, cy, rx, ry]) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#ffd84d" stroke-width="${2.6 * k}" stroke-dasharray="${8 * k} ${6 * k}"/>`).join('') + (extra || '') : ''}</svg>`);
   }
