@@ -978,6 +978,11 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
       for (const g of ['tx', 're', 'crit']) for (const r of c.rules[g] || []) { walk(r.w); (r.clue || []).forEach(chk); if (r.src && !OC.REFS[r.src]) bad.push(id + ':src ' + r.src); }
       JSON.stringify(c, (k, v) => { if (k === 'v' && typeof v === 'string' && !/^e_/.test(v) && !fs2.existsSync(path2.join(__dirname, '..', 'assets', 'vis', v + '.webp'))) bad.push(id + ':img ' + v); return v; }); }
     for (const s of OC.stages) for (const bd of (s.beds || []).concat(...(s.variants || []))) if (bd && bd.c && !OC.cases[bd.c]) bad.push(s.id + ':case ' + bd.c);
+    const vb = []; for (const vid of OC.VIS_RASTER) { const sv = OC.VIS[vid].draw(true); const [, W, H] = sv.match(/viewBox="0 0 (\d+) (\d+)"/).map(Number);
+      if (!fs2.existsSync(path2.join(__dirname, '..', 'assets', 'vis', vid + '.webp'))) vb.push(vid + ' 沒有圖檔');
+      for (const m of sv.matchAll(/<ellipse cx="([\d.]+)" cy="([\d.]+)" rx="([\d.]+)" ry="([\d.]+)"/g)) { const [cx, cy, rx, ry] = m.slice(1).map(Number); if (cx - rx < 0 || cy - ry < 0 || cx + rx > W || cy + ry > H) vb.push(vid + ' 病灶框超出畫面'); } }
+    for (const vid in OC.VIS) for (const k of [OC.VIS[vid].ans].concat(OC.VIS[vid].x || [])) if (!OC.VLAB[k] || !OC.VLAB[k][0] || !OC.VLAB[k][1]) vb.push(vid + ' 選項缺中英標籤:' + k);
+    ok(!vb.length, OC.VIS_RASTER.length + ' 張影像都有圖檔、病灶框都在畫面內;' + Object.keys(OC.VIS).length + ' 張影像的判讀選項都有中英標籤' + (vb.length ? '(' + vb.slice(0, 4).join('、') + ')' : ''));
     ok(!bad.length, '計分規則、線索、出處、影像檔、關卡用到的病例代號都存在' + (bad.length ? '(斷掉:' + bad.slice(0, 5).join('、') + ')' : '(' + Object.keys(OC.cases).length + ' 個病例、' + OC.stages.length + ' 個關卡)'));
   }
 
