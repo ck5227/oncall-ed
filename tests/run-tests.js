@@ -969,6 +969,18 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(!E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => E.stage(sid).beds.some((bd) => ['ahf_apo', 'sbo_adh'].includes(bd.c))) && E.commonStages().some((s) => s.id === 'quick_ahf_apo') && E.commonStages().some((s) => s.id === 'quick_sbo_adh'), '毒物前後測兩卷都不含這兩題;兩題都列在首頁「急診常見病例」選單');
   }
 
+  log('\n【測試 46】病例資料的內部引用都存在(新增病例時防止打錯代號)');
+  { const fs2 = require('fs'), path2 = require('path'); const bad = []; const svc = new Set((JSON.stringify(OC.SVC).match(/"[a-z_]+"/g) || []).map((s) => s.slice(1, -1)));
+    for (const id in OC.cases) { const c = OC.cases[id]; const hxs = new Set((c.hx || []).map((q) => q.id)); const pes = new Set(Object.keys(c.pe || {}));
+      const chk = (o) => { if (typeof o !== 'string' || o === 'vit') return; const i = o.indexOf(':'); const p = i > 0 ? o.slice(0, i) : 'ord', x = i > 0 ? o.slice(i + 1) : o;
+        const okk = p === 'ord' || p === 'seen' ? !!OC.ORD[x] : p === 'hx' ? hxs.has(x) : p === 'pe' ? pes.has(x) : p === 'consult' ? svc.has(x) : false; if (!okk) bad.push(id + ':' + o); };
+      const walk = (w) => { if (!w || typeof w !== 'object') return; if (Array.isArray(w)) return w.forEach(walk); for (const k in w) { const v = w[k]; if (['t', 'done', 'any', 'notDone'].includes(k)) [].concat(v).forEach(chk); else if ((k === 'since' || k === 're') && v) [].concat(v.ids || [], v.what || []).forEach(chk); if (typeof v === 'object') walk(v); } };
+      for (const g of ['tx', 're', 'crit']) for (const r of c.rules[g] || []) { walk(r.w); (r.clue || []).forEach(chk); if (r.src && !OC.REFS[r.src]) bad.push(id + ':src ' + r.src); }
+      JSON.stringify(c, (k, v) => { if (k === 'v' && typeof v === 'string' && !/^e_/.test(v) && !fs2.existsSync(path2.join(__dirname, '..', 'assets', 'vis', v + '.webp'))) bad.push(id + ':img ' + v); return v; }); }
+    for (const s of OC.stages) for (const bd of (s.beds || []).concat(...(s.variants || []))) if (bd && bd.c && !OC.cases[bd.c]) bad.push(s.id + ':case ' + bd.c);
+    ok(!bad.length, '計分規則、線索、出處、影像檔、關卡用到的病例代號都存在' + (bad.length ? '(斷掉:' + bad.slice(0, 5).join('、') + ')' : '(' + Object.keys(OC.cases).length + ' 個病例、' + OC.stages.length + ' 個關卡)'));
+  }
+
   log('\n【測試 31】紙上演練:進診間前先寫打算,回顧時和實際處置對照(不計分)');
   { const start = (id, rank) => { const X = E.newGame(); X.rank = rank; E.startStage(X, id); return X; };
     const X = start('quick_sym_meth', 'r'), enc = E.paperOn(X), c = OC.cases.sym_meth, o = E.paperOpts(c);
