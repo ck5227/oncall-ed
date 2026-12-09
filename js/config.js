@@ -6,7 +6,7 @@
   const OC = (G.OC = G.OC || {});
   OC.CONFIG = { submitUrl: 'https://script.google.com/macros/s/AKfycbznn7u2D7X2S9keY_vosiJ2Ikm6tLOHckhNb2ujcLZ6LJnVoHnM5RGCEuFs48b_UAOdSw/exec',
     /* 臨床毒物學精要 ToxWeb:遊戲裡的延伸閱讀連結。留空就不顯示任何連結 */
-    toxweb: 'https://ck5227.github.io/toxicology/',
+    toxweb: 'https://tox.tw/',
     /* Grok 自由問診(js/grok.js)。proxy 留空 = 玩家在遊戲裡輸入自己的 xAI API 金鑰(只存在該瀏覽器,只送到 api.x.ai)。
        proxy 是給自建後端用的(本專案只附本機測試用的 backend/mock-server.js;正式後端要自行加上呼叫者驗證與用量限制)。
        不要把金鑰寫在這裡:這個檔案是公開的。 */

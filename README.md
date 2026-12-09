@@ -2,7 +2,7 @@
 
 ## About (English)
 
-On Call: ED is a bilingual (Traditional Chinese / English) emergency-medicine clinical-reasoning game set in a Taiwanese academic emergency department. One chapter follows a career from Clerk to PGY, resident (R), and attending (VS). At each bed you take a history, examine the patient, record a differential, order tests and treatment, call a consult, and choose a disposition or hand over. Scoring rules are mapped to cited clinical sources. GitHub Actions runs the engine tests, an evidence-based-medicine audit, and content checks on every push. Optional pre-tests and post-tests write a score sheet a teacher can verify, and an optional intake backend can collect those sheets. It is a web page: playable on a phone, with nothing to install. Try it at https://ck5227.github.io/oncall-ed/.
+On Call: ED is a bilingual (Traditional Chinese / English) emergency-medicine clinical-reasoning game set in a Taiwanese academic emergency department. One chapter follows a career from Clerk to PGY, resident (R), and attending (VS). At each bed you take a history, examine the patient, record a differential, order tests and treatment, call a consult, and choose a disposition or hand over. Scoring rules are mapped to cited clinical sources. GitHub Actions runs the engine tests, an evidence-based-medicine audit, and content checks on every push. Optional pre-tests and post-tests write a score sheet a teacher can verify, and an optional intake backend can collect those sheets. It is a web page: playable on a phone, with nothing to install. Try it at https://ed.tox.tw/.
 
 Ask in your own words (Grok) lets the player type a history question. Grok only decides which of the history questions still available for that bed the player is asking (or that none fits); the game then shows the answer already written in the case, so the model cannot add facts or reveal other answers. The game engine still runs the clock and the score, and the feature is off in pre/post-tests. The player's xAI API key stays only in their browser and is sent only to api.x.ai. `grok.proxy` in `js/config.js` can point to a backend of your own instead; the repo ships only a local mock (`backend/mock-server.js`).
 
@@ -223,7 +223,7 @@ node tools/ebm-audit.js
 
 **上線與收件後端**
 
-- 遊戲是純靜態網頁,已放在 GitHub Pages:**https://ck5227.github.io/oncall-ed/** 。學員用手機或電腦開網址就能作答,進度只存在各自的瀏覽器裡。
+- 遊戲是純靜態網頁,已放在 GitHub Pages:**https://ed.tox.tw/** 。學員用手機或電腦開網址就能作答,進度只存在各自的瀏覽器裡。
 - **收件後端是選用的**(Google Apps Script + 一份 Google 試算表,程式在 [backend/Code.gs](backend/Code.gs),安裝步驟在 [backend/README.md](backend/README.md))。把部署後的網址填進 [js/config.js](js/config.js) 的 `submitUrl` 並重新發布後:
   - 學員做完前測或後測,成績單會自動送出,成績頁顯示「✓ 已自動送出給教師」;失敗時會顯示原因並提供「重新傳送」,也仍然可以用「複製」。
   - 教師在批次統計輸入**教師金鑰**,按「從收件後端載入」,全部成績單會載回來驗證與統計。金鑰只在那一次請求裡使用,不存進瀏覽器、不放進網址。
