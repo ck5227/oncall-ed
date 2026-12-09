@@ -583,3 +583,4 @@ details.card.common[open]>summary{margin-bottom:6px}
 .cgt{font-size:.82rem;font-weight:700;opacity:.7;letter-spacing:.04em}
 .cgrp .commonlist{margin-top:4px}
 .commonlist button.tried{border-style:dashed}
+@media(pointer:coarse){summary,details.more>summary,.pendbox>summary,details.card.common>summary{padding-top:11px;padding-bottom:11px}button.link{padding:10px 6px;margin:-8px 0}}   /* 手機:折疊標題與文字連結的點按範圍至少約 40 px 高 */
