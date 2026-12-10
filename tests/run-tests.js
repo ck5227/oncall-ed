@@ -724,8 +724,10 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(q3.spo2 === 84 && q3.rr === 8 && !d3.pass, '沒有給氧、先送電腦斷層:12 分鐘後 SpO₂ 84%,不過關(' + d3.total + ' 分)');
     const d4 = zr((X, b) => { ask(X, b, 'wife', 'meds'); ord(X, b, 'o2', 'ecg', 'naloxone'); a(X, { type: 'wait', m: 14 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'bzd', resp: 'partial', dispo: 'icu', esc: ['resp', 'asp'] }; });
     ok(!d4.crit && d4.pass, '試了 naloxone(沒有反應):不算重大錯誤,過關(' + d4.total + ' 分)');
+    const d5 = zr((X, b) => { ask(X, b, 'wife'); return { working: 'bzd', resp: 'improved', dispo: 'home', esc: [] }; });
+    ok(d5.crit && !d5.pass, 'GCS 8、換氣不足卻讓病人返家:列為重大安全錯誤(臨床教師 2026-12-10 決定)');
     const c = OC.cases.bzd_mixed, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
-    ok(rz.length === 4 && rz.every((r) => (r.src === 'R33' || r.src === 'R63') && OC.REFREAD[r.src]) && /苯二氮平類一節.*重讀/.test(OC.REFREAD.R33[0]) && c.basis === 'R75' && /CC BY/.test(OC.REFS.R75[0]) && OC.REFREAD.R75 && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_bzd_mixed') && OC.stages.filter((s) => s.quick).length >= 19, '情境改編自開放授權的病例報告(R75),' + rz.length + ' 條計分規則引用 AHA 2025 與解毒劑儲備網;放在一床快診(PGY 以上),題庫共 ' + OC.stages.filter((s) => s.quick).length + ' 題'); }
+    ok(rz.length === 5 && rz.every((r) => (r.src === 'R33' || r.src === 'R63') && OC.REFREAD[r.src]) && /苯二氮平類一節.*重讀/.test(OC.REFREAD.R33[0]) && c.basis === 'R75' && /CC BY/.test(OC.REFS.R75[0]) && OC.REFREAD.R75 && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_bzd_mixed') && OC.stages.filter((s) => s.quick).length >= 19, '情境改編自開放授權的病例報告(R75),' + rz.length + ' 條計分規則引用 AHA 2025 與解毒劑儲備網;放在一床快診(PGY 以上),題庫共 ' + OC.stages.filter((s) => s.quick).length + ' 題'); }
 
   log('\n【測試 32】新增急診常見病例:吃蝦後的過敏性休克(先打肌肉注射 epinephrine;計分依 WAO 2020)');
   { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_ana_shrimp'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
@@ -980,6 +982,14 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     const c = OC.cases.sbo_adh, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
     ok(rz.length === 8 && rz.every((r) => r.src === 'R89') && OC.REFREAD.R89 && /Bologna guidelines/.test(OC.REFS.R89[0]) && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_sbo_adh') && OC.stages.filter((s) => s.quick).length >= 32, rz.length + ' 條計分規則全部引用 Bologna 指引(R89)並記錄讀了哪些部分;一床快診共 ' + OC.stages.filter((s) => s.quick).length + ' 題');
     ok(!E.TEST_TRACKS.tox.A.concat(E.TEST_TRACKS.tox.B).some((sid) => E.stage(sid).beds.some((bd) => ['ahf_apo', 'sbo_adh'].includes(bd.c))) && E.commonStages().some((s) => s.id === 'quick_ahf_apo') && E.commonStages().some((s) => s.id === 'quick_sbo_adh'), '毒物前後測兩卷都不含這兩題;兩題都列在首頁「急診常見病例」選單');
+  }
+
+  log('\n【測試 47】帶狀疱疹胸痛:沒做心電圖就當肌肉拉傷返家列為重大錯誤(臨床教師 2026-12-10 決定)');
+  {
+    const Z = (next) => { const X = E.newGame(); X.rank = 'pgy'; X.prog = 99; E.startStage(X, 'quick_cp_zoster'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b }); return a(X, { type: 'submit', bed: b, p: { working: 'zoster', danger: [], next, keys: ['hx:char', 'hx:rash', 'pe:skin'] } }).result; };
+    const bad = Z('home'), good = Z('ecg_av');
+    ok(!bad.gates[3].ok && !bad.pass, '選「肌肉拉傷、止痛返家」:重大安全錯誤,不過關');
+    ok(good.gates[3].ok, '選「一張心電圖、抗病毒藥與止痛」:沒有重大錯誤');
   }
 
   log('\n【測試 46】病例資料的內部引用都存在(新增病例時防止打錯代號)');
