@@ -124,7 +124,7 @@
       ],
       resp: [{ ok: ['partial'] }],
       dispo: [{ ok: ['icu'] }],
-      crit: [HOME(['清醒後返家', 'Discharged once awake'], ['hx:scene', 'pe:heart'], ['懷疑中毒的病人就應該住加護病房', 'Patients with suspected toxicity should be admitted to intensive care'], 'R43')]
+      crit: [HOME(['清醒後返家', 'Discharged once awake'], ['hx:scene', 'pe:heart'], ['有症狀的乙型阻斷劑中毒要住院連續監測;像這位心搏過慢、低血壓,用到升壓藥和高劑量胰島素的病人要住加護病房。清醒不代表可以返家', 'Symptomatic beta-blocker poisoning needs admission with continuous monitoring; with bradycardia and hypotension needing vasopressors and high-dose insulin, as here, that means intensive care. Being awake does not make discharge safe'], 'R43')]
     }
   };
 
