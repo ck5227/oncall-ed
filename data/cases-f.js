@@ -124,7 +124,7 @@
       ],
       resp: [{ ok: ['partial'] }],
       dispo: [{ ok: ['icu'] }],
-      crit: [HOME(['清醒後返家', 'Discharged once awake'], ['hx:scene', 'pe:heart'], ['有症狀的乙型阻斷劑中毒要住院連續監測;像這位心搏過慢、低血壓,用到升壓藥和高劑量胰島素的病人要住加護病房。清醒不代表可以返家', 'Symptomatic beta-blocker poisoning needs admission with continuous monitoring; with bradycardia and hypotension needing vasopressors and high-dose insulin, as here, that means intensive care. Being awake does not make discharge safe'], 'R43')]
+      crit: [HOME(['清醒後返家', 'Discharged once awake'], ['hx:scene', 'pe:heart'], ['有症狀的乙型阻斷劑中毒要住院連續監測;這位病人心搏 38、血壓 78/44,需要升壓藥和高劑量胰島素,要住加護病房。清醒不代表可以返家', 'Symptomatic beta-blocker poisoning needs admission with continuous monitoring; this patient, with a heart rate of 38 and a blood pressure of 78/44, needs vasopressors and high-dose insulin and belongs in intensive care. Being awake does not make discharge safe'], 'R43')]
     }
   };
 
