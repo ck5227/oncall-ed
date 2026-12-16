@@ -59,7 +59,7 @@
     },
     dxOpts: ['zoster', 'stemi', 'nstemi', 'pe', 'ptx', 'msk', 's_cp'],
     nextOpts: [
-      { id: 'ecg_av', t: ['做一張心電圖排除心臟問題;確認帶狀疱疹後開始抗病毒藥與止痛,並說明返診條件', 'One ECG to exclude a cardiac cause; once zoster is confirmed, start antivirals and analgesia and explain when to return'] },
+      { id: 'ecg_av', t: ['儘早做心電圖,評估有沒有急性心肌缺血;確認帶狀疱疹後開始抗病毒藥與止痛,並說明返診條件', 'An early ECG to assess for acute myocardial ischaemia; once zoster is confirmed, start antivirals and analgesia and explain when to return'] },
       { id: 'home', t: ['診斷肌肉拉傷,給止痛藥返家', 'Diagnose muscle strain; analgesics and discharge'] },
       { id: 'cta', t: ['直接安排胸部 CT 血管攝影', 'Go straight to CT angiography of the chest'] },
       { id: 'cath', t: ['當作急性冠心症,聯絡心臟內科啟動導管室', 'Treat as ACS and call cardiology to activate the cath lab'] }
@@ -70,7 +70,7 @@
       dx: { core: ['zoster'], syn: ['s_cp'], confirm: { done: 'pe:skin' }, verify: { done: 'pe:skin' } },
       tx: [{ l: ['提出正確的下一步:一張心電圖、抗病毒藥與止痛', 'Proposes the right next step: one ECG, antivirals and analgesia'], w: { next: ['ecg_av'] }, src: 'R20', why: ['胸痛做心電圖的依據是 R2;帶狀疱疹應儘早給抗病毒藥與止痛。72 小時是臨床試驗的收案條件,超過後若仍有新水疱、併發症、高齡或劇痛仍可考慮治療', 'The ECG for chest pain rests on R2; zoster should get early antivirals and analgesia. The 72-hour window is a trial entry criterion; later treatment can still be considered with new vesicles, complications, advanced age or severe pain'] }],
       re: [{ l: ['辨識至少 3 項關鍵發現', 'Identifies at least 3 key findings'], w: { keys: 3 } }],
-      crit: [{ id: 'home', l: ['沒有安排心電圖,就當肌肉拉傷讓胸痛病人返家', 'Chest pain sent home as a muscle strain without arranging an ECG'], w: { next: ['home'] }, clue: ['hx:char', 'hx:rash'], fix: ['胸痛先做一張心電圖排除心臟問題,右胸的成群水疱是帶狀疱疹,不是肌肉拉傷', 'For chest pain, get one ECG to exclude a cardiac cause; the grouped vesicles on the right chest are zoster, not a muscle strain'], src: 'R2', ev: 'part', evn: ['原文建議胸痛病人儘早做心電圖;沒有說返家是錯誤,把沒做心電圖就返家列為重大錯誤是本關的教學設定(臨床教師 2026-12-10 決定)', 'The guideline recommends an early ECG for chest pain; it does not call discharge an error. Listing discharge without an ECG as a critical error is a teaching rule of this stage (clinical teacher decision, 2026-12-10)'] },
+      crit: [{ id: 'home', l: ['沒有安排心電圖,就當肌肉拉傷讓胸痛病人返家', 'Chest pain sent home as a muscle strain without arranging an ECG'], w: { next: ['home'] }, clue: ['hx:char', 'hx:rash'], fix: ['胸痛要儘早做心電圖,評估有沒有急性心肌缺血;右胸的成群水疱是帶狀疱疹,不是肌肉拉傷', 'For chest pain, get an early ECG to assess for acute myocardial ischaemia; the grouped vesicles on the right chest are zoster, not a muscle strain'], src: 'R2', ev: 'part', evn: ['原文建議胸痛病人儘早做心電圖;沒有說返家是錯誤,把沒做心電圖就返家列為重大錯誤是本關的教學設定(臨床教師 2026-12-10 決定)', 'The guideline recommends an early ECG for chest pain; it does not call discharge an error. Listing discharge without an ECG as a critical error is a teaching rule of this stage (clinical teacher decision, 2026-12-10)'] },
         { id: 'cath', l: ['沒有心電圖證據、也沒看皮膚,就啟動侵入性處置', 'Invasive pathway activated with no ECG evidence and without looking at the skin'], w: { next: ['cath'] }, clue: ['hx:char', 'hx:rash'], fix: ['病人說「衣服碰到就痛」時,就該掀開衣服看皮膚', 'When the patient said "it hurts when my shirt touches it", that was the moment to lift the shirt'], src: 'R2', st: 'pending' }]
     }
   };
