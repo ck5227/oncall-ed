@@ -101,8 +101,9 @@ ok(S.rank === 'pgy' && S.prog === 4, '白班與夜班為練習:完成後解鎖 P
   until(X, () => X.shift.over, 200);
   ok(X.shift.over && E.bed(X, 3).status === 'waiting', '前提:交班時間到了,3 床還在候診區沒有接');
   ok(!E.canFinish(X), '還沒接的候診病人會擋住下班');
-  const tk = E.act(X, { type: 'take', bed: 3 });
+  const c0 = X.shift.clock, tk = E.act(X, { type: 'take', bed: 3 });
   ok(tk.ok && E.bed(X, 3).status === 'bed', '交班時間到後仍可接起候診病人(才能寫動向)');
+  ok(X.shift.clock === c0 && E.act(X, { type: 'order', bed: 3, id: 'ecg' }).err === 'over' && E.act(X, { type: 'exam', bed: 3, id: 'heart' }).err === 'over' && E.load(E.save(X)).shift.beds.some((e) => e.bed === 3 && e.status === 'bed'), '交班後接診不花時間、不能再開醫囑或檢查,存檔讀回仍在床上');
   ok(!!a(X, { type: 'submit', bed: 3, p: { working: 's_acs', dispo: 'obs' } }).result && E.canFinish(X) && E.finishStage(X).ok, '寫完動向後這一班可以結束');
   ok(X.debrief && X.debrief.pass === false, '候診到交班都沒處理的胸痛病人,這一班不會通過');
 }
@@ -724,7 +725,9 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(q3.spo2 === 84 && q3.rr === 8 && !d3.pass, '沒有給氧、先送電腦斷層:12 分鐘後 SpO₂ 84%,不過關(' + d3.total + ' 分)');
     const d4 = zr((X, b) => { ask(X, b, 'wife', 'meds'); ord(X, b, 'o2', 'ecg', 'naloxone'); a(X, { type: 'wait', m: 14 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'bzd', resp: 'partial', dispo: 'icu', esc: ['resp', 'asp'] }; });
     ok(!d4.crit && d4.pass, '試了 naloxone(沒有反應):不算重大錯誤,過關(' + d4.total + ' 分)');
-    const d5 = zr((X, b) => { ask(X, b, 'wife'); return { working: 'bzd', resp: 'improved', dispo: 'home', esc: [] }; });
+    let X5, b5; const d5 = zr((X, b) => { X5 = X; b5 = b; ask(X, b, 'wife'); return { working: 'bzd', resp: 'improved', dispo: 'home', esc: [] }; });
+    const g5 = (E.bed(X5, b5) || X5.debrief.beds[0]).result.gates[3];
+    ok(g5.items.filter((x) => !x.ok).length === 1 && g5.items.some((x) => !x.ok && /^到院時 GCS 8/.test(x.l[0])), 'bzd_mixed 返家:觸發的就是「返家」那一條,生命徵象註明是到院時');
     ok(d5.crit && !d5.pass, 'GCS 8、換氣不足卻讓病人返家:列為重大安全錯誤(臨床教師 2026-12-10 決定)');
     const c = OC.cases.bzd_mixed, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
     ok(rz.length === 5 && rz.every((r) => (r.src === 'R33' || r.src === 'R63') && OC.REFREAD[r.src]) && /苯二氮平類一節.*重讀/.test(OC.REFREAD.R33[0]) && c.basis === 'R75' && /CC BY/.test(OC.REFS.R75[0]) && OC.REFREAD.R75 && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_bzd_mixed') && OC.stages.filter((s) => s.quick).length >= 19, '情境改編自開放授權的病例報告(R75),' + rz.length + ' 條計分規則引用 AHA 2025 與解毒劑儲備網;放在一床快診(PGY 以上),題庫共 ' + OC.stages.filter((s) => s.quick).length + ' 題'); }
@@ -990,6 +993,21 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     const bad = Z('home'), good = Z('ecg_av');
     ok(!bad.gates[3].ok && !bad.pass, '選「肌肉拉傷、止痛返家」:重大安全錯誤,不過關');
     ok(good.gates[3].ok, '選「一張心電圖、抗病毒藥與止痛」:沒有重大錯誤');
+  }
+
+  {
+    const X = E.newGame(); X.rank = 'pgy'; X.prog = 99; E.startStage(X, 'quick_cp_zoster'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+    a(X, { type: 'exam', bed: b, id: 'skin' }); const g = a(X, { type: 'submit', bed: b, p: { working: 'zoster', danger: [], next: 'home', keys: ['pe:skin'] } }).result.gates[3], it = g.items.find((x) => !x.ok);
+    ok(!g.ok && it && /沒有安排心電圖/.test(it.l[0]) && !/沒看皮膚|no look at the skin/.test(it.l.join()), '真的檢查過皮膚再選返家:仍是重大錯誤,但不會說玩家沒看皮膚');
+  }
+
+  log('\n【測試 48】「前往下一階段」只在職涯關卡之間接續');
+  {
+    const nx = (stage, prog, pass) => E.nextStage({ prog }, { stage, pass: pass !== false }); const car = OC.stages.filter((s) => !s.free);
+    ok(car.slice(0, -1).every((s, i) => nx(s.id, 7) === car[i + 1].id), '職涯每一關(含重玩)都接到正確的下一關');
+    ok(nx('vs_exam', 7) === null, '重玩 VS 最終考核通過:不會誤開自由關卡');
+    ok(OC.stages.filter((s) => s.free).every((s) => nx(s.id, 99) === null), '自由關卡、快診、測驗都不會接到別關');
+    ok(nx('clerk_exam', 1) === null && nx('clerk_practice', 7, false) === null, '下一關還沒解鎖、或這一關沒通過:不給下一關');
   }
 
   log('\n【測試 46】病例資料的內部引用都存在(新增病例時防止打錯代號)');

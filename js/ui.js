@@ -497,7 +497,7 @@
     if (!gp || !guideOn()) return ''; const enc = gp.enc; const nurse = `<svg viewBox="-34 -84 68 88" class="hintimg" aria-hidden="true">${OC.chibi(0, 0, { role: 'nurse', cap: 'nurse', style: 'bun' })}</svg>`;
     const never = `<label class="ck gnever"><input type="checkbox" data-a="guideNever" ${S.guideOff ? 'checked' : ''}><span>${t('guideNever')}</span></label>`;
     if (gp.take) return `<div class="guide ${guideWas ? 'still' : ''}" data-a="guideOff"><div class="gsheet" data-a="noop" role="dialog" aria-modal="true"><div class="ghead">${nurse}<div class="gmsg"><b>${T(OC.MATE.n)}</b> ${t('guideTake')}<div class="small">${bedL(enc.bed)}</div></div><button class="vx" data-a="guideOff" aria-label="${tp('guideClose')}">✕</button></div>
-      <div class="gfoot"><span></span><button class="pri big" data-a="take" data-bed="${enc.bed}">${t('take')} <small>+${E.COST.take}′</small></button></div>${never}</div></div>`;
+      <div class="gfoot"><span></span><button class="pri big" data-a="take" data-bed="${enc.bed}">${t('take')} ${S.shift.over ? '' : `<small>+${E.COST.take}′</small>`}</button></div>${never}</div></div>`;
     const h = inTest() ? null : E.nextStep(S, enc); const msg = h && h.tab === gp.tab ? T(HINT[h.k]) : '';   /* 測驗不給提示 */
     return `<div class="guide ${guideWas ? 'still' : ''}" data-a="guideOff"><div class="gsheet" data-a="noop" role="dialog" aria-modal="true">
       <div class="ghead">${nurse}<div class="gmsg"><div class="gstep">${bedL(enc.bed)} · ${t('stepOf').replace('{i}', gp.fi + 1).replace('{n}', gp.n)} · <b>${gp.tabLabel}</b></div>${msg ? `<div><b>${T(OC.MATE.n)}</b> ${msg}</div>` : inTest() ? `<div class="small">${t('guideTestNote')}</div>` : ''}</div><button class="vx" data-a="guideOff" aria-label="${tp('guideClose')}">✕</button></div>
@@ -509,7 +509,7 @@
     if (!enc || enc.status === 'incoming' || enc.left) return `<div class="card"><h2>${bedL(n)}</h2><p>${enc && enc.left ? t('left') : t('emptyBed')}</p></div>`;
     const c = OC.cases[enc.caseId];
     if (enc.status === 'waiting' && guideOn()) gp = { enc, take: 1 };
-    if (enc.status === 'waiting') return `${bedCard(enc, c)}<div class="btnrow"><button class="pri big" data-a="take" data-bed="${n}">${t('take')} <small>+${E.COST.take}′</small></button></div>`;
+    if (enc.status === 'waiting') return `${bedCard(enc, c)}<div class="btnrow"><button class="pri big" data-a="take" data-bed="${n}">${t('take')} ${S.shift.over ? '' : `<small>+${E.COST.take}′</small>`}</button></div>`;
     if (enc.closed) return `${bedCard(enc, c)}<div class="card ok"><p>${t('submitted')}</p>${enc.dispo ? `<p>${T(OC.DISPO[enc.dispo.type].n)} · ${t('decided')} ${time(enc.dispo.t)} → ${t('leaves')} ${time(enc.dispo.tOut)} · ${chip(enc.left ? t('left') : t('boarding'), enc.left ? 'ok' : 's1')}</p>` : ''}</div>`;
     if (enc.handed) return `${bedCard(enc, c)}<div class="card ok"><p>${t('handedMsg')}</p>${sh.over ? '' : `<p class="small">${t('takebackNote')}</p><div class="btnrow"><button data-a="takeback">↩ ${t('takeback')}</button></div>`}</div>`;
     const clerk = enc.mode === 'clerk';
@@ -594,7 +594,7 @@
     return `<div class="gate ${g.ok ? 'ok' : 'bad'}"><h4>${t(names[i])} ${chip(g.ok ? t('pass') : t('retake'), g.ok ? 'ok' : 'bad')}</h4><ul class="gl">${items || (i === 3 ? `<li class="ok"><span class="mk">✓</span><div>${t('noCrit')}</div></li>` : '')}</ul></div>`;
   }
   function debrief() {
-    const D = S.debrief; const st = E.stage(D.stage); const idx = OC.stages.indexOf(st);
+    const D = S.debrief; const st = E.stage(D.stage);
     const beds = D.beds.map((enc) => {
       const c = OC.cases[enc.caseId]; const tl = E.timeline(S, enc).map((x) => `<li class="${x.ev ? 'ev' : ''}">${time(x.t)} ${T([x.zh, x.en])}</li>`).join('');
       let body;
@@ -647,7 +647,7 @@
     if (st.id === 'first_call') btns.push(`<button class="pri big" data-a="epi">☾ ${t('seeLater')}</button>`, `<button class="big" data-a="offDuty">${t('offDuty')}</button>`);
     else if (st.id === 'pgy_day' && S.carry) btns.push(`<button class="pri big" data-a="contNight">☾ ${t('contNight')}</button>`, `<button class="big" data-a="offDuty">${t('offDuty')}</button>`);
     else if (D.promoted) btns.push(`<button class="pri big" data-a="home">${t('nextStage')}</button>`);   /* 升等:先回首頁看新解鎖的內容 */
-    else if (D.pass && idx + 1 < OC.stages.length && idx + 1 <= S.prog) btns.push(`<button class="pri big" data-a="startStage" data-id="${OC.stages[idx + 1].id}">${t('nextStage')}</button>`);   /* 按鈕寫「前往下一階段」,就直接開始下一關 */
+    else if (E.nextStage(S, D)) btns.push(`<button class="pri big" data-a="startStage" data-id="${E.nextStage(S, D)}">${t('nextStage')}</button>`);   /* 按鈕寫「前往下一階段」,就直接開始下一關 */
     if (st.quick) btns.push(`<button class="pri big" data-a="quickNext">${t('quickNext')}</button>`);
     if (st.demo && twBase()) btns.push(twLink((OC.TOXWEB || {})[st.beds[0].c] || '', t('twRead'), 'pri big'), `<button data-a="teacher">${t('demoT')}</button>`);
     if (st.kind === 'practice') { if (canNode && fail) btns.push(`<button class="pri" data-a="retryNode">${t('retryNode')}</button>`); btns.push(`<button data-a="startStage" data-id="${st.id}">${t('retryStage')}</button>`); }

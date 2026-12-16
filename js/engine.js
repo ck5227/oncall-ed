@@ -483,6 +483,11 @@
   };
 
   /* ── 結束關卡 ── */
+  /* 下班回顧的「前往下一階段」要開哪一關:只在職涯關卡之間接續;最後一關(VS 考核)之後是自由關卡,不自動接過去 */
+  E.nextStage = (state, D) => {
+    if (!D || !D.pass) return null; const i = OC.stages.indexOf(E.stage(D.stage)), n = OC.stages[i + 1];
+    return i >= 0 && n && !OC.stages[i].free && !n.free && i + 1 <= state.prog ? n.id : null;
+  };
   E.canFinish = (state) => { const sh = state.shift; return !!sh && sh.beds.every((e) => e.closed || e.handed); };
   E.finishStage = function (state) {
     const sh = state.shift; if (!E.canFinish(state)) return { err: 'open' };
