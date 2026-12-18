@@ -186,11 +186,11 @@
       const btn = lock ? `<button disabled>${t('locked')}</button>` : cur ? `<button class="pri" data-a="resume">${t('resume')}</button>` : `<button class="${done ? '' : 'pri'}" data-a="startStage" data-id="${st.id}">${done ? t('replay') : t('start')}</button>`;
       return `<div class="stage ${lock ? 'lock' : ''} ${st.kind} ${st.free ? 'feat' : ''}"><div class="sh">${chip(st.rank.toUpperCase(), 'rk')} ${st.free ? chip(t('firstShift'), 'exam') : chip(st.kind === 'exam' ? t('exam') : t('practice'), st.kind)} ${done ? chip(t('cleared'), 'ok') : ''}${(S.best || {})[st.id] ? `<span class="stars s${S.best[st.id].stars}" title="${t('bestL')} ${S.best[st.id].score}">${starStr(S.best[st.id].stars)} <small>${S.best[st.id].score}</small></span>` : ''}</div><h3>${T(st.n)}</h3><p>${T(st.d)}</p>${btn}</div>`;
     }).join('');
-    return `<div class="home"><div class="hero"><h1>${T(U.title)}</h1><p class="lead">${t('intro')}</p><p class="small">${t('fictional')}</p></div>${testCard('tox')}${contCard()}${dailyCard()}${commonCard()}
+    return `<div class="home"><div class="hero"><h1>${T(U.title)}</h1><p class="lead">${t('intro')}</p><p class="small">${t('fictional')}</p></div>${contCard()}${dailyCard()}${commonCard()}
       <div class="howto"><b>${t('howT')}</b><ol><li>${t('how1')}</li><li>${t('how2')}</li><li>${t('how3')}</li></ol></div>
       <div class="ladder">${ladder}</div><p class="small">${t('rank')}:<b>${T(OC.RANKS[S.rank])}</b> · ${t('xp')}:<b>${S.xp}</b> · ${t('examNote')}</p>
-      <div class="stages">${cards}</div>${testCard('gen')}
-      <div class="card"><h3>🏆 ${t('achT')} ${Object.keys(S.ach || {}).length}/${E.ACH.length}</h3><p class="small">${t('achHint')}</p>${achShelf()}</div>
+      <div class="stages">${cards}</div>
+      <div class="card"><h3>🏆 ${t('achT')} ${Object.keys(S.ach || {}).length}/${E.ACH.length}</h3><p class="small">${t('achHint')}</p>${achShelf()}</div>${testCard('tox')}${testCard('gen')}
       <div class="foot"><button data-a="teacher">${t('teacher')}</button> <button data-a="reset" class="warn">${t('reset')}</button><p class="small">${t('bothHint')}</p></div></div>`;
   }
 
