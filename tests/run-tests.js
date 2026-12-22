@@ -1010,6 +1010,16 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(nx('clerk_exam', 1) === null && nx('clerk_practice', 7, false) === null, '下一關還沒解鎖、或這一關沒通過:不給下一關');
   }
 
+  log('\n【測試 49】文字對比(WCAG AA 4.5:1)');
+  {
+    const css = require('fs').readFileSync(require('path').join(__dirname, '..', 'css', 'style.css'), 'utf8');
+    const lum = (h) => [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4))).reduce((s, x, i) => s + x * [0.2126, 0.7152, 0.0722][i], 0);
+    const cr = (p, q) => { const x = lum(p), y = lum(q); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const mute = [...css.matchAll(/--mute:(#[0-9a-f]{6})/g)].pop()[1];
+    ok(['#ffffff', '#fff8e6', '#f3f0ea', '#e3ddd2'].every((bg) => cr(mute, bg) >= 4.5), '次要文字在白卡、每日病例、頁面與時間列底色上都讀得清楚');
+    const tt = [...css.matchAll(/\.t[1-5]\{background:(#[0-9a-f]{6})\}/g)].map((m) => m[1]); ok(tt.length === 5 && tt.every((c) => cr(c, '#ffffff') >= 4.5), '五級檢傷標籤的白字都讀得清楚');
+  }
+
   log('\n【測試 46】病例資料的內部引用都存在(新增病例時防止打錯代號)');
   { const fs2 = require('fs'), path2 = require('path'); const bad = []; const svc = new Set((JSON.stringify(OC.SVC).match(/"[a-z_]+"/g) || []).map((s) => s.slice(1, -1)));
     for (const id in OC.cases) { const c = OC.cases[id]; const hxs = new Set((c.hx || []).map((q) => q.id)); const pes = new Set(Object.keys(c.pe || {}));

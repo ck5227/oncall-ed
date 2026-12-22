@@ -215,7 +215,7 @@
     const line = (ph) => `<span class="tscore ${T0[ph] ? 'has' : ''}">${t(ph)}${T0[ph] ? ' · ' + t('formL').replace('{f}', T0[ph].form || 'A') : ''} <b>${T0[ph] ? T0[ph].total : '–'}</b></span>`;
     const gain = T0.pre && T0.post ? `<span class="tscore gain">${t('gain')} <b>${T0.post.total - T0.pre.total >= 0 ? '+' : ''}${T0.post.total - T0.pre.total}</b></span>` : '';
     const who = (S.ui.who || '').trim(); const ord = tr !== 'tox' ? '' : `<p class="small order">${who || T0.pre ? t('orderL').replace('{a}', T0.pre ? T0.pre.form : E.toxOrder(who)).replace('{b}', other(T0.pre ? T0.pre.form : E.toxOrder(who))) : t('orderNo')}</p>`;
-    return `<div class="card testcard ${tr}"><h3>${tr === 'tox' ? '🧪 ' + t('toxT') : t('testT')}</h3><p>${t(tr === 'tox' ? 'toxD' : 'testD')}</p>
+    return `<div class="card testcard ${tr}" id="test-${tr}"><h3>${tr === 'tox' ? '🧪 ' + t('toxT') : t('testT')}</h3><p>${t(tr === 'tox' ? 'toxD' : 'testD')}</p>
       <label class="who">${t('whoL')}<input type="text" data-d="ui.who" data-ui="1" maxlength="40" value="${esc(S.ui.who || '')}"></label>${ord}
       <div class="tsum">${line('pre')}${line('post')}${gain}</div>
       <div class="btnrow">${run ? `<button class="pri" data-a="resume">${t('contTest')}(${t(S.test.phase)})</button>` : busy ? '' : `<button class="${T0.pre ? '' : 'pri'}" data-a="startTest" data-tr="${tr}" data-ph="pre">${T0.pre ? t('redoPre') : t('startPre')}</button><button class="${T0.pre && !T0.post ? 'pri' : ''}" data-a="startTest" data-tr="${tr}" data-ph="post">${T0.post ? t('redoPost') : t('startPost')}</button>`}${T0.pre || T0.post ? `<button data-a="testView" data-tr="${tr}">${t('seeScores')}</button>` : ''}${tr === 'tox' && !run && !busy ? `<button class="ghost" data-a="teacher">${t('demoGo')}</button>` : ''}</div>${backendOn() ? `<p class="small">${t('sendNote')}</p>` : ''}${tr === 'tox' && twBase() ? `<div class="twrow"><span class="small">${t('twAfter')}</span>${twLink('', t('twHome'))}${twLink('teach/', t('twTeach'))}${twLink('toxidrome/', t('twTox'))}</div>` : ''}</div>`;
@@ -914,13 +914,19 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
     const later = (f) => (window.requestIdleCallback ? window.requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 800));   /* 畫面一直有動畫時不一定等得到閒置,所以設最長等待 */
     later(() => ids.forEach((id) => getImg('assets/vis/' + id + '.webp')));
   }
+  /* 網址加 #test(毒物)或 #test-gen(一般急症):打開首頁並直接捲到前後測,老師可以把這個網址發給學生 */
+  function gotoTest() {
+    const m = /^#test(-gen|-tox)?$/.exec(location.hash); if (!m) return; S.ui.screen = 'home'; S.ui.view = null; render();
+    const go = () => { const el = document.getElementById(m[1] === '-gen' ? 'test-gen' : 'test-tox'); if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - document.getElementById('top').offsetHeight - 8)); };
+    go(); setTimeout(go, 300);
+  }
   function boot() {
     preload(); loadSave(); document.addEventListener('click', onClick); document.addEventListener('toggle', (ev) => { const d = ev.target; if (d && d.matches && d.matches('details.common')) S.ui.commonOpen = d.open; }, true);   /* 選單開合記下來,重畫(例如切換語言)後維持原狀 */ document.addEventListener('change', onChange);
     document.addEventListener('keydown', onKey);
     document.addEventListener('keydown', (ev) => { if (ev.key !== 'Enter' || ev.isComposing || ev.keyCode === 229 || !ev.target || !ev.target.id) return; if (ev.target.disabled) return; if (ev.target.id === 'grokq') { ev.preventDefault(); run('grokAsk', {}); } else if (ev.target.id === 'grokkey') { ev.preventDefault(); run('grokKey', {}); } });   /* 中文輸入法選字時的 Enter 不送出 */
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !S.ui.view && S.ui.guide && S.ui.screen === 'shift') { S.ui.guide = false; render(); } });
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && S.ui.view) { S.ui.view = null; render(); return; } if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('g[data-a]')) { ev.preventDefault(); onClick(ev); } });
-    render();
+    render(); gotoTest(); window.addEventListener('hashchange', gotoTest);
     /* 離線快取(sw.js):正式網站才啟用;本機開發預設不啟用,要測試時在網址加 ?sw=1 */
     try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw=1/.test(location.search))) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); } catch (e) { /* ignore */ }
   }
