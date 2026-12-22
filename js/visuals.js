@@ -1,5 +1,5 @@
 /* On Call: ED — 可判讀的模擬影像:12 導程心電圖、胸部/腹部 X 光、CT、床邊超音波、皮膚。
-   全部以程式繪製的「示意圖」,不是真實病人影像;形態依教科書典型表現簡化,待急診醫師覆核。
+   以程式繪製的「示意圖」為主,另有 3 張 AI 產生的模擬影像(V[id].ai),都不是真實病人影像;形態依教科書典型表現簡化,待急診醫師覆核。
    OC.VIS[id] = { kind, ans(正確判讀的標籤), x(干擾選項), draw(mark) }  OC.VLAB = 判讀標籤 */
 (function () {
   const G = typeof window !== 'undefined' ? window : globalThis; const OC = G.OC;
@@ -44,7 +44,10 @@
     u_ff: ['腹腔游離液體', 'Free intraperitoneal fluid'], u_gs: ['膽囊結石合併聲影', 'Gallstones with acoustic shadowing'],
     u_aorta: ['主動脈根部擴大,少量心包膜積液', 'Dilated aortic root with a small pericardial effusion'], u_lv: ['左心室收縮功能明顯下降', 'Markedly reduced LV systolic function'], u_rv: ['右心室擴大壓迫左心室', 'Dilated right ventricle compressing the LV'],
     u_hydro: ['左腎輕度水腎', 'Mild left hydronephrosis'], u_aaa: ['腹主動脈瘤', 'Abdominal aortic aneurysm'], u_cyst: ['單純性腎囊腫', 'Simple renal cyst'], u_none: ['無明顯異常', 'No significant abnormality'],
+    u_ptx: ['沒有肺滑動:M 模式只見水平線(條碼徵象)', 'No lung sliding: only horizontal lines on M-mode (barcode sign)'], u_slide: ['有肺滑動:胸膜線下呈沙灘樣顆粒', 'Lung sliding present: granular pattern below the pleural line (seashore sign)'],
+    u_blines: ['多條 B-lines 由胸膜線延伸到畫面底部', 'Multiple B-lines running from the pleural line to the bottom of the screen'], u_alines: ['只有水平的 A-lines', 'Horizontal A-lines only'], u_eff: ['肋膜積液', 'Pleural effusion'],
     /* 皮膚 */
+    s_nsti: ['紅腫發亮,合併出血性水泡與皮膚發紫(壞死性感染的警訊)', 'Tense erythema with hemorrhagic bullae and dusky skin (warning signs of necrotizing infection)'],
     s_zoster: ['沿單側皮節分布、不過中線的群聚水疱', 'Grouped vesicles in a unilateral dermatome, not crossing the midline'],
     s_urt: ['全身性蕁麻疹(膨疹)', 'Generalized urticaria (wheals)'], s_cell: ['邊界不清的紅腫熱痛(蜂窩性組織炎)', 'Ill-defined erythema, swelling, warmth and tenderness (cellulitis)'], s_pet: ['壓不退色的點狀出血/紫斑', 'Non-blanching petechiae / purpura'],
     s_patch: ['皮膚上的經皮藥物貼片(共 3 片)', 'Transdermal drug patches on the skin (three in total)'], s_bruise: ['多處新舊不一的瘀傷', 'Multiple bruises of different ages'], s_track: ['注射針孔痕跡', 'Needle track marks']
@@ -259,6 +262,8 @@
   def('s_zoster', 'skin', 's_zoster', ['s_urt', 's_cell', 's_pet'], (m) => skin('zoster', m));
   def('s_patch', 'skin', 's_patch', ['s_bruise', 's_track', 's_urt'], (m) => skin('patch', m));
   def('u_ff', 'us', 'u_ff', ['u_hydro', 'u_gs', 'u_none'], (m) => us('hydro', m));
+  /* AI(MUSE)產生的模擬影像,臨床教師 2026-12-22 同意使用;沒有向量版 */
+  for (const [id, kind, ans, x] of [['u_tptx', 'us', 'u_ptx', ['u_slide', 'u_blines', 'u_eff']], ['u_apo', 'us', 'u_blines', ['u_alines', 'u_eff', 'u_none']], ['s_nsti', 'skin', 's_nsti', ['s_cell', 's_zoster', 's_pet']]]) { def(id, kind, ans, x, () => ''); V[id].ai = 1; }
   /* X 光、CT、超音波改用 tools/make-vis.py 合成的點陣影像(assets/vis);病灶標示與量測線仍以向量疊加。
      設 OC.VIS_VECTOR = true 可退回上面的向量示意圖。 */
   const RAS = {
@@ -267,14 +272,16 @@
     c_nl: [800, 600], c_appy: [800, 600, [[280, 348, 62, 54]]], c_mesen: [800, 600, [[420, 316, 34, 34], [492, 256, 126, 98]]], c_free: [800, 600, [[400, 130, 224, 42], [334, 256, 46, 36]]],
     a_sma: [800, 600, [[420, 316, 34, 34]]], a_nl: [800, 600], h_nl: [720, 800], t_dis: [800, 600, [[352, 216, 72, 72], [492, 396, 50, 50]]], t_nl: [800, 600],
     u_hydro: [640, 520, [[330, 330, 150, 66]]], u_ff: [640, 520, [[330, 268, 250, 42]]],
-    u_appy: [640, 480, [[300, 344, 76, 70]], [[248, 344, 352, 344, '0.9 cm']]], u_aorta: [640, 520, [[504, 210, 124, 104], [240, 404, 230, 30]], [[524, 128, 524, 294, '4.6 cm']]]
+    u_appy: [640, 480, [[300, 344, 76, 70]], [[248, 344, 352, 344, '0.9 cm']]], u_aorta: [640, 520, [[504, 210, 124, 104], [240, 404, 230, 30]], [[524, 128, 524, 294, '4.6 cm']]],
+    u_tptx: [640, 480, [[320, 392, 285, 68]]], u_apo: [640, 480, [[208, 300, 40, 165], [390, 312, 24, 158], [317, 312, 16, 158]]], s_nsti: [800, 600, [[340, 406, 46, 62], [343, 282, 42, 34], [270, 459, 20, 18]]]
   };
   const ALT = { skin: 'Skin photograph', kub: 'Abdominal X-ray', cxr: 'Chest X-ray', ct: 'CT', us: 'Ultrasound' };
   OC.VIS_RASTER = Object.keys(RAS);
   for (const id in RAS) {
     const [w, h, marks, cal, extra] = RAS[id]; const vec = V[id].draw; const k = w / 400;
-    V[id].draw = (m) => (OC.VIS_VECTOR ? vec(m) : `<svg viewBox="0 0 ${w} ${h}" class="vis ras" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ALT[V[id].kind]}"><rect width="${w}" height="${h}" fill="#000"/><image href="assets/vis/${id}.webp" width="${w}" height="${h}"/>${
+    V[id].draw = (m) => (OC.VIS_VECTOR && !V[id].ai ? vec(m) : `<svg viewBox="0 0 ${w} ${h}" class="vis ras" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ALT[V[id].kind]}"><rect width="${w}" height="${h}" fill="#000"/><image href="assets/vis/${id}.webp" width="${w}" height="${h}"/>${
       (cal || []).map(([x1, y1, x2, y2, t]) => `<g stroke="#ffe36e" stroke-width="${1.4 * k}"><path d="M${x1 - 7},${y1} h14 M${x1},${y1 - 7} v14 M${x2 - 7},${y2} h14 M${x2},${y2 - 7} v14"/><path d="M${x1},${y1} L${x2},${y2}" stroke-dasharray="4 4"/></g><text x="${x2 + 14}" y="${y2 + 6}" font-size="${13 * k}" fill="#ffe36e" font-family="monospace">${t}</text>`).join('')}${
+      V[id].ai ? `<text x="${w - 8 * k}" y="${16 * k}" font-size="${11 * k}" fill="#fff" stroke="#12343b" stroke-width="${3 * k}" paint-order="stroke" text-anchor="end">SIM・AI</text>` : ''}${
       m ? (marks || []).map(([cx, cy, rx, ry]) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#ffd84d" stroke-width="${2.6 * k}" stroke-dasharray="${8 * k} ${6 * k}"/>`).join('') + (extra || '') : ''}</svg>`);
   }
   /* 結果為預設「正常」時使用的影像 */

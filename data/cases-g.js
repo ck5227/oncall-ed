@@ -1674,7 +1674,7 @@
       skin: [{ f: ['右胸壁瘀青;沒有開放性傷口', 'Bruising over the right chest wall; no open wound'], abn: 1 }]
     },
     res: {
-      pocus: [{ r: ['右側沒有肺滑動;左側肺滑動正常;沒有心包膜積液;腹腔沒有游離液體', 'No lung sliding on the right; normal sliding on the left; no pericardial effusion; no free abdominal fluid'], abn: 1, k: 1, imp: ['右側沒有肺滑動:支持氣胸;沒有心包填塞或腹內出血', 'No right lung sliding: this supports a pneumothorax; no tamponade or intra-abdominal bleeding'] }],
+      pocus: [{ r: ['右側沒有肺滑動;左側肺滑動正常;沒有心包膜積液;腹腔沒有游離液體', 'No lung sliding on the right; normal sliding on the left; no pericardial effusion; no free abdominal fluid'], abn: 1, k: 1, v: 'u_tptx', imp: ['右側沒有肺滑動:支持氣胸;沒有心包填塞或腹內出血', 'No right lung sliding: this supports a pneumothorax; no tamponade or intra-abdominal bleeding'] }],
       cxr: [{ r: ['右側大量氣胸、右肺塌陷,縱膈向左偏移;右側第 5–7 肋骨骨折', 'Large right pneumothorax with a collapsed right lung and mediastinal shift to the left; fractures of right ribs 5–7'], abn: 1, k: 1, imp: ['這張片子不該是減壓之前照的:張力性氣胸等 X 光會來不及', 'This film should not have come before decompression: waiting for an X-ray in tension pneumothorax is too late'] },
         { w: PTOK, r: ['右肺已部分張開,縱膈回到中線;右側第 5–7 肋骨骨折', 'Right lung partly re-expanded with the mediastinum back in the midline; fractures of right ribs 5–7'], abn: 1 }],
       vbg: [{ r: ['pH 7.24、pCO₂ 56、HCO₃ 23、乳酸 4.2', 'pH 7.24, pCO₂ 56, HCO₃ 23, lactate 4.2'], abn: 1 }],
@@ -1751,7 +1751,7 @@
       heart: [{ f: ['心搏過速、規則,沒有雜音', 'Tachycardic and regular, no murmur'], abn: 1 }],
       abd: [{ f: ['腹部柔軟,沒有壓痛', 'Soft abdomen, no tenderness'] }],
       back: [{ f: ['沒有敲痛', 'No percussion tenderness'] }],
-      ext: [{ f: ['右小腿從腳踝到膝下紅腫發燙,腫脹的範圍比發紅的範圍大,硬得像木頭;輕碰就劇痛,連沒有紅的地方也痛;腳踝上方有兩顆出血性水泡、一小塊皮膚發紫;足背動脈摸得到;沒有捻髮音', 'Right calf red, hot and swollen from ankle to below the knee, with the swelling extending beyond the redness and woody hard; exquisite pain on light touch, even where the skin is not red; two hemorrhagic bullae and a small dusky patch above the ankle; pedal pulse present; no crepitus'], abn: 1, k: 1, imp: ['腫、紅、與外觀不成比例的劇痛,加上出血性水泡與皮膚發紫:高度懷疑壞死性感染', 'Swelling, erythema and pain out of proportion, with hemorrhagic bullae and dusky skin: highly suspicious of a necrotizing infection'] }],
+      ext: [{ f: ['右小腿從腳踝到膝下紅腫發燙,腫脹的範圍比發紅的範圍大,硬得像木頭;輕碰就劇痛,連沒有紅的地方也痛;腳踝上方有兩顆出血性水泡、一小塊皮膚發紫;足背動脈摸得到;沒有捻髮音', 'Right calf red, hot and swollen from ankle to below the knee, with the swelling extending beyond the redness and woody hard; exquisite pain on light touch, even where the skin is not red; two hemorrhagic bullae and a small dusky patch above the ankle; pedal pulse present; no crepitus'], abn: 1, k: 1, v: 's_nsti', imp: ['腫、紅、與外觀不成比例的劇痛,加上出血性水泡與皮膚發紫:高度懷疑壞死性感染', 'Swelling, erythema and pain out of proportion, with hemorrhagic bullae and dusky skin: highly suspicious of a necrotizing infection'] }],
       neuro: [{ f: ['意識清楚;右腳背有一塊皮膚感覺變鈍', 'Alert; a patch of reduced sensation over the dorsum of the right foot'], abn: 1 }],
       skin: [{ f: ['腳踝有一個已結痂的小刺傷', 'A small scabbed puncture wound at the ankle'], abn: 1 }]
     },
@@ -1859,7 +1859,7 @@
       skin: [{ f: ['沒有皮疹或蕁麻疹', 'No rash or urticaria'] }]
     },
     res: {
-      pocus: [{ r: ['兩側肺野瀰漫性 B-lines;下腔靜脈擴張、不隨呼吸塌陷;左心室肥厚、收縮還可以;沒有心包膜積液', 'Diffuse B-lines over both lungs; a dilated inferior vena cava that does not collapse with breathing; left ventricular hypertrophy with fair contraction; no pericardial effusion'], abn: 1, k: 1, imp: ['兩側瀰漫性 B-lines 加下腔靜脈擴張:肺水腫合併體液過多', 'Diffuse bilateral B-lines with a dilated vena cava: pulmonary edema with fluid overload'] }],
+      pocus: [{ r: ['兩側肺野瀰漫性 B-lines;下腔靜脈擴張、不隨呼吸塌陷;左心室肥厚、收縮還可以;沒有心包膜積液', 'Diffuse B-lines over both lungs; a dilated inferior vena cava that does not collapse with breathing; left ventricular hypertrophy with fair contraction; no pericardial effusion'], abn: 1, k: 1, v: 'u_apo', imp: ['兩側瀰漫性 B-lines 加下腔靜脈擴張:肺水腫合併體液過多', 'Diffuse bilateral B-lines with a dilated vena cava: pulmonary edema with fluid overload'] }],
       cxr: [{ r: ['兩側肺門周圍蝶翼狀浸潤、Kerley B lines、兩側少量肋膜積液;心臟擴大', 'Bilateral perihilar butterfly infiltrates, Kerley B lines and small bilateral pleural effusions; cardiomegaly'], abn: 1, k: 1, imp: ['典型的肺水腫', 'Typical pulmonary edema'] }],
       ecg: [{ r: ['竇性心搏過速 118/分,左心室肥厚合併 strain;沒有 ST 段上升', 'Sinus tachycardia 118/min with left ventricular hypertrophy and strain; no ST elevation'], abn: 1 }],
       vbg: [{ r: ['pH 7.28、pCO₂ 52、HCO₃ 24、乳酸 2.8', 'pH 7.28, pCO₂ 52, HCO₃ 24, lactate 2.8'], abn: 1, k: 1, imp: ['酸血症合併二氧化碳上升:已經累了,需要正壓通氣', 'Acidemia with a rising CO₂: she is tiring and needs positive pressure ventilation'] }],

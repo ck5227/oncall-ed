@@ -67,6 +67,7 @@
     readImg: ['判讀', 'Read it'], viewImg: ['影像', 'Image'], readQ: ['你的判讀是?', 'What is your read?'], readOk: ['判讀正確', 'Correct read'], readNo: ['判讀與正式報告不同', 'Your read differs from the formal report'],
     formal: ['正式報告', 'Formal report'], finding: ['檢查所見', 'Finding'], close: ['關閉', 'Close'], seeLesion: ['有可見的皮膚變化,請親自判讀', 'There is a visible skin change: read it yourself'],
     simNote: ['程式繪製的模擬示意圖,非真實病人影像;選定後才會顯示正式報告。', 'Computer-drawn schematic, not a real patient image. The formal report appears after you commit.'],
+    aiNote: ['AI 產生的模擬影像,經急診醫師同意使用,非真實病人影像;選定後才會顯示正式報告。', 'AI-generated simulated image, approved by an emergency physician; not a real patient. The formal report appears after you commit.'],
     readsT: ['心電圖與影像判讀', 'ECG and image reads'], notGate: ['不計入門檻', 'Not counted in gates'], correct: ['正式報告', 'Formal report'], focus: ['聚焦程度', 'Focus'], atyp: ['不典型表現', 'Atypical presentation'],
     askMate: ['請姿姊量', 'Ask Hook for vitals'], mateBusy: ['姿姊量測中', 'Hook is on it'], busyErr: ['姿姊手上還有一件事,一次只能請她做一件', 'Hook is already on a task; one at a time'],
     cmdT: ['全場掌控', 'Running the floor'], cmdBeds: ['床過關', 'beds passed'], cmdAck: ['結果回報後平均', 'avg time to acknowledge a result:'], cmdAck2: ['分簽收', 'min'], cmdDeleg: ['委派', 'tasks delegated:'], times: ['次', ''],
@@ -560,7 +561,7 @@
       <div class="vimg" data-a="vzoom" title="${tp('vzoom')}">${V.draw(!!done)}</div><p class="small vzhint">${t('vzoom')}</p>
       <div class="vbody">${done ? `${pick ? `<p class="vres ${ok ? 'ok' : 'bad'}">${ok ? '✓ ' + t('readOk') : '✗ ' + t('readNo')}</p><div class="vopts">${opts}</div>` : ''}
         <div class="find ${abn ? 'abn' : ''}"><b>${t(vw.uid != null ? 'formal' : 'finding')}</b>:${T(rep)}${imp ? `<div class="meta">${t('impact')}:${T(imp)}</div>` : ''}</div><div class="btnrow"><button class="pri" data-a="viewOff">${t('close')}</button></div>`
-        : `<p class="vq">${t('readQ')}</p><div class="vopts">${opts}</div><p class="small">${t('simNote')}</p>`}</div></div></div>`;
+        : `<p class="vq">${t('readQ')}</p><div class="vopts">${opts}</div><p class="small">${t(V.ai ? 'aiNote' : 'simNote')}</p>`}</div></div></div>`;
   }
   /* 班次進度條:現在走到哪、交班在哪、接下來有哪些結果會回來 */
   function timeBar() {
