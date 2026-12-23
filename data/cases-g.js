@@ -1584,7 +1584,7 @@
       trop: [{ r: ['高敏感度 troponin 正常範圍', 'High-sensitivity troponin within the normal range'] }],
       upt: [{ r: ['陰性', 'Negative'] }],
       cxr: [{ r: ['沒有橫膈下游離氣體,肺野清晰', 'No free air under the diaphragm, clear lung fields'] }],
-      pocus: [{ r: ['膽囊內多顆結石,膽囊壁不厚;總膽管 5 mm;沒有腹水', 'Several stones in the gallbladder with a normal wall; common bile duct 5 mm; no ascites'], abn: 1, k: 1, imp: ['膽結石、總膽管沒有擴張、膽囊壁不厚:沒有膽管炎或膽囊炎的證據', 'Gallstones with a normal duct and gallbladder wall: no evidence of cholangitis or cholecystitis'] }],
+      pocus: [{ r: ['膽囊內多顆結石,膽囊壁不厚;總膽管 5 mm;沒有腹水', 'Several stones in the gallbladder with a normal wall; common bile duct 5 mm; no ascites'], abn: 1, k: 1, v: 'u_gall', imp: ['膽結石、總膽管沒有擴張、膽囊壁不厚:沒有膽管炎或膽囊炎的證據', 'Gallstones with a normal duct and gallbladder wall: no evidence of cholangitis or cholecystitis'] }],
       ct_abd: [{ r: ['胰臟瀰漫性腫大、周圍脂肪浸潤;沒有壞死或積液;膽囊結石', 'Diffusely swollen pancreas with peripancreatic stranding; no necrosis or collections; gallbladder stones'], abn: 1 }]
     },
     consult: {
