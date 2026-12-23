@@ -1020,10 +1020,10 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     const tt = [...css.matchAll(/\.t[1-5]\{background:(#[0-9a-f]{6})\}/g)].map((m) => m[1]); ok(tt.length === 5 && tt.every((c) => cr(c, '#ffffff') >= 4.5), '五級檢傷標籤的白字都讀得清楚');
   }
 
-  log('\n【測試 50】AI 模擬影像接到正確病例(臨床教師 2026-12-22 同意)');
+  log('\n【測試 50】AI 模擬影像接到正確病例(臨床教師 2026-12-22、12-23 同意)');
   {
     const C = OC.cases, ai = Object.keys(OC.VIS).filter((k) => OC.VIS[k].ai).sort();
-    ok(ai.join() === 's_nsti,u_apo,u_tptx' && C.tptx.res.pocus[0].v === 'u_tptx' && C.ahf_apo.res.pocus[0].v === 'u_apo' && C.nsti.pe.ext[0].v === 's_nsti', '三張 AI 影像各接在自己的病例;沒有同意的影像不會出現');
+    ok(ai.join() === 's_nsti,s_urtic,u_apo,u_nsti,u_tptx' && C.tptx.res.pocus[0].v === 'u_tptx' && C.ahf_apo.res.pocus[0].v === 'u_apo' && C.nsti.pe.ext[0].v === 's_nsti' && C.nsti.res.pocus[0].v === 'u_nsti' && C.ana_shrimp.pe.skin[0].v === 's_urtic', '五張 AI 影像各接在自己的病例;沒有同意的影像不會出現');
     ok(ai.every((k) => /SIM・AI/.test(OC.VIS[k].draw(false)) && !/<ellipse/.test(OC.VIS[k].draw(false)) && /<ellipse/.test(OC.VIS[k].draw(true))), '畫面標明 AI 模擬;判讀前不顯示病灶框,判讀後才顯示');
   }
 

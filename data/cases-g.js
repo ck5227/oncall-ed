@@ -833,7 +833,7 @@
       abd: [{ f: ['腹部柔軟,瀰漫性輕壓痛,腸音亢進', 'Abdomen soft with mild diffuse tenderness and hyperactive bowel sounds'], abn: 1 }],
       ext: [{ f: ['四肢溫暖、潮紅,脈搏細快', 'Limbs warm and flushed with a thready, rapid pulse'], abn: 1 }],
       neuro: [{ f: ['意識清楚,四肢活動正常', 'Alert, moving all limbs normally'] }],
-      skin: [{ f: ['軀幹與四肢大片蕁麻疹,全身潮紅', 'Widespread urticaria on the trunk and limbs with generalized flushing'], abn: 1, k: 1, imp: ['皮膚表現加上低血壓與呼吸症狀:不是單純蕁麻疹', 'Skin signs together with hypotension and respiratory symptoms: this is not simple urticaria'] }]
+      skin: [{ f: ['軀幹與四肢大片蕁麻疹,全身潮紅', 'Widespread urticaria on the trunk and limbs with generalized flushing'], abn: 1, k: 1, v: 's_urtic', imp: ['皮膚表現加上低血壓與呼吸症狀:不是單純蕁麻疹', 'Skin signs together with hypotension and respiratory symptoms: this is not simple urticaria'] }]
     },
     res: {
       poc_glu: [{ r: ['血糖 112 mg/dL', 'Glucose 112 mg/dL'] }],
@@ -1763,7 +1763,7 @@
       coag: [{ r: ['INR 1.4', 'INR 1.4'], abn: 1 }],
       bcx: [{ r: ['已抽兩套,培養中', 'Two sets taken, cultures pending'] }],
       poc_glu: [{ r: ['血糖 262 mg/dL', 'Glucose 262 mg/dL'], abn: 1 }],
-      pocus: [{ r: ['右小腿皮下組織呈鵝卵石樣,筋膜增厚不規則,沿筋膜有一層液體;深部靜脈可壓縮,沒有血栓', 'Cobblestoning of the subcutaneous tissue of the right calf, with a thickened, irregular fascia and a layer of fluid along it; compressible deep veins without thrombus'], abn: 1, k: 1, imp: ['沿筋膜的積液支持壞死性感染;但超音波不是確診工具,也不能因為等影像延誤手術', 'Fluid along the fascia supports a necrotizing infection; ultrasound is not definitive, however, and imaging must not delay surgery'] }],
+      pocus: [{ r: ['右小腿皮下組織呈鵝卵石樣,筋膜增厚不規則,沿筋膜有一層液體;深部靜脈可壓縮,沒有血栓', 'Cobblestoning of the subcutaneous tissue of the right calf, with a thickened, irregular fascia and a layer of fluid along it; compressible deep veins without thrombus'], abn: 1, k: 1, v: 'u_nsti', imp: ['沿筋膜的積液支持壞死性感染;但超音波不是確診工具,也不能因為等影像延誤手術', 'Fluid along the fascia supports a necrotizing infection; ultrasound is not definitive, however, and imaging must not delay surgery'] }],
       ecg: [{ r: ['竇性心搏過速 124/分', 'Sinus tachycardia 124/min'], abn: 1 }],
       cxr: [{ r: ['肺野清晰', 'Clear lung fields'] }]
     },
