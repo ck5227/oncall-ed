@@ -1024,6 +1024,12 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
   { const css = require('fs').readFileSync(require('path').join(__dirname, '../css/style.css'), 'utf8'); const m = /@keyframes swapin\{from\{opacity:0;transform:translateX\((\d+)px\)/.exec(css), pad = /@media\(max-width:\d+px\)\{[^}]*main\{[^}]*padding:[^;}]*?(\d+)px[;}]/.exec(css);
     ok(m && +m[1] <= 8, '滑入位移不超過頁面邊距 8px(實際 ' + (m && m[1]) + 'px)'); }
 
+  log('\n【測試 53】影像視窗與交班表單的鍵盤與報讀支援');
+  { const ui = require('fs').readFileSync(require('path').join(__dirname, '../js/ui.js'), 'utf8');
+    ok(/class="vcard[^>]*role="dialog" aria-modal="true" tabindex="-1" aria-label=/.test(ui) && /vc\.focus\(\{ preventScroll: true \}\)/.test(ui) && /viewWas = null; if \(vb/.test(ui), '影像視窗有名稱;打開時焦點移進視窗,關掉後回到原本的按鈕');
+    ok(/class="vimg" data-a="vzoom" role="button" tabindex="0"/.test(ui) && /\.vimg\[data-a\]/.test(ui) && /ev\.key === 'Tab' && S\.ui\.view/.test(ui), '放大影像可用鍵盤操作;Tab 留在視窗內');
+    ok(/\.owner', owners[^;]*aria-label=/.test(ui) && /\.when', whens[^;]*aria-label=/.test(ui) && OC.Engine, '未完成事項的兩個下拉選單都有標籤'); }
+
   log('\n【測試 50】AI 模擬影像接到正確病例(臨床教師 2026-12-22、12-23 同意)');
   {
     const C = OC.cases, ai = Object.keys(OC.VIS).filter((k) => OC.VIS[k].ai).sort();

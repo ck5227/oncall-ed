@@ -36,7 +36,7 @@
     dispoNote: ['「決定」不等於「轉出」:', 'Deciding is not leaving:'], waitBed: ['預計等待', 'expected wait'], pendingItems: ['未完成事項:負責人與追蹤時間', 'Outstanding items: owner and follow-up time'], noPending: ['目前沒有未完成事項', 'Nothing outstanding'],
     escQ: ['升級條件/返家注意事項(可複選)', 'Escalation criteria / return precautions (select all that apply)'], submit: ['提交', 'Submit'], doHandover: ['完成交班', 'Complete handover'],
     needDx: ['請先選擇工作診斷', 'Choose a working diagnosis first'], needDispo: ['請選擇動向', 'Choose a disposition'], needNext: ['請選擇下一步', 'Choose a next step'],
-    whenRes: ['結果回報時', 'When the result is back'], when15: ['15 分後', 'In 15 min'], when30: ['30 分後', 'In 30 min'], when60: ['60 分後', 'In 60 min'],
+    fuWhen: ['追蹤時間', 'Follow-up time'], whenRes: ['結果回報時', 'When the result is back'], when15: ['15 分後', 'In 15 min'], when30: ['30 分後', 'In 30 min'], when60: ['60 分後', 'In 60 min'],
     keysQ: ['勾選你認為的關鍵發現(至少 3 項)', 'Select the findings you consider key (at least 3)'], nextQ: ['你建議的下一步', 'Your proposed next step'], noData: ['尚未取得任何資料', 'No data gathered yet'],
     submitted: ['已提交,結果會在下班回顧時說明。', 'Submitted. Results are explained in the end-of-shift review.'], handedMsg: ['已交班給夜班。', 'Handed over to the night shift.'], takeback: ['收回交班,繼續處理這一床', 'Take this bed back and keep working'], takebackNote: ['離交班還有時間。病人還沒處理完的話,可以先收回、做完再交。', 'There is still time before handover. If the patient isn\'t finished, take the bed back and hand over once you\'re done.'], earlyHo: ['離交班還有 {m} 分鐘。還能處理的先處理;現在交出去,之後仍可收回。', '{m} min until handover. Do what you still can first; if you hand over now, you can still take the bed back.'], unseenWarn: ['有 {n} 筆結果已回來還沒簽收。先簽收判讀,再提交。', '{n} result(s) are back but unsigned. Read and sign them before you submit.'], pendOnly: ['這裡只列提交後仍在進行的醫囑與還沒回覆的會診。', 'Only orders still in progress and consults not yet answered are listed here.'], pendDef: ['{n} 項,已預設交給「{o}」、結果回來時追蹤。不用改也可以;要改再點開。', '{n} item(s), handed to "{o}" by default, to be followed up when results return. No need to change anything; open to edit.'],
     decided: ['決定', 'Decided'], leaves: ['實際轉出', 'Actual departure'], boarding: ['等床中', 'Boarding'], left: ['已離開急診', 'Left the ED'],
@@ -460,7 +460,7 @@
     if (!pend.length) return `${warn}<p class="small">${t('noPending')}</p>`; if (final) warn += `<p class="small">${t('pendOnly')}</p>`;
     const whens = [['res', tp('whenRes')], ['15', tp('when15')], ['30', tp('when30')], ['60', tp('when60')]];
     const def = owners[0]; const sum = t('pendDef').replace('{n}', pend.length).replace('{o}', esc(S.lang === 'en' ? OWN[def][1] : OWN[def][0]));
-    return warn + `<details class="more pendbox"><summary>${sum}</summary>` + pend.map((p) => `<div class="pend"><div><b>${T(p.n)}</b> ${chip(p.kind === 'result' ? t('result') : p.kind === 'recheck' ? t('recheckDue') : p.kind === 'consult' ? t('waitingReply') : t('s' + p.st), 's' + p.st)}</div><div class="row">${sel(path + '.' + p.key + '.owner', owners.map((k) => [k, Tp(OWN[k])]), (d[p.key] || {}).owner || def)}${sel(path + '.' + p.key + '.when', whens, (d[p.key] || {}).when || 'res')}</div></div>`).join('') + '</details>';
+    return warn + `<details class="more pendbox"><summary>${sum}</summary>` + pend.map((p) => `<div class="pend"><div><b>${T(p.n)}</b> ${chip(p.kind === 'result' ? t('result') : p.kind === 'recheck' ? t('recheckDue') : p.kind === 'consult' ? t('waitingReply') : t('s' + p.st), 's' + p.st)}</div><div class="row">${sel(path + '.' + p.key + '.owner', owners.map((k) => [k, Tp(OWN[k])]), (d[p.key] || {}).owner || def, `aria-label="${esc(Tp(p.n) + (S.lang === 'en' ? ': ' : ':') + tp('owner'))}"`)}${sel(path + '.' + p.key + '.when', whens, (d[p.key] || {}).when || 'res', `aria-label="${esc(Tp(p.n) + (S.lang === 'en' ? ': ' : ':') + tp('fuWhen'))}"`)}</div></div>`).join('') + '</details>';
   }
   function tabDp(enc, c) {
     const sh = S.shift; const st = E.stage(sh.stage);
@@ -491,6 +491,7 @@
   }
   /* ── 引導視窗:直接把這一步要選的東西跳出來。開著時,選項只放在視窗裡(床邊面板那一格會顯示提示),避免同一組欄位出現兩份 ── */
   let confPending = false;
+  let viewWas = null;   // 影像視窗開著時記住是哪一張,關掉後把鍵盤焦點還給原本的按鈕
   let gp = null, guideWas = false;   // guideWas:上一次重繪時視窗已經開著,就不要再播一次滑入動畫
   const guideOn = () => !!S.ui.guide && !!S.shift;
   const inTest = () => !!S.shift && S.shift.kind === 'test';
@@ -556,9 +557,9 @@
     else { vid = E.peVis(enc, vw.pe); if (!vid) return ''; key = 'pe:' + vw.pe; const rd = (enc.reads || {})[key]; done = !!rd; pick = rd && rd.pick; ok = rd && rd.ok; title = OC.PE[vw.pe].n; const l = enc.pe[vw.pe], last = l[l.length - 1], f = c.pe[vw.pe][last.i]; rep = f.f; imp = f.imp; abn = f.abn; tm = last.t; }
     if (!vid) return ''; const V = OC.VIS[vid];
     const opts = OC.visOptions(vid, key).map((k) => (done ? `<div class="vopt ${k === V.ans ? 'right' : k === pick ? 'wrong' : ''}"><i>${k === V.ans ? '✓' : k === pick ? '✗' : ''}</i>${T(OC.VLAB[k])}</div>` : `<button class="vopt" data-a="read" data-pick="${k}">${T(OC.VLAB[k])}</button>`)).join('');
-    return `<div class="viewer ${still}" data-a="viewOff"><div class="vcard k-${V.kind}" data-a="noop" role="dialog" aria-modal="true">
+    return `<div class="viewer ${still}" data-a="viewOff"><div class="vcard k-${V.kind}" data-a="noop" role="dialog" aria-modal="true" tabindex="-1" aria-label="${esc(Tp(OC.VKIND[V.kind]) + ' · ' + Tp(title))}">
       <div class="vhead"><span class="vkind">${T(OC.VKIND[V.kind])}</span><b>${bedL(enc.bed)} · ${T(title)}</b><span class="tm">${E.fmt(tm)}</span><button class="vx" data-a="viewOff" aria-label="${tp('close')}">✕</button></div>
-      <div class="vimg" data-a="vzoom" title="${tp('vzoom')}">${V.draw(!!done)}</div><p class="small vzhint">${t('vzoom')}</p>
+      <div class="vimg" data-a="vzoom" role="button" tabindex="0" aria-label="${esc(tp('vzoom'))}" title="${esc(tp('vzoom'))}">${V.draw(!!done)}</div><p class="small vzhint">${t('vzoom')}</p>
       <div class="vbody">${done ? `${pick ? `<p class="vres ${ok ? 'ok' : 'bad'}">${ok ? '✓ ' + t('readOk') : '✗ ' + t('readNo')}</p><div class="vopts">${opts}</div>` : ''}
         <div class="find ${abn ? 'abn' : ''}"><b>${t(vw.uid != null ? 'formal' : 'finding')}</b>:${T(rep)}${imp ? `<div class="meta">${t('impact')}:${T(imp)}</div>` : ''}</div><div class="btnrow"><button class="pri" data-a="viewOff">${t('close')}</button></div>`
         : `<p class="vq">${t('readQ')}</p><div class="vopts">${opts}</div><p class="small">${t(V.ai ? 'aiNote' : 'simNote')}</p>`}</div></div></div>`;
@@ -715,6 +716,10 @@
       const tb = main.querySelector('.tabs'), on = tb && tb.querySelector('.on'); if (on && tb.scrollWidth > tb.clientWidth) tb.scrollLeft = Math.max(0, on.offsetLeft - (tb.clientWidth - on.offsetWidth) / 2);   // 窄畫面:分頁列橫向捲到目前這一步
     } else { sceneSig = ''; $('#toasts').innerHTML = ''; }
     if (fsel) { let el = null; try { el = document.querySelector(fsel); } catch (e) { el = null; } if (el && !el.disabled && document.activeElement !== el) el.focus({ preventScroll: true }); }
+    /* 影像視窗:打開時把焦點移進視窗(放在卡片本身,不放在選項上,免得連按 Enter 誤選答案);關掉後回到原本的按鈕 */
+    const vc = main.querySelector('.vcard');
+    if (vc) { if (!vc.contains(document.activeElement)) vc.focus({ preventScroll: true }); viewWas = S.ui.view; }
+    else if (viewWas) { const vb = main.querySelector(viewWas.uid != null ? `[data-a="view"][data-uid="${viewWas.uid}"]` : `[data-a="view"][data-pe="${viewWas.pe}"]`); viewWas = null; if (vb && (document.activeElement === document.body || !document.activeElement)) vb.focus({ preventScroll: true }); }
     guideWas = !!main.querySelector('.guide');
     tidyEn(main); tidyEn($('#top'));
     save();
@@ -926,7 +931,11 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
     document.addEventListener('keydown', onKey);
     document.addEventListener('keydown', (ev) => { if (ev.key !== 'Enter' || ev.isComposing || ev.keyCode === 229 || !ev.target || !ev.target.id) return; if (ev.target.disabled) return; if (ev.target.id === 'grokq') { ev.preventDefault(); run('grokAsk', {}); } else if (ev.target.id === 'grokkey') { ev.preventDefault(); run('grokKey', {}); } });   /* 中文輸入法選字時的 Enter 不送出 */
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !S.ui.view && S.ui.guide && S.ui.screen === 'shift') { S.ui.guide = false; render(); } });
-    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && S.ui.view) { S.ui.view = null; render(); return; } if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('g[data-a]')) { ev.preventDefault(); onClick(ev); } });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && S.ui.view) { S.ui.view = null; render(); return; } if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('g[data-a],.vimg[data-a]')) { ev.preventDefault(); onClick(ev); }
+      if (ev.key === 'Tab' && S.ui.view) {   /* 影像視窗開著時,Tab 只在視窗裡循環 */
+        const vc = document.querySelector('.vcard'); if (!vc) return; const fs = [...vc.querySelectorAll('button:not(:disabled),[tabindex="0"]')]; if (!fs.length) return;
+        const i = fs.indexOf(document.activeElement); if (ev.shiftKey ? i <= 0 : i === fs.length - 1) { ev.preventDefault(); fs[ev.shiftKey ? fs.length - 1 : 0].focus(); }
+      } });
     render(); gotoTest(); window.addEventListener('hashchange', gotoTest);
     /* 離線快取(sw.js):正式網站才啟用;本機開發預設不啟用,要測試時在網址加 ?sw=1 */
     try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw=1/.test(location.search))) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); } catch (e) { /* ignore */ }

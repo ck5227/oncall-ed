@@ -326,7 +326,7 @@ button.vopt:hover{border-color:#7ff0c0!important}
 
 button.mini{white-space:nowrap}
 .viewer.still,.viewer.still .vcard{animation:none}
-.vcard{animation:fadein .25s ease-out}
+.vcard{animation:fadein .25s ease-out}.vcard:focus{outline:none}
 
 /* 固定同事、接班回訊、主治追問 */
 .mate,.attn{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:10px 14px;margin:10px 0;text-align:left}
