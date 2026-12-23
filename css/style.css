@@ -373,7 +373,7 @@ button.mini{white-space:nowrap}
 @keyframes fresh{0%{opacity:0;transform:translateY(8px);box-shadow:0 0 0 3px rgba(255,209,102,.9)}60%{opacity:1;transform:none;box-shadow:0 0 0 3px rgba(255,209,102,.6)}100%{box-shadow:0 0 0 0 rgba(255,209,102,0)}}
 .right.swap>*{animation:swapin .28s ease-out both}
 .right.swap>*:nth-child(2){animation-delay:.04s}.right.swap>*:nth-child(3){animation-delay:.08s}
-@keyframes swapin{from{opacity:0;transform:translateX(14px)}}
+@keyframes swapin{from{opacity:0;transform:translateX(8px)}}   /* 不超過 main 的 8px 邊距,手機上滑入時才不會撐出橫向捲軸 */
 .keys{display:none;margin-top:2px}
 @media(min-width:1180px) and (hover:hover){.keys{display:block}}
 .hot.sel .ring{filter:drop-shadow(0 0 10px rgba(255,209,102,.75))}

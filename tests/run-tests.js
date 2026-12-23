@@ -1020,6 +1020,10 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     const tt = [...css.matchAll(/\.t[1-5]\{background:(#[0-9a-f]{6})\}/g)].map((m) => m[1]); ok(tt.length === 5 && tt.every((c) => cr(c, '#ffffff') >= 4.5), '五級檢傷標籤的白字都讀得清楚');
   }
 
+  log('\n【測試 52】手機版換床滑入動畫不會撐出橫向捲軸');
+  { const css = require('fs').readFileSync(require('path').join(__dirname, '../css/style.css'), 'utf8'); const m = /@keyframes swapin\{from\{opacity:0;transform:translateX\((\d+)px\)/.exec(css), pad = /@media\(max-width:\d+px\)\{[^}]*main\{[^}]*padding:[^;}]*?(\d+)px[;}]/.exec(css);
+    ok(m && +m[1] <= 8, '滑入位移不超過頁面邊距 8px(實際 ' + (m && m[1]) + 'px)'); }
+
   log('\n【測試 50】AI 模擬影像接到正確病例(臨床教師 2026-12-22、12-23 同意)');
   {
     const C = OC.cases, ai = Object.keys(OC.VIS).filter((k) => OC.VIS[k].ai).sort();
