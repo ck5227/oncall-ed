@@ -1027,6 +1027,14 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(ai.every((k) => /SIM・AI/.test(OC.VIS[k].draw(false)) && !/<ellipse/.test(OC.VIS[k].draw(false)) && /<ellipse/.test(OC.VIS[k].draw(true))), '畫面標明 AI 模擬;判讀前不顯示病灶框,判讀後才顯示');
   }
 
+  log('\n【測試 51】配樂音檔存在,載入失敗時有備援');
+  {
+    const fs3 = require('fs'), path3 = require('path'), root = path3.join(__dirname, '..'), js = fs3.readFileSync(path3.join(root, 'js/music.js'), 'utf8');
+    const sz = ['calm', 'urgent'].map((k) => { try { return fs3.statSync(path3.join(root, 'assets/music/' + k + '.mp3')).size; } catch (e) { return 0; } });
+    ok(sz.every((n) => n > 200e3 && n < 1.5e6) && /assets\/music\/calm\.mp3/.test(js) && /assets\/music\/urgent\.mp3/.test(js), '兩首配樂都在 assets/music,每首小於 1.5 MB');
+    ok(/files = 'fail'/.test(js) && /files !== 'fail'\) return/.test(js) && /function calmBar/.test(js) && /function urgBar/.test(js), '音檔載入失敗時退回即時演算的配樂');
+  }
+
   log('\n【測試 46】病例資料的內部引用都存在(新增病例時防止打錯代號)');
   { const fs2 = require('fs'), path2 = require('path'); const bad = []; const svc = new Set((JSON.stringify(OC.SVC).match(/"[a-z_]+"/g) || []).map((s) => s.slice(1, -1)));
     for (const id in OC.cases) { const c = OC.cases[id]; const hxs = new Set((c.hx || []).map((q) => q.id)); const pes = new Set(Object.keys(c.pe || {}));
