@@ -21,6 +21,7 @@ const readTxt = (k) => (OC.REFREAD[k] || [''])[0];
 const unread = (k) => /^未讀到/.test(readTxt(k));
 const partial = (k) => /摘要|只讀|沒有讀|未讀|沒有細讀|前半|第三方|徵求意見稿|重點整理/.test(readTxt(k)) && !unread(k);
 
+TYPE.R91 = 'textbook';
 const errors = [], warns = [], rows = []; const used = {};
 const E = (id, r, msg) => errors.push({ id, l: r ? r.l[0] : '', msg }); const W = (code, id, r, msg) => warns.push({ code, id, l: r ? r.l[0] : '', msg });
 const usedIn = (id) => OC.stages.filter((s) => (s.beds || []).concat(...(s.variants || [])).some((b) => b.c === id)).map((s) => s.id);
@@ -32,6 +33,7 @@ for (const id in OC.cases) {
     stat.n++; const scored = r.st !== 'pending'; if (!scored) { stat.pend++; continue; } stat.scored++;
     const e0 = errors.length, w0 = warns.length; const k = r.src;
     if (!k || !OC.REFS[k]) { E(id, r, '計分規則沒有出處,或出處代號不存在(' + k + ')'); stat.err++; continue; }
+    if (r.src2) { if (!OC.REFS[r.src2] || !OC.REFREAD[r.src2]) E(id, r, '第二出處代號不存在或沒有記錄讀到的範圍(' + r.src2 + ')'); else used[r.src2] = (used[r.src2] || 0) + 1; }
     used[k] = (used[k] || 0) + 1; const ty = TYPE[k], tier = TIER[ty]; const ev = r.ev || 'ok';
     if (!ty) E(id, r, k + ' 沒有登記出處類型(tools/ebm-audit.js 的 TYPE)');
     if (!OC.REFREAD[k]) E(id, r, k + ' 沒有記錄讀到的範圍');

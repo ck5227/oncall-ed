@@ -48,6 +48,7 @@ for (const id in OC.cases) {
     const where = id + '.' + g + ':' + (r.l ? r.l[0] : '?');
     if (r.st === 'pending' && !(r.why && r.why[0]) && !(r.evn && r.evn[0])) errors.push([where, '待審規則沒有寫為什麼不計分', '']);
     if (r.src && !OC.REFS[r.src]) errors.push([where, '出處代號不存在 ' + r.src, '']);
+    if (r.src2 && !OC.REFS[r.src2]) errors.push([where, '第二出處代號不存在 ' + r.src2, '']);
     if (r.ev === 'part' && !r.evn) errors.push([where, '標為部分相符卻沒寫差異', '']);
     if (g === 'crit' && !(r.fix && r.fix[0])) errors.push([where, '重大錯誤沒有寫「最早可修正」', '']);
   }

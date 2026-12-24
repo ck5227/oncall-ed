@@ -1030,6 +1030,16 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(/class="vimg" data-a="vzoom" role="button" tabindex="0"/.test(ui) && /\.vimg\[data-a\]/.test(ui) && /ev\.key === 'Tab' && S\.ui\.view/.test(ui), '放大影像可用鍵盤操作;Tab 留在視窗內');
     ok(/\.owner', owners[^;]*aria-label=/.test(ui) && /\.when', whens[^;]*aria-label=/.test(ui) && OC.Engine, '未完成事項的兩個下拉選單都有標籤'); }
 
+  log('\n【測試 54】Tintinalli 9 版當 23 條重大錯誤的第二出處(臨床教師 2026-12-24 同意);不參與計分');
+  { const fs2 = require('fs'), pa = require('path');
+    const two = []; let other = 0; for (const id in OC.cases) for (const g of ['tx', 're', 'crit']) for (const r of OC.cases[id].rules[g] || []) { if (r.src2) { two.push(Object.assign({ id, g }, r)); } if (r.src2 && g !== 'crit') other++; }
+    ok(two.length === 23 && other === 0 && two.every((r) => r.src2 === 'R91' && r.src && r.src !== 'R91' && OC.REFS[r.src] && r.src2n && /^第 \d+ 章:/.test(r.src2n[0]) && /^Chapter \d+: /.test(r.src2n[1])), '23 條重大錯誤各有第二出處 R91 與中英文章節摘要;原本的出處都還在');
+    ok(/Tintinalli/.test(OC.REFS.R91[0]) && OC.REFS.R91[1] === '2020' && /沒有從頭讀到尾/.test(OC.REFREAD.R91[0]) && /不作計分依據/.test(OC.REFREAD.R91[0]), 'R91 登記了書目與讀到的範圍,並註明不作計分依據');
+    ok(OC.cases.tox_op.rules.crit[0].src2n[0].startsWith('第 201 章') && /有機磷/.test(OC.cases.tox_op.rules.crit[0].src2n[0]), '有機磷中毒對的是農藥一章(201),不是鴉片類');
+    const eng = fs2.readFileSync(pa.join(__dirname, '../js/engine.js'), 'utf8'), ui = fs2.readFileSync(pa.join(__dirname, '../js/ui.js'), 'utf8');
+    ok(!/src2/.test(eng.replace('src2: r.src2, src2n: r.src2n,', '')) && /t\('srcRef2'\)/.test(ui) && /\$\{evc\}\$\{ref2\}/.test(ui), '引擎只把第二出處帶到回顧畫面,沒有任何計分判斷用到它;回顧畫面會顯示');
+  }
+
   log('\n【測試 50】AI 模擬影像接到正確病例(臨床教師 2026-12-22、12-23 同意)');
   {
     const C = OC.cases, ai = Object.keys(OC.VIS).filter((k) => OC.VIS[k].ai).sort();

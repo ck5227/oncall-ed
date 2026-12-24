@@ -33,7 +33,7 @@ for (const id in OC.cases) {
     '| 門檻 | 規則 | 理由 | 來源 | 狀態 | 查證 |', '|---|---|---|---|---|---|');
   for (const x of R.tx || []) L.push(`| ② 治療 | ${x.l[0]} | ${x.why ? x.why[0] : ''} | ${x.src || '—'} | ${st(x)} | ${ev(x)} |`);
   for (const x of R.re || []) L.push(`| ③ 再評估 | ${x.l[0]} | ${x.why ? x.why[0] : ''} | ${x.src || '—'} | ${st(x)} | ${ev(x)} |`);
-  for (const x of R.crit || []) L.push(`| ④ 重大錯誤 | ${x.l[0]} | 最早可修正:${x.fix[0]} | ${x.src || '—'} | ${st(x)} | ${ev(x)} |`);
+  for (const x of R.crit || []) L.push(`| ④ 重大錯誤 | ${x.l[0]} | 最早可修正:${x.fix[0]}${x.src2n ? ';教科書(' + x.src2 + ')' + x.src2n[0] : ''} | ${x.src || '—'}${x.src2 ? '、' + x.src2 : ''} | ${st(x)} | ${ev(x)} |`);
   const doses = new Set(); JSON.stringify(R).replace(/"([a-z_0-9]+)"/g, (m, k) => { if (OC.ORD[k] && OC.ORD[k].dose) doses.add(k); return m; });
   if (doses.size) L.push('', '本案規則涉及、需覆核劑量的藥物:' + [...doses].map((k) => `${OC.ORD[k].n[0]}(${OC.ORD[k].dose[0]};${OC.ORD[k].dsrc})`).join(';'));
   const timed = (R.tx || []).concat(R.re || []).filter((x) => /分鐘|小時/.test(x.l[0]));

@@ -423,4 +423,33 @@
   Object.assign(OC.REFREAD, { R77: ['Europe PMC 全文中「DKA 的診斷標準」開頭兩段,以及第 4 節的輸液、胰島素、轉換維持劑量、鉀、碳酸氫鹽各小節逐字讀過(2026-12-08);圖表、磷、解除標準與其餘各節沒有讀', 'The first two paragraphs of "Diagnostic criteria for DKA" and the fluid, insulin, transition, potassium and bicarbonate subsections of Section 4 of the Europe PMC full text were read word for word (2026-12-08); the figures and tables, phosphate, resolution criteria and the other sections were not read'],
     R78: ['Europe PMC 全文中的共識聲明(建議句、證據等級與建議強度)讀過(2026-12-08);各條聲明底下的說明文字與討論沒有讀', 'The consensus statements (recommendation wording, level of evidence and strength) in the Europe PMC full text were read (2026-12-08); the supporting text under each statement and the discussion were not read'] });
   OC.REFREAD.R33 = [OC.REFREAD.R33[0] + ';苯二氮平類一節的概要、成人推薦表與支持文字於 2026-12-07 重讀', OC.REFREAD.R33[1] + '; the synopsis, adult recommendation table and supporting text of the benzodiazepines section were re-read on 2026-12-07'];
+  /* 第二出處:Tintinalli 急診醫學第 9 版(R91)。只掛在重大錯誤規則上當補充依據,不參與計分;
+     每條的說明是自己的話摘要,不是原文(2026-12-24 對照線上版,紀錄在 docs/EBM-CRIT-REVIEW.md) */
+  Object.assign(OC.REFS, { R91: ["Tintinalli JE, Ma OJ, Yealy DM, et al., eds. Tintinalli's Emergency Medicine: A Comprehensive Study Guide. 9th ed. New York: McGraw-Hill; 2020 (AccessMedicine online edition)", '2020'] });
+  Object.assign(OC.REFREAD, { R91: ['線上版 23 個章節的「處置去向」小節與用關鍵字找到的段落(2026-12-24,經學校圖書館訂閱);各章沒有從頭讀到尾。只當重大錯誤規則的第二出處,不作計分依據', 'The disposition sections and keyword-matched passages of 23 chapters of the online edition (2026-12-24, through a university library subscription); no chapter was read from start to finish. Used only as a second source for critical-error rules, not as a basis for scoring'] });
+  const T9 = {
+    tox_bb: { home: ['194', '出現意識改變、心搏過慢、傳導延遲或低血壓的病人要住加護病房', 'patients with altered mental status, bradycardia, conduction delay or hypotension belong in intensive care'] },
+    tox_tca: { home: ['177', '有症狀的病人都要住有監測的病床,中重度住加護病房;觀察 6 小時仍無症狀才不必住院', 'every symptomatic patient needs a monitored bed and moderate to severe toxicity needs intensive care; only those still symptom-free after 6 hours of observation can avoid admission'] },
+    tox_op: { home: ['201', '明顯的有機磷中毒要住加護病房;中間症候群在暴露後 1–5 天出現,可能需要呼吸支持', 'significant organophosphate poisoning needs intensive care; the intermediate syndrome appears 1–5 days after exposure and may need respiratory support'] },
+    bzd_mixed: { home: ['183', '明顯意識改變、呼吸抑制或低血壓是留觀或住院的適應症', 'marked change in mental status, respiratory depression or hypotension are indications for observation or admission'] },
+    tox_sal: { home: ['189', '水楊酸中毒的酸鹼變化常被誤認為敗血症;要連續測到濃度下降才能出院', 'the acid-base picture of salicylate poisoning is often mistaken for sepsis; discharge requires serial levels that are falling'] },
+    tox_snake_h: { home: ['212', '打過抗蛇毒血清的病人要住院;腫脹開始消退、凝血恢復才出院(這一章講的是北美蛇種)', 'patients given antivenom are admitted and leave once swelling is receding and coagulation has recovered (the chapter covers North American snakes)'] },
+    tox_snake_n: { home: ['212', '初看沒事的咬傷會騙人;至少觀察 6–8 小時才決定去向(這一章講的是北美蛇種)', 'a bite that looks harmless at first can deceive; observe for at least 6–8 hours before deciding disposition (the chapter covers North American snakes)'] },
+    ana_shrimp: { noepi: ['14', 'epinephrine 列在第一線治療,抗組織胺不在第一線', 'epinephrine is listed among first-line treatment; antihistamines are not'], home: ['14', '打過 epinephrine 的病人要留觀;原本健康的人在症狀消失後觀察 1–6 小時', 'patients given epinephrine are observed; otherwise healthy patients are watched for 1–6 hours after symptoms resolve'] },
+    dka_lowk: { home: ['225', '絕大多數要住有監測的病房;只有早期就醫、能喝水的輕症可以治療 6–12 小時後出院', 'the great majority need a monitored inpatient bed; only mild cases presenting early and able to drink may go home after 6–12 hours of treatment'] },
+    ams_hypo: { home: ['224', '長效口服降血糖藥引起的低血糖列在住院考量', 'hypoglycemia caused by long-acting oral agents is listed among the reasons to consider admission'] },
+    cp_stemi: { home: ['48', '胸痛或疑似急性冠心症的病人,到院 10 分鐘內做心電圖', 'patients with chest pain or possible acute coronary syndrome get an ECG within 10 minutes of arrival'] },
+    cp_zoster: { home: ['48', '胸痛或疑似急性冠心症的病人,到院 10 分鐘內做心電圖', 'patients with chest pain or possible acute coronary syndrome get an ECG within 10 minutes of arrival'] },
+    cp_dissection: { home: ['59', '急性主動脈症候群沒有專科會診不可出院,多數要住加護病房', 'no patient with an acute aortic syndrome is discharged without specialty consultation, and most need intensive care'] },
+    abd_chole: { home: ['79', '急性膽囊炎或膽管炎要住院;單純膽絞痛才可以出院追蹤', 'acute cholecystitis or cholangitis requires admission; only uncomplicated biliary colic goes home with follow-up'] },
+    ap_gall: { home: ['79', '膽源性胰臟炎、生命徵象持續異常都列在住院考量', 'biliary pancreatitis and persistently abnormal vital signs are both listed as reasons to consider admission'] },
+    abd_ectopic: { home: ['98', '育齡女性腹痛或出血都要想到子宮外孕;驗孕是診斷的核心', 'ectopic pregnancy is considered in any woman of childbearing age with abdominal pain or bleeding; the pregnancy test is central to the diagnosis'] },
+    l_hyperk: { home: ['17', '緊急處置包含連續心電圖監測,膜穩定要立刻做', 'emergency treatment includes continuous ECG monitoring, and membrane stabilization is done immediately'] },
+    abd_perf: { home: ['78', '潰瘍併發症一律要會診,多數要住院', 'complications of peptic ulcer always need consultation and most need admission'] },
+    sbo_adh: { home: ['83', '腸阻塞的病人要住院,並會診外科', 'patients with bowel obstruction are admitted, with surgical consultation'] },
+    tptx: { nodecomp: ['261', '張力性氣胸靠臨床診斷並處置,不等胸部 X 光', 'tension pneumothorax is diagnosed and treated clinically, before a chest radiograph'] },
+    heat_exert: { home: ['210', '熱中暑要住院;血行動力不穩或還需要降溫的住加護病房', 'heat stroke requires admission; unstable patients and those still needing cooling go to intensive care'] },
+    men_bact: { home: ['174', '高度懷疑時即使初次腦脊髓液陰性,也要住院給經驗性抗生素', 'when suspicion is high, admit for empiric antibiotics even if the first CSF is negative'] },
+  };
+  for (const id in T9) for (const rid in T9[id]) { const r = OC.cases[id].rules.crit.find((x) => x.id === rid), v = T9[id][rid]; r.src2 = 'R91'; r.src2n = ['第 ' + v[0] + ' 章:' + v[1], 'Chapter ' + v[0] + ': ' + v[2]]; }
 })();

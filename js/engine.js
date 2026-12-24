@@ -446,7 +446,7 @@
       if (!P(enc, r.w, now, s)) continue;
       const clues = arr(r.clue).map((id) => { const got = firstAt(enc, id, now); return { id, l: clueLabel(c, id), t: got != null ? got : clueAvail(enc, c, id), got: got != null }; });
       const ts = clues.filter((x) => x.t != null).map((x) => x.t);
-      g[3].push({ ok: false, l: r.l, fix: r.fix, src: r.src, pending: r.st === 'pending', ev: r.ev, evn: r.evn, clues, fixT: ts.length ? Math.min.apply(null, ts) : enc.arr });
+      g[3].push({ ok: false, l: r.l, fix: r.fix, src: r.src, src2: r.src2, src2n: r.src2n, pending: r.st === 'pending', ev: r.ev, evn: r.evn, clues, fixT: ts.length ? Math.min.apply(null, ts) : enc.arr });
     }
     const okGate = (k) => g[k].filter((x) => !x.pending && !x.info).every((x) => x.ok);   // info:只列出供回饋,不計入門檻
     const gates = [0, 1, 2].map((k) => ({ ok: okGate(k), items: g[k] }));
