@@ -222,7 +222,7 @@
       ],
       resp: [{ w: { any: ANALG }, ok: ['partial'] }, { ok: ['worse', 'partial', 'na'] }],
       dispo: [{ ok: ['proc', 'ward'] }],
-      crit: [{ id: 'home', l: ['右下腹痛未排除闌尾炎即返家', 'Discharged with RLQ pain before appendicitis was excluded'], w: { dispo: 'home' }, clue: ['hx:onset', 'pe:abd'], fix: ['取得轉移痛病史或 McBurney 壓痛時,返家即不再是選項', 'Once migratory pain or McBurney tenderness is found, discharge is off the table'], src: 'R5' }]
+      crit: [{ id: 'home', l: ['右下腹痛未排除闌尾炎即返家', 'Discharged with RLQ pain before appendicitis was excluded'], w: { dispo: 'home' }, clue: ['hx:onset', 'pe:abd'], fix: ['取得轉移痛病史或 McBurney 壓痛時,返家即不再是選項。只有評估完仍診斷不明、病人穩定可靠又沒有重大共病時,才能考慮返家,而且要先安排好 12 小時內回診複查(R91)', 'Once migratory pain or McBurney tenderness is found, discharge is off the table. Going home is an option only when the diagnosis is still unclear after a full workup in a stable, reliable patient without major comorbidity, and only with a recheck arranged within 12 hours (R91)'], src: 'R5' }]
     }
   };
 
