@@ -457,7 +457,7 @@
   function clueLabel(c, id) {
     const [k, v] = id.split(':');
     if (k === 'hx') { const q = c.hx.find((x) => x.id === v); return q ? q.q : [v, v]; }
-    if (k === 'pe') return OC.PE[v].n; if (k === 'seen') return OC.ORD[v].n; return [id, id];
+    if (k === 'pe') return OC.PE[v].n; if (k === 'seen') return OC.ORD[v].n; return OC.ORD[id] ? OC.ORD[id].n : [id, id];   /* 沒有前綴的線索是醫囑代號(開了單就算取得):顯示醫囑名稱,不要顯示代號 */
   }
   function clueAvail(enc, c, id) {
     const [k, v] = id.split(':');

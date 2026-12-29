@@ -1041,6 +1041,17 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(!/src2/.test(eng.replace('src2: r.src2, src2n: r.src2n,', '')) && /t\('srcRef2'\)/.test(ui) && /\$\{evc\}\$\{ref2\}/.test(ui), '引擎只把第二出處帶到回顧畫面,沒有任何計分判斷用到它;回顧畫面會顯示');
   }
 
+  log('\n【測試 55】畫面修正:小按鈕不再被壓成 54px;回顧的線索顯示名稱而不是代號');
+  { const fs3 = require('fs'), pa3 = require('path'); const css = fs3.readFileSync(pa3.join(__dirname, '../css/style.css'), 'utf8');
+    ok(/button\.mini\{white-space:nowrap;width:auto\}/.test(css) && /\.bedcard \.btnrow button\.mini\{white-space:normal;max-width:100%/.test(css) && css.indexOf('button.mini{white-space:nowrap;width:auto}') > css.indexOf('.mini{width:54px'), '「請學長…」等小按鈕寬度跟著文字走(蓋過頭像用的 .mini 54px),英文太長時可換行');
+    const X5 = E.newGame(); X5.prog = 99; E.startStage(X5, OC.stages.find((s) => s.quick && s.beds[0].c === 'dka_lowk').id); const b5 = X5.shift.beds[0].bed;
+    a(X5, { type: 'order', bed: b5, id: 'insulin_inf' }); E.tick(X5, 40); const r5 = a(X5, { type: 'submit', bed: b5, p: { working: OC.cases.dka_lowk.dxOpts[0], resp: 'improved', dispo: 'home' } }).result;
+    const cls = [].concat(...r5.gates[3].items.map((x) => x.clues || []));
+    ok(cls.length > 0 && cls.every((c) => c.l[0] !== c.id && c.l[1] !== c.id) && cls.some((c) => c.id === 'vbg' && c.l[0] === OC.ORD.vbg.n[0]), '酮酸中毒的重大錯誤線索顯示「' + OC.ORD.vbg.n[0] + '」而不是代號 vbg');
+    let bad = 0, n5 = 0; for (const id in OC.cases) for (const g of ['tx', 're', 'crit']) for (const r of OC.cases[id].rules[g] || []) for (const cl of [].concat(r.clue || [])) { n5++; const kv = cl.split(':'); if (!(kv.length === 1 ? OC.ORD[cl] : kv[0] === 'hx' ? OC.cases[id].hx.some((h) => h.id === kv[1]) : kv[0] === 'pe' ? OC.PE[kv[1]] : kv[0] === 'seen' ? OC.ORD[kv[1]] : 0)) bad++; }
+    ok(n5 > 100 && bad === 0, '全部 ' + n5 + ' 個線索代號都對得到問診、理學檢查或醫囑');
+  }
+
   log('\n【測試 50】AI 模擬影像接到正確病例(臨床教師 2026-12-22、12-23 同意)');
   {
     const C = OC.cases, ai = Object.keys(OC.VIS).filter((k) => OC.VIS[k].ai).sort();

@@ -49,6 +49,7 @@ for (const id in OC.cases) {
     if (r.st === 'pending' && !(r.why && r.why[0]) && !(r.evn && r.evn[0])) errors.push([where, '待審規則沒有寫為什麼不計分', '']);
     if (r.src && !OC.REFS[r.src]) errors.push([where, '出處代號不存在 ' + r.src, '']);
     if (r.src2 && !OC.REFS[r.src2]) errors.push([where, '第二出處代號不存在 ' + r.src2, '']);
+    for (const cl of [].concat(r.clue || [])) { const kv = cl.split(':'), C = OC.cases[id]; const okc = kv.length === 1 ? !!OC.ORD[cl] : kv[0] === 'hx' ? C.hx.some((h) => h.id === kv[1]) : kv[0] === 'pe' ? !!OC.PE[kv[1]] : kv[0] === 'seen' ? !!OC.ORD[kv[1]] : false; if (!okc) errors.push([where, '線索代號對不到問診、檢查或醫囑 ' + cl, '']); }
     if (r.ev === 'part' && !r.evn) errors.push([where, '標為部分相符卻沒寫差異', '']);
     if (g === 'crit' && !(r.fix && r.fix[0])) errors.push([where, '重大錯誤沒有寫「最早可修正」', '']);
   }

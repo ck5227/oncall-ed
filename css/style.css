@@ -324,7 +324,7 @@ button.vopt:hover{border-color:#7ff0c0!important}
 .vcard .meta,.vcard .small,.vcard .bi .en{color:#9db0b6}
 .vcard .bi .en{display:block;margin-left:0}
 
-button.mini{white-space:nowrap}
+button.mini{white-space:nowrap;width:auto}.bedcard .btnrow button.mini{white-space:normal;max-width:100%;margin-right:0;text-align:left}
 .viewer.still,.viewer.still .vcard{animation:none}
 .vcard{animation:fadein .25s ease-out}.vcard:focus{outline:none}
 
