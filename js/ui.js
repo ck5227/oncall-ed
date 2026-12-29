@@ -939,7 +939,13 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
       } });
     render(); gotoTest(); window.addEventListener('hashchange', gotoTest);
     /* 離線快取(sw.js):正式網站才啟用;本機開發預設不啟用,要測試時在網址加 ?sw=1 */
-    try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw=1/.test(location.search))) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); } catch (e) { /* ignore */ }
+    try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw=1/.test(location.search))) window.addEventListener('load', () => {
+        /* 第一次來的時候,程式與樣式在離線快取接手前就載完了,不會被存下來;等它接手後再要一次(瀏覽器自己的快取會直接給,幾乎不花流量),這樣只開過一次也能離線開啟 */
+        const first = !navigator.serviceWorker.controller;
+        navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+          if (!first) return; const warm = () => { const urls = [location.pathname]; document.querySelectorAll('script[src],link[rel="stylesheet"][href],link[rel="manifest"][href],link[rel="icon"][href]').forEach((el) => urls.push(el.src || el.href)); urls.push('assets/bg_day.webp'); urls.forEach((u) => fetch(u).catch(() => {})); };
+          if (navigator.serviceWorker.controller) warm(); else navigator.serviceWorker.addEventListener('controllerchange', warm, { once: true });
+        }).catch(() => {}); }); } catch (e) { /* ignore */ }
   }
   OC.ui = { boot, get state() { return S; }, render };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

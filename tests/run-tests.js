@@ -1052,6 +1052,13 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(n5 > 100 && bad === 0, '全部 ' + n5 + ' 個線索代號都對得到問診、理學檢查或醫囑');
   }
 
+  log('\n【測試 56】第一次開啟就能離線;影像視窗標題在窄螢幕不擠壓');
+  { const fs4 = require('fs'), pa4 = require('path'); const ui4 = fs4.readFileSync(pa4.join(__dirname, '../js/ui.js'), 'utf8'), css4 = fs4.readFileSync(pa4.join(__dirname, '../css/style.css'), 'utf8'), sw4 = fs4.readFileSync(pa4.join(__dirname, '../sw.js'), 'utf8');
+    ok(/const first = !navigator\.serviceWorker\.controller;/.test(ui4) && /register\('sw\.js'\)\.then\(\(\) => navigator\.serviceWorker\.ready\)/.test(ui4) && /if \(!first\) return;/.test(ui4) && /script\[src\],link\[rel="stylesheet"\]\[href\]/.test(ui4) && /addEventListener\('controllerchange', warm, \{ once: true \}\)/.test(ui4), '第一次來訪時,離線快取接手後把首頁、程式與樣式再要一次存起來;之後的來訪不重複');
+    ok(/caches\.match\(req, \{ ignoreSearch: true \}\)/.test(sw4) && /req\.mode === 'navigate'/.test(sw4), '離線時首頁改用存下來的那一份');
+    ok(/@media\(max-width:480px\)\{\.vhead\{[^}]*\}\.vhead b\{order:9;flex:1 1 100%\}\.vhead \.tm\{margin-left:auto\}\}/.test(css4), '窄螢幕的影像視窗:類別、時間、關閉在第一行,標題獨占第二行');
+  }
+
   log('\n【測試 50】AI 模擬影像接到正確病例(臨床教師 2026-12-22、12-23 同意)');
   {
     const C = OC.cases, ai = Object.keys(OC.VIS).filter((k) => OC.VIS[k].ai).sort();
