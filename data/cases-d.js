@@ -426,7 +426,7 @@
   /* 第二出處:Tintinalli 急診醫學第 9 版(R91)。只掛在重大錯誤規則上當補充依據,不參與計分;
      每條的說明是自己的話摘要,不是原文(2026-12-24 對照線上版,紀錄在 docs/EBM-CRIT-REVIEW.md) */
   Object.assign(OC.REFS, { R91: ["Tintinalli JE, Ma OJ, Yealy DM, et al., eds. Tintinalli's Emergency Medicine: A Comprehensive Study Guide. 9th ed. New York: McGraw-Hill; 2020 (AccessMedicine online edition)", '2020'] });
-  Object.assign(OC.REFREAD, { R91: ['線上版 23 個章節的「處置去向」小節與用關鍵字找到的段落(2026-12-24,經學校圖書館訂閱);各章沒有從頭讀到尾。只當重大錯誤規則的第二出處,不作計分依據', 'The disposition sections and keyword-matched passages of 23 chapters of the online edition (2026-12-24, through a university library subscription); no chapter was read from start to finish. Used only as a second source for critical-error rules, not as a basis for scoring'] });
+  Object.assign(OC.REFREAD, { R91: ['線上版 25 個章節的「處置去向」小節與用關鍵字找到的段落(2026-12-24 與 12-30,經學校圖書館訂閱);各章沒有從頭讀到尾。只當重大錯誤規則的第二出處,不作計分依據', 'The disposition sections and keyword-matched passages of 25 chapters of the online edition (2026-12-24 and 12-30, through a university library subscription); no chapter was read from start to finish. Used only as a second source for critical-error rules, not as a basis for scoring'] });
   const T9 = {
     tox_bb: { home: ['194', '出現意識改變、心搏過慢、傳導延遲或低血壓的病人要住加護病房', 'patients with altered mental status, bradycardia, conduction delay or hypotension belong in intensive care'] },
     tox_tca: { home: ['177', '有症狀的病人都要住有監測的病床,中重度住加護病房;觀察 6 小時仍無症狀才不必住院', 'every symptomatic patient needs a monitored bed and moderate to severe toxicity needs intensive care; only those still symptom-free after 6 hours of observation can avoid admission'] },
@@ -450,6 +450,12 @@
     tptx: { nodecomp: ['261', '張力性氣胸靠臨床診斷並處置,不等胸部 X 光', 'tension pneumothorax is diagnosed and treated clinically, before a chest radiograph'] },
     heat_exert: { home: ['210', '熱中暑要住院;血行動力不穩或還需要降溫的住加護病房', 'heat stroke requires admission; unstable patients and those still needing cooling go to intensive care'] },
     men_bact: { home: ['174', '高度懷疑時即使初次腦脊髓液陰性,也要住院給經驗性抗生素', 'when suspicion is high, admit for empiric antibiotics even if the first CSF is negative'] },
+    cp_pe: { home: ['56', '只有仔細挑選的低風險肺栓塞可以門診治療;心跳 >110 或血氧 <90% 就不算低風險', 'only carefully selected low-risk pulmonary embolism is treated as an outpatient; a pulse >110 or an oxygen saturation <90% is not low risk'] },
+    copd_co2: { hio2: ['70', '急性惡化時給氧目標是血氧 88–92%,訂得更高可能有害;給氧可能使高碳酸血症惡化', 'in an exacerbation oxygen is titrated to a saturation of 88–92%, higher targets may cause harm, and oxygen can worsen hypercapnia'] },
+    first_stroke: { home: ['167A', '所有急性中風病人都要住進熟悉中風照護、有監測的單位,最好是中風病房', 'all patients with acute stroke are admitted to a monitored unit familiar with stroke care, preferably a stroke unit'] },
+    tox_meoh: { home: ['185', '症狀可能延遲出現,尤其同時喝了酒;有明顯症狀的要住加護病房,無法透析的醫院要盡快轉院', 'symptoms may be delayed, especially with ethanol co-ingestion; patients with significant signs need intensive care, and hospitals without hemodialysis should transfer early'] },
+    tr_pelvis: { noblood: ['272', '用晶體液、血液與血品復甦;骨盆內可以失血到 4 公升,止血靠手術或血管攝影', 'resuscitate with crystalloid, blood and blood products; up to 4 L can be lost into the pelvis, and bleeding is controlled by surgery or angiography'] },
+    ahf_apo: { noo2: ['53', '給氧讓血氧維持在 92% 以上;即使擔心二氧化碳滯留也不要因此不給氧,嚴重時用正壓通氣或插管', 'give oxygen to keep the saturation at or above 92%; do not withhold it over concern about carbon dioxide retention, and use positive pressure ventilation or intubation when severe'] },
   };
   for (const id in T9) for (const rid in T9[id]) { const r = OC.cases[id].rules.crit.find((x) => x.id === rid), v = T9[id][rid]; r.src2 = 'R91'; r.src2n = ['第 ' + v[0] + ' 章:' + v[1], 'Chapter ' + v[0] + ': ' + v[2]]; }
 })();
