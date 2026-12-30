@@ -106,3 +106,34 @@
 
 2. **`urgent`(緊急:病人惡化、重大事件)**
    > Tense but controlled cinematic string ostinato in D minor, about 138 BPM, driving repeated cello and viola figures with light timpani pulses, a sense of urgency without panic or horror, no vocals, no big crashes. Seamless loop, 60–90 seconds, steady volume suitable as background under game alerts.
+
+## 夥伴圖(5 張,裝扮用)
+
+寫於 2026-12-30。取代現在的表情符號;不是醫學影像。狀態:尚未產圖。
+
+- **每張一隻**,正方形 1024×1024 以上,全身入鏡、四周留白。
+- **背景一定要純洋紅(#FF00FF)**,程式靠這個顏色去背;夥伴身上不要有洋紅、粉紅、紫色。
+- **畫風要跟現有角色一致**。MUSE 能附參考圖的話,附上 `assets/src/cast_staff.jpg`。
+- 在遊戲裡只有約 30–40 px 高,所以輪廓要簡單、頭要大、配件最多一兩樣。
+- 檔名:`buddy_cat`、`buddy_penguin`、`buddy_owl`、`buddy_robot`、`buddy_dragon`,放到 `assets/muse-pending/buddy/`。
+
+共通英文段(每則最後貼上):
+
+> Cute chibi game sprite, big head and small body, thick clean dark-brown outline, soft cel shading, warm friendly colors, three-quarter view facing slightly to the lower left, full body visible, standing on nothing, centered with empty space on all sides. One single character only. Simple bold silhouette that stays readable at very small size. Flat solid pure magenta background (#FF00FF), no gradient, no floor, no cast shadow. No magenta, pink or purple on the character. Original design, not resembling any existing mascot or franchise character. No text, letters, numbers, logos or watermark.
+
+1. **`buddy_cat`**(夜班貓,3 級)
+   > A sleepy but loyal orange tabby cat standing on four legs, tail curled up, half-closed eyes and a small smile, wearing a tiny teal scrub cap and a small stethoscope around its neck.
+
+2. **`buddy_penguin`**(巡房企鵝,5 級)
+   > A round little penguin standing upright, navy-blue back and white belly, orange beak and feet, wearing a tiny open white doctor's coat and holding a small plain clipboard under one flipper, confident look.
+
+3. **`buddy_owl`**(值班貓頭鷹,7 級)
+   > A chubby brown owl standing upright, cream-colored chest, very large wide-awake amber eyes, small ear tufts, wearing a teal scrub top and holding a small white coffee cup with one wing.
+
+4. **`buddy_robot`**(送藥機器人,9 級)
+   > A small friendly delivery robot with a rounded white and teal body, two small wheels, a dark rounded screen face showing two simple glowing cyan eyes, a short antenna, and an open tray on its front carrying one plain amber medicine bottle with no label.
+
+5. **`buddy_dragon`**(急診小龍,10 級)
+   > A small chubby baby dragon standing upright, emerald-green scales and pale-yellow belly, tiny rounded wings, short golden horns, cheerful open-mouth smile, wearing a small golden-yellow cape and a stethoscope around its neck. No fire.
+
+收到圖後由我做:去背、縮圖轉 WebP、換掉場景與首頁卡片的表情符號、檢查小尺寸看不看得清楚。
