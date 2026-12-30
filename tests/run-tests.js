@@ -1097,6 +1097,14 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     const uiT = require('fs').readFileSync(require('path').join(__dirname, '../js/ui.js'), 'utf8'); ok(!/\.replace\('\{[a-z]\}'/.test(uiT), '對照模式:中英文兩份的 {n} 都要換掉,不再出現「{n}-day streak」');
   }
 
+  log('\n【測試 60】首頁順序、小遊戲紀錄的保護、線索推理的鍵盤操作');
+  { const u6 = require('fs').readFileSync(require('path').join(__dirname, '../js/ui.js'), 'utf8');
+    ok(/\$\{contCard\(\)\}\$\{newbie \? howto : ''\}\$\{dailyCard\(\)\}/.test(u6) && /<details class="howto">/.test(u6), '第一次來的人先看到「三步上手」;玩過的人收合');
+    ok(/\['speed', 'hunt', 'met', 'best', 'ach', 'days'\]\.forEach/.test(u6) && /\['got', 'miss'\]\.forEach/.test(u6), '小遊戲與成就的紀錄型別不對時丟掉重來,不影響進度');
+    ok(/data-a="huntPick" data-pick="\$\{k\}" data-n="\$\{i \+ 1\}"/.test(u6) && /ev\.key === '0' \? '\[data-a="huntMore"\]/.test(u6), '線索推理可按數字選診斷、0 再看一條');
+    ok(E.huntPool({ met: Object.fromEntries(Object.keys(OC.cases).map((k) => [k, 1])) }).every((id) => E.huntOpts(id).length <= 9), '選項不超過 9 個,數字鍵按得到每一個');
+  }
+
   log('\n【測試 50】AI 模擬影像接到正確病例(臨床教師 2026-12-22、12-23 同意)');
   {
     const C = OC.cases, ai = Object.keys(OC.VIS).filter((k) => OC.VIS[k].ai).sort();

@@ -155,6 +155,8 @@
   function save() { try { localStorage.setItem(KEY, E.save(S)); } catch (e) { /* ignore */ } }
   /* 舊版或損壞的存檔:缺的欄位補上預設值,畫面和資料對不上就回首頁(不然整頁空白,玩家自己救不回來) */
   function mend(s) { const d = E.newGame(); Object.keys(d).forEach((k) => { if (s[k] == null && d[k] != null) s[k] = d[k]; }); if (!Array.isArray(s.history)) s.history = []; ['attempts', 'overrides'].forEach((k) => { if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {}; });
+    const obj = (x) => !!x && typeof x === 'object' && !Array.isArray(x); ['speed', 'hunt', 'met', 'best', 'ach', 'days'].forEach((k) => { if (s[k] != null && !obj(s[k])) delete s[k]; });   /* 小遊戲與成就的紀錄壞了就重新累積,不影響進度 */
+    [s.speed, s.hunt].forEach((g) => { if (!g) return; ['got', 'miss'].forEach((k) => { if (g[k] != null && !obj(g[k])) delete g[k]; }); ['best', 'combo', 'n'].forEach((k) => { if (g[k] != null && !Number.isFinite(g[k])) delete g[k]; }); if (g.day && !(obj(g.day) && Number.isFinite(g.day.score))) delete g.day; });
     if (!OC.RANKS[s.rank]) s.rank = d.rank; ['xp', 'prog'].forEach((k) => { if (typeof s[k] !== 'number' || !isFinite(s[k])) s[k] = 0; }); if (!['zh', 'en', 'both'].includes(s.lang)) s.lang = 'zh';
     if (!s.ui || typeof s.ui !== 'object') s.ui = { screen: 'home' }; const sc = s.ui.screen; if (!sc || (sc === 'shift' && !s.shift) || (sc === 'debrief' && !s.debrief)) s.ui.screen = 'home'; return s; }
   function loadSave() { let s = null; try { s = E.load(localStorage.getItem(KEY)); } catch (e) { /* ignore */ } S = mend(s || E.newGame());
@@ -235,8 +237,9 @@
   /* ── 線索推理 ── 跟判讀快手一樣,進行中的狀態只在記憶體裡 */
   function huntCard() {
     const p = E.huntPool(S).length, h = S.hunt || {}, open = p >= E.HUNT.OPEN, g = Object.keys(h.got || {}).length;
-    return `<div class="daily huntc"><div class="dl"><div class="small">🕵️ ${t('huT')}${h.best ? ` · ${t('spBest')} <b class="in">${h.best}</b>` : ''}${g ? ` · ${t('huSum')} ${g}/${p}` : ''}</div><div>${t('huD')}</div>${open ? '' : `<div class="small">🔒 ${t('huLock').replace(/\{n\}/g, E.HUNT.OPEN - p).replace(/\{g\}/g, p).replace(/\{m\}/g, E.HUNT.OPEN)}</div>`}</div>
-      <div class="dr"><button class="${open ? 'pri' : ''}" data-a="huntGo" ${open && !testBusy() ? '' : 'disabled'}>${open ? '🕵️ ' + t('huGo') : t('locked')}</button></div></div>`;
+    if (!open) return `<div class="daily huntc slim"><div class="small">🔒 <b class="in">${t('huT')}</b> · ${t('huLock').replace(/\{n\}/g, E.HUNT.OPEN - p).replace(/\{g\}/g, p).replace(/\{m\}/g, E.HUNT.OPEN)}</div></div>`;
+    return `<div class="daily huntc"><div class="dl"><div class="small">🕵️ ${t('huT')}${h.best ? ` · ${t('spBest')} <b class="in">${h.best}</b>` : ''}${g ? ` · ${t('huSum')} ${g}/${p}` : ''}</div><div>${t('huD')}</div></div>
+      <div class="dr"><button class="pri" data-a="huntGo" ${testBusy() ? 'disabled' : ''}>🕵️ ${t('huGo')}</button></div></div>`;
   }
   function huntDeal() { const h = hunt, id = h.ids[h.i]; h.clues = E.huntClues(id); h.opts = E.huntOpts(id); h.ans = OC.cases[id].rules.dx.core[0]; h.n = 1; h.bad = []; h.miss = false; h.phase = 'ask'; }
   const huntGrid = (h) => markGrid(h.log.map((x) => (!x.solved ? 'x' : x.wrong ? 'y' : 'o')).join(''));
@@ -249,7 +252,7 @@
         <div class="card"><ul class="gl">${h.log.map((x) => { const c = OC.cases[x.id]; return `<li class="${x.solved ? 'ok' : 'bad'}"><span class="mk">${x.solved ? '✓' : '✗'}</span><div><span class="small">${whoL(c)}</span><br><b>${T(OC.DX[c.rules.dx.core[0]])}</b> <span class="small">${t('huClue').replace(/\{n\}/g, x.clues)} · ${x.pts} ${t('pts')}</span></div></li>`; }).join('')}</ul><p class="small">${t('fictional')} ${t('spNote')}</p></div></div>`; }
     const id = h.ids[h.i], c = OC.cases[id], done = h.phase === 'show', now = E.huntPts(true, h.n, h.bad.length), more = h.n < h.clues.length;
     const cl = h.clues.slice(0, done ? h.clues.length : h.n).map((x, i) => `<li class="hucl g-${x.g} ${!done && i === h.n - 1 && !h.miss ? 'new' : ''} ${i >= h.n ? 'late' : ''}"><span class="hug">${t('huG_' + x.g)}</span><div><b>${T(x.l)}${x.re ? ` (${t('huRe')})` : ''}</b><div>${T(x.x)}</div>${done && x.imp ? `<div class="huimp">💡 ${T(x.imp)}</div>` : ''}</div></li>`).join('');
-    const opts = h.opts.map((k) => { const bad = h.bad.includes(k); return done || bad ? `<div class="huopt ${done && k === h.ans ? 'right' : bad ? 'wrong' : ''}">${done && k === h.ans ? '✓ ' : bad ? '✗ ' : ''}${T(OC.DX[k])}</div>` : `<button class="huopt" data-a="huntPick" data-pick="${k}">${T(OC.DX[k])}</button>`; }).join('');
+    const opts = h.opts.map((k, i) => { const bad = h.bad.includes(k); return done || bad ? `<div class="huopt ${done && k === h.ans ? 'right' : bad ? 'wrong' : ''}">${done && k === h.ans ? '✓ ' : bad ? '✗ ' : ''}${T(OC.DX[k])}</div>` : `<button class="huopt" data-a="huntPick" data-pick="${k}" data-n="${i + 1}"><i class="spk1" aria-hidden="true">${i + 1}</i>${T(OC.DX[k])}</button>`; }).join('');
     const next = `<button class="pri" data-a="huntNext">${t(h.i + 1 < h.ids.length ? 'huNext' : 'spEnd')} →</button>`;
     return `<div class="speed hunt"><div class="sphud"><span>${t('huN').replace(/\{i\}/g, h.i + 1).replace(/\{n\}/g, h.ids.length)}</span>${done ? '' : `<span class="small">${t('huNow')} <b>${now}</b></span>`}<b class="sps">${h.score}</b></div>
       <div class="card"><h2 class="huwho">${whoL(c)}</h2>${done ? `<div class="hures ${h.ok ? 'ok' : 'bad'}" role="status"><div><b>${h.ok ? '✓ ' + t('huOk') + ' +' + h.pts : t('huFail')}</b><div class="hudx">${T(OC.DX[h.ans])}</div></div>${next}</div><h4>${t('huWhy')}</h4>` : ''}
@@ -274,8 +277,10 @@
       const btn = lock ? `<button disabled>${t('locked')}</button>` : cur ? `<button class="pri" data-a="resume">${t('resume')}</button>` : `<button class="${done ? '' : 'pri'}" data-a="startStage" data-id="${st.id}">${done ? t('replay') : t('start')}</button>`;
       return `<div class="stage ${lock ? 'lock' : ''} ${st.kind} ${st.free ? 'feat' : ''}"><div class="sh">${chip(st.rank.toUpperCase(), 'rk')} ${st.free ? chip(t('firstShift'), 'exam') : chip(st.kind === 'exam' ? t('exam') : t('practice'), st.kind)} ${done ? chip(t('cleared'), 'ok') : ''}${(S.best || {})[st.id] ? `<span class="stars s${S.best[st.id].stars}" title="${t('bestL')} ${S.best[st.id].score}">${starStr(S.best[st.id].stars)} <small>${S.best[st.id].score}</small></span>` : ''}</div><h3>${T(st.n)}</h3><p>${T(st.d)}</p>${btn}</div>`;
     }).join('');
-    return `<div class="home"><div class="hero"><h1>${T(U.title)}</h1><p class="lead">${t('intro')}</p><p class="small">${t('fictional')}</p></div>${contCard()}${dailyCard()}${speedCard()}${huntCard()}${commonCard()}
-      <div class="howto"><b>${t('howT')}</b><ol><li>${t('how1')}</li><li>${t('how2')}</li><li>${t('how3')}</li></ol></div>
+    /* 第一次來的人:「三步上手」放在開始按鈕下面;玩過的人收合起來,往下排 */
+    const newbie = !S.history.length; const steps = `<ol><li>${t('how1')}</li><li>${t('how2')}</li><li>${t('how3')}</li></ol>`; const howto = newbie ? `<div class="howto"><b>${t('howT')}</b>${steps}</div>` : `<details class="howto"><summary><b>${t('howT')}</b></summary>${steps}</details>`;
+    return `<div class="home"><div class="hero"><h1>${T(U.title)}</h1><p class="lead">${t('intro')}</p><p class="small">${t('fictional')}</p></div>${contCard()}${newbie ? howto : ''}${dailyCard()}${speedCard()}${huntCard()}${commonCard()}
+      ${newbie ? '' : howto}
       <div class="ladder">${ladder}</div><p class="small">${t('rank')}:<b>${T(OC.RANKS[S.rank])}</b> · ${t('xp')}:<b>${S.xp}</b> · ${t('examNote')}</p>
       <div class="stages">${cards}</div>
       <div class="card"><h3>🏆 ${t('achT')} ${Object.keys(S.ach || {}).length}/${E.ACH.length}</h3><p class="small">${t('achHint')}</p>${achShelf()}</div>${testCard('tox')}${testCard('gen')}
@@ -991,6 +996,7 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
   function onClick(ev) { const el = ev.target.closest('[data-a]'); if (!el || el.disabled) return; if (!H[el.dataset.a]) return; run(el.dataset.a, el.dataset); }
   /* 鍵盤快捷鍵(值班畫面,且焦點不在輸入欄位時) */
   function onKey(ev) {
+    if (S.ui.screen === 'hunt' && hunt && hunt.phase === 'ask' && !ev.repeat && !ev.ctrlKey && !ev.metaKey && !ev.altKey && /^[0-9]$/.test(ev.key)) { const b = document.querySelector(ev.key === '0' ? '[data-a="huntMore"]:not(:disabled)' : `[data-a="huntPick"][data-n="${ev.key}"]`); if (b) { ev.preventDefault(); b.click(); } return; }   /* 線索推理:1–8 選診斷,0 再看一條 */
     if (S.ui.screen === 'speed' && quiz && quiz.phase === 'ask' && !ev.repeat && !ev.ctrlKey && !ev.metaKey && !ev.altKey && '1234'.includes(ev.key) && ev.key.length === 1) { const b = document.querySelectorAll('[data-a="speedPick"]')[+ev.key - 1]; if (b) { ev.preventDefault(); b.click(); } return; }
     if (!S.shift || S.ui.screen !== 'shift' || S.ui.view || ev.ctrlKey || ev.metaKey || ev.altKey) return; if (intro === S.shift.stage || paper === S.shift.stage) return;   /* 開場卡或紙上演練開著時,快捷鍵不動到後面的畫面 */ const tg = ev.target; if (tg && tg.matches && tg.matches('input,select,textarea')) return;
     const k = ev.key.toLowerCase(); const press = (sel) => { const el = document.querySelector(sel); if (el && !el.disabled) { ev.preventDefault(); el.click(); } };
