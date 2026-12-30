@@ -613,3 +613,8 @@ details.card.common[open]>summary{margin-bottom:6px}
 .daily.slim{padding:10px 16px;box-shadow:none;margin:10px 0}.daily.slim .in{display:inline;font-size:inherit;margin:0}
 details.howto>summary{cursor:pointer}details.howto:not([open]){padding-top:10px;padding-bottom:10px}
 .speed .sphud .small .en{display:inline;margin-left:4px}.speed .sphud{flex-wrap:wrap;row-gap:0}
+/* 等級、裝扮、每日任務 */
+.pcard{padding:12px 16px;margin:12px 0}.pc1{display:flex;align-items:center;gap:16px}.pcav{position:relative;flex:none;width:62px;height:88px}.pcav img{position:absolute;right:4px;bottom:0}.pmk{position:absolute;right:12px;top:-8px;font-size:15px;line-height:1}.pbd{position:absolute;left:0;bottom:0;font-size:22px;line-height:1}
+.pcl{flex:1;min-width:0}.pcl .abar{max-width:none;margin:6px 0}.pcl .abar i{background:#0f7b83}
+.quests{margin-top:8px}.quests ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}.quests li{display:flex;gap:8px;align-items:baseline}.quests li.done{color:#4a5b61;text-decoration:line-through}
+.looks{margin-top:8px}.looks summary{cursor:pointer;font-weight:600}.lkrow{margin:8px 0}.lks{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.lks button{min-width:48px;min-height:44px;padding:6px 10px;font-size:1.05rem}.lks button.on{background:#0f7b83;color:#fff;border-color:#0f7b83}.lks button.on .en{color:inherit}.lks button small{font-size:.72rem}

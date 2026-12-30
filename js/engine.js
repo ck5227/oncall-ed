@@ -761,6 +761,46 @@
     h.n = (h.n || 0) + 1; const full = items.length === E.HUNT.N; if (full) h.best = Math.max(prev, score); if (full && items.every((x) => x.solved && !x.wrong)) h.perfect = 1; state.xp += 5 * fresh;
     return { fresh, xp: 5 * fresh, newBest: full && score > prev, ach: E.achCheck(state, null) };
   };
+  /* ── 等級與裝扮:經驗值換等級,只影響場景裡看到的樣子,不影響評分、升階(職級仍只看考核) ── */
+  E.LV_MAX = 10; E.lvNeed = (lv) => 20 * (lv - 1) * (lv + 1);   /* 2 級 60、3 級 160 … 10 級 1980 */
+  E.level = (xp) => { let l = 1; while (l < E.LV_MAX && (xp || 0) >= E.lvNeed(l + 1)) l++; return l; };
+  E.LOOKS = [
+    { id: 'star', slot: 'mk', lv: 2, ic: '⭐', n: ['星星標記', 'Star marker'] }, { id: 'cat', slot: 'bd', lv: 3, ic: '🐈', n: ['夜班貓', 'Night-shift cat'] },
+    { id: 'coffee', slot: 'mk', lv: 4, ic: '☕', n: ['咖啡標記', 'Coffee marker'] }, { id: 'penguin', slot: 'bd', lv: 5, ic: '🐧', n: ['巡房企鵝', 'Ward-round penguin'] },
+    { id: 'bulb', slot: 'mk', lv: 6, ic: '💡', n: ['靈光標記', 'Bright-idea marker'] }, { id: 'owl', slot: 'bd', lv: 7, ic: '🦉', n: ['值班貓頭鷹', 'On-call owl'] },
+    { id: 'crown', slot: 'mk', lv: 8, ic: '👑', n: ['皇冠標記', 'Crown marker'] }, { id: 'robot', slot: 'bd', lv: 9, ic: '🤖', n: ['送藥機器人', 'Delivery robot'] }, { id: 'dragon', slot: 'bd', lv: 10, ic: '🐉', n: ['急診小龍', 'ED dragon'] },
+  ];
+  /* 目前穿戴的(還沒解鎖的不算) */
+  E.lookOn = (state, slot) => { const id = (state.look || {})[slot]; return E.LOOKS.find((x) => x.id === id && x.slot === slot && x.lv <= E.level(state.xp)) || null; };
+  /* 升級檢查:回傳這次新解鎖的東西;那一格還空著就直接戴上 */
+  E.levelUp = function (state) {
+    const now = E.level(state.xp), was = state.lvSeen || 1; if (now <= was) return null; state.lvSeen = now; const got = E.LOOKS.filter((x) => x.lv > was && x.lv <= now); const lk = (state.look = state.look || {});
+    got.forEach((x) => { if (lk[x.slot] === undefined) lk[x.slot] = x.id; }); return { lv: now, got };
+  };
+  /* ── 每日任務:每天三項,病例、判讀、推理各一;推理還沒開放時改成第二項病例任務。完成一項 10 經驗值,三項全完成再 20 ── */
+  E.QUESTS = [
+    { id: 'c_pass', g: 'case', n: ['任選一班或一床,通過', 'Pass any shift or quick case'], ok: (e) => e.pass },
+    { id: 'c_ask', g: 'case', n: ['把一位病人的關鍵問題全部問到', 'Ask one patient every key question'], ok: (e) => e.asked },
+    { id: 'c_star', g: 'case', n: ['任何一班拿到兩顆星以上', 'Earn two or more stars on any shift'], ok: (e) => e.stars >= 2 },
+    { id: 'c_today', g: 'case', n: ['通過「今日一床」', 'Pass the case of the day'], ok: (e) => e.pass && e.daily },
+    { id: 's_six', g: 'speed', n: ['判讀快手一輪答對 6 張', 'Read 6 correctly in one Speed Read round'], ok: (e) => e.right >= 6 },
+    { id: 's_combo', g: 'speed', n: ['判讀快手限時連對 3 張', 'Hit a streak of 3 in timed Speed Read'], ok: (e) => e.timed && e.combo >= 3 },
+    { id: 's_round', g: 'speed', n: ['玩完一輪判讀快手', 'Finish one round of Speed Read'], ok: (e) => e.right != null },
+    { id: 'h_two', g: 'hunt', n: ['線索推理一輪有兩位第一次就猜對', 'Get two patients right on the first guess in one Clue Hunt round'], ok: (e) => e.first >= 2 },
+    { id: 'h_four', g: 'hunt', n: ['線索推理一輪答對 4 位', 'Solve 4 patients in one Clue Hunt round'], ok: (e) => e.solved >= 4 },
+  ];
+  E.QUEST_XP = 10; E.QUEST_ALL = 20;
+  E.quests = function (state, dayNum) {
+    const q = state.quest; const known = (id) => E.QUESTS.some((x) => x.id === id); if (q && q.dn === dayNum && Array.isArray(q.ids) && q.ids.length === 3 && q.ids.every(known) && q.done && typeof q.done === 'object') return q;
+    const rnd = seeded(dayNum * 7 + 3); const pick = (g, not) => { const a = E.QUESTS.filter((x) => x.g === g && x.id !== not); return a[Math.floor(rnd() * a.length)].id; };
+    const c = pick('case'), s = pick('speed'), h = E.huntPool(state).length >= E.HUNT.OPEN + 1 ? pick('hunt') : pick('case', c);
+    return (state.quest = { dn: dayNum, ids: [c, s, h], done: {} });
+  };
+  /* 玩完一局後呼叫。ev.k 是 case / speed / hunt;回傳這次完成的任務與得到的經驗值 */
+  E.questHit = function (state, dayNum, ev) {
+    const q = E.quests(state, dayNum); const got = q.ids.map((id) => E.QUESTS.find((x) => x.id === id)).filter((x) => x.g === ev.k && !q.done[x.id] && x.ok(ev)); if (!got.length) return { got: [], xp: 0, all: false };
+    got.forEach((x) => { q.done[x.id] = 1; }); const all = q.ids.every((id) => q.done[id]); const xp = got.length * E.QUEST_XP + (all ? E.QUEST_ALL : 0); state.xp += xp; return { got, xp, all };
+  };
   E.save = (state) => JSON.stringify(state);
   E.load = (s) => { try { const o = JSON.parse(s); return o && o.v === 1 ? o : null; } catch (e) { return null; } };
 })();

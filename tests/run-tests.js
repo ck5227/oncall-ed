@@ -1099,10 +1099,26 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
 
   log('\n【測試 60】首頁順序、小遊戲紀錄的保護、線索推理的鍵盤操作');
   { const u6 = require('fs').readFileSync(require('path').join(__dirname, '../js/ui.js'), 'utf8');
-    ok(/\$\{contCard\(\)\}\$\{newbie \? howto : ''\}\$\{dailyCard\(\)\}/.test(u6) && /<details class="howto">/.test(u6), '第一次來的人先看到「三步上手」;玩過的人收合');
-    ok(/\['speed', 'hunt', 'met', 'best', 'ach', 'days'\]\.forEach/.test(u6) && /\['got', 'miss'\]\.forEach/.test(u6), '小遊戲與成就的紀錄型別不對時丟掉重來,不影響進度');
+    ok(/\$\{contCard\(\)\}\$\{newbie \? howto : playerCard\(\)\}\$\{dailyCard\(\)\}/.test(u6) && /<details class="howto">/.test(u6), '第一次來的人先看到「三步上手」;玩過的人收合');
+    ok(/\['speed', 'hunt', 'met', 'best', 'ach', 'days', 'look', 'quest'\]\.forEach/.test(u6) && /\['got', 'miss'\]\.forEach/.test(u6), '小遊戲與成就的紀錄型別不對時丟掉重來,不影響進度');
     ok(/data-a="huntPick" data-pick="\$\{k\}" data-n="\$\{i \+ 1\}"/.test(u6) && /ev\.key === '0' \? '\[data-a="huntMore"\]/.test(u6), '線索推理可按數字選診斷、0 再看一條');
     ok(E.huntPool({ met: Object.fromEntries(Object.keys(OC.cases).map((k) => [k, 1])) }).every((id) => E.huntOpts(id).length <= 9), '選項不超過 9 個,數字鍵按得到每一個');
+  }
+
+  log('\n【測試 61】等級、裝扮、每日任務');
+  { ok(E.level(0) === 1 && E.level(59) === 1 && E.level(60) === 2 && E.level(1979) === 9 && E.level(1980) === 10 && E.level(99999) === 10, '經驗值換等級,最高 10 級');
+    ok(new Set(E.LOOKS.map((x) => x.lv)).size === 9 && E.LOOKS.every((x) => x.lv >= 2 && x.lv <= 10 && x.ic && x.n[0] && x.n[1]), '2 到 10 級每一級都解鎖一樣東西,都有中英名稱');
+    const X = E.newGame(); X.xp = 170; const u = E.levelUp(X); ok(u.lv === 3 && u.got.map((x) => x.id).join() === 'star,cat' && X.look.mk === 'star' && X.look.bd === 'cat' && E.levelUp(X) === null, '升級解鎖並自動戴上;同一級只通知一次');
+    X.look.mk = null; X.xp = 310; E.levelUp(X); ok(X.look.mk === null && E.lookOn(X, 'mk') === null && E.lookOn(X, 'bd').id === 'cat', '玩家選「不用」以後,升級不會自動換上');
+    ok(E.lookOn({ xp: 0, look: { mk: 'crown' } }, 'mk') === null && E.lookOn({ xp: 9999, look: { mk: 'cat' } }, 'mk') === null, '還沒解鎖或放錯格的不顯示');
+    const full = { met: Object.fromEntries(Object.keys(OC.cases).map((k) => [k, 1])) }; const g = (st, d) => E.quests(st, d).ids.map((id) => E.QUESTS.find((x) => x.id === id).g).join();
+    ok(Array.from({ length: 60 }, (_, i) => i).every((i) => { const a = E.newGame(), b = E.newGame(); b.met = full.met; return g(a, 20817 + i) === 'case,speed,case' && new Set(a.quest.ids).size === 3 && g(b, 20817 + i) === 'case,speed,hunt'; }), '每天三項不重複;線索推理沒開放時改成第二項病例任務');
+    const Q = E.newGame(); Q.met = full.met; Q.quest = { dn: 5, ids: ['c_ask', 's_combo', 'h_two'], done: {} };
+    ok(E.questHit(Q, 5, { k: 'case', pass: true, asked: false, stars: 1 }).xp === 0 && E.questHit(Q, 5, { k: 'speed', right: 9, combo: 3, timed: false }).xp === 0, '關鍵問題沒問完、或不限時的連對,不算完成');
+    const a1 = E.questHit(Q, 5, { k: 'case', pass: true, asked: true, stars: 1 }), a2 = E.questHit(Q, 5, { k: 'case', pass: true, asked: true, stars: 3 }), a3 = E.questHit(Q, 5, { k: 'speed', right: 3, combo: 3, timed: true }), a4 = E.questHit(Q, 5, { k: 'hunt', first: 2, solved: 3 });
+    ok(a1.xp === 10 && a2.xp === 0 && a3.xp === 10 && a4.xp === 30 && a4.all && Q.xp === 50, '每項 10,同一項不重複給,三項全完成再 20');
+    ok(E.quests(Q, 6).dn === 6 && !Object.keys(Q.quest.done).length && Q.rank === 'clerk' && Q.prog === 0, '隔天換新的三項;不影響職級與進度');
+    const sc = require('fs').readFileSync(require('path').join(__dirname, '../js/scene.js'), 'utf8'); ok(/plain = sh\.kind === 'test', mk = plain \? null/.test(sc), '前後測的場景不顯示裝扮');
   }
 
   log('\n【測試 50】AI 模擬影像接到正確病例(臨床教師 2026-12-22、12-23 同意)');

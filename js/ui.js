@@ -47,6 +47,8 @@
     huLock: ['再接 {n} 位不同的病人就開放(目前 {g}/{m})。', 'Opens after {n} more different patients ({g}/{m} so far).'], huGo: ['開始推理', 'Start'], huN: ['第 {i}/{n} 位', 'Patient {i} of {n}'], huMore: ['再看一條線索', 'One more clue'], huNone: ['線索都翻完了', 'No more clues'],
     huQ: ['你的診斷是?', 'What is your diagnosis?'], huOk: ['判斷正確', 'Correct'], huNo: ['不是這個,再想想', 'Not this one, think again'], huFail: ['答案公布', 'Answer'], huNow: ['這一位', 'This patient'], huNext: ['下一位', 'Next patient'], huWhy: ['線索說了什麼', 'What the clues say'],
     huSum: ['第一次就猜對', 'Right on the first guess'], huClue: ['{n} 條線索', '{n} clues'], huFresh: ['新破解 {n} 位,+{x} 經驗值', '{n} newly solved, +{x} XP'], huG_hx: ['問診', 'History'], huG_pe: ['理學檢查', 'Exam'], huG_or: ['檢查', 'Test'], huRe: ['追蹤', 'repeat'],
+    lvL: ['等級', 'Level'], lvNext: ['再 {x} 經驗值升級,解鎖 {i}', '{x} XP to the next level, unlocks {i}'], lvTop: ['已是最高等級', 'Top level reached'], lvUp: ['升到 {l} 級!', 'Level {l}!'], lvGot: ['解鎖', 'Unlocked'], lookT: ['裝扮', 'Look'], lookD: ['值班時會出現在你的角色旁邊;前後測不顯示。', 'Shown beside your character on shift; hidden during the tests.'], lookNone: ['不用', 'None'], lookLv: ['{l} 級解鎖', 'Unlocks at level {l}'],
+    lookMk: ['頭上標記', 'Marker'], lookBd: ['夥伴', 'Companion'], quT: ['今日任務', 'Today\'s tasks'], quD: ['每項 +{x} 經驗值,三項全完成再 +{a}', '+{x} XP each, +{a} more for all three'], quDone: ['任務完成', 'Task done'], quAll: ['今日任務全部完成!', 'All of today\'s tasks done!'],
     needDx: ['請先選擇工作診斷', 'Choose a working diagnosis first'], needDispo: ['請選擇動向', 'Choose a disposition'], needNext: ['請選擇下一步', 'Choose a next step'],
     fuWhen: ['追蹤時間', 'Follow-up time'], whenRes: ['結果回報時', 'When the result is back'], when15: ['15 分後', 'In 15 min'], when30: ['30 分後', 'In 30 min'], when60: ['60 分後', 'In 60 min'],
     keysQ: ['勾選你認為的關鍵發現(至少 3 項)', 'Select the findings you consider key (at least 3)'], nextQ: ['你建議的下一步', 'Your proposed next step'], noData: ['尚未取得任何資料', 'No data gathered yet'],
@@ -155,7 +157,7 @@
   function save() { try { localStorage.setItem(KEY, E.save(S)); } catch (e) { /* ignore */ } }
   /* 舊版或損壞的存檔:缺的欄位補上預設值,畫面和資料對不上就回首頁(不然整頁空白,玩家自己救不回來) */
   function mend(s) { const d = E.newGame(); Object.keys(d).forEach((k) => { if (s[k] == null && d[k] != null) s[k] = d[k]; }); if (!Array.isArray(s.history)) s.history = []; ['attempts', 'overrides'].forEach((k) => { if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {}; });
-    const obj = (x) => !!x && typeof x === 'object' && !Array.isArray(x); ['speed', 'hunt', 'met', 'best', 'ach', 'days'].forEach((k) => { if (s[k] != null && !obj(s[k])) delete s[k]; });   /* 小遊戲與成就的紀錄壞了就重新累積,不影響進度 */
+    const obj = (x) => !!x && typeof x === 'object' && !Array.isArray(x); ['speed', 'hunt', 'met', 'best', 'ach', 'days', 'look', 'quest'].forEach((k) => { if (s[k] != null && !obj(s[k])) delete s[k]; });   /* 小遊戲與成就的紀錄壞了就重新累積,不影響進度 */
     [s.speed, s.hunt].forEach((g) => { if (!g) return; ['got', 'miss'].forEach((k) => { if (g[k] != null && !obj(g[k])) delete g[k]; }); ['best', 'combo', 'n'].forEach((k) => { if (g[k] != null && !Number.isFinite(g[k])) delete g[k]; }); if (g.day && !(obj(g.day) && Number.isFinite(g.day.score))) delete g.day; });
     if (!OC.RANKS[s.rank]) s.rank = d.rank; ['xp', 'prog'].forEach((k) => { if (typeof s[k] !== 'number' || !isFinite(s[k])) s[k] = 0; }); if (!['zh', 'en', 'both'].includes(s.lang)) s.lang = 'zh';
     if (!s.ui || typeof s.ui !== 'object') s.ui = { screen: 'home' }; const sc = s.ui.screen; if (!sc || (sc === 'shift' && !s.shift) || (sc === 'debrief' && !s.debrief)) s.ui.screen = 'home'; return s; }
@@ -187,6 +189,21 @@
     return `<div class="cont"><div><div class="small">${t('contT')}</div><b>${T(nx.n)}</b>${na ? `<div class="small">${t('nextAch')}:${na.ic} ${T(na.n)} — ${T(na.d)}</div>` : ''}</div><button class="pri big" data-a="startStage" data-id="${nx.id}">▶ ${t('start')}</button></div>`;
   }
   const dayNum = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+  /* 等級、裝扮與每日任務;第一次來的人先不顯示,玩過一班才出現 */
+  function playerCard() {
+    const lv = E.level(S.xp), top = lv >= E.LV_MAX, a = E.lvNeed(lv), b = top ? a : E.lvNeed(lv + 1), nx = E.LOOKS.find((x) => x.lv === lv + 1); const mk = E.lookOn(S, 'mk'), bd = E.lookOn(S, 'bd'); const q = E.quests(S, dayNum()), nd = q.ids.filter((id) => q.done[id]).length;
+    const pick = (slot, name) => `<div class="lkrow"><b>${t(name)}</b><div class="lks"><button data-a="look" data-slot="${slot}" data-id="" class="${(slot === 'mk' ? mk : bd) ? '' : 'on'}" aria-pressed="${!(slot === 'mk' ? mk : bd)}">${t('lookNone')}</button>${E.LOOKS.filter((x) => x.slot === slot).map((x) => { const on = (slot === 'mk' ? mk : bd) === x, open = x.lv <= lv; return `<button data-a="look" data-slot="${slot}" data-id="${x.id}" class="${on ? 'on' : ''}" aria-pressed="${on}" ${open ? '' : 'disabled'} title="${esc(Tp(x.n))}" aria-label="${esc(Tp(x.n) + (open ? '' : ' · ' + tp('lookLv').replace(/\{l\}/g, x.lv)))}">${open ? x.ic : `🔒<small>${x.lv}</small>`}</button>`; }).join('')}</div></div>`;
+    return `<div class="card pcard"><div class="pc1"><div class="pcav" aria-hidden="true"><img src="assets/cast/doctor.webp" alt="" width="34" height="79"><span class="pmk">${mk ? mk.ic : ''}</span><span class="pbd">${bd ? bd.ic : ''}</span></div>
+      <div class="pcl"><b>${t('lvL')} ${lv}</b><div class="abar" role="img" aria-label="${esc(tp('xp'))} ${S.xp}"><i style="width:${top ? 100 : Math.round((100 * (S.xp - a)) / (b - a))}%"></i></div><div class="small">${top ? t('lvTop') : t('lvNext').replace(/\{x\}/g, b - S.xp).replace(/\{i\}/g, nx ? nx.ic : '')}</div></div></div>
+      <div class="quests"><div class="small"><b>📋 ${t('quT')} ${nd}/3</b> · ${t('quD').replace(/\{x\}/g, E.QUEST_XP).replace(/\{a\}/g, E.QUEST_ALL)}</div><ul>${q.ids.map((id) => { const x = E.QUESTS.find((y) => y.id === id), d = q.done[id]; return `<li class="${d ? 'done' : ''}"><span aria-hidden="true">${d ? '✅' : '⬜'}</span><span>${T(x.n)}</span></li>`; }).join('')}</ul></div>
+      <details class="looks" ${S.ui.looksOpen ? 'open' : ''}><summary>🎒 ${t('lookT')}</summary><p class="small">${t('lookD')}</p>${pick('mk', 'lookMk')}${pick('bd', 'lookBd')}</details></div>`;
+  }
+  /* 玩完一局:結算每日任務;訊息等畫面畫完再跳(重畫會清掉舊訊息) */
+  function questRun(ev) { const r = E.questHit(S, dayNum(), ev); if (r.got.length) setTimeout(() => { flash(`${r.all ? '🎊 ' + t('quAll') : '✅ ' + t('quDone')} ${r.got.map((x) => T(x.n)).join(' · ')} +${r.xp} XP`); }, 700); }
+  function lvCheck(scr) {
+    if (!['home', 'debrief', 'speed', 'hunt'].includes(scr) || (scr === 'debrief' && S.debrief && S.debrief.kind === 'test') || S.test) return; const r = E.levelUp(S); if (!r) return;
+    setTimeout(() => { beep('shift'); flash(`🆙 ${t('lvUp').replace(/\{l\}/g, r.lv)}${r.got.length ? ` ${t('lvGot')} ${r.got.map((x) => x.ic + ' ' + T(x.n)).join(' · ')}` : ''}`); }, 1100);
+  }
   function dailyCard() {
     const busy = !!(S.shift && (E.stage(S.shift.stage) || {}).test); const dn = dayNum(); const id = E.dailyStage(dn, S.rank); if (!id) return '';   /* 一直顯示(新玩家、有一班進行中也看得到);只有前後測進行中不能按 */ const st = E.stage(id); const c = OC.cases[st.beds[0].c];
     const today = ((S.days || {}).daily || {})[dn]; const n = E.streak(S, dn); const dots = Array.from({ length: 7 }, (_, i) => `<i class="${i < Math.min(n, 7) ? 'on' : ''}"></i>`).join('');
@@ -216,7 +233,7 @@
     const q = quiz; if (!q || q.phase !== 'ask') return; clearTimeout(q.timer); const id = q.ids[q.i], ok = pick === OC.VIS[id].ans; q.pick = pick; q.ok = ok; q.combo = ok ? q.combo + 1 : 0; q.top = Math.max(q.top, q.combo);
     q.pts = E.speedPts(ok, q.timed, 1 - (Date.now() - q.t0) / q.limit, q.combo); q.score += q.pts; q.log.push({ id, ok, pick }); if (q.day != null) S.speed.day = { dn: q.day, score: q.score, marks: q.log.map(markOf).join('') };   /* 每答一張就記,中途離開也算當天那一次 */ q.phase = 'show'; beep(ok ? 'good' : 'miss', q.combo); render(); const b = document.querySelector('[data-a="speedNext"]'); if (b) b.focus({ preventScroll: true });
   }
-  function speedDone() { const q = quiz; q.phase = 'end'; q.res = E.speedEnd(S, q.log, q.timed, q.score, q.top); const good = q.log.length && q.log.every((x) => x.ok); q.conf = !!(q.res.newBest || good || q.res.ach.length); if (q.conf) beep('shift'); render(); q.conf = false; window.scrollTo(0, 0); }
+  function speedDone() { const q = quiz; q.phase = 'end'; q.res = E.speedEnd(S, q.log, q.timed, q.score, q.top); questRun({ k: 'speed', right: q.log.filter((x) => x.ok).length, combo: q.top, timed: q.timed }); const good = q.log.length && q.log.every((x) => x.ok); q.conf = !!(q.res.newBest || good || q.res.ach.length); if (q.conf) beep('shift'); render(); q.conf = false; window.scrollTo(0, 0); }
   const markOf = (x) => (x.ok ? 'o' : x.pick ? 'x' : '-'); const markGrid = (m) => [...String(m || '')].map((c) => ({ o: '🟩', x: '🟥', '-': '⬛', y: '🟨' }[c] || '')).join(''); const speedGrid = (q) => markGrid(q.log.map(markOf).join(''));
   function speedScreen() {
     const q = quiz; if (q.phase === 'end') {
@@ -279,7 +296,7 @@
     }).join('');
     /* 第一次來的人:「三步上手」放在開始按鈕下面;玩過的人收合起來,往下排 */
     const newbie = !S.history.length; const steps = `<ol><li>${t('how1')}</li><li>${t('how2')}</li><li>${t('how3')}</li></ol>`; const howto = newbie ? `<div class="howto"><b>${t('howT')}</b>${steps}</div>` : `<details class="howto"><summary><b>${t('howT')}</b></summary>${steps}</details>`;
-    return `<div class="home"><div class="hero"><h1>${T(U.title)}</h1><p class="lead">${t('intro')}</p><p class="small">${t('fictional')}</p></div>${contCard()}${newbie ? howto : ''}${dailyCard()}${speedCard()}${huntCard()}${commonCard()}
+    return `<div class="home"><div class="hero"><h1>${T(U.title)}</h1><p class="lead">${t('intro')}</p><p class="small">${t('fictional')}</p></div>${contCard()}${newbie ? howto : playerCard()}${dailyCard()}${speedCard()}${huntCard()}${commonCard()}
       ${newbie ? '' : howto}
       <div class="ladder">${ladder}</div><p class="small">${t('rank')}:<b>${T(OC.RANKS[S.rank])}</b> · ${t('xp')}:<b>${S.xp}</b> · ${t('examNote')}</p>
       <div class="stages">${cards}</div>
@@ -813,7 +830,7 @@
     const vc = main.querySelector('.vcard');
     if (vc) { if (!vc.contains(document.activeElement)) vc.focus({ preventScroll: true }); viewWas = S.ui.view; }
     else if (viewWas) { const vb = main.querySelector(viewWas.uid != null ? `[data-a="view"][data-uid="${viewWas.uid}"]` : `[data-a="view"][data-pe="${viewWas.pe}"]`); viewWas = null; if (vb && (document.activeElement === document.body || !document.activeElement)) vb.focus({ preventScroll: true }); }
-    guideWas = !!main.querySelector('.guide');
+    guideWas = !!main.querySelector('.guide'); lvCheck(scr);
     tidyEn(main); tidyEn($('#top'));
     save();
   }
@@ -888,8 +905,9 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
     huntMore: () => { const h = hunt; if (h && h.phase === 'ask' && h.n < h.clues.length) { h.n++; h.miss = false; } },
     huntPick: (d) => { const h = hunt; if (!h || h.phase !== 'ask' || h.bad.includes(d.pick)) return 'norender'; const ok = d.pick === h.ans; if (!ok) { h.bad.push(d.pick); h.miss = true; }
       if (ok || h.bad.length >= E.HUNT.LIVES) { h.pts = E.huntPts(ok, h.n, h.bad.length); h.score += h.pts; h.ok = ok; h.log.push({ id: h.ids[h.i], solved: ok, wrong: h.bad.length, clues: h.n, pts: h.pts }); h.phase = 'show'; } beep(ok ? 'good' : 'miss', h.log.length); render(); if (h.phase === 'show') { const b = document.querySelector('[data-a="huntNext"]'); if (b) b.focus({ preventScroll: true }); const r = document.querySelector('.hures'); if (r) window.scrollTo(0, Math.max(0, r.getBoundingClientRect().top + window.scrollY - document.getElementById('top').offsetHeight - 10)); } return 'norender'; },
-    huntNext: () => { const h = hunt; if (!h || h.phase !== 'show') return 'norender'; h.i++; if (h.i < h.ids.length) huntDeal(); else { h.phase = 'end'; h.res = E.huntEnd(S, h.log, h.score); h.conf = !!(h.res.newBest || h.res.ach.length || h.log.every((x) => x.solved && !x.wrong)); if (h.conf) beep('shift'); render(); h.conf = false; } window.scrollTo(0, 0); return h.phase === 'end' ? 'norender' : undefined; },
+    huntNext: () => { const h = hunt; if (!h || h.phase !== 'show') return 'norender'; h.i++; if (h.i < h.ids.length) huntDeal(); else { h.phase = 'end'; h.res = E.huntEnd(S, h.log, h.score); questRun({ k: 'hunt', first: h.log.filter((x) => x.solved && !x.wrong).length, solved: h.log.filter((x) => x.solved).length }); h.conf = !!(h.res.newBest || h.res.ach.length || h.log.every((x) => x.solved && !x.wrong)); if (h.conf) beep('shift'); render(); h.conf = false; } window.scrollTo(0, 0); return h.phase === 'end' ? 'norender' : undefined; },
     huntShare: () => { const h = hunt; if (h && h.phase === 'end') copyText(`${Tp(U.title)} 🕵️ ${tp('huT')}\n${h.score} ${tp('pts')}\n${huntGrid(h)}\n${location.origin}${location.pathname}`); return 'norender'; },
+    look: (d) => { const x = E.LOOKS.find((y) => y.id === d.id); if (x && x.lv > E.level(S.xp)) return 'norender'; S.look = S.look || {}; S.look[d.slot] = d.id || null; S.ui.looksOpen = true; },
     vzoom: () => { const el = document.querySelector('.vimg'); if (el) { const z = el.classList.toggle('zoom'); if (z) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; } return 'norender'; },
     viewOff: () => { const vw = S.ui.view; S.ui.view = null; if (vw && vw.uid != null) { const o = E.bed(S, vw.bed).orders.find((x) => x.uid === vw.uid); if (o && o.seen) autoNext(); } }, noop: () => 'norender',
     read: (d) => { const vw = S.ui.view; if (!vw) return; if (vw.uid != null) act({ type: 'see', bed: vw.bed, uid: vw.uid, read: d.pick }); else act({ type: 'read', bed: vw.bed, pe: vw.pe, pick: d.pick }); beep('result');
@@ -964,7 +982,7 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
     copySheet: (d) => { const el = $('#sheet_' + d.ph); if (!el) return 'norender'; el.focus(); el.select(); try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.value).catch(() => {}); else document.execCommand('copy'); } catch (e) { /* 選取後可手動複製 */ } flash(t('copied')); return 'norender'; },
     verify: () => { const el = $('#versheet'); S.ui.ver = E.verifySheet(el ? el.value : ''); },
     finish: () => { const r = E.finishStage(S); if (r.err) return flash(t('openBeds')); S.ui.view = null;
-      { const D0 = S.debrief; const ga0 = E.dayMark(S, dayNum(), D0 && D0.kind !== 'test' ? D0.stage : null, D0 && D0.pass, D0 && D0.score); if (D0 && D0.kind !== 'test') { D0.ach = (D0.ach || []).concat(ga0); confPending = D0.stars === 3 || (D0.pass && D0.prevBest && D0.score > D0.prevBest.score); } }
+      { const D0 = S.debrief; const ga0 = E.dayMark(S, dayNum(), D0 && D0.kind !== 'test' ? D0.stage : null, D0 && D0.pass, D0 && D0.score); if (D0 && D0.kind !== 'test') { D0.ach = (D0.ach || []).concat(ga0); questRun({ k: 'case', pass: D0.pass, stars: D0.stars, daily: D0.stage === E.dailyStage(dayNum(), S.rank), asked: D0.beds.some((e) => { const f = E.focus(e); return f.hxKeyAll > 0 && f.hxKey === f.hxKeyAll; }) }); confPending = D0.stars === 3 || (D0.pass && D0.prevBest && D0.score > D0.prevBest.score); } }
       if (S.debrief && S.debrief.kind === 'test' && S.test) { // 測驗:記下這一題的分數與動作紀錄,接著下一題;三題做完才算一次完整的前測或後測
         const D = S.debrief, sc = E.score(D.beds[0].result); S.test.parts.push({ stage: D.stage, log: D.log || [], total: sc.total, sub: sc.parts });
         const trk = S.test.track === 'tox' ? 'tox' : 'gen'; const form = E.TEST_TRACKS[trk][S.test.form || 'A'];
@@ -1032,7 +1050,7 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
     go(); setTimeout(go, 300);
   }
   function boot() {
-    preload(); loadSave(); document.addEventListener('click', onClick); document.addEventListener('toggle', (ev) => { const d = ev.target; if (d && d.matches && d.matches('details.common')) S.ui.commonOpen = d.open; }, true);   /* 選單開合記下來,重畫(例如切換語言)後維持原狀 */ document.addEventListener('change', onChange);
+    preload(); loadSave(); document.addEventListener('click', onClick); document.addEventListener('toggle', (ev) => { const d = ev.target; if (d && d.matches && d.matches('details.common')) S.ui.commonOpen = d.open; if (d && d.matches && d.matches('details.looks')) S.ui.looksOpen = d.open; }, true);   /* 選單開合記下來,重畫(例如切換語言)後維持原狀 */ document.addEventListener('change', onChange);
     document.addEventListener('keydown', onKey);
     document.addEventListener('keydown', (ev) => { if (ev.key !== 'Enter' || ev.isComposing || ev.keyCode === 229 || !ev.target || !ev.target.id) return; if (ev.target.disabled) return; if (ev.target.id === 'grokq') { ev.preventDefault(); run('grokAsk', {}); } else if (ev.target.id === 'grokkey') { ev.preventDefault(); run('grokKey', {}); } });   /* 中文輸入法選字時的 Enter 不送出 */
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !S.ui.view && S.ui.guide && S.ui.screen === 'shift') { S.ui.guide = false; render(); } });
