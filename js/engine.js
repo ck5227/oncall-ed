@@ -505,6 +505,7 @@
     const score = parts.length ? Math.round(parts.reduce((a, b) => a + b, 0) / parts.length) : 0; const stars = !pass ? 0 : score >= 90 ? 3 : score >= 75 ? 2 : 1;
     const best = (state.best = state.best || {}); const prev = best[st.id] || null; const isTest = st.kind === 'test';
     if (!isTest && (!prev || score > prev.score || stars > prev.stars)) best[st.id] = { score: Math.max(score, prev ? prev.score : 0), stars: Math.max(stars, prev ? prev.stars : 0) };
+    if (!isTest) sh.beds.forEach((e) => { (state.met = state.met || {})[e.caseId] = 1; });   /* 接過的病人;線索推理只從這裡出題 */
     sh.done = true;
     state.debrief = { score, stars, prevBest: prev, log: sh.log || null, cmd: E.command(sh), stage: st.id, kind: st.kind, variant: sh.variant, pass, xp, promoted, replay: sh.replay, beds: clone(sh.beds), phr: sh.phr.slice(), clock: sh.clock };
     state.shift = null;
@@ -670,6 +671,7 @@
     { id: 'tox', ic: '🧪', n: ['解毒有方', 'Antidote in hand'], d: ['毒物後測每一題都拿到 80 分以上', 'Score 80 or more on every case of the toxicology post-test'] },
     { id: 'combo5', ic: '💥', n: ['連對五張', 'Five in a row'], d: ['「判讀快手」限時模式連續答對五張', 'Read five in a row correctly in timed Speed Read'] },
     { id: 'album', ic: '🖼️', n: ['圖鑑收齊', 'Full album'], d: ['「判讀快手」的每一張圖都答對過', 'Read every Speed Read image correctly at least once'] },
+    { id: 'sleuth', ic: '🕵️', n: ['一槍命中', 'First-guess streak'], d: ['「線索推理」一輪五位病人,每一位都第一次就判斷正確', 'Get all five patients right on the first guess in one Clue Hunt round'] },
     { id: 'gain', ic: '📈', n: ['有進步', 'Measurable gain'], d: ['後測總分高於前測', 'Score higher on the post-test than on the pre-test'] },
   ];
   E.achCheck = function (state, D) {
@@ -688,7 +690,7 @@
     }
     const T = state.tests || {}, X = state.toxTests || {}; give('gain', !!((T.pre && T.post && T.post.total > T.pre.total) || (X.pre && X.post && X.post.total > X.pre.total)));
     give('tox', !!(X.post && Array.isArray(X.post.parts) && X.post.parts.length >= 2 && X.post.parts.every((p) => p.total >= 80)));
-    const sp = state.speed || {}; give('combo5', (sp.combo || 0) >= 5); give('album', E.speedGot(state) >= E.speedPool().length);
+    give('sleuth', !!(state.hunt || {}).perfect); const sp = state.speed || {}; give('combo5', (sp.combo || 0) >= 5); give('album', E.speedGot(state) >= E.speedPool().length);
     const dz = state.days || {}; give('streak3', (dz.n || 0) >= 3); give('daily5', (dz.dn || 0) >= 5);
     return got;
   };
@@ -711,6 +713,9 @@
     const pool = mix(E.speedPool().slice()); const m = pool.filter((id) => miss[id]).slice(0, E.SPEED.N / 2); const rest = pool.filter((id) => !m.includes(id));
     return mix(m.concat(rest.filter((id) => !got[id]), rest.filter((id) => got[id])).slice(0, E.SPEED.N));
   };
+  /* 今日同題:只由日期決定,每個人當天抽到一樣的十張、一樣的順序;一天一次 */
+  const seeded = (n) => { let x = (Math.imul(n + 1, 48271) ^ 0x2f6e2b1) >>> 0; return () => { x = (x + 0x6d2b79f5) >>> 0; let r = Math.imul(x ^ (x >>> 15), 1 | x); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; };
+  E.speedDaily = (dayNum) => E.speedRound({}, seeded(dayNum));
   /* 一張的得分:答對 100,限時模式再加剩餘時間(最多 50)與連對加成(第二張起每張多 20,最多 100);答錯或逾時 0 */
   E.speedPts = (ok, timed, leftRatio, combo) => (!ok ? 0 : E.SPEED.BASE + (timed ? Math.round(E.SPEED.FAST * Math.max(0, Math.min(1, leftRatio))) + E.SPEED.COMBO * Math.min(Math.max(0, combo - 1), E.SPEED.COMBO_MAX) : 0));
   /* 一輪結束:記最佳分數(只記限時)、收集進度、下次要先出的錯題;第一次答對的圖每張 5 經驗值 */
@@ -719,6 +724,42 @@
     for (const it of items) { if (it.ok) { if (!sp.got[it.id]) { sp.got[it.id] = 1; fresh++; } delete sp.miss[it.id]; } else sp.miss[it.id] = 1; }
     sp.n = (sp.n || 0) + 1; if (timed) { sp.best = Math.max(prev, score); sp.combo = Math.max(sp.combo || 0, combo); } state.xp += 5 * fresh;
     return { fresh, xp: 5 * fresh, prev, newBest: !!timed && score > prev, ach: E.achCheck(state, null) };
+  };
+  /* ── 線索推理:把接過的病人的關鍵線索一條一條翻開,猜診斷。不影響評分與升階 ──
+     前後測病例不出;沒接過的病人不出(不先破梗)。猜錯扣的比多看一條線索多,鼓勵先蒐集再下判斷。 */
+  E.HUNT = { N: 5, OPEN: 3, CLUE: 10, WRONG: 30, MIN: 10, LIVES: 3, MAX: 6 };
+  const testCase = (id) => OC.stages.some((st) => (st.test || st.kind === 'test') && (st.beds || []).some((b) => b.c === id));
+  /* 線索順序:問診 → 理學檢查 → 檢查結果,確診用的檢查放最後;同一類先出有說明的關鍵線索 */
+  E.huntClues = function (id) {
+    const c = OC.cases[id], R = c.rules.dx, conf = JSON.stringify(R.confirm || {}); const out = [];
+    const rank = (x) => (x.k && x.imp ? 0 : x.k ? 1 : 2); const top = (a, n) => a.map((x, i) => [x, i]).sort((p, q) => rank(p[0]) - rank(q[0]) || p[1] - q[1]).slice(0, n).map((p) => p[0]);
+    const hx = top(c.hx.filter((q) => q.k).map((q) => ({ g: 'hx', l: q.q, x: q.a, imp: q.imp, k: 1 })), 2);
+    /* 同一項檢查有好幾次結果時,取有診斷價值的那一次(例如第二張心電圖才出現 ST 上升);只看第一次或「過一段時間」的,治療後才有的不取 */
+    const best = (a) => { const b = a.filter((f, i) => !i || (f.w && Object.keys(f.w).join() === 't')); return b.find((f) => f.k && f.abn) || b.find((f) => f.k) || b.find((f) => f.abn) || {}; };
+    const first = (o, g, name) => Object.keys(o || {}).map((k) => { const f = best(o[k]); return { g, re: o[k].indexOf(f) > 0, id: k, l: name(k), x: f.f || f.r, imp: f.imp, k: f.k, abn: f.abn }; }).filter((f) => f.l && Array.isArray(f.x) && (f.k || f.abn));
+    const pe = top(first(c.pe, 'pe', (k) => (OC.PE[k] || {}).n), 2);
+    const isC = (f) => (conf.includes('"' + f.id + '"') ? 1 : 0); const rs = first(c.res, 'or', (k) => (OC.ORD[k] || {}).n); const main = top(rs.filter(isC), 1); const res = top(rs.filter((f) => !main.includes(f)), 2 - main.length).concat(main);
+    return out.concat(hx, pe, res).slice(0, E.HUNT.MAX);
+  };
+  /* 選項:病例自己的鑑別診斷,拿掉症狀類標籤與「也算對」的診斷,只留一個正確答案 */
+  E.huntOpts = function (id, rnd) {
+    const c = OC.cases[id], R = c.rules.dx, ans = R.core[0]; const no = R.core.slice(1).concat(R.syn || []); const a = [ans].concat((c.dxOpts || []).filter((d) => d !== ans && !no.includes(d) && !/^s_/.test(d) && OC.DX[d]));
+    rnd = rnd || Math.random; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a;
+  };
+  E.huntPool = function (state) {
+    const met = Object.assign({}, state.met); for (const k in state.best || {}) { const st = E.stage(k); if (st && st.kind !== 'test') (st.beds || []).forEach((b) => { met[b.c] = 1; }); }   /* 舊存檔沒有 met,用最佳成績補 */
+    return Object.keys(met).filter((id) => OC.cases[id] && !testCase(id) && E.huntClues(id).length >= 3 && E.huntOpts(id).length >= 4);
+  };
+  E.huntRound = function (state, rnd) {
+    rnd = rnd || Math.random; const got = (state.hunt || {}).got || {}; const mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const p = mix(E.huntPool(state)); return p.filter((id) => !got[id]).concat(p.filter((id) => got[id])).slice(0, E.HUNT.N);
+  };
+  E.huntPts = (solved, clues, wrong) => (!solved ? 0 : Math.max(E.HUNT.MIN, 100 - E.HUNT.CLUE * Math.max(0, clues - 1) - E.HUNT.WRONG * wrong));
+  /* 一輪結束。items = [{ id, solved, wrong }];got 只記第一次就猜對的,每位第一次 5 經驗值 */
+  E.huntEnd = function (state, items, score) {
+    const h = (state.hunt = state.hunt || {}); h.got = h.got || {}; let fresh = 0; const prev = h.best || 0; for (const it of items) if (it.solved && !it.wrong && !h.got[it.id]) { h.got[it.id] = 1; fresh++; }
+    h.n = (h.n || 0) + 1; const full = items.length === E.HUNT.N; if (full) h.best = Math.max(prev, score); if (full && items.every((x) => x.solved && !x.wrong)) h.perfect = 1; state.xp += 5 * fresh;
+    return { fresh, xp: 5 * fresh, newBest: full && score > prev, ach: E.achCheck(state, null) };
   };
   E.save = (state) => JSON.stringify(state);
   E.load = (s) => { try { const o = JSON.parse(s); return o && o.v === 1 ? o : null; } catch (e) { return null; } };

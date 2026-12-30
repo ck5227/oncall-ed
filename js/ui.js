@@ -2,7 +2,7 @@
 (function () {
   const OC = window.OC, E = OC.Engine;
   const KEY = 'oncall_ed_save_v1';
-  let S = null; let tPrev = Infinity, lastDt = 0, lastSel = '', barPrev = null; let lastView = null; let snaps = []; let toastSeen = 0; let sceneSig = ''; let intro = null; let paper = null; let quiz = null;
+  let S = null; let tPrev = Infinity, lastDt = 0, lastSel = '', barPrev = null; let lastView = null; let snaps = []; let toastSeen = 0; let sceneSig = ''; let intro = null; let paper = null; let quiz = null; let hunt = null;
   const $ = (q) => document.querySelector(q);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -42,6 +42,11 @@
     spFull: ['十張全對!', 'All correct!'], spGood: ['好眼力', 'Sharp eye'], spMid: ['越來越準', 'Getting there'], spLow: ['再看一輪會更熟', 'Another round will help'], spFresh: ['新收集 {n} 張,+{x} 經驗值', '{n} new in your album, +{x} XP'],
     spShare: ['複製成績', 'Copy result'], spHome: ['回首頁', 'Home'], spNo: ['影像載入不了,請連上網路再試。', 'The images could not load. Check your connection and try again.'], spNote: ['不計入門檻、升階或前後測。', 'Does not count toward gates, promotion or the tests.'],
     spSim: ['程式繪製或 AI 產生的模擬影像,非真實病人影像。', 'Computer-drawn or AI-generated simulated images, not real patients.'],
+    spDay: ['今日同題', 'Today\'s ten'], spDayD: ['今日同題:每個人今天抽到一樣的十張,一天一次(中途離開也算),可以跟同學比分數。', 'Today\'s ten: everyone gets the same ten images today. One try a day (leaving midway counts), so compare with your classmates.'], spDayDone: ['今日同題 {s} 分', 'Today\'s ten: {s} pts'],
+    huT: ['線索推理', 'Clue Hunt'], huD: ['接過的病人再考你一次:線索一條一條翻開,越早判斷分數越高。', 'Patients you have met, seen again: clues turn over one by one, and the earlier you call it the more you score.'], huRule: ['多看一條 −{c},猜錯 −{w},猜錯三次就公布答案。拿不準就先多看一條。', 'Each extra clue −{c}, each wrong guess −{w}; three wrong and the answer is shown. If unsure, look at one more clue first.'],
+    huLock: ['再接 {n} 位不同的病人就開放(目前 {g}/{m})。', 'Opens after {n} more different patients ({g}/{m} so far).'], huGo: ['開始推理', 'Start'], huN: ['第 {i}/{n} 位', 'Patient {i} of {n}'], huMore: ['再看一條線索', 'One more clue'], huNone: ['線索都翻完了', 'No more clues'],
+    huQ: ['你的診斷是?', 'What is your diagnosis?'], huOk: ['判斷正確', 'Correct'], huNo: ['不是這個,再想想', 'Not this one, think again'], huFail: ['答案公布', 'Answer'], huNow: ['這一位', 'This patient'], huNext: ['下一位', 'Next patient'], huWhy: ['線索說了什麼', 'What the clues say'],
+    huSum: ['第一次就猜對', 'Right on the first guess'], huClue: ['{n} 條線索', '{n} clues'], huFresh: ['新破解 {n} 位,+{x} 經驗值', '{n} newly solved, +{x} XP'], huG_hx: ['問診', 'History'], huG_pe: ['理學檢查', 'Exam'], huG_or: ['檢查', 'Test'], huRe: ['追蹤', 'repeat'],
     needDx: ['請先選擇工作診斷', 'Choose a working diagnosis first'], needDispo: ['請選擇動向', 'Choose a disposition'], needNext: ['請選擇下一步', 'Choose a next step'],
     fuWhen: ['追蹤時間', 'Follow-up time'], whenRes: ['結果回報時', 'When the result is back'], when15: ['15 分後', 'In 15 min'], when30: ['30 分後', 'In 30 min'], when60: ['60 分後', 'In 60 min'],
     keysQ: ['勾選你認為的關鍵發現(至少 3 項)', 'Select the findings you consider key (at least 3)'], nextQ: ['你建議的下一步', 'Your proposed next step'], noData: ['尚未取得任何資料', 'No data gathered yet'],
@@ -183,22 +188,23 @@
   function dailyCard() {
     const busy = !!(S.shift && (E.stage(S.shift.stage) || {}).test); const dn = dayNum(); const id = E.dailyStage(dn, S.rank); if (!id) return '';   /* 一直顯示(新玩家、有一班進行中也看得到);只有前後測進行中不能按 */ const st = E.stage(id); const c = OC.cases[st.beds[0].c];
     const today = ((S.days || {}).daily || {})[dn]; const n = E.streak(S, dn); const dots = Array.from({ length: 7 }, (_, i) => `<i class="${i < Math.min(n, 7) ? 'on' : ''}"></i>`).join('');
-    return `<div class="daily ${today && today.pass ? 'done' : ''}"><div class="dl"><div class="small">📅 ${t('dailyT')} ${chip(st.rank.toUpperCase(), 'rk')}</div><b>${T(c.cc)}</b><div class="small">${today ? (today.pass ? '✓ ' + t('dailyDone') : t('dailyTried')).replace('{s}', today.score) : t('dailyD')}</div></div>
-      <div class="dr"><div class="streak" title="${tp('streakT')}">🔥 ${t('streakL').replace('{n}', '<b>' + n + '</b>')}<span class="dots" aria-hidden="true">${dots}</span></div><button class="${today && today.pass ? '' : 'pri'}" data-a="pickStage" data-id="${id}" ${busy ? 'disabled' : ''}>${today ? t('dailyAgain') : '▶ ' + t('start')}</button></div></div>`;
+    return `<div class="daily ${today && today.pass ? 'done' : ''}"><div class="dl"><div class="small">📅 ${t('dailyT')} ${chip(st.rank.toUpperCase(), 'rk')}</div><b>${T(c.cc)}</b><div class="small">${today ? (today.pass ? '✓ ' + t('dailyDone') : t('dailyTried')).replace(/\{s\}/g, today.score) : t('dailyD')}</div></div>
+      <div class="dr"><div class="streak" title="${tp('streakT')}">🔥 ${t('streakL').replace(/\{n\}/g, '<b>' + n + '</b>')}<span class="dots" aria-hidden="true">${dots}</span></div><button class="${today && today.pass ? '' : 'pri'}" data-a="pickStage" data-id="${id}" ${busy ? 'disabled' : ''}>${today ? t('dailyAgain') : '▶ ' + t('start')}</button></div></div>`;
   }
   const confHtml = () => `<div class="confetti" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37 + 11) % 100}%;background:${['#ffd166', '#ef476f', '#06d6a0', '#118ab2', '#f78c6b'][i % 5]};animation-delay:${(i % 9) * 0.07}s;--r:${(i * 53) % 360}deg"></i>`).join('')}</div>`;
   /* ── 判讀快手 ── 狀態只在記憶體裡,重新整理就回首頁;成績與圖鑑存在 S.speed */
   const testBusy = () => !!(S.shift && (E.stage(S.shift.stage) || {}).test);
   const spSec = (kind) => E.speedSec(kind, S.lang === 'both');
+  const speedToday = () => { const d = (S.speed || {}).day; return d && d.dn === dayNum() ? d : null; };
   function speedCard() {
-    const sp = S.speed || {}, n = E.speedPool().length, g = E.speedGot(S), busy = testBusy();
-    return `<div class="daily speedc"><div class="dl"><div class="small">⚡ ${t('spT')}${sp.best ? ` · ${t('spBest')} <b class="in">${sp.best}</b>` : ''}</div><div>${t('spD').replace(/\{s\}/g, spSec()).replace(/\{e\}/g, spSec('ecg'))}</div><div class="album"><span class="small">🖼️ ${t('spAlbum')} ${g}/${n}</span><span class="abar" aria-hidden="true"><i style="width:${Math.round((100 * g) / n)}%"></i></span></div></div>
-      <div class="dr"><button data-a="speedGo" data-m="slow" ${busy ? 'disabled' : ''}>${t('spSlow')}</button><button class="pri" data-a="speedGo" data-m="timed" ${busy ? 'disabled' : ''}>⚡ ${t('spGo')}</button></div></div>`;
+    const sp = S.speed || {}, n = E.speedPool().length, g = E.speedGot(S), busy = testBusy() ? 'disabled' : '', td = speedToday();
+    return `<div class="daily speedc"><div class="dl"><div class="small">⚡ ${t('spT')}${sp.best ? ` · ${t('spBest')} <b class="in">${sp.best}</b>` : ''}</div><div>${t('spD').replace(/\{s\}/g, spSec()).replace(/\{e\}/g, spSec('ecg'))}</div><div class="small spday">📅 ${td ? `✓ ${t('spDayDone').replace(/\{s\}/g, td.score)} <span class="mini-grid" aria-hidden="true">${markGrid(td.marks)}</span>` : t('spDayD')}</div><div class="album"><span class="small">🖼️ ${t('spAlbum')} ${g}/${n}</span><span class="abar" aria-hidden="true"><i style="width:${Math.round((100 * g) / n)}%"></i></span></div></div>
+      <div class="dr">${td ? '' : `<button class="pri" data-a="speedGo" data-m="day" ${busy}>📅 ${t('spDay')}</button>`}<button class="${td ? 'pri' : ''}" data-a="speedGo" data-m="timed" ${busy}>⚡ ${t('spGo')}</button><button data-a="speedGo" data-m="slow" ${busy}>${t('spSlow')}</button></div></div>`;
   }
   function speedStop() { if (quiz) clearTimeout(quiz.timer); quiz = null; }
   /* 圖載入完才開始計時;載入失敗(離線)就跳過這一張 */
   function speedLoad() {
-    const q = quiz; if (!q) return; if (q.i >= q.ids.length) return speedDone(); q.phase = 'load'; q.key = 'sp' + Math.random(); q.pick = null; const id = q.ids[q.i];
+    const q = quiz; if (!q) return; if (q.i >= q.ids.length) return speedDone(); q.phase = 'load'; const id = q.ids[q.i]; q.key = q.day != null ? 'day' + q.day + id : 'sp' + Math.random(); q.pick = null;
     const go = () => { if (quiz !== q || q.phase !== 'load') return; q.phase = 'ask'; q.limit = spSec(OC.VIS[id].kind) * 1000; q.t0 = Date.now(); if (q.timed) q.timer = setTimeout(() => { if (quiz === q) speedAnswer(null); }, q.limit); render(); };
     const bad = () => { if (quiz !== q || q.phase !== 'load') return; q.ids.splice(q.i, 1); if (!q.ids.length) { S.ui.screen = 'home'; render(); return flash(t('spNo')); } speedLoad(); };
     if (!(OC.VIS_RASTER || []).includes(id)) return go();
@@ -206,14 +212,14 @@
   }
   function speedAnswer(pick) {
     const q = quiz; if (!q || q.phase !== 'ask') return; clearTimeout(q.timer); const id = q.ids[q.i], ok = pick === OC.VIS[id].ans; q.pick = pick; q.ok = ok; q.combo = ok ? q.combo + 1 : 0; q.top = Math.max(q.top, q.combo);
-    q.pts = E.speedPts(ok, q.timed, 1 - (Date.now() - q.t0) / q.limit, q.combo); q.score += q.pts; q.log.push({ id, ok, pick }); q.phase = 'show'; beep(ok ? 'good' : 'miss', q.combo); render(); const b = document.querySelector('[data-a="speedNext"]'); if (b) b.focus({ preventScroll: true });
+    q.pts = E.speedPts(ok, q.timed, 1 - (Date.now() - q.t0) / q.limit, q.combo); q.score += q.pts; q.log.push({ id, ok, pick }); if (q.day != null) S.speed.day = { dn: q.day, score: q.score, marks: q.log.map(markOf).join('') };   /* 每答一張就記,中途離開也算當天那一次 */ q.phase = 'show'; beep(ok ? 'good' : 'miss', q.combo); render(); const b = document.querySelector('[data-a="speedNext"]'); if (b) b.focus({ preventScroll: true });
   }
   function speedDone() { const q = quiz; q.phase = 'end'; q.res = E.speedEnd(S, q.log, q.timed, q.score, q.top); const good = q.log.length && q.log.every((x) => x.ok); q.conf = !!(q.res.newBest || good || q.res.ach.length); if (q.conf) beep('shift'); render(); q.conf = false; window.scrollTo(0, 0); }
-  const speedGrid = (q) => q.log.map((x) => (x.ok ? '🟩' : x.pick ? '🟥' : '⬛')).join('');
+  const markOf = (x) => (x.ok ? 'o' : x.pick ? 'x' : '-'); const markGrid = (m) => [...String(m || '')].map((c) => ({ o: '🟩', x: '🟥', '-': '⬛', y: '🟨' }[c] || '')).join(''); const speedGrid = (q) => markGrid(q.log.map(markOf).join(''));
   function speedScreen() {
     const q = quiz; if (q.phase === 'end') {
       const ok = q.log.filter((x) => x.ok).length, n = q.log.length, r = q.res; const word = ok === n ? (n === E.SPEED.N ? 'spFull' : 'spGood') : ok >= n * 0.8 ? 'spGood' : ok >= n * 0.5 ? 'spMid' : 'spLow';
-      return `<div class="speed">${q.conf ? confHtml() : ''}<div class="hero"><div class="small">⚡ ${t('spT')} · ${t(q.timed ? 'spGo' : 'spSlow')}</div><h1>${t(word)}</h1><div class="spscore"><b>${q.score}</b> ${t('pts')}${r.newBest ? ` ${chip(t('newBest'), 'ok')}` : q.timed ? ` <span class="small">${t('spBest')} ${S.speed.best}</span>` : ''}</div><div class="spgrid" role="img" aria-label="${esc(tp('spRight'))} ${ok}/${n}">${speedGrid(q)}</div>
+      return `<div class="speed">${q.conf ? confHtml() : ''}<div class="hero"><div class="small">⚡ ${t('spT')} · ${t(q.day != null ? 'spDay' : q.timed ? 'spGo' : 'spSlow')}</div><h1>${t(word)}</h1><div class="spscore"><b>${q.score}</b> ${t('pts')}${r.newBest ? ` ${chip(t('newBest'), 'ok')}` : q.timed ? ` <span class="small">${t('spBest')} ${S.speed.best}</span>` : ''}</div><div class="spgrid" role="img" aria-label="${esc(tp('spRight'))} ${ok}/${n}">${speedGrid(q)}</div>
         <p>${t('spRight')} ${ok}/${n} · 🔥 ${t('spCombo')} ${q.top}${r.fresh ? ` · 🖼️ ${t('spFresh').replace(/\{n\}/g, r.fresh).replace(/\{x\}/g, r.xp)}` : ''}</p>${r.ach.map((id) => { const a = E.ACH.find((x) => x.id === id); return `<span class="achchip">${a.ic} ${T(a.n)}</span>`; }).join(' ')}</div>
         <div class="btnrow"><button class="pri big" data-a="speedGo" data-m="${q.timed ? 'timed' : 'slow'}">🔁 ${t('spAgain')}</button><button data-a="speedShare">📋 ${t('spShare')}</button><button data-a="home">${t('spHome')}</button></div>
         <div class="card"><ul class="gl">${q.log.map((x) => `<li class="${x.ok ? 'ok' : 'bad'}"><span class="mk">${x.ok ? '✓' : '✗'}</span><div><span class="small">${T(OC.VKIND[OC.VIS[x.id].kind])}</span><br>${T(OC.VLAB[OC.VIS[x.id].ans])}</div></li>`).join('')}</ul><p class="small">${t('spSim')} ${t('spNote')}</p></div></div>`; }
@@ -224,13 +230,40 @@
     return `<div class="speed">${hud}<div class="vcard spcard k-${V.kind}" tabindex="-1" role="group" aria-label="${esc(tp('spT') + ' · ' + Tp(OC.VKIND[V.kind]))}"><div class="vimg" data-a="vzoom" role="button" tabindex="0" aria-label="${esc(tp('vzoom'))}">${V.draw(done)}</div>
       <div class="vbody">${done ? `<div class="spres"><p class="vres ${q.ok ? 'ok' : 'bad'}" role="status">${q.ok ? '✓ ' + t('spRight') + ' <b class="pop">+' + q.pts + '</b>' : '✗ ' + t(q.pick ? 'spWrong' : 'spTime')}</p><button class="pri" data-a="speedNext">${t(q.i + 1 < q.ids.length ? 'spNext' : 'spEnd')} →</button></div>` : `<p class="vq">${t('readQ')}</p>`}<div class="vopts">${opts}</div></div></div></div>`;
   }
+  const dayStr = (dn) => { const d = new Date(dn * 86400000); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate(); };
+  function copyText(s) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(() => flash(t('copied')), () => flash(esc(s))); else flash(esc(s)); }
+  /* ── 線索推理 ── 跟判讀快手一樣,進行中的狀態只在記憶體裡 */
+  function huntCard() {
+    const p = E.huntPool(S).length, h = S.hunt || {}, open = p >= E.HUNT.OPEN, g = Object.keys(h.got || {}).length;
+    return `<div class="daily huntc"><div class="dl"><div class="small">🕵️ ${t('huT')}${h.best ? ` · ${t('spBest')} <b class="in">${h.best}</b>` : ''}${g ? ` · ${t('huSum')} ${g}/${p}` : ''}</div><div>${t('huD')}</div>${open ? '' : `<div class="small">🔒 ${t('huLock').replace(/\{n\}/g, E.HUNT.OPEN - p).replace(/\{g\}/g, p).replace(/\{m\}/g, E.HUNT.OPEN)}</div>`}</div>
+      <div class="dr"><button class="${open ? 'pri' : ''}" data-a="huntGo" ${open && !testBusy() ? '' : 'disabled'}>${open ? '🕵️ ' + t('huGo') : t('locked')}</button></div></div>`;
+  }
+  function huntDeal() { const h = hunt, id = h.ids[h.i]; h.clues = E.huntClues(id); h.opts = E.huntOpts(id); h.ans = OC.cases[id].rules.dx.core[0]; h.n = 1; h.bad = []; h.miss = false; h.phase = 'ask'; }
+  const huntGrid = (h) => markGrid(h.log.map((x) => (!x.solved ? 'x' : x.wrong ? 'y' : 'o')).join(''));
+  const whoL = (c) => `${c.age} ${t('yrs')} ${t(c.sex)} · ${T(c.cc)}`;
+  function huntScreen() {
+    const h = hunt; if (h.phase === 'end') { const first = h.log.filter((x) => x.solved && !x.wrong).length, n = h.log.length, r = h.res;
+      return `<div class="speed">${h.conf ? confHtml() : ''}<div class="hero"><div class="small">🕵️ ${t('huT')}</div><h1>${t(first === n ? 'spGood' : first >= n / 2 ? 'spMid' : 'spLow')}</h1><div class="spscore"><b>${h.score}</b> ${t('pts')}${r.newBest ? ` ${chip(t('newBest'), 'ok')}` : ''}</div><div class="spgrid" role="img" aria-label="${esc(tp('huSum'))} ${first}/${n}">${huntGrid(h)}</div>
+        <p>${t('huSum')} ${first}/${n}${r.fresh ? ` · ${t('huFresh').replace(/\{n\}/g, r.fresh).replace(/\{x\}/g, r.xp)}` : ''}</p>${r.ach.map((id) => { const a = E.ACH.find((x) => x.id === id); return `<span class="achchip">${a.ic} ${T(a.n)}</span>`; }).join(' ')}</div>
+        <div class="btnrow"><button class="pri big" data-a="huntGo">🔁 ${t('spAgain')}</button><button data-a="huntShare">📋 ${t('spShare')}</button><button data-a="home">${t('spHome')}</button></div>
+        <div class="card"><ul class="gl">${h.log.map((x) => { const c = OC.cases[x.id]; return `<li class="${x.solved ? 'ok' : 'bad'}"><span class="mk">${x.solved ? '✓' : '✗'}</span><div><span class="small">${whoL(c)}</span><br><b>${T(OC.DX[c.rules.dx.core[0]])}</b> <span class="small">${t('huClue').replace(/\{n\}/g, x.clues)} · ${x.pts} ${t('pts')}</span></div></li>`; }).join('')}</ul><p class="small">${t('fictional')} ${t('spNote')}</p></div></div>`; }
+    const id = h.ids[h.i], c = OC.cases[id], done = h.phase === 'show', now = E.huntPts(true, h.n, h.bad.length), more = h.n < h.clues.length;
+    const cl = h.clues.slice(0, done ? h.clues.length : h.n).map((x, i) => `<li class="hucl g-${x.g} ${!done && i === h.n - 1 && !h.miss ? 'new' : ''} ${i >= h.n ? 'late' : ''}"><span class="hug">${t('huG_' + x.g)}</span><div><b>${T(x.l)}${x.re ? ` (${t('huRe')})` : ''}</b><div>${T(x.x)}</div>${done && x.imp ? `<div class="huimp">💡 ${T(x.imp)}</div>` : ''}</div></li>`).join('');
+    const opts = h.opts.map((k) => { const bad = h.bad.includes(k); return done || bad ? `<div class="huopt ${done && k === h.ans ? 'right' : bad ? 'wrong' : ''}">${done && k === h.ans ? '✓ ' : bad ? '✗ ' : ''}${T(OC.DX[k])}</div>` : `<button class="huopt" data-a="huntPick" data-pick="${k}">${T(OC.DX[k])}</button>`; }).join('');
+    const next = `<button class="pri" data-a="huntNext">${t(h.i + 1 < h.ids.length ? 'huNext' : 'spEnd')} →</button>`;
+    return `<div class="speed hunt"><div class="sphud"><span>${t('huN').replace(/\{i\}/g, h.i + 1).replace(/\{n\}/g, h.ids.length)}</span>${done ? '' : `<span class="small">${t('huNow')} <b>${now}</b></span>`}<b class="sps">${h.score}</b></div>
+      <div class="card"><h2 class="huwho">${whoL(c)}</h2>${done ? `<div class="hures ${h.ok ? 'ok' : 'bad'}" role="status"><div><b>${h.ok ? '✓ ' + t('huOk') + ' +' + h.pts : t('huFail')}</b><div class="hudx">${T(OC.DX[h.ans])}</div></div>${next}</div><h4>${t('huWhy')}</h4>` : ''}
+      <ol class="hulist">${cl}</ol>
+      ${done ? '' : `<div class="btnrow"><button data-a="huntMore" ${more ? '' : 'disabled'}>🔎 ${more ? `${t('huMore')} (${h.n}/${h.clues.length}) −${E.HUNT.CLUE}` : t('huNone')}</button></div>`}
+      <h4>${t('huQ')}</h4>${h.miss && !done ? `<p class="humiss" role="status">✗ ${t('huNo')} −${E.HUNT.WRONG}</p>` : ''}<div class="huopts">${opts}</div>${done ? '' : `<p class="small">${t('huRule').replace(/\{c\}/g, E.HUNT.CLUE).replace(/\{w\}/g, E.HUNT.WRONG)}</p>`}</div></div>`;
+  }
   /* 急診常見病例選單:直接點選一床快診裡的急診常見病例(不看階級)。按鈕只寫主訴,不透露診斷。 */
   function commonCard() {
     const q = E.commonStages(); if (!q.length) return ''; const busy = !!(S.shift && (E.stage(S.shift.stage) || {}).test);   // 前後測進行中不讓人從這裡換題,免得測驗被蓋掉
     const btn = (st) => { const c = OC.cases[st.beds[0].c], b = (S.best || {})[st.id]; return `<button data-a="pickStage" data-id="${st.id}" class="${b ? 'tried' : ''}" ${busy ? 'disabled' : ''}>${T(c.cc)}${b ? ` <small class="cbest">${starStr(b.stars)} ${b.score}</small>` : ''}</button>`; };
     const tried = q.filter((st) => (S.best || {})[st.id]).length;
     const groups = (OC.COMMON_GROUPS || []).map((g) => { const m = q.filter((st) => st.grp === g.id); return m.length ? `<div class="cgrp"><div class="cgt">${T(g.n)}</div><div class="commonlist">${m.map(btn).join('')}</div></div>` : ''; }).join('') + (q.some((st) => !st.grp) ? `<div class="commonlist">${q.filter((st) => !st.grp).map(btn).join('')}</div>` : '');
-    return `<details class="card common" ${S.ui.commonOpen ? 'open' : ''}><summary>🏥 ${t('commonT')} <span class="small">${t('commonN').replace('{n}', q.length)}${tried ? ' · ' + t('commonDone').replace('{d}', tried).replace('{n}', q.length) : ''}</span></summary><p class="small">${t('commonD')}</p>${busy ? `<p class="hintbar">${t('commonBusy')}</p>` : ''}${groups}</details>`;
+    return `<details class="card common" ${S.ui.commonOpen ? 'open' : ''}><summary>🏥 ${t('commonT')} <span class="small">${t('commonN').replace(/\{n\}/g, q.length)}${tried ? ' · ' + t('commonDone').replace(/\{d\}/g, tried).replace(/\{n\}/g, q.length) : ''}</span></summary><p class="small">${t('commonD')}</p>${busy ? `<p class="hintbar">${t('commonBusy')}</p>` : ''}${groups}</details>`;
   }
   function home() {
     const ranks = ['clerk', 'pgy', 'r', 'vs'];
@@ -241,7 +274,7 @@
       const btn = lock ? `<button disabled>${t('locked')}</button>` : cur ? `<button class="pri" data-a="resume">${t('resume')}</button>` : `<button class="${done ? '' : 'pri'}" data-a="startStage" data-id="${st.id}">${done ? t('replay') : t('start')}</button>`;
       return `<div class="stage ${lock ? 'lock' : ''} ${st.kind} ${st.free ? 'feat' : ''}"><div class="sh">${chip(st.rank.toUpperCase(), 'rk')} ${st.free ? chip(t('firstShift'), 'exam') : chip(st.kind === 'exam' ? t('exam') : t('practice'), st.kind)} ${done ? chip(t('cleared'), 'ok') : ''}${(S.best || {})[st.id] ? `<span class="stars s${S.best[st.id].stars}" title="${t('bestL')} ${S.best[st.id].score}">${starStr(S.best[st.id].stars)} <small>${S.best[st.id].score}</small></span>` : ''}</div><h3>${T(st.n)}</h3><p>${T(st.d)}</p>${btn}</div>`;
     }).join('');
-    return `<div class="home"><div class="hero"><h1>${T(U.title)}</h1><p class="lead">${t('intro')}</p><p class="small">${t('fictional')}</p></div>${contCard()}${dailyCard()}${speedCard()}${commonCard()}
+    return `<div class="home"><div class="hero"><h1>${T(U.title)}</h1><p class="lead">${t('intro')}</p><p class="small">${t('fictional')}</p></div>${contCard()}${dailyCard()}${speedCard()}${huntCard()}${commonCard()}
       <div class="howto"><b>${t('howT')}</b><ol><li>${t('how1')}</li><li>${t('how2')}</li><li>${t('how3')}</li></ol></div>
       <div class="ladder">${ladder}</div><p class="small">${t('rank')}:<b>${T(OC.RANKS[S.rank])}</b> · ${t('xp')}:<b>${S.xp}</b> · ${t('examNote')}</p>
       <div class="stages">${cards}</div>
@@ -267,9 +300,9 @@
   }
   function testCard(tr) {
     tr = tr === 'tox' ? 'tox' : 'gen'; const T0 = tests(tr), run = S.test && S.shift && S.shift.kind === 'test' && (S.test.track || 'gen') === tr; const busy = S.test && S.shift && S.shift.kind === 'test' && !run;
-    const line = (ph) => `<span class="tscore ${T0[ph] ? 'has' : ''}">${t(ph)}${T0[ph] ? ' · ' + t('formL').replace('{f}', T0[ph].form || 'A') : ''} <b>${T0[ph] ? T0[ph].total : '–'}</b></span>`;
+    const line = (ph) => `<span class="tscore ${T0[ph] ? 'has' : ''}">${t(ph)}${T0[ph] ? ' · ' + t('formL').replace(/\{f\}/g, T0[ph].form || 'A') : ''} <b>${T0[ph] ? T0[ph].total : '–'}</b></span>`;
     const gain = T0.pre && T0.post ? `<span class="tscore gain">${t('gain')} <b>${T0.post.total - T0.pre.total >= 0 ? '+' : ''}${T0.post.total - T0.pre.total}</b></span>` : '';
-    const who = (S.ui.who || '').trim(); const ord = tr !== 'tox' ? '' : `<p class="small order">${who || T0.pre ? t('orderL').replace('{a}', T0.pre ? T0.pre.form : E.toxOrder(who)).replace('{b}', other(T0.pre ? T0.pre.form : E.toxOrder(who))) : t('orderNo')}</p>`;
+    const who = (S.ui.who || '').trim(); const ord = tr !== 'tox' ? '' : `<p class="small order">${who || T0.pre ? t('orderL').replace(/\{a\}/g, T0.pre ? T0.pre.form : E.toxOrder(who)).replace(/\{b\}/g, other(T0.pre ? T0.pre.form : E.toxOrder(who))) : t('orderNo')}</p>`;
     return `<div class="card testcard ${tr}" id="test-${tr}"><h3>${tr === 'tox' ? '🧪 ' + t('toxT') : t('testT')}</h3><p>${t(tr === 'tox' ? 'toxD' : 'testD')}</p>
       <label class="who">${t('whoL')}<input type="text" data-d="ui.who" data-ui="1" maxlength="40" value="${esc(S.ui.who || '')}"></label>${ord}
       <div class="tsum">${line('pre')}${line('post')}${gain}</div>
@@ -279,10 +312,10 @@
     const tr = S.ui.ttrack === 'tox' ? 'tox' : 'gen'; const T0 = tests(tr); const off = tr === 'tox' ? 3 : 0;
     const cell = (r, i) => (r && r.parts[i] ? `<b>${r.parts[i].total}</b><div class="small">${r.parts[i].sub.map((v, k) => t('sc' + k) + ' ' + v + '/' + E.SCORE_W[k]).join(' · ')}</div>` : `<span class="small">${t('notYet')}</span>`);
     const d = (a, b) => (a != null && b != null ? `<b class="${b - a > 0 ? 'up' : b - a < 0 ? 'down' : ''}">${b - a >= 0 ? '+' : ''}${b - a}</b>` : '');
-    const rows = E.TEST_TRACKS[tr].A.map((id, i) => `<tr><td>${t('caseN').replace('{i}', i + 1)}<div class="small">${t('cat' + (i + off))}</div></td><td>${cell(T0.pre, i)}</td><td>${cell(T0.post, i)}</td><td>${d(T0.pre && T0.pre.parts[i] && T0.pre.parts[i].total, T0.post && T0.post.parts[i] && T0.post.parts[i].total)}</td></tr>`).join('');
-    const sheet = (ph) => (T0[ph] ? `<div class="sheet"><h4>${t('sheetT')}・${t(ph)} · ${t('formL').replace('{f}', T0[ph].form || 'A')} · ${esc(T0[ph].who || '')} · ${esc(T0[ph].at)} · ${t('verCode')} <code>${T0[ph].sheet.split('.')[1]}</code></h4><textarea readonly class="sheetbox" id="sheet_${ph}">${esc(T0[ph].sheet)}</textarea><div class="btnrow"><button data-a="copySheet" data-ph="${ph}">${t('copy')}</button>${backendOn() && T0[ph].sent !== 'ok' ? `<button data-a="resend" data-ph="${ph}">${t('resend')}</button>` : ''}</div>${backendOn() ? `<p class="small sendst ${T0[ph].sent || ''}">${T0[ph].sent === 'ok' ? t('sentOk') : T0[ph].sent === 'wait' ? t('sentWait') : t('sentFail')}</p>` : ''}</div>` : '');
+    const rows = E.TEST_TRACKS[tr].A.map((id, i) => `<tr><td>${t('caseN').replace(/\{i\}/g, i + 1)}<div class="small">${t('cat' + (i + off))}</div></td><td>${cell(T0.pre, i)}</td><td>${cell(T0.post, i)}</td><td>${d(T0.pre && T0.pre.parts[i] && T0.pre.parts[i].total, T0.post && T0.post.parts[i] && T0.post.parts[i].total)}</td></tr>`).join('');
+    const sheet = (ph) => (T0[ph] ? `<div class="sheet"><h4>${t('sheetT')}・${t(ph)} · ${t('formL').replace(/\{f\}/g, T0[ph].form || 'A')} · ${esc(T0[ph].who || '')} · ${esc(T0[ph].at)} · ${t('verCode')} <code>${T0[ph].sheet.split('.')[1]}</code></h4><textarea readonly class="sheetbox" id="sheet_${ph}">${esc(T0[ph].sheet)}</textarea><div class="btnrow"><button data-a="copySheet" data-ph="${ph}">${t('copy')}</button>${backendOn() && T0[ph].sent !== 'ok' ? `<button data-a="resend" data-ph="${ph}">${t('resend')}</button>` : ''}</div>${backendOn() ? `<p class="small sendst ${T0[ph].sent || ''}">${T0[ph].sent === 'ok' ? t('sentOk') : T0[ph].sent === 'wait' ? t('sentWait') : t('sentFail')}</p>` : ''}</div>` : '');
     return `<div class="testview"><div class="card"><h2>${tr === 'tox' ? '🧪 ' + t('toxT') : t('testT')}</h2>${T0.pre && !T0.post ? `<p class="hintbar">${t('preDone')}</p>` : ''}
-      <div class="scroll"><table class="tbl ttbl"><tr><th></th><th>${t('pre')}${T0.pre ? ' · ' + t('formL').replace('{f}', T0.pre.form || 'A') : ''}</th><th>${t('post')}${T0.post ? ' · ' + t('formL').replace('{f}', T0.post.form || 'A') : ''}</th><th>${t('gain')}</th></tr>${rows}<tr class="tot"><td>${t('totalAvg')}</td><td><b>${T0.pre ? T0.pre.total : '–'}</b></td><td><b>${T0.post ? T0.post.total : '–'}</b></td><td>${d(T0.pre && T0.pre.total, T0.post && T0.post.total)}</td></tr></table></div>
+      <div class="scroll"><table class="tbl ttbl"><tr><th></th><th>${t('pre')}${T0.pre ? ' · ' + t('formL').replace(/\{f\}/g, T0.pre.form || 'A') : ''}</th><th>${t('post')}${T0.post ? ' · ' + t('formL').replace(/\{f\}/g, T0.post.form || 'A') : ''}</th><th>${t('gain')}</th></tr>${rows}<tr class="tot"><td>${t('totalAvg')}</td><td><b>${T0.pre ? T0.pre.total : '–'}</b></td><td><b>${T0.post ? T0.post.total : '–'}</b></td><td>${d(T0.pre && T0.pre.total, T0.post && T0.post.total)}</td></tr></table></div>
       <p class="small">${t('scoreHow')}</p>${tr === 'tox' && twBase() ? `<div class="twrow"><span class="small">${t('twAfter')}</span>${twLink('', t('twHome'))}${twLink('teach/', t('twTeach'))}</div>` : ''}<p class="small">${t('sheetD')}</p>${sheet('pre')}${sheet('post')}
       <div class="btnrow"><button class="pri" data-a="home">${t('backHome')}</button></div></div></div>`;
   }
@@ -294,7 +327,7 @@
   let loaded = '';   // 從後端載回來的成績單文字,只放在記憶體
   function statBox() {
     const B = S.ui.batch; let out = ''; const f1 = (x) => (x == null ? '–' : (Math.round(x * 10) / 10).toFixed(1)); const fp = (p) => (p == null ? '–' : p < 0.001 ? '< 0.001' : p.toFixed(3));
-    if (B) { out = `<p><b>${t('stN').replace('{n}', B.n).replace('{v}', B.valid).replace('{x}', B.noId).replace('{d}', B.dup)}</b></p>`;
+    if (B) { out = `<p><b>${t('stN').replace(/\{n\}/g, B.n).replace(/\{v\}/g, B.valid).replace(/\{x\}/g, B.noId).replace(/\{d\}/g, B.dup)}</b></p>`;
       for (const tr of ['tox', 'gen']) { const K = B.tracks[tr]; if (!K) continue; const st = K.st;
         out += `<h4>${t(tr === 'tox' ? 'stTox' : 'stGen')}</h4><table class="tbl stt"><tr><td>${t('stPairs')}</td><td><b>${K.pairs}</b></td></tr>` + (K.pairs ? `<tr><td>${t('stPre')}</td><td>${f1(st.meanPre)} ± ${f1(st.sdPre)}</td></tr><tr><td>${t('stPost')}</td><td>${f1(st.meanPost)} ± ${f1(st.sdPost)}</td></tr>` : '') +
           (st.t != null ? `<tr><td>${t('stDiff')}</td><td><b>${st.meanDiff >= 0 ? '+' : ''}${f1(st.meanDiff)}</b>(${f1(st.ci[0])} ~ ${f1(st.ci[1])})</td></tr><tr><td>${t('stT')}</td><td>t(${st.df}) = ${st.t.toFixed(2)},p ${st.p < 0.001 ? '' : '= '}${fp(st.p)}</td></tr><tr><td>${t('stDz')}</td><td>${st.dz.toFixed(2)}</td></tr>` : `<tr><td colspan="2" class="small">${t('stFew')}</td></tr>`) +
@@ -308,8 +341,8 @@
   }
   function verifyBox() {
     const v = S.ui.ver; let out = '';
-    if (v) { if (v.why === 'format') out = `<p class="warnt">${t('verBad')}:${t('verFmt')}</p>`; else out = `<div class="verres ${v.ok ? 'ok' : 'bad'}"><p><b>${v.ok ? t('verOk') : t('verBad')}</b></p><p class="small">${esc(v.who || '')} · ${v.track === 'tox' ? t('stTox') : v.track === 'gen' ? t('stGen') : ''} · ${t(v.phase === 'post' ? 'post' : 'pre')} · ${t('formL').replace('{f}', esc(v.form))} · ${esc(v.at || '')} · ${t('verCode')} <code>${esc(v.code)}</code>:${v.codeOk ? t('match') : t('mismatch')}</p>
-      <table class="tbl"><tr><th></th><th>${t('verCl')}</th><th>${t('verRe')}</th><th></th></tr>${v.parts.map((p, i) => `<tr><td>${t('caseN').replace('{i}', i + 1)}</td><td>${esc(String(p.claimed))}</td><td>${p.recomputed == null ? '✗ ' + esc(p.err) : p.recomputed + (p.sub ? ' <span class="small">(' + p.sub.join(' / ') + ')</span>' : '')}</td><td>${p.recomputed === p.claimed ? '✓' : '✗'}</td></tr>`).join('')}<tr class="tot"><td>${t('totalAvg')}</td><td>${esc(String(v.claimedTotal))}</td><td>${v.total}</td><td>${v.total === v.claimedTotal ? '✓' : '✗'}</td></tr></table></div>`; }
+    if (v) { if (v.why === 'format') out = `<p class="warnt">${t('verBad')}:${t('verFmt')}</p>`; else out = `<div class="verres ${v.ok ? 'ok' : 'bad'}"><p><b>${v.ok ? t('verOk') : t('verBad')}</b></p><p class="small">${esc(v.who || '')} · ${v.track === 'tox' ? t('stTox') : v.track === 'gen' ? t('stGen') : ''} · ${t(v.phase === 'post' ? 'post' : 'pre')} · ${t('formL').replace(/\{f\}/g, esc(v.form))} · ${esc(v.at || '')} · ${t('verCode')} <code>${esc(v.code)}</code>:${v.codeOk ? t('match') : t('mismatch')}</p>
+      <table class="tbl"><tr><th></th><th>${t('verCl')}</th><th>${t('verRe')}</th><th></th></tr>${v.parts.map((p, i) => `<tr><td>${t('caseN').replace(/\{i\}/g, i + 1)}</td><td>${esc(String(p.claimed))}</td><td>${p.recomputed == null ? '✗ ' + esc(p.err) : p.recomputed + (p.sub ? ' <span class="small">(' + p.sub.join(' / ') + ')</span>' : '')}</td><td>${p.recomputed === p.claimed ? '✓' : '✗'}</td></tr>`).join('')}<tr class="tot"><td>${t('totalAvg')}</td><td>${esc(String(v.claimedTotal))}</td><td>${v.total}</td><td>${v.total === v.claimedTotal ? '✓' : '✗'}</td></tr></table></div>`; }
     return `<div class="card"><h3>${t('verT')}</h3><p class="small">${t('verD')}</p><textarea id="versheet" class="sheetbox" aria-label="${tp('verT')}" spellcheck="false" placeholder="OCED1.…"></textarea><div class="btnrow"><button class="pri" data-a="verify">${t('verBtn')}</button></div>${out}</div>`;
   }
 
@@ -414,7 +447,7 @@
     const tx = r.tx.map((x) => `<li class="${x.planned ? 'ok' : 'bad'}">${mk(x.planned)}<div>${T(x.l)}<div class="small">${t(x.planned ? 'paperPlanned' : 'paperNot')} · ${t(x.done ? 'paperDid' : 'paperDidnt')}</div></div></li>`).join('');
     const crit = r.crit.map((x) => `<li class="bad">${mk(false)}<div>${T(x.l)}<div class="small">${t('paperCrit')}${x.fix ? ':' + T(x.fix) : ''}</div></div></li>`).join('');
     const keys = r.keys.map((x) => `<li class="${x.planned ? 'ok' : 'bad'}">${mk(x.planned)}<div>${T(x.q)}<div class="small">${t(x.planned ? 'paperPlanned' : 'paperNot')} · ${t(x.asked ? 'paperAsked' : 'paperUnasked')}</div></div></li>`).join('');
-    return `<div class="reads paperrev"><h4>📝 ${t('paperRev')} ${chip(t('notGate'), 's1')}</h4><ul class="gl"><li class="${r.dxOk ? 'ok' : 'bad'}">${mk(r.dxOk)}<div>${t('paperDx')}:${r.dx ? T(OC.DX[r.dx]) : '—'}${r.dxOk ? '' : `<div class="small">${t('paperCore')}:${T(OC.DX[r.core])}</div>`}</div></li>${tx}${crit}</ul>${keys ? `<h4>${t('paperKey')}</h4><ul class="gl">${keys}</ul>` : ''}${r.nOrd > 5 ? `<p class="small">${t('paperMany').replace('{n}', r.nOrd)}</p>` : ''}</div>`;
+    return `<div class="reads paperrev"><h4>📝 ${t('paperRev')} ${chip(t('notGate'), 's1')}</h4><ul class="gl"><li class="${r.dxOk ? 'ok' : 'bad'}">${mk(r.dxOk)}<div>${t('paperDx')}:${r.dx ? T(OC.DX[r.dx]) : '—'}${r.dxOk ? '' : `<div class="small">${t('paperCore')}:${T(OC.DX[r.core])}</div>`}</div></li>${tx}${crit}</ul>${keys ? `<h4>${t('paperKey')}</h4><ul class="gl">${keys}</ul>` : ''}${r.nOrd > 5 ? `<p class="small">${t('paperMany').replace(/\{n\}/g, r.nOrd)}</p>` : ''}</div>`;
   }
   function tabOv(enc, c) {
     const fs = E.findings(S, enc);
@@ -508,12 +541,12 @@
     let pend = E.pending(S, enc, S.shift.clock); const d0 = getPath(enc.draft, path) || {}; const d = Object.assign({}, d0); let warn = '';
     for (const p of pend) if (p.alt && !(d[p.key] && d[p.key].owner) && d[p.alt]) d[p.key] = d[p.alt];   // 填過之後狀態變了(執行中 → 結果回來):沿用原本填的
     if (final) { // 最終處置:待簽收的結果要先簽收,不是指定別人去看;治療後再評估也由自己完成
-      const nres = pend.filter((p) => p.kind === 'result').length; if (nres) warn = `<p class="hintbar">${t('unseenWarn').replace('{n}', nres)} <button data-a="tab" data-tab="or">${t('hintGo')} →</button></p>`;
+      const nres = pend.filter((p) => p.kind === 'result').length; if (nres) warn = `<p class="hintbar">${t('unseenWarn').replace(/\{n\}/g, nres)} <button data-a="tab" data-tab="or">${t('hintGo')} →</button></p>`;
       pend = pend.filter((p) => p.kind === 'order' || (p.kind === 'consult' && p.st < 3));
     }
     if (!pend.length) return `${warn}<p class="small">${t('noPending')}</p>`; if (final) warn += `<p class="small">${t('pendOnly')}</p>`;
     const whens = [['res', tp('whenRes')], ['15', tp('when15')], ['30', tp('when30')], ['60', tp('when60')]];
-    const def = owners[0]; const sum = t('pendDef').replace('{n}', pend.length).replace('{o}', esc(S.lang === 'en' ? OWN[def][1] : OWN[def][0]));
+    const def = owners[0]; const sum = t('pendDef').replace(/\{n\}/g, pend.length).replace(/\{o\}/g, esc(S.lang === 'en' ? OWN[def][1] : OWN[def][0]));
     return warn + `<details class="more pendbox"><summary>${sum}</summary>` + pend.map((p) => `<div class="pend"><div><b>${T(p.n)}</b> ${chip(p.kind === 'result' ? t('result') : p.kind === 'recheck' ? t('recheckDue') : p.kind === 'consult' ? t('waitingReply') : t('s' + p.st), 's' + p.st)}</div><div class="row">${sel(path + '.' + p.key + '.owner', owners.map((k) => [k, Tp(OWN[k])]), (d[p.key] || {}).owner || def, `aria-label="${esc(Tp(p.n) + (S.lang === 'en' ? ': ' : ':') + tp('owner'))}"`)}${sel(path + '.' + p.key + '.when', whens, (d[p.key] || {}).when || 'res', `aria-label="${esc(Tp(p.n) + (S.lang === 'en' ? ': ' : ':') + tp('fuWhen'))}"`)}</div></div>`).join('') + '</details>';
   }
   function tabDp(enc, c) {
@@ -531,7 +564,7 @@
     if (mode === 'shift') {
       enc.draft.ho = enc.draft.ho || {};
       const left = sh.end - sh.clock;
-      return `${toggle}${left > 5 ? `<p class="hintbar">${t('earlyHo').replace('{m}', left)}</p>` : ''}<p class="small">${t('carryNote')}</p><div class="quote">${T(c.sbar)}</div>${c.hoq ? `<label>${T(c.hoq.t)}</label><div class="checks">${c.hoq.opts.map((o) => `<label class="ck"><input type="radio" name="hq" data-d="ho.q" data-v="${o.id}" ${(enc.draft.ho || {}).q === o.id ? 'checked' : ''}><span>${T(o.t)}</span></label>`).join('')}</div>` : ''}<label>${t('pendingItems')}</label>${pendingForm(enc, 'ho.items', ['night_md', 'night_rn', 'none'])}${escBox}<div class="btnrow"><button class="pri big" data-a="handover">${t('doHandover')}</button></div>`;
+      return `${toggle}${left > 5 ? `<p class="hintbar">${t('earlyHo').replace(/\{m\}/g, left)}</p>` : ''}<p class="small">${t('carryNote')}</p><div class="quote">${T(c.sbar)}</div>${c.hoq ? `<label>${T(c.hoq.t)}</label><div class="checks">${c.hoq.opts.map((o) => `<label class="ck"><input type="radio" name="hq" data-d="ho.q" data-v="${o.id}" ${(enc.draft.ho || {}).q === o.id ? 'checked' : ''}><span>${T(o.t)}</span></label>`).join('')}</div>` : ''}<label>${t('pendingItems')}</label>${pendingForm(enc, 'ho.items', ['night_md', 'night_rn', 'none'])}${escBox}<div class="btnrow"><button class="pri big" data-a="handover">${t('doHandover')}</button></div>`;
     }
     const d = (enc.draft.sub = enc.draft.sub || {}); const q = E.caseOf(S, enc).rules.dx.q;
     const dw = d.dispo ? OC.DISPO[d.dispo].wait : null;
@@ -556,7 +589,7 @@
       <div class="gfoot"><span></span><button class="pri big" data-a="take" data-bed="${enc.bed}">${t('take')} ${S.shift.over ? '' : `<small>+${E.COST.take}′</small>`}</button></div>${never}</div></div>`;
     const h = inTest() ? null : E.nextStep(S, enc); const msg = h && h.tab === gp.tab ? T(HINT[h.k]) : '';   /* 測驗不給提示 */
     return `<div class="guide ${guideWas ? 'still' : ''}" data-a="guideOff"><div class="gsheet" data-a="noop" role="dialog" aria-modal="true">
-      <div class="ghead">${nurse}<div class="gmsg"><div class="gstep">${bedL(enc.bed)} · ${t('stepOf').replace('{i}', gp.fi + 1).replace('{n}', gp.n)} · <b>${gp.tabLabel}</b></div>${msg ? `<div><b>${T(OC.MATE.n)}</b> ${msg}</div>` : inTest() ? `<div class="small">${t('guideTestNote')}</div>` : ''}</div><button class="vx" data-a="guideOff" aria-label="${tp('guideClose')}">✕</button></div>
+      <div class="ghead">${nurse}<div class="gmsg"><div class="gstep">${bedL(enc.bed)} · ${t('stepOf').replace(/\{i\}/g, gp.fi + 1).replace(/\{n\}/g, gp.n)} · <b>${gp.tabLabel}</b></div>${msg ? `<div><b>${T(OC.MATE.n)}</b> ${msg}</div>` : inTest() ? `<div class="small">${t('guideTestNote')}</div>` : ''}</div><button class="vx" data-a="guideOff" aria-label="${tp('guideClose')}">✕</button></div>
       <div class="gbody">${gp.body}</div>
       <div class="gfoot">${gp.prevTab ? `<button data-a="tab" data-tab="${gp.prevTab}">← ${t('stepPrev')}</button>` : '<span></span>'}${inTest() ? `<button data-a="skip" ${S.shift.over ? 'disabled' : ''}>${t('skipNext')}</button>` : `<button data-a="autoNav">${t('guideNextDec')}</button>`}${gp.nextTab ? `<button class="pri" data-a="stepNext">${gp.nextLabel} →</button>` : '<span></span>'}</div>${never}</div></div>`;
   }
@@ -575,7 +608,7 @@
     // 像考試一題接一題:每個分頁底下有「下一步」,照 問診 → 理學檢查 → 鑑別診斷 → 檢查與治療 → 會診 → 動向 的順序走
     const flow = STEPS(clerk), fi = flow.indexOf(tab); const nextTab = fi >= 0 && fi < flow.length - 1 ? flow[fi + 1] : null, prevTab = fi > 0 ? flow[fi - 1] : null;
     const label = (k) => (k === 'dp' && clerk ? t('present') : t(k));
-    const stepnav = fi < 0 ? '' : `<div class="stepnav">${prevTab ? `<button data-a="tab" data-tab="${prevTab}">← ${t('stepPrev')}</button>` : '<span></span>'}<span class="small">${t('stepOf').replace('{i}', fi + 1).replace('{n}', flow.length)}</span>${nextTab ? `<button class="pri" data-a="stepNext">${t('nx_' + tab)}:${label(nextTab)} →</button>` : '<span></span>'}</div>`;
+    const stepnav = fi < 0 ? '' : `<div class="stepnav">${prevTab ? `<button data-a="tab" data-tab="${prevTab}">← ${t('stepPrev')}</button>` : '<span></span>'}<span class="small">${t('stepOf').replace(/\{i\}/g, fi + 1).replace(/\{n\}/g, flow.length)}</span>${nextTab ? `<button class="pri" data-a="stepNext">${t('nx_' + tab)}:${label(nextTab)} →</button>` : '<span></span>'}</div>`;
     const did = { hx: Object.keys(enc.hx).length, pe: Object.keys(enc.pe).length, dd: enc.ddx.length, or: enc.orders.filter((o) => !o.pre).length };
     const pend = E.pending(S, enc, sh.clock); const nres = pend.filter((p) => p.kind === 'result').length; const nco = enc.consults.filter((q) => q.ri != null && !q.seen).length;
     const body = { ov: tabOv, hx: tabHx, pe: tabPe, dd: tabDd, or: tabOr, co: tabCo, dp: tabDp }[tab](enc, c);
@@ -713,7 +746,7 @@
     const ph = D.phr.filter((p) => p.k !== 'chart').map((p, i) => `<li><button class="spk" data-a="speak" data-i="${i}" aria-label="${tp('speak')}">▶</button><div><span class="who k-${p.k}">${p.k === 'dr' ? 'Dr' : p.k === 'emt' ? 'EMT' : p.k === 'fam' ? 'Family' : p.k === 'res' ? 'Trainee' : 'Patient'}</span> <span class="enl">${esc(p.en)}</span><div class="zhl">${esc(p.zh)}</div></div></li>`).join('');
     const conf = confPending ? confHtml() : ''; confPending = false;
     return `<div class="debrief">${conf}<div class="hero ${D.pass ? 'ok' : 'bad'}"><h1>${t('debrief')}:${T(st.n)}</h1><p class="lead">${chip(D.pass ? t('pass') : t('retake'), D.pass ? 'ok big' : 'bad big')} ${st.kind === 'exam' ? chip(t('exam'), 'exam') + ' ' + t('variant') + ' ' + 'ABC'[D.variant] : chip(t('practice'), 'practice')} · ${t('xp')} +${D.xp}</p>
-      ${D.score != null && st.kind !== 'test' ? `<div class="scorebox"><span class="stars big s${D.stars}">${starStr(D.stars)}</span><span class="scnum"><b>${D.score}</b> ${t('pts')}</span><span class="small">${D.prevBest ? t('bestL') + ' ' + Math.max(D.prevBest.score, D.score) + (D.score > D.prevBest.score ? ' · 🎉 ' + t('newBest') + ' +' + (D.score - D.prevBest.score) : '') : ''}${D.stars < 3 ? ' · ' + (D.pass ? t('to3').replace('{n}', Math.max(1, 90 - D.score)) : t('to3fail')) : ''}</span></div>` : ''}${D.promoted ? `<p class="promo"><svg viewBox="-30 -90 60 95" class="mini">${OC.chibi(0, 0, { role: 'doctor', style: 'short', expr: 'happy', cls: 'hop' })}</svg>${t('promoted')} <b>${T(OC.RANKS[D.promoted])}</b></p>` : ''}${cmd}${reply}${(D.ach || []).length ? `<div class="achnew"><b>🏆 ${t('achNew')}</b>${D.ach.map((id) => { const a = E.ACH.find((x) => x.id === id); return `<span class="achchip">${a.ic} ${T(a.n)}</span>`; }).join('')}</div>` : ''}<div class="btnrow">${btns.join('')}</div></div>${beds}
+      ${D.score != null && st.kind !== 'test' ? `<div class="scorebox"><span class="stars big s${D.stars}">${starStr(D.stars)}</span><span class="scnum"><b>${D.score}</b> ${t('pts')}</span><span class="small">${D.prevBest ? t('bestL') + ' ' + Math.max(D.prevBest.score, D.score) + (D.score > D.prevBest.score ? ' · 🎉 ' + t('newBest') + ' +' + (D.score - D.prevBest.score) : '') : ''}${D.stars < 3 ? ' · ' + (D.pass ? t('to3').replace(/\{n\}/g, Math.max(1, 90 - D.score)) : t('to3fail')) : ''}</span></div>` : ''}${D.promoted ? `<p class="promo"><svg viewBox="-30 -90 60 95" class="mini">${OC.chibi(0, 0, { role: 'doctor', style: 'short', expr: 'happy', cls: 'hop' })}</svg>${t('promoted')} <b>${T(OC.RANKS[D.promoted])}</b></p>` : ''}${cmd}${reply}${(D.ach || []).length ? `<div class="achnew"><b>🏆 ${t('achNew')}</b>${D.ach.map((id) => { const a = E.ACH.find((x) => x.id === id); return `<span class="achchip">${a.ic} ${T(a.n)}</span>`; }).join('')}</div>` : ''}<div class="btnrow">${btns.join('')}</div></div>${beds}
       <div class="card"><h3>${t('phrases')}</h3><div class="btnrow"><button data-a="toggleZh">${t('showZh')}</button></div><ul class="plain phr ${S.ui.hideZh ? 'hidezh' : ''}">${ph}</ul></div></div>`;
   }
 
@@ -749,7 +782,7 @@
   }
   /* ── 繪製 ── */
   function render() {
-    const scr = S.ui.screen === 'shift' && !S.shift ? (S.debrief ? 'debrief' : 'home') : S.ui.screen === 'speed' && !quiz ? 'home' : S.ui.screen; S.ui.screen = scr; if (scr !== 'speed' && quiz) speedStop();
+    const scr = S.ui.screen === 'shift' && !S.shift ? (S.debrief ? 'debrief' : 'home') : (S.ui.screen === 'speed' && !quiz) || (S.ui.screen === 'hunt' && !hunt) ? 'home' : S.ui.screen; S.ui.screen = scr; if (scr !== 'speed' && quiz) speedStop(); if (scr !== 'hunt') hunt = null;
     if (S.shift && S.shift !== preShift) { preShift = S.shift; preloadShift(); }
     document.documentElement.lang = S.lang === 'en' ? 'en' : 'zh-Hant';
     /* 重畫前記下鍵盤焦點在哪個按鈕,重畫後放回去(不然每按一次焦點就掉回頁首,用 Tab 鍵操作的人要重新找) */
@@ -762,7 +795,7 @@
     if (OC.Music) { OC.Music.set(!!S.music); OC.Music.mode(urgentNow(scr) ? 'urgent' : 'calm'); }
     const main = $('#main'); const keep = scr === 'shift' && main.querySelector('#panel') ? main.querySelector('#panel').scrollTop : 0;
     const oldScene = scr === 'shift' ? main.querySelector('#scene svg') : null; const sig = scr === 'shift' ? OC.sceneSig(S) : '';
-    main.innerHTML = scr === 'home' ? home() : scr === 'debrief' ? debrief() : scr === 'teacher' ? teacher() : scr === 'test' ? testScreen() : scr === 'speed' ? speedScreen() : shiftScreen();
+    main.innerHTML = scr === 'home' ? home() : scr === 'debrief' ? debrief() : scr === 'teacher' ? teacher() : scr === 'test' ? testScreen() : scr === 'speed' ? speedScreen() : scr === 'hunt' ? huntScreen() : shiftScreen();
     if (scr === 'shift') {
       const holder = main.querySelector('#scene');
       if (oldScene && sig === sceneSig) holder.appendChild(oldScene); else holder.innerHTML = OC.scene(S, window.t);
@@ -842,9 +875,16 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
     offDuty: () => { (S.stats = S.stats || {}).contNight = (S.stats || {}).contNight || false; S.ui.screen = 'home'; },
     og: (d) => { const og = S.ui.og || (S.ui.og = {}); og[d.k] = !og[d.k]; },
     view: (d) => { S.ui.view = d.uid != null ? { bed: curBed(), uid: +d.uid } : { bed: curBed(), pe: d.pe }; },
-    speedGo: (d) => { if (testBusy()) return; speedStop(); quiz = { ids: E.speedRound(S), i: 0, timed: d.m !== 'slow', score: 0, combo: 0, top: 0, log: [], phase: 'load' }; S.ui.view = null; S.ui.screen = 'speed'; quiz.ids.forEach((id) => { if (OC.VIS_RASTER.includes(id)) getImg('assets/vis/' + id + '.webp'); }); speedLoad(); window.scrollTo(0, 0); return 'norender'; },
+    speedGo: (d) => { if (testBusy()) return; if (d.m === 'day' && speedToday()) return; speedStop(); const dn = dayNum(); quiz = { ids: d.m === 'day' ? E.speedDaily(dn) : E.speedRound(S), day: d.m === 'day' ? dn : null, i: 0, timed: d.m !== 'slow', score: 0, combo: 0, top: 0, log: [], phase: 'load' }; if (d.m === 'day') { S.speed = S.speed || {}; }
+      S.ui.view = null; S.ui.screen = 'speed'; quiz.ids.forEach((id) => { if (OC.VIS_RASTER.includes(id)) getImg('assets/vis/' + id + '.webp'); }); speedLoad(); window.scrollTo(0, 0); return 'norender'; },
     speedPick: (d) => { speedAnswer(d.pick); return 'norender'; }, speedNext: () => { if (quiz && quiz.phase === 'show') { quiz.i++; speedLoad(); } return 'norender'; },
-    speedShare: () => { const q = quiz; if (!q || q.phase !== 'end') return 'norender'; const s = `${Tp(U.title)} ⚡ ${tp('spT')}\n${q.score} ${tp('pts')} · ${q.log.filter((x) => x.ok).length}/${q.log.length}\n${speedGrid(q)}\n${location.origin}${location.pathname}`; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(() => flash(t('copied')), () => flash(esc(s))); else flash(esc(s)); return 'norender'; },
+    speedShare: () => { const q = quiz; if (q && q.phase === 'end') copyText(`${Tp(U.title)} ⚡ ${tp(q.day != null ? 'spDay' : 'spT')}${q.day != null ? ' ' + dayStr(q.day) : ''}\n${q.score} ${tp('pts')} · ${q.log.filter((x) => x.ok).length}/${q.log.length}\n${speedGrid(q)}\n${location.origin}${location.pathname}`); return 'norender'; },
+    huntGo: () => { if (testBusy()) return; const ids = E.huntRound(S); if (E.huntPool(S).length < E.HUNT.OPEN) return; hunt = { ids, i: 0, score: 0, log: [], phase: 'ask' }; S.ui.view = null; S.ui.screen = 'hunt'; huntDeal(); window.scrollTo(0, 0); },
+    huntMore: () => { const h = hunt; if (h && h.phase === 'ask' && h.n < h.clues.length) { h.n++; h.miss = false; } },
+    huntPick: (d) => { const h = hunt; if (!h || h.phase !== 'ask' || h.bad.includes(d.pick)) return 'norender'; const ok = d.pick === h.ans; if (!ok) { h.bad.push(d.pick); h.miss = true; }
+      if (ok || h.bad.length >= E.HUNT.LIVES) { h.pts = E.huntPts(ok, h.n, h.bad.length); h.score += h.pts; h.ok = ok; h.log.push({ id: h.ids[h.i], solved: ok, wrong: h.bad.length, clues: h.n, pts: h.pts }); h.phase = 'show'; } beep(ok ? 'good' : 'miss', h.log.length); render(); if (h.phase === 'show') { const b = document.querySelector('[data-a="huntNext"]'); if (b) b.focus({ preventScroll: true }); const r = document.querySelector('.hures'); if (r) window.scrollTo(0, Math.max(0, r.getBoundingClientRect().top + window.scrollY - document.getElementById('top').offsetHeight - 10)); } return 'norender'; },
+    huntNext: () => { const h = hunt; if (!h || h.phase !== 'show') return 'norender'; h.i++; if (h.i < h.ids.length) huntDeal(); else { h.phase = 'end'; h.res = E.huntEnd(S, h.log, h.score); h.conf = !!(h.res.newBest || h.res.ach.length || h.log.every((x) => x.solved && !x.wrong)); if (h.conf) beep('shift'); render(); h.conf = false; } window.scrollTo(0, 0); return h.phase === 'end' ? 'norender' : undefined; },
+    huntShare: () => { const h = hunt; if (h && h.phase === 'end') copyText(`${Tp(U.title)} 🕵️ ${tp('huT')}\n${h.score} ${tp('pts')}\n${huntGrid(h)}\n${location.origin}${location.pathname}`); return 'norender'; },
     vzoom: () => { const el = document.querySelector('.vimg'); if (el) { const z = el.classList.toggle('zoom'); if (z) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; } return 'norender'; },
     viewOff: () => { const vw = S.ui.view; S.ui.view = null; if (vw && vw.uid != null) { const o = E.bed(S, vw.bed).orders.find((x) => x.uid === vw.uid); if (o && o.seen) autoNext(); } }, noop: () => 'norender',
     read: (d) => { const vw = S.ui.view; if (!vw) return; if (vw.uid != null) act({ type: 'see', bed: vw.bed, uid: vw.uid, read: d.pick }); else act({ type: 'read', bed: vw.bed, pe: vw.pe, pick: d.pick }); beep('result');
@@ -911,7 +951,7 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
     /* 教師金鑰只在這一次請求裡使用,不存進進度、也不放進網址 */
     loadSheets: () => { const k = $('#tkey'); const key = k ? k.value : ''; if (!backendOn() || !key) return 'norender'; S.ui.loadMsg = t('sentWait');
       fetch(OC.CONFIG.submitUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'list', key }) }).then((r) => r.json())
-        .then((j) => { if (j && j.ok) { loaded = (j.sheets || []).join('\n\n'); S.ui.batch = E.batch(loaded); S.ui.loadMsg = t('loadOk').replace('{n}', (j.sheets || []).length); } else S.ui.loadMsg = j && j.why === 'key' ? t('loadKey') : t('loadFail'); })
+        .then((j) => { if (j && j.ok) { loaded = (j.sheets || []).join('\n\n'); S.ui.batch = E.batch(loaded); S.ui.loadMsg = t('loadOk').replace(/\{n\}/g, (j.sheets || []).length); } else S.ui.loadMsg = j && j.why === 'key' ? t('loadKey') : t('loadFail'); })
         .catch(() => { S.ui.loadMsg = t('loadFail'); }).then(() => { if (S.ui.screen === 'teacher') render(); }); },
     csvCopy: () => { const el = $('#csvout'); if (!el) return 'norender'; el.focus(); el.select(); try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.value).catch(() => {}); else document.execCommand('copy'); } catch (e) { /* 選取後可手動複製 */ } flash(t('copied')); return 'norender'; },
     csvSave: () => { const B = S.ui.batch; if (!B) return 'norender'; try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + B.csv], { type: 'text/csv;charset=utf-8' })); a.download = 'oncall-ed-prepost.csv'; document.body.appendChild(a); a.click(); a.remove(); } catch (e) { /* 不能下載時仍可複製 */ } return 'norender'; },

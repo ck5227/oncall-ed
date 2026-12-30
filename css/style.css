@@ -599,3 +599,14 @@ details.card.common[open]>summary{margin-bottom:6px}
 .spcard .vimg{position:relative}.spcard .vimg:not(.zoom)::after{content:"🔍";position:absolute;left:8px;bottom:8px;font-size:15px;line-height:1;padding:6px;border-radius:9px;background:rgba(16,24,28,.72);pointer-events:none}
 @media(orientation:landscape) and (max-height:520px) and (min-width:561px){.speed .sphud{padding:0 4px}.speed .sphud .sps{font-size:1.15rem}.sptime{height:6px;margin-bottom:5px}.spcard .vq{display:none}.spcard .vbody{padding:8px 10px}.speed .vopts{gap:5px}.speed .vopt{min-height:38px;padding:5px 10px;font-size:.86rem;line-height:1.3}.spcard .vimg .vis{max-height:62vh}.spres{margin-bottom:5px}.spres button{padding:6px 12px;min-height:36px}}
 .spcard.k-ecg .vimg:not(.zoom)::after{left:50%;bottom:auto;top:2px;font-size:11px;padding:4px;transform:translateX(-50%)}   /* 心電圖下方是節律條,不能遮 */
+.spday{margin-top:6px}.mini-grid{letter-spacing:0;white-space:nowrap;font-size:.8em}
+/* 線索推理 */
+.huntc{background:#f6f0ff;border-color:#b99be8;box-shadow:0 6px 18px rgba(120,80,200,.13)}.huntc .small .en{display:inline;margin-left:4px}
+.huwho{font-size:1.15rem;margin:0 0 10px}.hulist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.hucl{display:flex;gap:10px;padding:10px 12px;border-radius:14px;background:#f4f8f9;border-left:5px solid #0f7b83}.hucl>div{min-width:0;flex:1}.hucl.g-pe{border-color:#c77700}.hucl.g-or{border-color:#5b3fa8}
+.hug{flex:none;font-size:.78rem;font-weight:700;color:#4a5b61;width:4.6em;padding-top:2px}.hug .en{display:block!important;margin-left:0!important}.hucl.new{animation:hunew .35s ease-out}.hucl.late{opacity:.85;border-left-style:dashed}.huimp{margin-top:5px;font-size:.92rem;color:#0b5c62}
+@keyframes hunew{from{opacity:0;transform:translateY(-8px)}}
+.huopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.huopt{text-align:left;min-height:46px;padding:9px 12px;border-radius:13px;border:1.5px solid #c9d6da;background:#fff;color:#12343b;line-height:1.35;overflow-wrap:anywhere}.huopt.wrong{background:#fdeeec;border-color:#e0a49d;color:#8f2f25}.huopt.right{background:#e7f7ef;border-color:#4cb387;font-weight:700}
+.hures{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;margin-bottom:10px;background:#e7f7ef}.hures.bad{background:#fdeeec}.hudx{font-size:1.15rem;font-weight:700}.hures>div{min-width:0;flex:1 1 180px;overflow-wrap:anywhere}.hures{flex-wrap:wrap}.hures button{flex:none;margin-left:auto}.humiss{color:#a83226;font-weight:700;margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){.hucl.new{animation:none}}
+@media(max-width:560px){.speedc .dr{justify-content:flex-start;gap:8px}.speedc .dr button{min-width:0;flex:1 1 auto}}
+@media(max-width:560px){.hucl{flex-direction:column;gap:2px}.hug{width:auto;padding:0}.hug .en{display:inline!important;margin-left:4px!important}}

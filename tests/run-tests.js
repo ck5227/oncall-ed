@@ -1082,6 +1082,21 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     const Y = E.load(E.save(X)); ok(E.speedGot(Y) === 20, '圖鑑存得下、讀得回');
   }
 
+  log('\n【測試 59】今日同題與線索推理');
+  { const d1 = E.speedDaily(20817); ok(d1.join() === E.speedDaily(20817).join() && d1.length === 10 && new Set(d1).size === 10 && d1.every((id) => E.speedPool().includes(id)), '今日同題:同一天每個人抽到一樣的十張,都在題庫裡');
+    const days = Array.from({ length: 30 }, (_, i) => E.speedDaily(20817 + i).join()); ok(new Set(days).size === 30 && new Set(days.join().split(',')).size === 20, '連續 30 天題組都不同,而且 20 張都輪得到');
+    const X = E.newGame(); const tc = new Set(); OC.stages.forEach((st) => { if (st.test || st.kind === 'test') st.beds.forEach((b) => tc.add(b.c)); }); ok(E.huntPool(X).length === 0, '新玩家還沒接過病人,線索推理沒有題目(不先破梗)');
+    X.met = {}; Object.keys(OC.cases).forEach((k) => { X.met[k] = 1; }); const p = E.huntPool(X); ok(p.length === 34 && p.every((id) => !tc.has(id)), '全部接過時有 34 位,16 個前後測病例都不出');
+    ok(p.every((id) => { const c = E.huntClues(id); return c.length >= 3 && c.length <= 6 && c.every((x) => x.l[0] && x.l[1] && x.x[0] && x.x[1]); }), '每位 3 到 6 條線索,都有中英文');
+    ok(p.every((id) => { const R = OC.cases[id].rules.dx, o = E.huntOpts(id); return o.length >= 4 && new Set(o).size === o.length && o.filter((d) => R.core.includes(d) || (R.syn || []).includes(d)).length === 1 && o.includes(R.core[0]) && o.every((d) => OC.DX[d]); }), '選項裡剛好一個正確答案;病例規則也算對的其他診斷不當干擾選項');
+    ok(['cp_evolving', 'vs_cp_early', 'l_trop'].every((id) => E.huntClues(id).some((x) => x.id === 'ecg' && x.re && x.abn)), '要靠追蹤才看得出來的三位,線索用的是有變化的那一次心電圖');
+    ok(E.huntPts(true, 1, 0) === 100 && E.huntPts(true, 3, 0) === 80 && E.huntPts(true, 1, 1) === 70 && E.huntPts(true, 6, 2) === 10 && E.huntPts(false, 1, 3) === 0 && E.HUNT.WRONG > E.HUNT.CLUE * 2, '計分:多看一條扣 10,猜錯扣 30(比多看兩條還重),最低 10,沒答出來 0');
+    const r = E.huntRound(X, () => 0.3); const e = E.huntEnd(X, r.map((id) => ({ id, solved: true, wrong: 0 })), 480); ok(r.length === 5 && e.fresh === 5 && X.xp === 25 && e.newBest && e.ach.includes('sleuth') && !E.huntRound(X, () => 0.3).some((id) => r.includes(id)), '一輪五位;全部第一次猜對拿到成就;下一輪先出還沒破解的');
+    ok(X.prog === 0 && X.rank === 'clerk' && !X.history.length && !X.best, '不影響階級、進度、通關紀錄');
+    const Y = E.newGame(); Y.best = { quick_ap_gall: { score: 80, stars: 2 } }; ok(E.huntPool(Y).join() === 'ap_gall', '舊存檔沒有「接過的病人」紀錄時,用最佳成績補');
+    const uiT = require('fs').readFileSync(require('path').join(__dirname, '../js/ui.js'), 'utf8'); ok(!/\.replace\('\{[a-z]\}'/.test(uiT), '對照模式:中英文兩份的 {n} 都要換掉,不再出現「{n}-day streak」');
+  }
+
   log('\n【測試 50】AI 模擬影像接到正確病例(臨床教師 2026-12-22、12-23 同意)');
   {
     const C = OC.cases, ai = Object.keys(OC.VIS).filter((k) => OC.VIS[k].ai).sort();
