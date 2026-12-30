@@ -109,13 +109,13 @@
 
 ## 夥伴圖(5 張,裝扮用)
 
-寫於 2026-12-30。取代現在的表情符號;不是醫學影像。狀態:尚未產圖。
+寫於 2026-12-30。取代現在的表情符號;不是醫學影像。狀態:五張都已接進遊戲(2026-12-30)。
 
 - **每張一隻**,正方形 1024×1024 以上,全身入鏡、四周留白。
 - **背景一定要純洋紅(#FF00FF)**,程式靠這個顏色去背;夥伴身上不要有洋紅、粉紅、紫色。
 - **畫風要跟現有角色一致**。MUSE 能附參考圖的話,附上 `assets/src/cast_staff.jpg`。
 - 在遊戲裡只有約 30–40 px 高,所以輪廓要簡單、頭要大、配件最多一兩樣。
-- 檔名:`buddy_cat`、`buddy_penguin`、`buddy_owl`、`buddy_robot`、`buddy_dragon`,放到 `assets/muse-pending/buddy/`。
+- 檔名:`buddy_cat`、`buddy_penguin`、`buddy_owl`、`buddy_robot`、`buddy_dragon`,原圖在 `assets/src/buddy_*.jpg`;重做去背縮圖:`python tools/make-cast.py buddy`。
 
 共通英文段(每則最後貼上):
 

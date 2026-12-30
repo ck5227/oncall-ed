@@ -1119,6 +1119,7 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(a1.xp === 10 && a2.xp === 0 && a3.xp === 10 && a4.xp === 30 && a4.all && Q.xp === 50, '每項 10,同一項不重複給,三項全完成再 20');
     ok(E.quests(Q, 6).dn === 6 && !Object.keys(Q.quest.done).length && Q.rank === 'clerk' && Q.prog === 0, '隔天換新的三項;不影響職級與進度');
     const sc = require('fs').readFileSync(require('path').join(__dirname, '../js/scene.js'), 'utf8'); ok(/plain = sh\.kind === 'test', mk = plain \? null/.test(sc), '前後測的場景不顯示裝扮');
+    const fs = require('fs'), pt = require('path'), cj = fs.readFileSync(pt.join(__dirname, '../data/cast.js'), 'utf8'); ok(E.LOOKS.filter((x) => x.slot === 'bd').every((x) => fs.existsSync(pt.join(__dirname, '../assets/cast/buddy_' + x.id + '.webp')) && cj.includes('"buddy_' + x.id + '"')), '五隻夥伴都有圖檔與尺寸資料');
   }
 
   log('\n【測試 50】AI 模擬影像接到正確病例(臨床教師 2026-12-22、12-23 同意)');

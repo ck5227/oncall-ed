@@ -1,6 +1,6 @@
 """把 Gemini 產生的角色圖(洋紅底)去背、切格,輸出 assets/cast/*.webp 與 data/cast.js。
-用法: python tools/make-cast.py   (需 Pillow、numpy)"""
-import os, json, numpy as np
+用法: python tools/make-cast.py   (需 Pillow、numpy);只重做夥伴圖(MUSE 產生,assets/src/buddy_*.jpg):python tools/make-cast.py buddy"""
+import os, re, sys, json, numpy as np
 from PIL import Image, ImageFilter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(ROOT, 'assets', 'src'), os.path.join(ROOT, 'assets', 'cast')
@@ -34,7 +34,13 @@ def bands(mask, axis, n):
     assert len(runs) == n, (len(runs), n)
     return runs
 manifest = {}
-for fn, (nr, nc, names, H) in SHEETS.items():
+ONLY_BUDDY = 'buddy' in sys.argv[1:]
+if ONLY_BUDDY: manifest = json.loads(re.search(r'CAST = (\{.*?\});', open(os.path.join(ROOT, 'data', 'cast.js'), encoding='utf-8').read()).group(1))
+for k in ['cat', 'penguin', 'owl', 'robot', 'dragon']:
+    im = key(Image.open(os.path.join(SRC, 'buddy_' + k + '.jpg'))); A = np.asarray(im)[..., 3] > 40
+    ys, xs = np.where(A.any(axis=1))[0], np.where(A.any(axis=0))[0]; im = im.crop((xs[0], ys[0], xs[-1] + 1, ys[-1] + 1))
+    w = round(im.width * 200 / im.height); im.resize((w, 200), Image.LANCZOS).save(os.path.join(OUT, 'buddy_' + k + '.webp'), 'WEBP', quality=88, method=6); manifest['buddy_' + k] = [w, 200]
+for fn, (nr, nc, names, H) in ({} if ONLY_BUDDY else SHEETS).items():
     im = key(Image.open(os.path.join(SRC, fn))); A = np.asarray(im)[..., 3] > 40
     k = 0
     for (y0, y1) in bands(A, 1, nr):
