@@ -35,6 +35,7 @@
     final: ['結案/決定動向', 'Close case / disposition'], shiftHo: ['跨班交班', 'Shift handover'], respQ: ['你對治療反應的判讀', 'Your reading of the treatment response'], dispoQ: ['動向', 'Disposition'],
     dispoNote: ['「決定」不等於「轉出」:', 'Deciding is not leaving:'], waitBed: ['預計等待', 'expected wait'], pendingItems: ['未完成事項:負責人與追蹤時間', 'Outstanding items: owner and follow-up time'], noPending: ['目前沒有未完成事項', 'Nothing outstanding'],
     escQ: ['升級條件/返家注意事項(可複選)', 'Escalation criteria / return precautions (select all that apply)'], submit: ['提交', 'Submit'], doHandover: ['完成交班', 'Complete handover'],
+    saveFix: ['上次沒打完的那一班資料讀不出來,已回到首頁;階級與通關紀錄都還在。', 'The unfinished shift could not be read, so you are back at the home screen. Your rank and cleared stages are kept.'],
     needDx: ['請先選擇工作診斷', 'Choose a working diagnosis first'], needDispo: ['請選擇動向', 'Choose a disposition'], needNext: ['請選擇下一步', 'Choose a next step'],
     fuWhen: ['追蹤時間', 'Follow-up time'], whenRes: ['結果回報時', 'When the result is back'], when15: ['15 分後', 'In 15 min'], when30: ['30 分後', 'In 30 min'], when60: ['60 分後', 'In 60 min'],
     keysQ: ['勾選你認為的關鍵發現(至少 3 項)', 'Select the findings you consider key (at least 3)'], nextQ: ['你建議的下一步', 'Your proposed next step'], noData: ['尚未取得任何資料', 'No data gathered yet'],
@@ -141,7 +142,16 @@
 
   /* ── 存檔 ── */
   function save() { try { localStorage.setItem(KEY, E.save(S)); } catch (e) { /* ignore */ } }
-  function loadSave() { let s = null; try { s = E.load(localStorage.getItem(KEY)); } catch (e) { /* ignore */ } S = s || E.newGame(); S.ui = S.ui || { screen: 'home' }; if (S.shift) toastSeen = S.shift.inbox.length; const pe = S.shift && E.paperOn(S); if (pe && pe.draft.paperOpen && S.ui.screen === 'shift') paper = S.shift.stage;   /* 紙上演練寫到一半重新整理,回來接著寫 */ }
+  /* 舊版或損壞的存檔:缺的欄位補上預設值,畫面和資料對不上就回首頁(不然整頁空白,玩家自己救不回來) */
+  function mend(s) { const d = E.newGame(); Object.keys(d).forEach((k) => { if (s[k] == null && d[k] != null) s[k] = d[k]; }); if (!Array.isArray(s.history)) s.history = []; ['attempts', 'overrides'].forEach((k) => { if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {}; });
+    if (!OC.RANKS[s.rank]) s.rank = d.rank; ['xp', 'prog'].forEach((k) => { if (typeof s[k] !== 'number' || !isFinite(s[k])) s[k] = 0; }); if (!['zh', 'en', 'both'].includes(s.lang)) s.lang = 'zh';
+    if (!s.ui || typeof s.ui !== 'object') s.ui = { screen: 'home' }; const sc = s.ui.screen; if (!sc || (sc === 'shift' && !s.shift) || (sc === 'debrief' && !s.debrief)) s.ui.screen = 'home'; return s; }
+  function loadSave() { let s = null; try { s = E.load(localStorage.getItem(KEY)); } catch (e) { /* ignore */ } S = mend(s || E.newGame());
+    try { if (S.shift) toastSeen = S.shift.inbox.length; const pe = S.shift && E.paperOn(S); if (pe && pe.draft.paperOpen && S.ui.screen === 'shift') paper = S.shift.stage;   /* 紙上演練寫到一半重新整理,回來接著寫 */ } catch (e) { /* 這一班的資料壞了,交給 boot 的保護處理 */ } }
+  /* 第一次畫面就出錯(存檔裡這一班的資料壞了):原檔另存一份,丟掉這一班回首頁,階級與通關紀錄留著 */
+  function rescue() { try { const raw = localStorage.getItem(KEY); if (raw) localStorage.setItem(KEY + '_bad', raw); } catch (e) { /* ignore */ }
+    ['shift', 'carry', 'debrief', 'test'].forEach((k) => { S[k] = null; }); S.ui = { screen: 'home' }; paper = null; intro = null; snaps = []; toastSeen = 0;
+    try { render(); } catch (e) { S = E.newGame(); render(); } save(); flash(t('saveFix')); }
   function snap() { const sh = S.shift; if (!sh) return; const last = snaps[snaps.length - 1]; if (!last || sh.clock >= last.t + 3) snaps.push({ t: sh.clock, j: JSON.stringify(sh) }); }
 
   /* ── 共用片段 ── */
@@ -248,15 +258,15 @@
           `<tr><td>${t('stForm')}</td><td>A:${f1(K.forms.A.mean)}(n=${K.forms.A.n}) · B:${f1(K.forms.B.mean)}(n=${K.forms.B.n})</td></tr><tr><td>${t('stOrder')}</td><td>A→B:${K.order.A.n ? (K.order.A.meanDiff >= 0 ? '+' : '') + f1(K.order.A.meanDiff) : '–'}(n=${K.order.A.n}) · B→A:${K.order.B.n ? (K.order.B.meanDiff >= 0 ? '+' : '') + f1(K.order.B.meanDiff) : '–'}(n=${K.order.B.n})</td></tr>` +
           (K.lone.length ? `<tr><td>${t('stLone')}</td><td class="small">${esc(K.lone.join('、'))}</td></tr>` : '') + '</table>'; }
       out += `<p class="small">${t('stNote')}</p><div class="scroll"><table class="tbl"><tr><th>ID</th><th></th><th></th><th></th><th>${t('totalAvg')}</th><th></th></tr>${B.rows.map((r) => `<tr><td>${esc(r.who)}</td><td>${r.track === 'tox' ? t('stTox') : r.track === 'gen' ? t('stGen') : esc(r.track)}</td><td>${r.phase ? t(r.phase) : ''}</td><td>${esc(r.form)}</td><td>${r.total == null ? '' : r.total} <span class="small">${r.items.filter((x) => x != null).join(' / ')}</span></td><td>${r.ok ? '✓' : '✗ ' + t('stBad')}</td></tr>`).join('')}</table></div>
-        <textarea id="csvout" class="sheetbox" readonly>${esc(B.csv)}</textarea><div class="btnrow"><button class="pri" data-a="csvSave">${t('csvBtn')}</button><button data-a="csvCopy">${t('csvCopy')}</button></div>`; }
+        <textarea id="csvout" class="sheetbox" readonly aria-label="${tp('csvBtn')}">${esc(B.csv)}</textarea><div class="btnrow"><button class="pri" data-a="csvSave">${t('csvBtn')}</button><button data-a="csvCopy">${t('csvCopy')}</button></div>`; }
     const load = backendOn() ? `<div class="loadrow"><label>${t('loadL')} <input type="password" id="tkey" autocomplete="off"></label><button data-a="loadSheets">${t('loadBtn')}</button><span class="small">${esc(S.ui.loadMsg || '')}</span></div>` : `<p class="small">${t('loadNone')}</p>`;
-    return `<div class="card"><h3>📊 ${t('statT')}</h3><p class="small">${t('statD')}</p>${load}<textarea id="batch" class="sheetbox tall" spellcheck="false" placeholder="OCED1.…&#10;OCED1.…">${esc(loaded)}</textarea><div class="btnrow"><button class="pri" data-a="batch">${t('statBtn')}</button></div>${out}</div>`;
+    return `<div class="card"><h3>📊 ${t('statT')}</h3><p class="small">${t('statD')}</p>${load}<textarea id="batch" class="sheetbox tall" aria-label="${tp('statT')}" spellcheck="false" placeholder="OCED1.…&#10;OCED1.…">${esc(loaded)}</textarea><div class="btnrow"><button class="pri" data-a="batch">${t('statBtn')}</button></div>${out}</div>`;
   }
   function verifyBox() {
     const v = S.ui.ver; let out = '';
     if (v) { if (v.why === 'format') out = `<p class="warnt">${t('verBad')}:${t('verFmt')}</p>`; else out = `<div class="verres ${v.ok ? 'ok' : 'bad'}"><p><b>${v.ok ? t('verOk') : t('verBad')}</b></p><p class="small">${esc(v.who || '')} · ${v.track === 'tox' ? t('stTox') : v.track === 'gen' ? t('stGen') : ''} · ${t(v.phase === 'post' ? 'post' : 'pre')} · ${t('formL').replace('{f}', esc(v.form))} · ${esc(v.at || '')} · ${t('verCode')} <code>${esc(v.code)}</code>:${v.codeOk ? t('match') : t('mismatch')}</p>
       <table class="tbl"><tr><th></th><th>${t('verCl')}</th><th>${t('verRe')}</th><th></th></tr>${v.parts.map((p, i) => `<tr><td>${t('caseN').replace('{i}', i + 1)}</td><td>${esc(String(p.claimed))}</td><td>${p.recomputed == null ? '✗ ' + esc(p.err) : p.recomputed + (p.sub ? ' <span class="small">(' + p.sub.join(' / ') + ')</span>' : '')}</td><td>${p.recomputed === p.claimed ? '✓' : '✗'}</td></tr>`).join('')}<tr class="tot"><td>${t('totalAvg')}</td><td>${esc(String(v.claimedTotal))}</td><td>${v.total}</td><td>${v.total === v.claimedTotal ? '✓' : '✗'}</td></tr></table></div>`; }
-    return `<div class="card"><h3>${t('verT')}</h3><p class="small">${t('verD')}</p><textarea id="versheet" class="sheetbox" spellcheck="false" placeholder="OCED1.…"></textarea><div class="btnrow"><button class="pri" data-a="verify">${t('verBtn')}</button></div>${out}</div>`;
+    return `<div class="card"><h3>${t('verT')}</h3><p class="small">${t('verD')}</p><textarea id="versheet" class="sheetbox" aria-label="${tp('verT')}" spellcheck="false" placeholder="OCED1.…"></textarea><div class="btnrow"><button class="pri" data-a="verify">${t('verBtn')}</button></div>${out}</div>`;
   }
 
   /* 即時回饋只在練習關開啟;考核與前後測要看的是沒有提示時的表現 */
@@ -384,7 +394,7 @@
       return `<div class="grok"><h4>${t('gkTitle')}</h4><label for="grokkey">${t('gkKeyL')}</label><div class="grow"><input id="grokkey" type="password" autocomplete="off" spellcheck="false" placeholder="xai-…"><button class="pri" data-a="grokKey">${t('gkSave')}</button>${Gk.getKey() ? `<button data-a="grokKey" data-clear="1">${t('gkClear')}</button>` : ''}</div><p class="small">${t('gkKeyNote')}</p></div>`;
     }
     const dis = grokBusy ? 'disabled' : '';
-    return `<div class="grok"><h4>${t('gkTitle')}</h4>${log}<div class="grow"><input id="grokq" maxlength="${Gk.MAXQ}" autocomplete="off" placeholder="${tp('gkPh')}" value="${esc(S.ui.grokDraft || '')}" ${dis}><button class="pri" data-a="grokAsk" ${dis}>${grokBusy ? t('gkBusy') : t('gkSend')} <small>+${E.COST.ask}′</small></button></div><p class="small">${t('gkNote')}${proxy ? '' : ` <button class="link" data-a="grokSet">${t('gkSet')}</button>`}</p></div>`;
+    return `<div class="grok"><h4>${t('gkTitle')}</h4>${log}<div class="grow"><input id="grokq" maxlength="${Gk.MAXQ}" autocomplete="off" aria-label="${tp('gkPh')}" placeholder="${tp('gkPh')}" value="${esc(S.ui.grokDraft || '')}" ${dis}><button class="pri" data-a="grokAsk" ${dis}>${grokBusy ? t('gkBusy') : t('gkSend')} <small>+${E.COST.ask}′</small></button></div><p class="small">${t('gkNote')}${proxy ? '' : ` <button class="link" data-a="grokSet">${t('gkSet')}</button>`}</p></div>`;
   }
   function tabHx(enc, c) {
     const now = S.shift.clock; const groups = {};
@@ -937,7 +947,7 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
         const vc = document.querySelector('.vcard'); if (!vc) return; const fs = [...vc.querySelectorAll('button:not(:disabled),[tabindex="0"]')]; if (!fs.length) return;
         const i = fs.indexOf(document.activeElement); if (ev.shiftKey ? i <= 0 : i === fs.length - 1) { ev.preventDefault(); fs[ev.shiftKey ? fs.length - 1 : 0].focus(); }
       } });
-    render(); gotoTest(); window.addEventListener('hashchange', gotoTest);
+    try { render(); } catch (e) { rescue(); } gotoTest(); window.addEventListener('hashchange', gotoTest);
     /* 離線快取(sw.js):正式網站才啟用;本機開發預設不啟用,要測試時在網址加 ?sw=1 */
     try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw=1/.test(location.search))) window.addEventListener('load', () => {
         /* 第一次來的時候,程式與樣式在離線快取接手前就載完了,不會被存下來;等它接手後再要一次(瀏覽器自己的快取會直接給,幾乎不花流量),這樣只開過一次也能離線開啟 */

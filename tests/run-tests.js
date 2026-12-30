@@ -1059,6 +1059,14 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(/@media\(max-width:480px\)\{\.vhead\{[^}]*\}\.vhead b\{order:9;flex:1 1 100%\}\.vhead \.tm\{margin-left:auto\}\}/.test(css4), '窄螢幕的影像視窗:類別、時間、關閉在第一行,標題獨占第二行');
   }
 
+  log('\n【測試 57】存檔缺欄位或讀不出來時不會整頁空白');
+  { const fs5 = require('fs'), pa5 = require('path'); const ui5 = fs5.readFileSync(pa5.join(__dirname, '../js/ui.js'), 'utf8');
+    ok(/function mend\(s\) \{ const d = E\.newGame\(\);/.test(ui5) && /S = mend\(s \|\| E\.newGame\(\)\);/.test(ui5) && /\(sc === 'shift' && !s\.shift\) \|\| \(sc === 'debrief' && !s\.debrief\)\) s\.ui\.screen = 'home'/.test(ui5), '讀檔時補上缺少的欄位;畫面和資料對不上就回首頁');
+    ok(/try \{ render\(\); \} catch \(e\) \{ rescue\(\); \}/.test(ui5) && /localStorage\.setItem\(KEY \+ '_bad', raw\)/.test(ui5) && /\['shift', 'carry', 'debrief', 'test'\]\.forEach\(\(k\) => \{ S\[k\] = null; \}\)/.test(ui5), '第一次畫面就出錯:原檔另存一份,只丟掉沒打完的那一班,回首頁');
+    ok(/saveFix: \['[^']+', '[^']+'\]/.test(ui5) && /flash\(t\('saveFix'\)\)/.test(ui5), '有中英文訊息告訴玩家發生了什麼');
+    ok(['csvout', 'batch', 'versheet', 'grokq'].every((id) => new RegExp('id="' + id + '"[^>]*aria-label=').test(ui5)), '四個沒有標籤的輸入框補上給報讀軟體的名稱');
+  }
+
   log('\n【測試 50】AI 模擬影像接到正確病例(臨床教師 2026-12-22、12-23 同意)');
   {
     const C = OC.cases, ai = Object.keys(OC.VIS).filter((k) => OC.VIS[k].ai).sort();
