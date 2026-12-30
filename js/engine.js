@@ -668,6 +668,8 @@
     { id: 'streak3', ic: '🔥', n: ['連三天', 'Three days running'], d: ['連續三天各完成至少一班', 'Finish at least one shift on three days in a row'] },
     { id: 'daily5', ic: '📅', n: ['每日一床 ×5', 'Five daily cases'], d: ['累計完成五次「今日一床」', 'Complete the case of the day five times in all'] },
     { id: 'tox', ic: '🧪', n: ['解毒有方', 'Antidote in hand'], d: ['毒物後測每一題都拿到 80 分以上', 'Score 80 or more on every case of the toxicology post-test'] },
+    { id: 'combo5', ic: '💥', n: ['連對五張', 'Five in a row'], d: ['「判讀快手」限時模式連續答對五張', 'Read five in a row correctly in timed Speed Read'] },
+    { id: 'album', ic: '🖼️', n: ['圖鑑收齊', 'Full album'], d: ['「判讀快手」的每一張圖都答對過', 'Read every Speed Read image correctly at least once'] },
     { id: 'gain', ic: '📈', n: ['有進步', 'Measurable gain'], d: ['後測總分高於前測', 'Score higher on the post-test than on the pre-test'] },
   ];
   E.achCheck = function (state, D) {
@@ -686,8 +688,37 @@
     }
     const T = state.tests || {}, X = state.toxTests || {}; give('gain', !!((T.pre && T.post && T.post.total > T.pre.total) || (X.pre && X.post && X.post.total > X.pre.total)));
     give('tox', !!(X.post && Array.isArray(X.post.parts) && X.post.parts.length >= 2 && X.post.parts.every((p) => p.total >= 80)));
+    const sp = state.speed || {}; give('combo5', (sp.combo || 0) >= 5); give('album', E.speedGot(state) >= E.speedPool().length);
     const dz = state.days || {}; give('streak3', (dz.n || 0) >= 3); give('daily5', (dz.dn || 0) >= 5);
     return got;
+  };
+  /* ── 判讀快手:拿病例裡已審過的判讀圖做限時搶答,不影響評分與升階 ──
+     前後測病例用到的圖不出(免得考題先曝光);要跟前一張比較才看得懂的圖(e_hyperk2)也不出。 */
+  E.SPEED = { N: 10, SEC: 20, ECG: 10, BOTH: 10, BASE: 100, FAST: 50, COMBO: 20, COMBO_MAX: 5, SKIP: ['e_hyperk2'] };
+  /* 每張幾秒:心電圖要看 12 個導程,多 10 秒;對照模式的字多一倍,再多 10 秒 */
+  E.speedSec = (kind, both) => E.SPEED.SEC + (kind === 'ecg' ? E.SPEED.ECG : 0) + (both ? E.SPEED.BOTH : 0);
+  let spPool = null;
+  E.speedPool = function () {
+    if (spPool) return spPool; const all = {}, test = {}; const testCases = new Set(); OC.stages.forEach((st) => { if (st.test || st.kind === 'test') st.beds.forEach((b) => testCases.add(b.c)); });
+    for (const c in OC.cases) JSON.stringify(OC.cases[c]).replace(/"v":"([a-z_0-9]+)"/g, (m, id) => { if (OC.VIS[id]) { all[id] = 1; if (testCases.has(c)) test[id] = 1; } return m; });
+    Object.values(OC.VIS_DEFAULT || {}).forEach((id) => { if (OC.VIS[id]) all[id] = 1; });
+    return (spPool = Object.keys(OC.VIS).filter((id) => all[id] && !test[id] && !E.SPEED.SKIP.includes(id)));
+  };
+  E.speedGot = (state) => { const g = (state.speed || {}).got || {}; return E.speedPool().filter((id) => g[id]).length; };
+  /* 出題:上次答錯的先出(最多半輪),再來是還沒答對過的,最後才是熟的;順序打散 */
+  E.speedRound = function (state, rnd) {
+    rnd = rnd || Math.random; const sp = state.speed || {}, miss = sp.miss || {}, got = sp.got || {}; const mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const pool = mix(E.speedPool().slice()); const m = pool.filter((id) => miss[id]).slice(0, E.SPEED.N / 2); const rest = pool.filter((id) => !m.includes(id));
+    return mix(m.concat(rest.filter((id) => !got[id]), rest.filter((id) => got[id])).slice(0, E.SPEED.N));
+  };
+  /* 一張的得分:答對 100,限時模式再加剩餘時間(最多 50)與連對加成(第二張起每張多 20,最多 100);答錯或逾時 0 */
+  E.speedPts = (ok, timed, leftRatio, combo) => (!ok ? 0 : E.SPEED.BASE + (timed ? Math.round(E.SPEED.FAST * Math.max(0, Math.min(1, leftRatio))) + E.SPEED.COMBO * Math.min(Math.max(0, combo - 1), E.SPEED.COMBO_MAX) : 0));
+  /* 一輪結束:記最佳分數(只記限時)、收集進度、下次要先出的錯題;第一次答對的圖每張 5 經驗值 */
+  E.speedEnd = function (state, items, timed, score, combo) {
+    const sp = (state.speed = state.speed || {}); sp.got = sp.got || {}; sp.miss = sp.miss || {}; let fresh = 0; const prev = sp.best || 0;
+    for (const it of items) { if (it.ok) { if (!sp.got[it.id]) { sp.got[it.id] = 1; fresh++; } delete sp.miss[it.id]; } else sp.miss[it.id] = 1; }
+    sp.n = (sp.n || 0) + 1; if (timed) { sp.best = Math.max(prev, score); sp.combo = Math.max(sp.combo || 0, combo); } state.xp += 5 * fresh;
+    return { fresh, xp: 5 * fresh, prev, newBest: !!timed && score > prev, ach: E.achCheck(state, null) };
   };
   E.save = (state) => JSON.stringify(state);
   E.load = (s) => { try { const o = JSON.parse(s); return o && o.v === 1 ? o : null; } catch (e) { return null; } };

@@ -2,7 +2,7 @@
 (function () {
   const OC = window.OC, E = OC.Engine;
   const KEY = 'oncall_ed_save_v1';
-  let S = null; let tPrev = Infinity, lastDt = 0, lastSel = '', barPrev = null; let lastView = null; let snaps = []; let toastSeen = 0; let sceneSig = ''; let intro = null; let paper = null;
+  let S = null; let tPrev = Infinity, lastDt = 0, lastSel = '', barPrev = null; let lastView = null; let snaps = []; let toastSeen = 0; let sceneSig = ''; let intro = null; let paper = null; let quiz = null;
   const $ = (q) => document.querySelector(q);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -36,6 +36,12 @@
     dispoNote: ['「決定」不等於「轉出」:', 'Deciding is not leaving:'], waitBed: ['預計等待', 'expected wait'], pendingItems: ['未完成事項:負責人與追蹤時間', 'Outstanding items: owner and follow-up time'], noPending: ['目前沒有未完成事項', 'Nothing outstanding'],
     escQ: ['升級條件/返家注意事項(可複選)', 'Escalation criteria / return precautions (select all that apply)'], submit: ['提交', 'Submit'], doHandover: ['完成交班', 'Complete handover'],
     saveFix: ['上次沒打完的那一班資料讀不出來,已回到首頁;階級與通關紀錄都還在。', 'The unfinished shift could not be read, so you are back at the home screen. Your rank and cleared stages are kept.'],
+    spT: ['判讀快手', 'Speed Read'], spD: ['十張圖,影像 {s} 秒、心電圖 {e} 秒。連續答對有加成,答錯的下一輪會先出。', 'Ten images: {s} seconds each, {e} for ECGs. Streaks score extra; misses come back first next round.'],
+    spGo: ['限時挑戰', 'Timed'], spSlow: ['不限時', 'Untimed'], spAlbum: ['圖鑑', 'Album'], spBest: ['最佳', 'Best'], spN: ['第 {i}/{n} 張', '{i} of {n}'], spLoad: ['影像載入中…', 'Loading image…'],
+    spCombo: ['連對', 'Streak'], spRight: ['答對', 'Correct'], spWrong: ['答錯', 'Not this one'], spTime: ['時間到', 'Time is up'], spNext: ['下一張', 'Next'], spEnd: ['看成績', 'See result'], spAgain: ['再來一輪', 'Play again'],
+    spFull: ['十張全對!', 'All correct!'], spGood: ['好眼力', 'Sharp eye'], spMid: ['越來越準', 'Getting there'], spLow: ['再看一輪會更熟', 'Another round will help'], spFresh: ['新收集 {n} 張,+{x} 經驗值', '{n} new in your album, +{x} XP'],
+    spShare: ['複製成績', 'Copy result'], spHome: ['回首頁', 'Home'], spNo: ['影像載入不了,請連上網路再試。', 'The images could not load. Check your connection and try again.'], spNote: ['不計入門檻、升階或前後測。', 'Does not count toward gates, promotion or the tests.'],
+    spSim: ['程式繪製或 AI 產生的模擬影像,非真實病人影像。', 'Computer-drawn or AI-generated simulated images, not real patients.'],
     needDx: ['請先選擇工作診斷', 'Choose a working diagnosis first'], needDispo: ['請選擇動向', 'Choose a disposition'], needNext: ['請選擇下一步', 'Choose a next step'],
     fuWhen: ['追蹤時間', 'Follow-up time'], whenRes: ['結果回報時', 'When the result is back'], when15: ['15 分後', 'In 15 min'], when30: ['30 分後', 'In 30 min'], when60: ['60 分後', 'In 60 min'],
     keysQ: ['勾選你認為的關鍵發現(至少 3 項)', 'Select the findings you consider key (at least 3)'], nextQ: ['你建議的下一步', 'Your proposed next step'], noData: ['尚未取得任何資料', 'No data gathered yet'],
@@ -130,11 +136,11 @@
 
   /* ── 聲音(可關閉;所有訊息同時有畫面提示) ── */
   let actx = null;
-  function beep(kind) {
+  function beep(kind, n) {
     if (!S.sound) return;
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      const seq = { result: [[880, 0.08], [1175, 0.1]], alarm: [[990, 0.1], [990, 0.1], [990, 0.1]], arrive: [[660, 0.18], [880, 0.18], [660, 0.18]], event: [[520, 0.12]], consult: [[700, 0.07], [700, 0.07]], step: [[140, 0.03]], shift: [[523, 0.14], [659, 0.14], [784, 0.2]], triage: [[600, 0.1], [800, 0.1]] }[kind] || [[440, 0.05]];
+      const seq = { result: [[880, 0.08], [1175, 0.1]], alarm: [[990, 0.1], [990, 0.1], [990, 0.1]], arrive: [[660, 0.18], [880, 0.18], [660, 0.18]], event: [[520, 0.12]], consult: [[700, 0.07], [700, 0.07]], step: [[140, 0.03]], shift: [[523, 0.14], [659, 0.14], [784, 0.2]], triage: [[600, 0.1], [800, 0.1]], good: [[660 * Math.pow(1.0595, Math.min(n || 0, 10)), 0.07], [990 * Math.pow(1.0595, Math.min(n || 0, 10)), 0.12]], miss: [[220, 0.16]] }[kind] || [[440, 0.05]];
       let at = actx.currentTime;
       for (const [f, d] of seq) { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; o.type = kind === 'step' ? 'triangle' : 'sine'; g.gain.setValueAtTime(0.06, at); g.gain.exponentialRampToValueAtTime(0.001, at + d); o.connect(g).connect(actx.destination); o.start(at); o.stop(at + d); at += d + 0.04; }
     } catch (e) { /* 無聲也可完整遊玩 */ }
@@ -180,6 +186,44 @@
     return `<div class="daily ${today && today.pass ? 'done' : ''}"><div class="dl"><div class="small">📅 ${t('dailyT')} ${chip(st.rank.toUpperCase(), 'rk')}</div><b>${T(c.cc)}</b><div class="small">${today ? (today.pass ? '✓ ' + t('dailyDone') : t('dailyTried')).replace('{s}', today.score) : t('dailyD')}</div></div>
       <div class="dr"><div class="streak" title="${tp('streakT')}">🔥 ${t('streakL').replace('{n}', '<b>' + n + '</b>')}<span class="dots" aria-hidden="true">${dots}</span></div><button class="${today && today.pass ? '' : 'pri'}" data-a="pickStage" data-id="${id}" ${busy ? 'disabled' : ''}>${today ? t('dailyAgain') : '▶ ' + t('start')}</button></div></div>`;
   }
+  const confHtml = () => `<div class="confetti" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37 + 11) % 100}%;background:${['#ffd166', '#ef476f', '#06d6a0', '#118ab2', '#f78c6b'][i % 5]};animation-delay:${(i % 9) * 0.07}s;--r:${(i * 53) % 360}deg"></i>`).join('')}</div>`;
+  /* ── 判讀快手 ── 狀態只在記憶體裡,重新整理就回首頁;成績與圖鑑存在 S.speed */
+  const testBusy = () => !!(S.shift && (E.stage(S.shift.stage) || {}).test);
+  const spSec = (kind) => E.speedSec(kind, S.lang === 'both');
+  function speedCard() {
+    const sp = S.speed || {}, n = E.speedPool().length, g = E.speedGot(S), busy = testBusy();
+    return `<div class="daily speedc"><div class="dl"><div class="small">⚡ ${t('spT')}${sp.best ? ` · ${t('spBest')} <b class="in">${sp.best}</b>` : ''}</div><div>${t('spD').replace(/\{s\}/g, spSec()).replace(/\{e\}/g, spSec('ecg'))}</div><div class="album"><span class="small">🖼️ ${t('spAlbum')} ${g}/${n}</span><span class="abar" aria-hidden="true"><i style="width:${Math.round((100 * g) / n)}%"></i></span></div></div>
+      <div class="dr"><button data-a="speedGo" data-m="slow" ${busy ? 'disabled' : ''}>${t('spSlow')}</button><button class="pri" data-a="speedGo" data-m="timed" ${busy ? 'disabled' : ''}>⚡ ${t('spGo')}</button></div></div>`;
+  }
+  function speedStop() { if (quiz) clearTimeout(quiz.timer); quiz = null; }
+  /* 圖載入完才開始計時;載入失敗(離線)就跳過這一張 */
+  function speedLoad() {
+    const q = quiz; if (!q) return; if (q.i >= q.ids.length) return speedDone(); q.phase = 'load'; q.key = 'sp' + Math.random(); q.pick = null; const id = q.ids[q.i];
+    const go = () => { if (quiz !== q || q.phase !== 'load') return; q.phase = 'ask'; q.limit = spSec(OC.VIS[id].kind) * 1000; q.t0 = Date.now(); if (q.timed) q.timer = setTimeout(() => { if (quiz === q) speedAnswer(null); }, q.limit); render(); };
+    const bad = () => { if (quiz !== q || q.phase !== 'load') return; q.ids.splice(q.i, 1); if (!q.ids.length) { S.ui.screen = 'home'; render(); return flash(t('spNo')); } speedLoad(); };
+    if (!(OC.VIS_RASTER || []).includes(id)) return go();
+    const im = new Image(); im.onload = go; im.onerror = bad; im.src = 'assets/vis/' + id + '.webp'; setTimeout(() => { if (quiz === q && q.phase === 'load' && q.ids[q.i] === id) render(); }, 250);
+  }
+  function speedAnswer(pick) {
+    const q = quiz; if (!q || q.phase !== 'ask') return; clearTimeout(q.timer); const id = q.ids[q.i], ok = pick === OC.VIS[id].ans; q.pick = pick; q.ok = ok; q.combo = ok ? q.combo + 1 : 0; q.top = Math.max(q.top, q.combo);
+    q.pts = E.speedPts(ok, q.timed, 1 - (Date.now() - q.t0) / q.limit, q.combo); q.score += q.pts; q.log.push({ id, ok, pick }); q.phase = 'show'; beep(ok ? 'good' : 'miss', q.combo); render(); const b = document.querySelector('[data-a="speedNext"]'); if (b) b.focus({ preventScroll: true });
+  }
+  function speedDone() { const q = quiz; q.phase = 'end'; q.res = E.speedEnd(S, q.log, q.timed, q.score, q.top); const good = q.log.length && q.log.every((x) => x.ok); q.conf = !!(q.res.newBest || good || q.res.ach.length); if (q.conf) beep('shift'); render(); q.conf = false; window.scrollTo(0, 0); }
+  const speedGrid = (q) => q.log.map((x) => (x.ok ? '🟩' : x.pick ? '🟥' : '⬛')).join('');
+  function speedScreen() {
+    const q = quiz; if (q.phase === 'end') {
+      const ok = q.log.filter((x) => x.ok).length, n = q.log.length, r = q.res; const word = ok === n ? (n === E.SPEED.N ? 'spFull' : 'spGood') : ok >= n * 0.8 ? 'spGood' : ok >= n * 0.5 ? 'spMid' : 'spLow';
+      return `<div class="speed">${q.conf ? confHtml() : ''}<div class="hero"><div class="small">⚡ ${t('spT')} · ${t(q.timed ? 'spGo' : 'spSlow')}</div><h1>${t(word)}</h1><div class="spscore"><b>${q.score}</b> ${t('pts')}${r.newBest ? ` ${chip(t('newBest'), 'ok')}` : q.timed ? ` <span class="small">${t('spBest')} ${S.speed.best}</span>` : ''}</div><div class="spgrid" role="img" aria-label="${esc(tp('spRight'))} ${ok}/${n}">${speedGrid(q)}</div>
+        <p>${t('spRight')} ${ok}/${n} · 🔥 ${t('spCombo')} ${q.top}${r.fresh ? ` · 🖼️ ${t('spFresh').replace(/\{n\}/g, r.fresh).replace(/\{x\}/g, r.xp)}` : ''}</p>${r.ach.map((id) => { const a = E.ACH.find((x) => x.id === id); return `<span class="achchip">${a.ic} ${T(a.n)}</span>`; }).join(' ')}</div>
+        <div class="btnrow"><button class="pri big" data-a="speedGo" data-m="${q.timed ? 'timed' : 'slow'}">🔁 ${t('spAgain')}</button><button data-a="speedShare">📋 ${t('spShare')}</button><button data-a="home">${t('spHome')}</button></div>
+        <div class="card"><ul class="gl">${q.log.map((x) => `<li class="${x.ok ? 'ok' : 'bad'}"><span class="mk">${x.ok ? '✓' : '✗'}</span><div><span class="small">${T(OC.VKIND[OC.VIS[x.id].kind])}</span><br>${T(OC.VLAB[OC.VIS[x.id].ans])}</div></li>`).join('')}</ul><p class="small">${t('spSim')} ${t('spNote')}</p></div></div>`; }
+    const id = q.ids[q.i], V = OC.VIS[id], done = q.phase === 'show', el = q.phase === 'ask' ? Date.now() - q.t0 : 0;
+    const hud = `<div class="sphud"><span>${t('spN').replace(/\{i\}/g, q.i + 1).replace(/\{n\}/g, q.ids.length)}</span><span class="spc ${q.combo >= 2 ? 'hot' : ''}">🔥 ${t('spCombo')} ${q.combo}</span><b class="sps">${q.score}</b></div>${q.timed ? `<div class="sptime" aria-hidden="true">${q.phase === 'ask' ? `<i style="animation-duration:${q.limit}ms;animation-delay:-${el}ms"></i>` : ''}</div>` : ''}`;
+    if (q.phase === 'load') return `<div class="speed">${hud}<div class="vcard spcard"><p class="spload" role="status">${t('spLoad')}</p></div></div>`;
+    const opts = OC.visOptions(id, q.key).map((k, i) => (done ? `<div class="vopt ${k === V.ans ? 'right' : k === q.pick ? 'wrong' : ''}"><i>${k === V.ans ? '✓' : k === q.pick ? '✗' : ''}</i>${T(OC.VLAB[k])}</div>` : `<button class="vopt" data-a="speedPick" data-pick="${k}"><i class="spk1" aria-hidden="true">${i + 1}</i>${T(OC.VLAB[k])}</button>`)).join('');
+    return `<div class="speed">${hud}<div class="vcard spcard k-${V.kind}" tabindex="-1" role="group" aria-label="${esc(tp('spT') + ' · ' + Tp(OC.VKIND[V.kind]))}"><div class="vimg" data-a="vzoom" role="button" tabindex="0" aria-label="${esc(tp('vzoom'))}">${V.draw(done)}</div>
+      <div class="vbody">${done ? `<div class="spres"><p class="vres ${q.ok ? 'ok' : 'bad'}" role="status">${q.ok ? '✓ ' + t('spRight') + ' <b class="pop">+' + q.pts + '</b>' : '✗ ' + t(q.pick ? 'spWrong' : 'spTime')}</p><button class="pri" data-a="speedNext">${t(q.i + 1 < q.ids.length ? 'spNext' : 'spEnd')} →</button></div>` : `<p class="vq">${t('readQ')}</p>`}<div class="vopts">${opts}</div></div></div></div>`;
+  }
   /* 急診常見病例選單:直接點選一床快診裡的急診常見病例(不看階級)。按鈕只寫主訴,不透露診斷。 */
   function commonCard() {
     const q = E.commonStages(); if (!q.length) return ''; const busy = !!(S.shift && (E.stage(S.shift.stage) || {}).test);   // 前後測進行中不讓人從這裡換題,免得測驗被蓋掉
@@ -197,7 +241,7 @@
       const btn = lock ? `<button disabled>${t('locked')}</button>` : cur ? `<button class="pri" data-a="resume">${t('resume')}</button>` : `<button class="${done ? '' : 'pri'}" data-a="startStage" data-id="${st.id}">${done ? t('replay') : t('start')}</button>`;
       return `<div class="stage ${lock ? 'lock' : ''} ${st.kind} ${st.free ? 'feat' : ''}"><div class="sh">${chip(st.rank.toUpperCase(), 'rk')} ${st.free ? chip(t('firstShift'), 'exam') : chip(st.kind === 'exam' ? t('exam') : t('practice'), st.kind)} ${done ? chip(t('cleared'), 'ok') : ''}${(S.best || {})[st.id] ? `<span class="stars s${S.best[st.id].stars}" title="${t('bestL')} ${S.best[st.id].score}">${starStr(S.best[st.id].stars)} <small>${S.best[st.id].score}</small></span>` : ''}</div><h3>${T(st.n)}</h3><p>${T(st.d)}</p>${btn}</div>`;
     }).join('');
-    return `<div class="home"><div class="hero"><h1>${T(U.title)}</h1><p class="lead">${t('intro')}</p><p class="small">${t('fictional')}</p></div>${contCard()}${dailyCard()}${commonCard()}
+    return `<div class="home"><div class="hero"><h1>${T(U.title)}</h1><p class="lead">${t('intro')}</p><p class="small">${t('fictional')}</p></div>${contCard()}${dailyCard()}${speedCard()}${commonCard()}
       <div class="howto"><b>${t('howT')}</b><ol><li>${t('how1')}</li><li>${t('how2')}</li><li>${t('how3')}</li></ol></div>
       <div class="ladder">${ladder}</div><p class="small">${t('rank')}:<b>${T(OC.RANKS[S.rank])}</b> · ${t('xp')}:<b>${S.xp}</b> · ${t('examNote')}</p>
       <div class="stages">${cards}</div>
@@ -667,7 +711,7 @@
     else if (fail) btns.push(`<button class="pri big" data-a="startStage" data-id="${st.id}">${t('newCase')}</button>`);
     btns.push(`<button data-a="home">${t('backHome')}</button>`);
     const ph = D.phr.filter((p) => p.k !== 'chart').map((p, i) => `<li><button class="spk" data-a="speak" data-i="${i}" aria-label="${tp('speak')}">▶</button><div><span class="who k-${p.k}">${p.k === 'dr' ? 'Dr' : p.k === 'emt' ? 'EMT' : p.k === 'fam' ? 'Family' : p.k === 'res' ? 'Trainee' : 'Patient'}</span> <span class="enl">${esc(p.en)}</span><div class="zhl">${esc(p.zh)}</div></div></li>`).join('');
-    const conf = confPending ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37 + 11) % 100}%;background:${['#ffd166', '#ef476f', '#06d6a0', '#118ab2', '#f78c6b'][i % 5]};animation-delay:${(i % 9) * 0.07}s;--r:${(i * 53) % 360}deg"></i>`).join('')}</div>` : ''; confPending = false;
+    const conf = confPending ? confHtml() : ''; confPending = false;
     return `<div class="debrief">${conf}<div class="hero ${D.pass ? 'ok' : 'bad'}"><h1>${t('debrief')}:${T(st.n)}</h1><p class="lead">${chip(D.pass ? t('pass') : t('retake'), D.pass ? 'ok big' : 'bad big')} ${st.kind === 'exam' ? chip(t('exam'), 'exam') + ' ' + t('variant') + ' ' + 'ABC'[D.variant] : chip(t('practice'), 'practice')} · ${t('xp')} +${D.xp}</p>
       ${D.score != null && st.kind !== 'test' ? `<div class="scorebox"><span class="stars big s${D.stars}">${starStr(D.stars)}</span><span class="scnum"><b>${D.score}</b> ${t('pts')}</span><span class="small">${D.prevBest ? t('bestL') + ' ' + Math.max(D.prevBest.score, D.score) + (D.score > D.prevBest.score ? ' · 🎉 ' + t('newBest') + ' +' + (D.score - D.prevBest.score) : '') : ''}${D.stars < 3 ? ' · ' + (D.pass ? t('to3').replace('{n}', Math.max(1, 90 - D.score)) : t('to3fail')) : ''}</span></div>` : ''}${D.promoted ? `<p class="promo"><svg viewBox="-30 -90 60 95" class="mini">${OC.chibi(0, 0, { role: 'doctor', style: 'short', expr: 'happy', cls: 'hop' })}</svg>${t('promoted')} <b>${T(OC.RANKS[D.promoted])}</b></p>` : ''}${cmd}${reply}${(D.ach || []).length ? `<div class="achnew"><b>🏆 ${t('achNew')}</b>${D.ach.map((id) => { const a = E.ACH.find((x) => x.id === id); return `<span class="achchip">${a.ic} ${T(a.n)}</span>`; }).join('')}</div>` : ''}<div class="btnrow">${btns.join('')}</div></div>${beds}
       <div class="card"><h3>${t('phrases')}</h3><div class="btnrow"><button data-a="toggleZh">${t('showZh')}</button></div><ul class="plain phr ${S.ui.hideZh ? 'hidezh' : ''}">${ph}</ul></div></div>`;
@@ -705,7 +749,7 @@
   }
   /* ── 繪製 ── */
   function render() {
-    const scr = S.ui.screen === 'shift' && !S.shift ? (S.debrief ? 'debrief' : 'home') : S.ui.screen; S.ui.screen = scr;
+    const scr = S.ui.screen === 'shift' && !S.shift ? (S.debrief ? 'debrief' : 'home') : S.ui.screen === 'speed' && !quiz ? 'home' : S.ui.screen; S.ui.screen = scr; if (scr !== 'speed' && quiz) speedStop();
     if (S.shift && S.shift !== preShift) { preShift = S.shift; preloadShift(); }
     document.documentElement.lang = S.lang === 'en' ? 'en' : 'zh-Hant';
     /* 重畫前記下鍵盤焦點在哪個按鈕,重畫後放回去(不然每按一次焦點就掉回頁首,用 Tab 鍵操作的人要重新找) */
@@ -718,7 +762,7 @@
     if (OC.Music) { OC.Music.set(!!S.music); OC.Music.mode(urgentNow(scr) ? 'urgent' : 'calm'); }
     const main = $('#main'); const keep = scr === 'shift' && main.querySelector('#panel') ? main.querySelector('#panel').scrollTop : 0;
     const oldScene = scr === 'shift' ? main.querySelector('#scene svg') : null; const sig = scr === 'shift' ? OC.sceneSig(S) : '';
-    main.innerHTML = scr === 'home' ? home() : scr === 'debrief' ? debrief() : scr === 'teacher' ? teacher() : scr === 'test' ? testScreen() : shiftScreen();
+    main.innerHTML = scr === 'home' ? home() : scr === 'debrief' ? debrief() : scr === 'teacher' ? teacher() : scr === 'test' ? testScreen() : scr === 'speed' ? speedScreen() : shiftScreen();
     if (scr === 'shift') {
       const holder = main.querySelector('#scene');
       if (oldScene && sig === sceneSig) holder.appendChild(oldScene); else holder.innerHTML = OC.scene(S, window.t);
@@ -798,6 +842,9 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
     offDuty: () => { (S.stats = S.stats || {}).contNight = (S.stats || {}).contNight || false; S.ui.screen = 'home'; },
     og: (d) => { const og = S.ui.og || (S.ui.og = {}); og[d.k] = !og[d.k]; },
     view: (d) => { S.ui.view = d.uid != null ? { bed: curBed(), uid: +d.uid } : { bed: curBed(), pe: d.pe }; },
+    speedGo: (d) => { if (testBusy()) return; speedStop(); quiz = { ids: E.speedRound(S), i: 0, timed: d.m !== 'slow', score: 0, combo: 0, top: 0, log: [], phase: 'load' }; S.ui.view = null; S.ui.screen = 'speed'; quiz.ids.forEach((id) => { if (OC.VIS_RASTER.includes(id)) getImg('assets/vis/' + id + '.webp'); }); speedLoad(); window.scrollTo(0, 0); return 'norender'; },
+    speedPick: (d) => { speedAnswer(d.pick); return 'norender'; }, speedNext: () => { if (quiz && quiz.phase === 'show') { quiz.i++; speedLoad(); } return 'norender'; },
+    speedShare: () => { const q = quiz; if (!q || q.phase !== 'end') return 'norender'; const s = `${Tp(U.title)} ⚡ ${tp('spT')}\n${q.score} ${tp('pts')} · ${q.log.filter((x) => x.ok).length}/${q.log.length}\n${speedGrid(q)}\n${location.origin}${location.pathname}`; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(() => flash(t('copied')), () => flash(esc(s))); else flash(esc(s)); return 'norender'; },
     vzoom: () => { const el = document.querySelector('.vimg'); if (el) { const z = el.classList.toggle('zoom'); if (z) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; } return 'norender'; },
     viewOff: () => { const vw = S.ui.view; S.ui.view = null; if (vw && vw.uid != null) { const o = E.bed(S, vw.bed).orders.find((x) => x.uid === vw.uid); if (o && o.seen) autoNext(); } }, noop: () => 'norender',
     read: (d) => { const vw = S.ui.view; if (!vw) return; if (vw.uid != null) act({ type: 'see', bed: vw.bed, uid: vw.uid, read: d.pick }); else act({ type: 'read', bed: vw.bed, pe: vw.pe, pick: d.pick }); beep('result');
@@ -904,6 +951,7 @@ skipBed: () => { // 把時鐘推到這一床下一筆結果或會診回覆回來
   function onClick(ev) { const el = ev.target.closest('[data-a]'); if (!el || el.disabled) return; if (!H[el.dataset.a]) return; run(el.dataset.a, el.dataset); }
   /* 鍵盤快捷鍵(值班畫面,且焦點不在輸入欄位時) */
   function onKey(ev) {
+    if (S.ui.screen === 'speed' && quiz && quiz.phase === 'ask' && !ev.repeat && !ev.ctrlKey && !ev.metaKey && !ev.altKey && '1234'.includes(ev.key) && ev.key.length === 1) { const b = document.querySelectorAll('[data-a="speedPick"]')[+ev.key - 1]; if (b) { ev.preventDefault(); b.click(); } return; }
     if (!S.shift || S.ui.screen !== 'shift' || S.ui.view || ev.ctrlKey || ev.metaKey || ev.altKey) return; if (intro === S.shift.stage || paper === S.shift.stage) return;   /* 開場卡或紙上演練開著時,快捷鍵不動到後面的畫面 */ const tg = ev.target; if (tg && tg.matches && tg.matches('input,select,textarea')) return;
     const k = ev.key.toLowerCase(); const press = (sel) => { const el = document.querySelector(sel); if (el && !el.disabled) { ev.preventDefault(); el.click(); } };
     if (ev.key.toLowerCase() === 'a') return press('.left .btnrow [data-a="autoNav"]');

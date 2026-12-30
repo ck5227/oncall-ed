@@ -1067,6 +1067,21 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(['csvout', 'batch', 'versheet', 'grokq'].every((id) => new RegExp('id="' + id + '"[^>]*aria-label=').test(ui5)), '四個沒有標籤的輸入框補上給報讀軟體的名稱');
   }
 
+  log('\n【測試 58】判讀快手:出題、計分、圖鑑、和前後測隔開');
+  { const pool = E.speedPool(); const tc = new Set(); OC.stages.forEach((st) => { if (st.test || st.kind === 'test') st.beds.forEach((b) => tc.add(b.c)); }); const inTest = new Set(); tc.forEach((c) => JSON.stringify(OC.cases[c]).replace(/"v":"([a-z_0-9]+)"/g, (m, id) => { inTest.add(id); return m; }));
+    ok(pool.length === 20 && tc.size === 16 && pool.every((id) => !inTest.has(id)) && !pool.includes('e_hyperk2'), '題庫 20 張,16 個前後測病例指定的圖都不出,要跟前一張比較的圖也不出');
+    ok(pool.every((id) => { const o = OC.visOptions(id, 'k'); return o.length === 4 && new Set(o).size === 4 && o.includes(OC.VIS[id].ans) && o.every((k) => OC.VLAB[k] && OC.VLAB[k][0] && OC.VLAB[k][1]); }), '每張四個不同的選項,含正確答案,都有中英文');
+    const X = E.newGame(); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const r1 = E.speedRound(X, rnd); ok(r1.length === 10 && new Set(r1).size === 10, '一輪 10 張不重複');
+    ok(E.speedPts(false, true, 1, 0) === 0 && E.speedPts(true, true, 1, 1) === 150 && E.speedPts(true, true, 0, 3) === 140 && E.speedPts(true, true, 0, 99) === 200 && E.speedPts(true, false, 1, 9) === 100, '計分:答錯 0;答對 100 加剩餘時間(最多 50)與連對(最多 100);不限時固定 100');
+    ok(E.speedSec('us', false) === 20 && E.speedSec('ecg', false) === 30 && E.speedSec('ecg', true) === 40, '影像 20 秒、心電圖 30 秒,對照模式各多 10 秒');
+    const prog0 = X.prog, rank0 = X.rank, hist0 = X.history.length; const e1 = E.speedEnd(X, r1.map((id, i) => ({ id, ok: i >= 3 })), true, 900, 7); ok(e1.fresh === 7 && X.xp === 35 && e1.newBest && X.speed.best === 900 && e1.ach.includes('combo5') && E.speedGot(X) === 7, '收集 7 張、+35 經驗值、記最佳分數、拿到「連對五張」');
+    ok(X.prog === prog0 && X.rank === rank0 && X.history.length === hist0 && !X.best, '不影響階級、進度、通關紀錄');
+    const r2 = E.speedRound(X, rnd); ok(r1.slice(0, 3).every((id) => r2.includes(id)) && r2.filter((id) => X.speed.got[id]).length === 0, '上一輪答錯的三張這一輪都會出,其餘先出沒答對過的');
+    const e2 = E.speedEnd(X, r1.slice(3).map((id) => ({ id, ok: true })), true, 500, 2); ok(e2.fresh === 0 && e2.xp === 0 && !e2.newBest && X.speed.best === 900, '重複答對不再給經驗值;分數較低不改最佳');
+    const e3 = E.speedEnd(X, pool.map((id) => ({ id, ok: true })), false, 5000, 20); ok(e3.ach.includes('album') && X.speed.best === 900 && X.speed.combo === 7 && !Object.keys(X.speed.miss).length, '收齊拿到「圖鑑收齊」;不限時不列入最佳分數與連對紀錄');
+    const Y = E.load(E.save(X)); ok(E.speedGot(Y) === 20, '圖鑑存得下、讀得回');
+  }
+
   log('\n【測試 50】AI 模擬影像接到正確病例(臨床教師 2026-12-22、12-23 同意)');
   {
     const C = OC.cases, ai = Object.keys(OC.VIS).filter((k) => OC.VIS[k].ai).sort();
