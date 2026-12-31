@@ -210,7 +210,7 @@
 
   /* R 考核 A:輕症床 1 = 高血鉀報告回來 */
   OC.cases.l_hyperk = {
-    fam: 'misc', age: 70, sex: 'M', arrive: 'walk', cc: ['全身無力 1 天(白班抽血待報告)', 'Generalized weakness for 1 day (labs pending from day shift)'],
+    fam: 'misc', age: 70, sex: 'M', arrive: 'walk', cc: ['全身無力 1 天(前一班抽血待報告)', 'Generalized weakness for 1 day (labs pending from the previous shift)'],
     triage: { lv: 3, why: ['無力,生命徵象穩定', 'Weakness, stable vital signs'] },
     pre: { orders: [['chem', -38]], hx: ['chart'] },
     course: [{ v: { sbp: 152, dbp: 86, hr: 58, rr: 18, spo2: 97, t: 36.5, gcs: 15, pain: 0 } },
@@ -235,7 +235,7 @@
       tx: [
         { l: ['簽收鉀離子報告後完成心電圖', 'ECG obtained once the potassium result is acknowledged'], w: { done: ['seen:chem', 'ecg'] }, src: 'R10', why: ['心電圖決定是否需要立即穩定心肌', 'The ECG decides whether membrane stabilization is needed now'] },
         { l: ['靜脈鈣劑(心電圖有變化)', 'IV calcium (ECG changes present)'], w: { done: 'ca_gluc' }, src: 'R10', why: ['穩定心肌細胞膜', 'Stabilizes the cardiac membrane'] },
-        { l: ['使鉀離子移入細胞(insulin+葡萄糖)', 'Potassium shifted into cells (insulin + dextrose)'], w: { done: 'insulin_glu' }, src: 'R10', why: ['鈣不會降低血鉀', 'Calcium does not lower potassium'] },
+        { l: ['使鉀離子移入細胞(insulin+葡萄糖)', 'Potassium shifted into cells (insulin + dextrose)'], w: { done: 'insulin_glu' }, src: 'R10', why: ['鈣不會降低血鉀。治療前血糖 <126 mg/dL 時,insulin 後要密切測血糖,可考慮續滴 10% 葡萄糖', 'Calcium does not lower potassium. If pre-treatment glucose is <126 mg/dL, monitor glucose closely after insulin and consider a 10% dextrose infusion'] },
         { l: ['聯絡腎臟科安排透析', 'Nephrology contacted for dialysis'], w: { done: 'consult:nephro' }, src: 'R10', why: ['末期腎病的確定治療', 'Definitive treatment in ESRD'] }
       ],
       re: [{ l: ['給鈣後重做心電圖或已上監測', 'ECG repeated after calcium, or monitoring in place'], w: { or: [{ re: { what: 'ecg', after: ['ca_gluc'] } }, { done: ['monitor', 'ca_gluc'] }] }, src: 'R10', why: ['鈣的效果僅 30–60 分鐘', 'Calcium lasts only 30–60 minutes'] }],
@@ -251,7 +251,7 @@
     pre: { orders: [['ketorolac', -30], ['ua', -45], ['pocus', -25], ['chem', -50]], hx: ['hpi'], seen: ['chem'] },
     course: [{ v: { sbp: 132, dbp: 80, hr: 82, rr: 16, spo2: 99, t: 36.7, gcs: 15, pain: 2 } }],
     hx: [
-      h('hpi', 'chart', ['查閱:白班紀錄', 'Review: day-shift notes'], ['突發左腰痛放射至鼠蹊,無發燒;Cr 0.9;已給 ketorolac。', 'Sudden left flank pain radiating to the groin, no fever; Cr 0.9; ketorolac given.'], { k: 1 }),
+      h('hpi', 'chart', ['查閱:前一班紀錄', 'Review: previous-shift notes'], ['突發左腰痛放射至鼠蹊,無發燒;Cr 0.9;已給 ketorolac。', 'Sudden left flank pain radiating to the groin, no fever; Cr 0.9; ketorolac given.'], { k: 1 }),
       h('now', 'pt', ['現在還痛嗎?有發燒或尿不出來嗎?', 'How is the pain now? Any fever or trouble urinating?'], ['好很多了,剩一點點酸。沒有發燒,小便正常。', 'Much better, just a little ache left. No fever, and I\'m peeing fine.'], { k: 1 })
     ],
     pe: { back: [{ f: ['左側腎區輕度敲痛', 'Mild left CVA tenderness'], abn: 1 }], abd: [{ f: ['腹部柔軟,無壓痛,無搏動性腫塊', 'Soft, non-tender, no pulsatile mass'], k: 1 }] },
@@ -330,7 +330,7 @@
     pre: { orders: [['ecg', -118], ['trop', -110], ['trop', -42]], hx: ['hpi'], seen: ['ecg', 'trop'] },
     course: [{ v: { sbp: 136, dbp: 82, hr: 78, rr: 16, spo2: 98, t: 36.5, gcs: 15, pain: 0 } }],
     hx: [
-      h('hpi', 'chart', ['查閱:白班紀錄', 'Review: day-shift notes'], ['休息時胸悶 20 分鐘,到院已緩解。第一次 hs-cTnT 18 ng/L,ECG 無 ST 變化。高血壓、抽菸。無 aspirin 過敏、無出血病史。', 'Twenty minutes of chest tightness at rest, resolved on arrival. First hs-cTnT 18 ng/L; ECG without ST changes. Hypertension, smoker. No aspirin allergy, no bleeding history.'], { k: 1 }),
+      h('hpi', 'chart', ['查閱:前一班紀錄', 'Review: previous-shift notes'], ['休息時胸悶 20 分鐘,到院已緩解。第一次 hs-cTnT 18 ng/L,ECG 無 ST 變化。高血壓、抽菸。無 aspirin 過敏、無出血病史。', 'Twenty minutes of chest tightness at rest, resolved on arrival. First hs-cTnT 18 ng/L; ECG without ST changes. Hypertension, smoker. No aspirin allergy, no bleeding history.'], { k: 1 }),
       h('now', 'pt', ['現在還會悶嗎?', 'Any tightness now?'], ['現在不會。醫生,我可以回家了嗎?', 'Not now. Doctor, can I go home?'])
     ],
     pe: { heart: [{ f: ['心律規則,無雜音', 'Regular rhythm, no murmur'] }], chest: [{ f: ['呼吸音清晰', 'Clear breath sounds'] }] },
@@ -363,18 +363,18 @@
     course: [{ v: { sbp: 118, dbp: 72, hr: 108, rr: 24, spo2: 93, t: 36.8, gcs: 15, pain: 0 } },
       { w: { since: { ids: ['steroid'], m: 5 }, re: { what: 'neb', afterT: 40 } }, v: { hr: 96, rr: 18, spo2: 97 } }],
     hx: [
-      h('hpi', 'chart', ['查閱:白班紀錄', 'Review: day-shift notes'], ['已知氣喘,感冒後喘 1 天;已給支氣管擴張劑吸入一次,尚未給類固醇。', 'Known asthma, wheezy for 1 day after a cold; one bronchodilator nebulizer given, no steroid yet.'], { k: 1 }),
+      h('hpi', 'chart', ['查閱:前一班紀錄', 'Review: previous-shift notes'], ['已知氣喘,感冒後喘 1 天;已給支氣管擴張劑吸入一次,尚未給類固醇。', 'Known asthma, wheezy for 1 day after a cold; one bronchodilator nebulizer given, no steroid yet.'], { k: 1 }),
       h('now', 'pt', ['吸完藥有比較好嗎?', 'Any better after the nebulizer?'], ['有好一點點,可是講話還是會喘。', 'A little, but I still get breathless when I talk.'], { k: 1 })
     ],
     pe: { chest: [{ f: ['雙側瀰漫性喘鳴,呼氣延長,使用呼吸輔助肌', 'Diffuse bilateral wheeze, prolonged expiration, accessory muscle use'], abn: 1, k: 1 }, { w: { since: { ids: ['steroid'], m: 5 }, re: { what: 'neb', afterT: 40 } }, f: ['喘鳴明顯減少,可完整說話', 'Much less wheeze; speaking in full sentences'] }] },
     res: {}, dxOpts: ['asthma', 'pneumonia', 'ptx', 'pe', 'anxiety'],
-    esc: [{ id: 'ret', ok: 1, t: ['喘加劇、講話不成句或吸入劑 4 小時內需重複使用 → 立即回診', 'Worsening wheeze, unable to speak in sentences, or needing the inhaler again within 4 hours → return at once'] }, { id: 'ster', ok: 1, t: ['完成口服類固醇療程並門診追蹤', 'Complete the oral steroid course and attend follow-up'] }, { id: 'stop', ok: 0, t: ['不喘就可以自行停用所有藥物', 'Stop all medication once the wheeze is gone'] }],
+    esc: [{ id: 'ret', ok: 1, t: ['喘加劇、講話不成句或吸入劑 4 小時內需重複使用 → 立即回診', 'Worsening wheeze, unable to speak in sentences, or needing the inhaler again within 4 hours → return at once'] }, { id: 'ster', ok: 1, t: ['完成口服類固醇療程,出院就開始或續用含 ICS 的吸入藥,並於 2–7 天內門診追蹤', 'Complete the oral steroid course, start or continue an ICS-containing inhaler at discharge, and attend follow-up within 2–7 days'] }, { id: 'stop', ok: 0, t: ['不喘就可以自行停用所有藥物', 'Stop all medication once the wheeze is gone'] }],
     sbar: ['26 歲女性氣喘發作,第一次吸藥後仍喘;再吸一次並給類固醇後 SpO₂ 97%、可完整說話,可返家追蹤。', '26-year-old woman with an asthma attack, still wheezy after the first nebulizer. After a second nebulizer and steroid: SpO₂ 97%, speaking in full sentences, fit for discharge with follow-up.'],
     rules: {
       dx: { core: ['asthma'], syn: [], must: [] },
       tx: [
         { l: ['再給一次支氣管擴張劑', 'Repeat bronchodilator given'], w: { re: { what: 'neb', afterT: 40 } }, src: 'R15', why: ['第一次後反應不完全', 'Incomplete response to the first dose'] },
-        { l: ['給予全身性類固醇', 'Systemic corticosteroid given'], w: { done: 'steroid' }, src: 'R15', why: ['急性發作皆應及早給予', 'Should be given early in all exacerbations'] }
+        { l: ['給予全身性類固醇', 'Systemic corticosteroid given'], w: { done: 'steroid' }, src: 'R15', why: ['除最輕微的發作外都應及早給(1 小時內)。類固醇至少 4 小時才見效,眼前的好轉來自吸入藥', 'Give early (within 1 hour) in all but the mildest exacerbations. Steroids take at least 4 hours to work; the early improvement comes from the bronchodilator'] }
       ],
       re: [{ l: ['再次治療後回床邊確認反應', 'Response confirmed at the bedside after repeat treatment'], w: { re: { what: ['vit', 'pe:chest'], after: ['steroid'] } }, src: 'R15', why: ['動向取決於治療後狀態', 'Disposition depends on the post-treatment state'] }],
       resp: [{ w: { since: { ids: ['steroid'], m: 5 }, re: { what: 'neb', afterT: 40 } }, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],

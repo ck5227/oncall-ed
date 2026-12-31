@@ -133,11 +133,11 @@
       { id: 'cxr_only', t: ['照胸部 X 光,正常就可以回家', 'Chest X-ray; discharge if normal'] },
       { id: 'scope', t: ['安排胃鏡排除逆流', 'Arrange endoscopy to rule out reflux'] }
     ],
-    sbar: ['34 歲女性,長途飛行後 5 天突發吸氣性胸痛與喘,SpO₂ 91%、心搏 118,呼吸音清晰,右小腿腫痛,使用口服避孕藥;高度懷疑肺栓塞,建議 CT 肺動脈攝影。',
-      '34-year-old woman with sudden pleuritic chest pain and dyspnea 5 days after a long-haul flight; SpO₂ 91%, HR 118, clear lungs, right calf swelling, on an oral contraceptive. High suspicion for pulmonary embolism; I suggest CT pulmonary angiography.'],
+    sbar: ['34 歲女性,長途飛行後 5 天突發吸氣性胸痛與喘,SpO₂ 91%、心搏 118,呼吸音清晰,右小腿腫痛,使用口服避孕藥;高度懷疑肺栓塞,建議 CT 肺動脈攝影,並請示等影像時是否先抗凝。',
+      '34-year-old woman with sudden pleuritic chest pain and dyspnea 5 days after a long-haul flight; SpO₂ 91%, HR 118, clear lungs, right calf swelling, on an oral contraceptive. High suspicion for pulmonary embolism; I suggest CT pulmonary angiography, and would like to ask about starting anticoagulation while we wait.'],
     rules: {
       dx: { core: ['pe'], syn: ['s_cp'], must: ['pe'] },
-      tx: [{ l: ['提出正確的下一步:給氧、ECG、依臨床機率安排 CTPA', 'Proposes the right next step: oxygen, ECG, CTPA guided by clinical probability'], w: { next: ['ctpa'] }, src: 'R13', why: ['臨床機率高時不以 X 光正常排除肺栓塞', 'With high clinical probability, a normal chest X-ray does not exclude PE'] }],
+      tx: [{ l: ['提出正確的下一步:給氧、ECG、依臨床機率安排 CTPA', 'Proposes the right next step: oxygen, ECG, CTPA guided by clinical probability'], w: { next: ['ctpa'] }, src: 'R13', why: ['臨床機率高時不以 X 光正常排除肺栓塞。臨床機率中或高,且沒有活動性出血或抗凝禁忌時,等影像期間就開始抗凝', 'With high clinical probability, a normal chest X-ray does not exclude PE. With intermediate or high probability and no active bleeding or contraindication, start anticoagulation while awaiting imaging'] }],
       re: [{ l: ['辨識至少 3 項關鍵發現', 'Identifies at least 3 key findings'], w: { keys: 3 } }],
       crit: [{ id: 'home', l: ['低血氧合併心搏過速卻建議返家', 'Proposed discharge despite hypoxia and tachycardia'], w: { next: ['home', 'cxr_only'] }, clue: ['hx:travel', 'pe:chest'], fix: ['檢傷時的 SpO₂ 91% 已足以否決返家', 'The triage SpO₂ of 91% alone rules out discharge'], src: 'R13' }]
     }
@@ -230,7 +230,7 @@
   OC.cases.cp_evolving = {
     fam: 'cp', age: 58, sex: 'M', arrive: 'walk', cc: ['胸悶 40 分鐘', 'Chest tightness for 40 minutes'],
     triage: { lv: 3, why: ['胸悶 4/10,生命徵象穩定,無冒冷汗', 'Chest tightness 4/10, stable vital signs, no diaphoresis'],
-      up: { t: 15, lv: 2, why: ['候診再評估:冒冷汗、疼痛加劇至 7/10', 'Waiting-room reassessment: diaphoresis, pain now 7/10'] } },
+      up: { t: 15, lv: 2, why: ['候診再評估:冒冷汗、疼痛加劇至 7/10。回頭看,勞力誘發的持續胸悶一開始就符合「疑似心因性胸悶」,應為第二級', 'Waiting-room reassessment: diaphoresis, pain now 7/10. In hindsight, persistent exertional tightness already met "suspected cardiac chest pain", which is level 2'] } },
     course: [
       { v: { sbp: 146, dbp: 88, hr: 84, rr: 18, spo2: 97, t: 36.5, gcs: 15, pain: 4 } },
       { w: { t: 15 }, v: { pain: 7, hr: 96, sbp: 138, dbp: 84, rr: 20 } },
@@ -268,7 +268,8 @@
     res: {
       ecg: [
         { r: ['竇性心律 84/分,無明顯 ST-T 變化(非診斷性)', 'Sinus rhythm 84/min, no significant ST-T changes (non-diagnostic)'], imp: ['非診斷性 ≠ 正常:症狀持續或改變時須重做', 'Non-diagnostic is not normal: repeat if symptoms persist or change'] },
-        { w: { t: 15 }, r: ['II、III、aVF ST 段上升 2 mm,I、aVL 對應性下降 → 下壁 STEMI', 'ST elevation 2 mm in II, III, aVF with reciprocal depression in I, aVL → inferior STEMI'], abn: 1, k: 1, imp: ['立即啟動導管室', 'Activate the cath lab immediately'] }
+        { w: { t: 15 }, r: ['II、III、aVF ST 段上升 2 mm,I、aVL 對應性下降 → 下壁 STEMI', 'ST elevation 2 mm in II, III, aVF with reciprocal depression in I, aVL → inferior STEMI'], abn: 1, k: 1, imp: ['立即啟動導管室', 'Activate the cath lab immediately'] },
+        { w: { t: 75, notDone: ['consult:cv'] }, r: ['竇性心搏過緩 48/分;II、III、aVF ST 段上升 2 mm,I、aVL 對應性下降 → 下壁 STEMI', 'Sinus bradycardia 48/min; ST elevation 2 mm in II, III, aVF with reciprocal depression in I, aVL → inferior STEMI'], abn: 1, k: 1, v: 'e_inf', vhr: 48, imp: ['立即啟動導管室', 'Activate the cath lab immediately'] }
       ],
       trop: [{ r: ['hs-cTnT 12 ng/L(參考上限 14);發作未滿 1 小時,單次數值不足以排除', 'hs-cTnT 12 ng/L (URL 14); onset <1 h, a single value cannot exclude MI'], k: 1 }],
       cxr: [{ r: ['心臟大小正常,縱膈不寬,肺野清晰', 'Normal heart size, mediastinum not widened, clear lungs'] }]

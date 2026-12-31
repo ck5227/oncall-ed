@@ -71,8 +71,9 @@
     e_std: { rate: 88, d: { V3: { st: -0.1, t: -0.2 }, V4: { st: -0.13, t: -0.3 }, V5: { st: -0.13, t: -0.28 }, V6: { st: -0.1, t: -0.2 } }, hi: ['V3', 'V4', 'V5', 'V6'] },
     e_af: { rate: 88, af: 1, hi: ['II'] }
   };
-  function ecgSvg(id, mark) {
-    const o = ECG[id]; const rr = 60 / o.rate; const w = o.w || 1; const pr = o.pr || 0.16; const R = rng(id.length * 977 + o.rate);
+  /* hr:病例指定的心率(結果的 vhr),讓圖上的數字與報告一致 */
+  function ecgSvg(id, mark, hr) {
+    const o = hr ? Object.assign({}, ECG[id], { rate: hr }) : ECG[id]; const rr = 60 / o.rate; const w = o.w || 1; const pr = o.pr || 0.16; const R = rng(id.length * 977 + o.rate);
     // 心搏時間:竇性心律帶少量呼吸性變異;心房顫動為不規則
     const beats = []; let tb = 0.28 + R() * 0.2; while (tb < 10.9) { beats.push(tb); tb += o.af ? rr * (0.6 + R() * 0.85) : rr * (1 + (R() - 0.5) * 0.07); }
     const g = (x, c, s) => Math.exp(-((x - c) * (x - c)) / (2 * s * s)); const sg = (x) => 1 / (1 + Math.exp(-x));
@@ -241,8 +242,8 @@
   let uidN = 0; /* 同頁多張圖時 filter/pattern 的 id 不可重複 */
   const uniq = (svg) => { const u = '_' + (++uidN); return svg.replace(/ id="(\w+)"/g, ' id="$1' + u + '"').replace(/url\(#(\w+)\)/g, 'url(#$1' + u + ')'); };
   const memo = {};   // 繪製結果快取(心電圖一張約 100 KB 的路徑字串,重繪時直接取用)
-  const def = (id, kind, ans, x, draw) => (V[id] = { kind, ans, x, draw: (m) => uniq(memo[id + (m ? '+' : '')] || (memo[id + (m ? '+' : '')] = draw(m))) });
-  for (const id in ECG) def(id, 'ecg', id, null, (m) => ecgSvg(id, m));
+  const def = (id, kind, ans, x, draw) => (V[id] = { kind, ans, x, draw: (m, hr) => { const k = id + (m ? '+' : '') + (hr ? '@' + hr : ''); return uniq(memo[k] || (memo[k] = draw(m, hr))); } });
+  for (const id in ECG) def(id, 'ecg', id, null, (m, hr) => ecgSvg(id, m, hr));
   V.e_nsr.x = ['e_inf', 'e_twi', 'e_af']; V.e_tca.x = ['e_stach', 'e_hyperk', 'e_ant']; V.e_tca2.x = ['e_tca', 'e_af', 'e_inf']; V.e_stach.x = ['e_ant', 'e_af', 'e_lvh']; V.e_sbrady.x = ['e_hyperk', 'e_af', 'e_std']; V.e_inf.x = ['e_nsr', 'e_ant', 'e_lvh']; V.e_ant.x = ['e_inf', 'e_lvh', 'e_stach'];
   V.e_lvh.x = ['e_ant', 'e_std', 'e_stach']; V.e_hyperk.x = ['e_ant', 'e_sbrady', 'e_lvh']; V.e_hyperk2.x = ['e_hyperk', 'e_nsr', 'e_ant']; V.e_twi.x = ['e_nsr', 'e_ant', 'e_hyperk']; V.e_std.x = ['e_nsr', 'e_ant', 'e_lvh']; V.e_af.x = ['e_nsr', 'e_stach', 'e_inf'];
   def('x_nl', 'cxr', 'x_nl', ['x_wide', 'x_ptx', 'x_rll'], (m) => cxr({}, m));

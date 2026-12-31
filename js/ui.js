@@ -662,14 +662,14 @@
   }
   function viewerHtml() {
     const vw = S.ui.view; if (!vw || !S.shift) { lastView = null; return ''; } const still = lastView === JSON.stringify(vw) ? 'still' : ''; lastView = JSON.stringify(vw); const enc = E.bed(S, vw.bed); if (!enc) return ''; const c = OC.cases[enc.caseId];
-    let vid, key, done, pick, ok, title, rep, imp, tm, abn;
-    if (vw.uid != null) { const o = enc.orders.find((x) => x.uid === vw.uid); if (!o) return ''; vid = E.visOf(enc, o); key = 'o' + o.uid; done = o.seen; pick = o.read; ok = o.readOk; title = OC.ORD[o.id].n; const r = E.resultOf(enc, o); rep = r.text; imp = r.imp; abn = r.abn; tm = o.tRes; }
+    let vid, key, done, pick, ok, title, rep, imp, tm, abn, hr;
+    if (vw.uid != null) { const o = enc.orders.find((x) => x.uid === vw.uid); if (!o) return ''; vid = E.visOf(enc, o); key = 'o' + o.uid; done = o.seen; pick = o.read; ok = o.readOk; title = OC.ORD[o.id].n; const r = E.resultOf(enc, o); rep = r.text; imp = r.imp; abn = r.abn; tm = o.tRes; hr = o.ri >= 0 ? c.res[o.id][o.ri].vhr : 0; }
     else { vid = E.peVis(enc, vw.pe); if (!vid) return ''; key = 'pe:' + vw.pe; const rd = (enc.reads || {})[key]; done = !!rd; pick = rd && rd.pick; ok = rd && rd.ok; title = OC.PE[vw.pe].n; const l = enc.pe[vw.pe], last = l[l.length - 1], f = c.pe[vw.pe][last.i]; rep = f.f; imp = f.imp; abn = f.abn; tm = last.t; }
     if (!vid) return ''; const V = OC.VIS[vid];
     const opts = OC.visOptions(vid, key).map((k) => (done ? `<div class="vopt ${k === V.ans ? 'right' : k === pick ? 'wrong' : ''}"><i>${k === V.ans ? '✓' : k === pick ? '✗' : ''}</i>${T(OC.VLAB[k])}</div>` : `<button class="vopt" data-a="read" data-pick="${k}">${T(OC.VLAB[k])}</button>`)).join('');
     return `<div class="viewer ${still}" data-a="viewOff"><div class="vcard k-${V.kind}" data-a="noop" role="dialog" aria-modal="true" tabindex="-1" aria-label="${esc(Tp(OC.VKIND[V.kind]) + ' · ' + Tp(title))}">
       <div class="vhead"><span class="vkind">${T(OC.VKIND[V.kind])}</span><b>${bedL(enc.bed)} · ${T(title)}</b><span class="tm">${E.fmt(tm)}</span><button class="vx" data-a="viewOff" aria-label="${tp('close')}">✕</button></div>
-      <div class="vimg" data-a="vzoom" role="button" tabindex="0" aria-label="${esc(tp('vzoom'))}" title="${esc(tp('vzoom'))}">${V.draw(!!done)}</div><p class="small vzhint">${t('vzoom')}</p>
+      <div class="vimg" data-a="vzoom" role="button" tabindex="0" aria-label="${esc(tp('vzoom'))}" title="${esc(tp('vzoom'))}">${V.draw(!!done, hr)}</div><p class="small vzhint">${t('vzoom')}</p>
       <div class="vbody">${done ? `${pick ? `<p class="vres ${ok ? 'ok' : 'bad'}">${ok ? '✓ ' + t('readOk') : '✗ ' + t('readNo')}</p><div class="vopts">${opts}</div>` : ''}
         <div class="find ${abn ? 'abn' : ''}"><b>${t(vw.uid != null ? 'formal' : 'finding')}</b>:${T(rep)}${imp ? `<div class="meta">${t('impact')}:${T(imp)}</div>` : ''}</div><div class="btnrow"><button class="pri" data-a="viewOff">${t('close')}</button></div>`
         : `<p class="vq">${t('readQ')}</p><div class="vopts">${opts}</div><p class="small">${t(V.ai ? 'aiNote' : 'simNote')}</p>`}</div></div></div>`;

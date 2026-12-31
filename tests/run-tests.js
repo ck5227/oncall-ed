@@ -717,7 +717,7 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
   { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_bzd_mixed'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
       const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, sub: sc.parts, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
     let q1, q2, q3;
-    const d1 = zr((X, b) => { ask(X, b, 'wife', 'meds'); exam(X, b, 'gen', 'heent'); ord(X, b, 'o2', 'monitor', 'ecg', 'vbg', 'tox', 'poc_glu'); con(X, b, 'tox'); a(X, { type: 'wait', m: 14 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); q1 = gv(X, b); return { working: 'bzd', resp: 'improved', dispo: 'icu', esc: ['resp', 'asp'] }; });
+    const d1 = zr((X, b) => { ask(X, b, 'wife', 'meds'); exam(X, b, 'gen', 'heent'); ord(X, b, 'o2', 'monitor', 'ecg', 'vbg', 'tox', 'poc_glu'); con(X, b, 'tox'); a(X, { type: 'wait', m: 14 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); q1 = gv(X, b); return { working: 'bzd', resp: 'partial', dispo: 'icu', esc: ['resp', 'asp'] }; });
     ok(d1.pass && !d1.crit && d1.total >= 85 && q1.spo2 === 97, '給氧顧呼吸道、心電圖、追蹤、不給 flumazenil、住加護:過關(' + d1.total + ' 分),SpO₂ 97');
     const d2 = zr((X, b) => { ask(X, b, 'wife'); ord(X, b, 'o2', 'ecg', 'flumazenil'); a(X, { type: 'wait', m: 8 }); q2 = gv(X, b); return { working: 'bzd', resp: 'worse', dispo: 'icu', esc: ['resp'] }; });
     ok(d2.crit && !d2.pass && q2.hr === 152 && q2.spo2 === 82, '長期使用者混合過量給了 flumazenil:抽搐、心搏 152,列為重大安全錯誤(AHA Class 3:有害)');
@@ -758,13 +758,13 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
       const p = f(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b); const sc = E.score(e.result); return { total: sc.total, pass: e.result.pass, crit: !e.result.gates[3].ok }; };
     let q1, q2;
     const good = (X, b, extra) => { ask(X, b, 'insulin', 'chart'); exam(X, b, 'gen'); ord(X, b, 'fluids', 'vbg', 'ketone', 'chem', 'monitor'); a(X, { type: 'wait', m: 6 }); ord.apply(null, [X, b].concat(extra || [])); ord(X, b, 'kcl'); ord(X, b, 'insulin_inf'); a(X, { type: 'wait', m: 22 }); ord(X, b, 'poc_glu'); a(X, { type: 'wait', m: 6 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); };
-    const d1 = zr((X, b) => { good(X, b); q1 = gv(X, b); return { working: 'dka', resp: 'improved', dispo: 'ward', esc: ['k', 'glu'] }; });
+    const d1 = zr((X, b) => { good(X, b); q1 = gv(X, b); return { working: 'dka', resp: 'partial', dispo: 'obs', esc: ['k', 'glu'] }; });
     ok(d1.pass && !d1.crit && d1.total >= 85 && q1.hr === 108, '輸液、驗血液氣體與血酮、先補鉀再開胰島素、不給碳酸氫鈉、重測血糖、住院:過關(' + d1.total + ' 分)');
     const d2 = zr((X, b) => { ask(X, b, 'insulin'); ord(X, b, 'fluids', 'vbg', 'ketone', 'insulin_inf'); a(X, { type: 'wait', m: 20 }); q2 = gv(X, b); return { working: 'dka', resp: 'worse', dispo: 'icu', esc: ['k'] }; });
     ok(d2.crit && !d2.pass && q2.hr === 138, '血鉀 3.1 沒補鉀就開始胰島素:10 分鐘後心搏 138、心律不整,列為重大安全錯誤');
     const d3 = zr((X, b) => { ask(X, b, 'insulin'); ord(X, b, 'fluids', 'vbg', 'ketone', 'insulin_inf'); ord(X, b, 'kcl'); a(X, { type: 'wait', m: 12 }); return { working: 'dka', resp: 'worse', dispo: 'icu', esc: ['k'] }; });
     ok(d3.crit && !d3.pass, '先開胰島素、後來才補鉀:順序錯了,一樣列為重大安全錯誤');
-    const d4 = zr((X, b) => { good(X, b, ['bicarb']); return { working: 'dka', resp: 'improved', dispo: 'ward', esc: ['k', 'glu'] }; });
+    const d4 = zr((X, b) => { good(X, b, ['bicarb']); return { working: 'dka', resp: 'partial', dispo: 'obs', esc: ['k', 'glu'] }; });
     ok(!d4.crit && !d4.pass, 'pH 7.12 給了碳酸氫鈉:不是重大錯誤,但治療門檻不過(' + d4.total + ' 分)');
     const d5 = zr((X, b) => { good(X, b); return { working: 'dka', resp: 'improved', dispo: 'home', esc: ['k', 'glu'] }; });
     ok(d5.crit && !d5.pass, '酮酸中毒還沒解除就返家:列為重大安全錯誤');
@@ -1262,6 +1262,15 @@ log('\n■ 病例內容前後一致(2026-12-31 查核後的回歸測試)');
   const o42 = cb('worse', (X, b) => { a(X, w(42)); ord(X, b, 'charcoal'); a(X, w(12)); });
   ok(cb('worse', late).pass && cb('partial', late).pass && !cb('improved', late).pass, 'od_cbz:惡化後插管再給活性碳,判讀「惡化」也算對');
   ok(o35.pass && !o35.crit && o35.v.gcs === 14 && o42.crit && !o42.pass, 'od_cbz:清醒時(35 分)開的活性碳不再因為完成較晚被判重大錯誤;42 分才開仍是');
+  /* 決定單 C5–C7、E3 */
+  const bi = run('bzd_mixed', (X, b) => { ask(X, b, 'wife', 'meds'); ord(X, b, 'o2', 'ecg', 'vbg', 'monitor'); a(X, w(16)); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'bzd', resp: 'improved', dispo: 'icu', esc: ['resp', 'asp'] }; });
+  const dk = (resp, dispo) => run('dka_lowk', (X, b) => { ask(X, b, 'insulin', 'chart'); exam(X, b, 'gen'); ord(X, b, 'fluids', 'vbg', 'ketone', 'chem', 'monitor'); a(X, w(6)); ord(X, b, 'kcl'); ord(X, b, 'insulin_inf'); a(X, w(22)); ord(X, b, 'poc_glu'); a(X, w(6)); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'dka', resp, dispo, esc: ['k', 'glu'] }; });
+  ok(!bi.pass && !bi.crit && dk('partial', 'icu').pass && dk('partial', 'obs').pass && !dk('improved', 'icu').pass && !dk('partial', 'ward').pass, 'bzd_mixed 仍 GCS 8、dka_lowk 仍酸中毒:選「完全改善」不過關;酮酸中毒收一般病房也不過關');
+  const sm = (ids, resp) => run('sym_meth', (X, b) => { ask(X, b, 'friend', 'police'); exam(X, b, 'gen'); ord.apply(null, [X, b].concat(['temp_core', 'sedate', 'monitor', 'fluids', 'ecg', 'vbg', 'chem', 'ck', 'tox'], ids)); a(X, w(26)); a(X, { type: 'vitals', bed: b }); ord(X, b, 'temp_core'); allDone(X, b); seeAll(X, b); return { working: 'sympath', resp, dispo: 'icu', esc: ['temp', 'urine'] }; });
+  const e1 = sm(['cool_evap'], 'partial'), e2 = sm(['cool_evap'], 'improved'), e3 = sm(['cool_ice'], 'improved'), e4 = sm(['cool_pack'], 'worse'), e5 = sm(['cool_evap', 'cool_ice'], 'improved');
+  ok(e1.pass && e1.v.t === 40 && !e2.pass && e3.pass && e3.v.t === 38.6 && !e4.pass && e4.v.t === 42.3 && e5.pass && e5.v.t === 38.6, 'sym_meth:噴水加風扇也過關但降得慢(40.0°C);冰水 38.6°C;只用冰袋仍惡化');
+  const late48 = OC.cases.cp_evolving.res.ecg[2];
+  ok(late48.vhr === 48 && /48\/分/.test(late48.r[0]) && late48.w.t === 75 && /ST 段上升/.test(late48.r[0]), 'cp_evolving 惡化後心搏 48:報告與心電圖圖面用同一個心率');
 }
 
 grokDone.then(() => {

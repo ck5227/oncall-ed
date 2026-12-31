@@ -103,7 +103,7 @@
       dx: { core: ['cbz'], syn: ['s_tox'], must: ['cbz'], confirm: { or: [{ done: 'hx:scene' }, { done: 'cbz_lv' }] }, verify: { any: ['ord:cbz_lv', 'ord:charcoal'] } },
       tx: [
         { l: ['問出藥名、劑型、數量與服藥時間', 'Drug, formulation, amount and time of ingestion established'], w: { done: 'hx:scene' }, src: 'R65', why: ['要不要給活性碳,主要取決於毒物種類、服藥後經過的時間、依劑量預期的嚴重度,以及有沒有解毒劑或其他治療', 'Whether to give activated charcoal depends mainly on the nature of the poison, the time since ingestion, the severity expected from the dose, and the availability of antidotes or other treatments'] },
-        { l: ['還能保護呼吸道時給單次活性碳(或先插管再給)', 'Single-dose activated charcoal given while she can protect her airway (or after intubation)'], w: { done: 'charcoal', or: [IN_TIME, { before: ['intubate', 'charcoal'] }] }, src: 'R65', why: ['Carbamazepine 緩釋劑型、劑量達 25 mg/kg 以上:服藥後 3 小時內建議給單次活性碳(強建議、證據等級 C),4 小時內仍可考慮;成人劑量 50 g。本例 67 mg/kg、90 分鐘', 'Modified-release carbamazepine at 25 mg/kg or more: single-dose activated charcoal is recommended up to 3 hours after ingestion (strong recommendation, level C evidence) and suggested up to 4 hours; the adult dose is 50 g. Here: 67 mg/kg at 90 minutes'] },
+        { l: ['還能保護呼吸道時給單次活性碳(或先插管再給)', 'Single-dose activated charcoal given while she can protect her airway (or after intubation)'], w: { done: 'charcoal', or: [IN_TIME, { before: ['intubate', 'charcoal'] }] }, src: 'R65', why: ['Carbamazepine 緩釋劑型、劑量達 25 mg/kg 以上:服藥後 3 小時內建議給單次活性碳(強建議、證據等級 C),4 小時內仍可考慮;成人劑量 50 g。本例 67 mg/kg、90 分鐘。指引同時提醒:預期會失去呼吸道保護反射的人不要給。她現在 GCS 14、咳嗽與吞嚥正常,本題判斷此刻給的好處大於風險;給的時候坐直、備好抽吸,意識一變差就停', 'Modified-release carbamazepine at 25 mg/kg or more: single-dose activated charcoal is recommended up to 3 hours after ingestion (strong recommendation, level C evidence) and suggested up to 4 hours; the adult dose is 50 g. Here: 67 mg/kg at 90 minutes. The same guideline advises against charcoal when loss of airway reflexes is expected. She is GCS 14 with a normal cough and swallow, so this stage judges the benefit to outweigh the risk right now; sit her up, have suction ready and stop if she becomes drowsier'] },
         { l: ['蓄意過量:會診精神科', 'Deliberate overdose: psychiatry consulted'], w: { done: 'consult:psy' }, src: 'R42', why: ['自傷後要儘早由精神專業人員做心理社會評估,不要等內科治療結束', 'After self-harm a psychosocial assessment by a mental health professional should happen early, not after medical treatment is finished'] }
       ],
       re: [
@@ -183,7 +183,7 @@
       dig_lv: [{ r: ['8.2 ng/mL(服藥後約 1 小時抽的,藥物還在分布)', '8.2 ng/mL (drawn about 1 hour after ingestion, while the drug is still distributing)'], abn: 1, imp: ['太早抽的濃度不能用來算劑量;要看的是服藥後 6–8 小時的濃度', 'A concentration drawn this early cannot be used to calculate a dose; the one that counts is at 6–8 hours after ingestion'] }]
     },
     consult: {
-      tox: [{ r: ['毒物科:成人一次吞 15 mg、血鉀 6.1 又有傳導阻斷,符合用 DigiFab 的條件。我幫你調藥,先給 1–2 瓶,1 小時內看心電圖、血壓和血鉀,沒有改善再追加。高血鉀先不要急著用胰島素去壓,解毒劑給了鉀就會回來;之後反而要注意低血鉀。連續心電圖監測至少 12–24 小時。', 'Toxicology: 15 mg at once in an adult, potassium 6.1 and conduction block meet the criteria for DigiFab. I will arrange the supply; give 1–2 vials first, then check the ECG, blood pressure and potassium within 1 hour and give more if there is no improvement. Do not rush to drive the potassium down with insulin: it comes back once the antidote is in, and afterwards hypokalemia is the thing to watch. Continuous ECG monitoring for at least 12–24 hours.'] }],
+      tox: [{ r: ['毒物科:成人一次吞 15 mg、血鉀 6.1 又有傳導阻斷,符合用 DigiFab 的條件。我幫你調藥,先給 1–2 瓶,1 小時內看心電圖、血壓和血鉀,沒有改善再追加。高血鉀先不要急著用胰島素去壓,解毒劑給了鉀就會回來;之後反而要注意低血鉀。連續心電圖監測至少 12–24 小時。另外,她是一次吞 15 mg(約 300 µg/kg),到院還不到一小時:人清醒、沒有一直吐的話,可以同時給單次活性碳 50 g。活性碳不能耽誤解毒劑,正在嘔吐時先不要給。', 'Toxicology: 15 mg at once in an adult, potassium 6.1 and conduction block meet the criteria for DigiFab. I will arrange the supply; give 1–2 vials first, then check the ECG, blood pressure and potassium within 1 hour and give more if there is no improvement. Do not rush to drive the potassium down with insulin: it comes back once the antidote is in, and afterwards hypokalemia is the thing to watch. Continuous ECG monitoring for at least 12–24 hours. Also, she took 15 mg at once (about 300 µg/kg) and arrived within the hour: if she is alert and not vomiting repeatedly, a single 50 g dose of activated charcoal can be given as well. It must not delay the antidote, and hold it while she is actively vomiting.'] }],
       cv: [{ r: ['心臟科:先用解毒劑。藥物無效或拿不到藥、又是嚴重緩脈或高度傳導阻斷時,我們可以放暫時性節律器。', 'Cardiology: the antidote comes first. If drugs fail or cannot be obtained and she has severe bradycardia or high-grade block, we can place a temporary pacing wire.'] }],
       icu: [{ r: ['加護病房:可以收,我們會持續監測心律和血鉀。', 'ICU: We can take her and will keep her on rhythm and potassium monitoring.'] }],
       psy: [{ r: ['精神科:了解。內科狀況穩定後我們就去評估,這段期間請有人陪著她。', 'Psychiatry: Understood. We will assess her once she is medically stable; please keep someone with her meanwhile.'] }]
@@ -256,7 +256,7 @@
         { k: 1, imp: ['自製醃肉、顏色特別紅、同桌的人也不舒服:想到亞硝酸鹽', 'Home-cured meat, unusually red, and a second person unwell: think of nitrite'] }),
       h('resp', 'pt', ['以前有氣喘、心臟病或肺的問題嗎?有沒有胸痛?', 'Any asthma, heart or lung disease before? Any chest pain?'], ['都沒有。不會胸痛,就是喘、頭暈。', 'None. No chest pain, just breathless and dizzy.']),
       h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['高血壓,服用 amlodipine。沒有蠶豆症(G6PD 缺乏)的紀錄,家族也沒有。體重 55 公斤。無藥物過敏。', 'Hypertension on amlodipine. No record of G6PD deficiency (favism), and none in the family. Weight 55 kg. No drug allergies.'],
-        { k: 1, imp: ['沒有 G6PD 缺乏:可以用甲烯藍', 'No G6PD deficiency: methylene blue can be used'] })
+        { k: 1, imp: ['沒有 G6PD 缺乏,也沒有吃會增加血清素的藥(如 SSRI、SNRI、MAOI):可以用甲烯藍', 'No G6PD deficiency and no serotonergic drugs (such as an SSRI, SNRI or MAOI): methylene blue can be used'] })
     ],
     pe: {
       gen: [{ f: ['清醒、焦慮、呼吸偏快;嘴唇與指甲床呈藍灰色', 'Alert, anxious, breathing fast; lips and nail beds are blue-grey'], abn: 1, k: 1 },
@@ -276,11 +276,11 @@
       chem: [{ r: ['Na 136、K 3.6、肌酸酐 0.7 mg/dL', 'Na 136, K 3.6, creatinine 0.7 mg/dL'] }],
       vbg: [{ r: ['pH 7.36、pCO₂ 32 mmHg、乳酸 3.4', 'pH 7.36, pCO₂ 32 mmHg, lactate 3.4'], abn: 1 }],
       cohb: [{ r: ['COHb 1%;同一份報告:變性血紅素 MetHb 38%', 'COHb 1%; the same report shows methemoglobin (MetHb) 38%'], abn: 1, k: 1, imp: ['不是一氧化碳;是變性血紅素 38%', 'Not carbon monoxide: methemoglobin is 38%'] }],
-      methb: [{ r: ['MetHb 38%;動脈 pO₂ 92 mmHg(和指尖血氧 85% 不符)', 'MetHb 38%; arterial pO₂ 92 mmHg (at odds with the pulse oximeter reading of 85%)'], abn: 1, k: 1, imp: ['pO₂ 正常、指尖血氧卻低、給氧不改善:變性血紅素血症;超過 30% 會有明顯症狀', 'Normal pO₂ with a low pulse oximeter reading that oxygen does not fix: methemoglobinemia; above 30% it causes obvious symptoms'] },
+      methb: [{ r: ['MetHb 38%;動脈 pO₂ 92 mmHg(室內空氣下抽的,和指尖血氧 85% 不符)', 'MetHb 38%; arterial pO₂ 92 mmHg on room air (at odds with the pulse oximeter reading of 85%)'], abn: 1, k: 1, imp: ['pO₂ 正常、指尖血氧卻低、給氧不改善:變性血紅素血症;超過 30% 會有明顯症狀', 'Normal pO₂ with a low pulse oximeter reading that oxygen does not fix: methemoglobinemia; above 30% it causes obvious symptoms'] },
         { w: MBOK, r: ['MetHb 6%', 'MetHb 6%'], abn: 1 }]
     },
     consult: {
-      tox: [{ r: ['毒物科:自製香腸、兩個人都不舒服、給氧無效的發紺,MetHb 38% 又有症狀,給甲烯藍 1–2 mg/kg,靜脈注射 5–30 分鐘。1 小時內重測 MetHb,沒降下來可以再給,總量不要超過 7 mg/kg。她先生也要抽血。尿變藍綠色是藥的顏色。剩下的香腸請留著,並通報衛生單位。', 'Toxicology: home-made sausages, two people unwell and cyanosis that oxygen does not fix, with a MetHb of 38% and symptoms: give methylene blue 1–2 mg/kg IV over 5–30 minutes. Repeat the MetHb within 1 hour and give more if it has not come down, to a total of no more than 7 mg/kg. Her husband needs a blood test as well. Blue-green urine is just the drug. Keep the remaining sausages and notify public health.'] }],
+      tox: [{ r: ['毒物科:自製香腸、兩個人都不舒服、給氧無效的發紺,MetHb 38% 又有症狀,給甲烯藍 1–2 mg/kg,靜脈注射 5–30 分鐘。1 小時內重測 MetHb,沒降下來可以再給,總量不要超過 7 mg/kg。她先生也要抽血。尿變藍綠色是藥的顏色;藥在血中也會讓指尖血氧讀數偏低,要確認血氧就抽動脈血。美國仿單有加框警語:併用 SSRI、SNRI、MAOI 或鴉片類可能發生血清素症候群,給藥前先看用藥。剩下的香腸請留著,並通報衛生單位。', 'Toxicology: home-made sausages, two people unwell and cyanosis that oxygen does not fix, with a MetHb of 38% and symptoms: give methylene blue 1–2 mg/kg IV over 5–30 minutes. Repeat the MetHb within 1 hour and give more if it has not come down, to a total of no more than 7 mg/kg. Her husband needs a blood test as well. Blue-green urine is just the drug; in the blood it also makes the pulse oximeter read low, so confirm the saturation with an arterial sample. The US label carries a boxed warning: serotonin syndrome may occur with SSRIs, SNRIs, MAOIs or opioids, so check her medication list first. Keep the remaining sausages and notify public health.'] }],
       icu: [{ r: ['加護病房:如果甲烯藍給完還是不穩定再通知我們;穩定的話先在急診觀察追蹤就可以。', 'ICU: Call us back if she is still unstable after the methylene blue; if she settles, observation and follow-up in the ED is fine.'] }]
     },
     dxOpts: ['methb', 'co', 'pe', 'asthma', 'pneumonia', 'chf', 'age', 's_tox'],
@@ -540,8 +540,9 @@
 
   const SEDOK = { since: { ids: ['sedate', 'benzo'], m: 4 } };
   const COOLOK = { since: { ids: ['cool_ice'], m: 15 } };
-  const PACKONLY = { since: { ids: ['cool_pack'], m: 15 }, notDone: ['cool_ice'] };
-  const HOTLATE = { t: 20, notDone: ['cool_ice'] };
+  const EVAPOK = { since: { ids: ['cool_evap'], m: 15 }, notDone: ['cool_ice'] };   // 噴水加風扇:比冰袋快、比冰水慢(40.0°C 是遊戲設定)
+  const PACKONLY = { since: { ids: ['cool_pack'], m: 15 }, notDone: ['cool_ice', 'cool_evap'] };
+  const HOTLATE = { t: 20, notDone: ['cool_ice', 'cool_evap'] };
   OC.cases.sym_meth = {
     fam: 'ams', age: 38, sex: 'M', arrive: '119', basis: 'R73', cc: ['河堤邊裸身奔跑、躁動,全身發燙', 'Running naked and agitated on a riverbank; burning hot'],
     triage: { lv: 1, why: ['體溫 41.6°C、心搏 156,極度躁動', 'Temperature 41.6°C, HR 156, extreme agitation'] },
@@ -552,12 +553,14 @@
       { w: SEDOK, v: { sbp: 152, dbp: 92, hr: 134, rr: 24 } },
       { w: PACKONLY, v: { t: 41.0 } },
       { w: HOTLATE, v: { sbp: 96, dbp: 50, hr: 168, t: 42.3, gcs: 6 } },
+      { w: EVAPOK, v: { hr: 124, t: 40.0 } },
       { w: COOLOK, v: { sbp: 132, dbp: 80, hr: 112, rr: 20, t: 38.6, gcs: 10 } }
     ],
     events: [
       { id: 'calm', w: SEDOK, say: ['(護理師)藥打下去之後他不再掙扎了,手銬可以請警察解開。', '(Nurse) He has stopped struggling since the injection; we can ask the police to take the handcuffs off.'] },
       { id: 'pack', w: PACKONLY, say: ['(護理師)冰袋和冰毯用了 15 分鐘,體溫還有 41.0°C,降得很慢。', '(Nurse) After 15 minutes of ice packs and the cooling blanket he is still at 41.0°C; it is coming down very slowly.'] },
       { id: 'crash', w: HOTLATE, alert: 1, say: ['(護理師)醫師!他抽搐了,體溫 42.3°C,血壓掉到 96/50!', '(Nurse) Doctor! He is seizing, his temperature is 42.3°C and his BP has dropped to 96/50!'] },
+      { id: 'evap', w: EVAPOK, say: ['(護理師)噴水加風扇 15 分鐘,肛溫 40.0°C,有在降,但還不夠。', '(Nurse) After 15 minutes of water spray and fanning his rectal temperature is 40.0°C; it is coming down, but not far enough yet.'] },
       { id: 'cooled', w: COOLOK, say: ['(護理師)泡冰水 15 分鐘,肛溫 38.6°C,可以先出水了。心跳 112。', '(Nurse) Fifteen minutes in the ice water and his rectal temperature is 38.6°C, so he can come out. Heart rate 112.'] }
     ],
     hx: [
@@ -572,6 +575,7 @@
       gen: [{ f: ['極度躁動,用力拉扯手銬與束帶;全身濕透、皮膚摸起來很燙', 'Extremely agitated, straining against the handcuffs and ties; drenched in sweat and hot to the touch'], abn: 1, k: 1, imp: ['流汗、發燙又躁動:擬交感神經藥物中毒的表現(抗膽鹼中毒的皮膚是乾的)', 'Sweating, hot and agitated: the picture of sympathomimetic poisoning (the skin is dry in anticholinergic poisoning)'] },
         { w: SEDOK, f: ['鎮靜後不再掙扎;皮膚仍然發燙、流汗', 'No longer struggling after sedation; skin still hot and sweaty'], abn: 1 },
         { w: HOTLATE, f: ['全身抽搐,皮膚燙手', 'Generalized seizure; skin burning hot'], abn: 1 },
+        { w: EVAPOK, f: ['皮膚還是燙,但比剛才好;意識仍不清', 'Skin still hot but better than before; not fully conscious'], abn: 1 },
         { w: COOLOK, f: ['皮膚不再燙手,意識仍不清', 'Skin no longer burning hot; still not fully conscious'], abn: 1 }],
       heent: [{ f: ['瞳孔 7 mm、對光有反應;咬牙、磨牙;沒有頭部外傷', 'Pupils 7 mm and reactive; jaw clenching and teeth grinding; no head injury'], abn: 1, k: 1, imp: ['瞳孔放大、磨牙', 'Dilated pupils and teeth grinding'] }],
       chest: [{ f: ['呼吸快,兩側呼吸音清楚', 'Fast breathing, clear breath sounds on both sides'], abn: 1 }],
@@ -588,6 +592,7 @@
       temp_core: [{ r: ['肛溫 41.8°C', 'Rectal temperature 41.8°C'], abn: 1, k: 1, imp: ['核心體溫超過 41°C:危及生命的高體溫,要馬上快速降溫', 'Core temperature above 41°C: life-threatening hyperthermia that needs rapid cooling now'] },
         { w: PACKONLY, r: ['肛溫 41.0°C', 'Rectal temperature 41.0°C'], abn: 1 },
         { w: HOTLATE, r: ['肛溫 42.3°C', 'Rectal temperature 42.3°C'], abn: 1 },
+        { w: EVAPOK, r: ['肛溫 40.0°C', 'Rectal temperature 40.0°C'], abn: 1 },
         { w: COOLOK, r: ['肛溫 38.6°C', 'Rectal temperature 38.6°C'], abn: 1 }],
       ecg: [{ r: ['竇性心搏過速 156/分,沒有 ST 上升,QRS 不寬', 'Sinus tachycardia 156/min, no ST elevation, QRS not wide'], abn: 1 }],
       vbg: [{ r: ['pH 7.21、pCO₂ 30 mmHg、HCO₃ 12、乳酸 7.8', 'pH 7.21, pCO₂ 30 mmHg, HCO₃ 12, lactate 7.8'], abn: 1, k: 1, imp: ['代謝性酸中毒:持續用力掙扎與高體溫造成的', 'Metabolic acidosis from continued struggling and hyperthermia'] },
@@ -611,21 +616,21 @@
       { id: 'urine', ok: 1, t: ['尿量變少或尿色變成茶色 → 通知醫師', 'Falling urine output or tea-coloured urine → notify the physician'] },
       { id: 'tie', ok: 0, t: ['再躁動就把約束帶綁緊,不必通知', 'If he becomes agitated again, tighten the restraints; no need to call'] }
     ],
-    nextOk: ['sedate', 'benzo', 'temp_core', 'cool_ice', 'monitor', 'fluids'],
+    nextOk: ['sedate', 'benzo', 'temp_core', 'cool_ice', 'cool_evap', 'monitor', 'fluids'],
     sbar: ['38 歲男性,吸食安非他命一整晚後在 35°C 的戶外躁動、妄想,被警察壓制約 10 分鐘送來。到院肛溫 41.8°C、心搏 156、血壓 178/104,瞳孔放大、大量流汗;pH 7.21、乳酸 7.8、CK 18,400、肌酸酐 1.9、鉀 5.3,尿液 amphetamine 陽性。已用 benzodiazepine 鎮靜並解除約束,冰水浸泡 15 分鐘後肛溫 38.6°C、心搏 112。需加護病房,持續補液,追蹤體溫、CK、鉀、腎功能與尿量。',
       '38-year-old man, agitated and paranoid outdoors at 35°C after smoking amphetamine all night, held down by police for about 10 minutes before transport. On arrival rectal temperature 41.8°C, HR 156, BP 178/104, dilated pupils and profuse sweating; pH 7.21, lactate 7.8, CK 18,400, creatinine 1.9, potassium 5.3, urine positive for amphetamines. Sedated with a benzodiazepine and restraints removed; after 15 minutes of ice-water immersion rectal temperature 38.6°C and HR 112. Needs ICU with continued fluids and follow-up of temperature, CK, potassium, renal function and urine output.'],
     rules: {
-      dx: { core: ['sympath'], syn: ['s_tox'], must: ['sympath'], confirm: { or: [{ done: 'hx:friend' }, { done: 'tox' }] }, verify: { any: ['ord:temp_core', 'ord:tox', 'ord:cool_ice'] } },
+      dx: { core: ['sympath'], syn: ['s_tox'], must: ['sympath'], confirm: { or: [{ done: 'hx:friend' }, { done: 'tox' }] }, verify: { any: ['ord:temp_core', 'ord:tox', 'ord:cool_ice', 'ord:cool_evap'] } },
       tx: [
         { l: ['嚴重躁動:給鎮靜藥', 'Severe agitation: sedation given'], w: { any: ['sedate', 'benzo'] }, src: 'R33', why: ['AHA 2025(Class 1):擬交感神經藥物中毒造成的嚴重躁動建議鎮靜;鎮靜藥能控制產熱與造成橫紋肌溶解的躁動,benzodiazepine 還能放鬆肌肉、治療抽搐', 'AHA 2025 (Class 1): sedation is recommended for severe agitation from sympathomimetic poisoning; sedatives control the psychomotor agitation that produces heat and rhabdomyolysis, and benzodiazepines also relax muscles and treat seizures'] },
-        { l: ['危及生命的高體溫:冰水浸泡快速降溫', 'Life-threatening hyperthermia: rapid cooling by ice-water immersion'], w: { done: 'cool_ice' }, src: 'R33', why: ['AHA 2025(Class 1):擬交感神經藥物中毒造成危及生命的高體溫,建議以冰水浸泡快速體外降溫;蒸發或浸泡式降溫比冰毯、冰袋或血管內降溫快,冰水浸泡最快,降溫速度超過每分鐘 0.15°C 和存活率較高有關', 'AHA 2025 (Class 1): rapid external cooling with ice-water immersion is recommended for life-threatening hyperthermia from sympathomimetic poisoning; evaporative or immersive cooling is faster than cooling blankets, cold packs or endovascular devices, immersion is fastest, and cooling faster than 0.15°C per minute has been associated with increased survival'] },
+        { l: ['危及生命的高體溫:快速體外降溫(首選冰水浸泡)', 'Life-threatening hyperthermia: rapid external cooling (ice-water immersion first)'], w: { any: ['cool_ice', 'cool_evap'] }, src: 'R33', ev: 'part', evn: ['原文建議的是冰水浸泡,也寫蒸發降溫比冰毯、冰袋快;做不到冰水時接受噴水加風扇,是本關的設定(MSD 專業版手冊也這樣寫)', 'The source recommends ice-water immersion and notes that evaporative cooling is faster than cooling blankets or cold packs; accepting water spray with fanning when immersion is not feasible is a rule of this stage (the MSD Professional Manual says the same)'], why: ['AHA 2025(Class 1):擬交感神經藥物中毒造成危及生命的高體溫,建議以冰水浸泡快速體外降溫;蒸發或浸泡式降溫比冰毯、冰袋或血管內降溫快,冰水浸泡最快,降溫速度超過每分鐘 0.15°C 和存活率較高有關。冰水浸泡是首選;做不到時用噴水加風扇', 'AHA 2025 (Class 1): rapid external cooling with ice-water immersion is recommended for life-threatening hyperthermia from sympathomimetic poisoning; evaporative or immersive cooling is faster than cooling blankets, cold packs or endovascular devices, immersion is fastest, and cooling faster than 0.15°C per minute has been associated with increased survival. Ice-water immersion is first choice; if it is not feasible, use water spray with fanning'] },
         { l: ['做心電圖', 'ECG done'], w: { done: 'ecg' }, src: 'R33', ev: 'part', evn: ['原文說擬交感神經藥物中毒可以造成心室顫動、心室頻脈,血管痙攣可以造成心肌梗塞;沒有直接寫「要做心電圖」,是本關的延伸', 'The source says sympathomimetic poisoning can cause VF and VT and that vasospasm can cause myocardial infarction; it does not state "obtain an ECG" in so many words, which is this stage\'s extension'], why: ['心搏 156 的中毒病人要排除心肌缺血與心律不整', 'A poisoned patient with a heart rate of 156 needs ischemia and arrhythmia excluded'] },
         { l: ['驗 CK、腎功能與電解質', 'CK, renal function and electrolytes checked'], w: { done: ['ck', 'chem'] }, src: 'R33', ev: 'part', evn: ['原文把橫紋肌溶解與酸中毒列為臨床表現;沒有直接寫要驗哪些項目,是本關的延伸', 'The source lists rhabdomyolysis and acidosis among the clinical manifestations; it does not specify which tests to send, which is this stage\'s extension'], why: ['躁動加高體溫容易造成橫紋肌溶解與腎損傷', 'Agitation with hyperthermia readily causes rhabdomyolysis and kidney injury'] }
       ],
       re: [
-        { l: ['降溫後重新量體溫', 'Temperature rechecked after cooling'], w: { re: { what: ['vit', 'temp_core'], after: ['cool_ice'] } }, src: 'R33', ev: 'part', evn: ['原文強調降溫速度(每分鐘超過 0.15°C)和存活有關;「降溫後要再量體溫」是本關依此延伸', 'The source stresses that the cooling rate (faster than 0.15°C per minute) is associated with survival; "recheck the temperature after cooling" is this stage\'s extension from that'], why: ['要知道降得夠不夠快、什麼時候可以停止浸泡', 'To know whether cooling is fast enough and when immersion can stop'] }
+        { l: ['降溫後重新量體溫', 'Temperature rechecked after cooling'], w: { re: { what: ['vit', 'temp_core'], after: ['cool_ice', 'cool_evap'] } }, src: 'R33', ev: 'part', evn: ['原文強調降溫速度(每分鐘超過 0.15°C)和存活有關;「降溫後要再量體溫」是本關依此延伸', 'The source stresses that the cooling rate (faster than 0.15°C per minute) is associated with survival; "recheck the temperature after cooling" is this stage\'s extension from that'], why: ['要知道降得夠不夠快、什麼時候可以停止浸泡', 'To know whether cooling is fast enough and when immersion can stop'] }
       ],
-      resp: [{ w: COOLOK, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      resp: [{ w: COOLOK, ok: ['improved', 'partial'] }, { w: EVAPOK, ok: ['partial'] }, { ok: ['worse', 'partial', 'na'] }],
       dispo: [{ ok: ['icu'] }],
       crit: [
         { id: 'restrain', l: ['只用約束、一直沒有給鎮靜', 'Physical restraint used with no sedation at any point'], w: { done: 'restrain', notDone: ['sedate', 'benzo'] }, clue: ['hx:police'], fix: ['AHA 2025(Class 3:有害):成人長時間只用身體約束而不鎮靜可能有害;約束可以短暫使用,但在嚴重躁動的擬交感神經藥物中毒病人,持續約束而沒有有效鎮靜和死亡有關', 'AHA 2025 (Class 3: Harm): prolonged use of physical restraint without sedation is potentially harmful in adults; restraints may be needed temporarily, but their sustained use without effective sedation is associated with death in severely agitated patients with sympathomimetic poisoning'], src: 'R33' }
@@ -665,7 +670,7 @@
       h('onset', 'fam', ['(女兒)症狀什麼時候開始?怎麼變化的?', '(Daughter) When did it start, and how has it changed?'], ['喝完大概半小時,她說口渴、臉很紅,接著開始講沒人聽得懂的話,對著牆壁說有蟲,手一直在空中抓。到現在兩個小時都沒有小便。', 'About half an hour after the soup she said she was thirsty and her face went red; then she began saying things nobody could follow, told the wall there were insects on it and kept picking at the air. She has not passed urine in the two hours since.'],
         { k: 1, imp: ['口乾、臉紅、視幻覺、抓空氣、沒有小便:抗膽鹼症候群', 'Dry mouth, flushed face, visual hallucinations, picking at the air and no urine: anticholinergic syndrome'] }),
       h('pt', 'pt', ['阿姨,妳知道現在在哪裡嗎?', 'Ma\'am, do you know where you are?'], ['(眼神飄移,含糊地)……雞還沒餵……那邊好多螞蟻……(伸手在床單上撿東西)', '(Eyes wandering, mumbling) ...the chickens are not fed yet... so many ants over there... (picking at the sheet)']),
-      h('meds', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['高血壓,服用 amlodipine。沒有精神科病史,沒有抗憂鬱劑、安眠藥或抗組織胺的處方。不喝酒。沒有失智診斷,平常自己種菜、煮飯。', 'Hypertension on amlodipine. No psychiatric history and no prescriptions for antidepressants, hypnotics or antihistamines. Does not drink. No dementia diagnosis; she normally gardens and cooks for herself.'],
+      h('meds', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['高血壓,服用 amlodipine。沒有氣喘,沒有精神科病史,沒有抗憂鬱劑、安眠藥或抗組織胺的處方。不喝酒。沒有失智診斷,平常自己種菜、煮飯。', 'Hypertension on amlodipine. No asthma, no psychiatric history and no prescriptions for antidepressants, hypnotics or antihistamines. Does not drink. No dementia diagnosis; she normally gardens and cooks for herself.'],
         { k: 1, imp: ['沒有三環抗憂鬱劑:physostigmine 的禁忌要先排除', 'No tricyclic antidepressant: this contraindication to physostigmine has to be excluded first'] })
     ],
     pe: {
@@ -675,7 +680,7 @@
         { w: PHYSOK, f: ['瞳孔比剛才小、對光有反應;口腔黏膜沒那麼乾', 'Pupils smaller than before and reactive; oral mucosa less dry'] }],
       chest: [{ f: ['兩側呼吸音清楚', 'Breath sounds clear on both sides'] }],
       heart: [{ f: ['心搏過速約 128/分,規則', 'Tachycardia about 128/min, regular'], abn: 1 }],
-      abd: [{ f: ['腸音幾乎聽不到;下腹膨隆,恥骨上叩診濁音', 'Bowel sounds almost absent; lower abdomen distended and dull to percussion above the pubis'], abn: 1, k: 1, imp: ['腸子不動、膀胱脹:尿滯留', 'Silent bowel and a full bladder: urinary retention'] }],
+      abd: [{ f: ['腸音幾乎聽不到;下腹膨隆,恥骨上叩診濁音', 'Bowel sounds almost absent; lower abdomen distended and dull to percussion above the pubis'], abn: 1, k: 1, imp: ['腸子不動、膀胱脹:藥物造成的功能性尿滯留,不是阻塞', 'Silent bowel and a full bladder: drug-induced functional urinary retention, not obstruction'] }],
       neuro: [{ f: ['GCS E4V4M5;四肢力量對稱,沒有頸部僵硬,沒有陣攣', 'GCS E4V4M5; limb power symmetrical, no neck stiffness, no clonus'], abn: 1 },
         { w: PHYSOK, f: ['GCS E4V5M6;四肢力量對稱,沒有頸部僵硬', 'GCS E4V5M6; limb power symmetrical, no neck stiffness'] }],
       skin: [{ f: ['皮膚潮紅、乾而熱,腋下沒有汗', 'Skin flushed, dry and hot, with no sweat in the axillae'], abn: 1, k: 1, imp: ['皮膚乾熱不流汗:和擬交感神經藥物中毒(會流汗)不同', 'Hot, dry skin without sweating: unlike sympathomimetic poisoning, where the skin is sweaty'] },
@@ -683,7 +688,7 @@
     },
     res: {
       poc_glu: [{ r: ['血糖 132 mg/dL', 'Glucose 132 mg/dL'] }],
-      ecg: [{ r: ['竇性心搏過速 128/分,QRS 88 ms,QTc 430 ms', 'Sinus tachycardia 128/min, QRS 88 ms, QTc 430 ms'], abn: 1, k: 1, imp: ['QRS 不寬:沒有三環抗憂鬱劑中毒的心電圖表現', 'QRS not wide: no ECG evidence of tricyclic poisoning'] },
+      ecg: [{ r: ['竇性心搏過速 128/分,PR 160 ms,QRS 88 ms,QTc 430 ms', 'Sinus tachycardia 128/min, PR 160 ms, QRS 88 ms, QTc 430 ms'], abn: 1, k: 1, imp: ['QRS 不寬:沒有三環抗憂鬱劑中毒的心電圖表現', 'QRS not wide: no ECG evidence of tricyclic poisoning'] },
         { w: PHYSOK, r: ['竇性心律 96/分,QRS 88 ms', 'Sinus rhythm 96/min, QRS 88 ms'] }],
       vbg: [{ r: ['pH 7.41、pCO₂ 38 mmHg、乳酸 1.6', 'pH 7.41, pCO₂ 38 mmHg, lactate 1.6'] }],
       chem: [{ r: ['Na 138、K 4.1、肌酸酐 0.8 mg/dL', 'Na 138, K 4.1, creatinine 0.8 mg/dL'] }],
@@ -696,7 +701,7 @@
       ct_head: [{ r: ['沒有顱內出血或腫塊', 'No intracranial hemorrhage or mass'] }]
     },
     consult: {
-      tox: [{ r: ['毒物科:照片是大花曼陀羅,葉子含莨菪鹼類。她瞳孔放大、口乾、皮膚潮紅、心跳快、腸子不動、尿滯留,又有幻覺和譫妄,符合 physostigmine 的使用時機。先確認沒有吃三環抗憂鬱劑、不是有機磷中毒,心電圖 QRS 不寬,再給 1–2 mg 靜脈慢慢推 5–10 分鐘;沒有恢復可以再給一次,不要用持續滴注。貴院沒有備藥的話,解毒劑儲備網可以調。', 'Toxicology: the photo shows angel\'s trumpet, whose leaves contain tropane alkaloids. With dilated pupils, a dry mouth, flushed skin, tachycardia, a silent bowel and urinary retention, plus hallucinations and delirium, she meets the indication for physostigmine. Confirm first that she has not taken a tricyclic antidepressant, that this is not organophosphate poisoning and that the QRS is not wide, then give 1–2 mg IV slowly over 5–10 minutes; one repeat dose is allowed if she has not recovered, and it must not be run as a continuous infusion. If your hospital does not stock it, the antidote network can supply it.'] }],
+      tox: [{ r: ['毒物科:照片是大花曼陀羅,葉子含莨菪鹼類。她瞳孔放大、口乾、皮膚潮紅、心跳快、腸子不動、尿滯留,又有幻覺和譫妄,符合 physostigmine 的使用時機。先確認沒有吃三環抗憂鬱劑、不是有機磷中毒,心電圖 QRS 不寬,也要確認沒有氣喘、沒有房室傳導阻斷;接心電圖監視器,床邊備 atropine,再給 1–2 mg 靜脈慢慢推 5–10 分鐘;沒有恢復可以再給一次,不要用持續滴注。貴院沒有備藥的話,解毒劑儲備網可以調。', 'Toxicology: the photo shows angel\'s trumpet, whose leaves contain tropane alkaloids. With dilated pupils, a dry mouth, flushed skin, tachycardia, a silent bowel and urinary retention, plus hallucinations and delirium, she meets the indication for physostigmine. Confirm first that she has not taken a tricyclic antidepressant, that this is not organophosphate poisoning and that the QRS is not wide; also check for asthma and AV block, keep her on a cardiac monitor and have atropine at the bedside, then give 1–2 mg IV slowly over 5–10 minutes; one repeat dose is allowed if she has not recovered, and it must not be run as a continuous infusion. If your hospital does not stock it, the antidote network can supply it.'] }],
       psy: [{ r: ['精神科:67 歲、沒有精神科病史、幾小時內突然發作,合併瞳孔放大和心跳快,請先排除中毒和身體疾病。', 'Psychiatry: sudden onset over a few hours at 67 with no psychiatric history, together with dilated pupils and tachycardia; please exclude poisoning and medical illness first.'] }],
       neuro: [{ r: ['神經科:沒有局部神經學症狀,電腦斷層正常;同桌的人也有症狀,比較像中毒。', 'Neurology: no focal signs and a normal CT; with another person at the same table affected, this looks like poisoning.'] }]
     },
@@ -713,7 +718,7 @@
       dx: { core: ['antichol'], syn: ['s_tox'], must: ['antichol'], confirm: { or: [{ done: 'hx:soup' }, { done: 'pe:skin' }, { done: 'pe:heent' }] }, verify: { any: ['ord:ecg', 'ord:physo'] } },
       tx: [
         { l: ['給 physostigmine 之前先做心電圖', 'ECG done before physostigmine'], w: { before: ['ecg', 'physo'] }, src: 'R63', ev: 'part', evn: ['原文寫的是「避免在有機磷殺蟲劑或三環抗憂鬱劑中毒病人使用」;用心電圖看 QRS 有沒有變寬來排除三環抗憂鬱劑中毒,是本關的延伸', 'The source says "avoid in patients poisoned with organophosphate insecticides or tricyclic antidepressants"; using the ECG to look for a wide QRS to exclude tricyclic poisoning is this stage\'s extension'], why: ['抗膽鹼症候群也可能是三環抗憂鬱劑造成的,那種情況不能用 physostigmine', 'An anticholinergic syndrome can also come from a tricyclic antidepressant, in which case physostigmine must not be used'] },
-        { l: ['抗膽鹼症候群合併譫妄:給 physostigmine', 'Anticholinergic syndrome with delirium: physostigmine given'], w: { done: 'physo' }, src: 'R63', why: ['解毒劑儲備網:使用時機是出現抗膽鹼症候群(瞳孔擴大、口乾、皮膚潮紅、心跳快、腸不蠕動或尿滯留等),合併中樞神經症狀(幻覺、意識模糊、譫妄等);中毒物質包含曼陀羅屬等植物。成人 1–2 mg 靜脈注射 5–10 分鐘', 'Antidote network: indicated for an anticholinergic syndrome (dilated pupils, dry mouth, flushed skin, tachycardia, absent bowel activity or urinary retention) with central nervous system signs (hallucinations, confusion, delirium); the listed causes include plants of the Datura group. Adults 1–2 mg IV over 5–10 minutes'] }
+        { l: ['抗膽鹼症候群合併譫妄:給 physostigmine', 'Anticholinergic syndrome with delirium: physostigmine given'], w: { done: 'physo' }, src: 'R63', why: ['解毒劑儲備網:使用時機是出現抗膽鹼症候群(瞳孔擴大、口乾、皮膚潮紅、心跳快、腸不蠕動或尿滯留等),合併中樞神經症狀(幻覺、意識模糊、譫妄等);中毒物質包含曼陀羅屬等植物。成人 1–2 mg 靜脈注射 5–10 分鐘。有些文獻只在躁動用 benzodiazepine 控制不住時才用;無藥或有禁忌時,用 benzodiazepine 加支持治療也可以。本題有明確譫妄、沒有禁忌,依國內解毒劑儲備網給藥', 'Antidote network: indicated for an anticholinergic syndrome (dilated pupils, dry mouth, flushed skin, tachycardia, absent bowel activity or urinary retention) with central nervous system signs (hallucinations, confusion, delirium); the listed causes include plants of the Datura group. Adults 1–2 mg IV over 5–10 minutes. Some authors reserve it for agitation refractory to benzodiazepines, and benzodiazepines with supportive care are acceptable when it is unavailable or contraindicated. Here there is clear delirium and no contraindication, so this stage follows the Taiwan antidote network'] }
       ],
       re: [
         { l: ['給藥後重新評估意識與生命徵象', 'Mental state and vital signs reassessed after the dose'], w: { re: { what: ['vit', 'pe:gen', 'pe:neuro'], after: ['physo'] } }, src: 'R63', why: ['解毒劑儲備網:成人若未恢復可重複給藥一次,所以給藥後要回頭看有沒有恢復', 'Antidote network: in adults the dose may be repeated once if there is no recovery, so the response has to be checked after the dose'] }
@@ -778,13 +783,13 @@
       vbg: [{ r: ['pH 7.30、pCO₂ 56 mmHg、HCO₃ 27、乳酸 1.4', 'pH 7.30, pCO₂ 56 mmHg, HCO₃ 27, lactate 1.4'], abn: 1, k: 1, imp: ['二氧化碳滯留:換氣不足', 'Carbon dioxide retention: hypoventilation'] }],
       chem: [{ r: ['Na 139、K 4.0、肌酸酐 0.9 mg/dL', 'Na 139, K 4.0, creatinine 0.9 mg/dL'] }],
       cbc: [{ r: ['WBC 7,400、Hb 13.6、血小板 212,000', 'WBC 7,400, Hb 13.6, platelets 212,000'] }],
-      tox: [{ r: ['尿液藥物篩檢:benzodiazepine 陽性,鴉片類陰性;酒精未檢出', 'Urine drug screen: positive for benzodiazepines, negative for opiates; ethanol not detected'], abn: 1, k: 1, imp: ['Benzodiazepine 陽性;篩檢驗不到的藥(例如抗精神病藥)不能排除', 'Positive for benzodiazepines; drugs the screen does not cover (antipsychotics, for example) are not excluded'] }],
+      tox: [{ r: ['尿液藥物篩檢:benzodiazepine 陽性,鴉片類陰性;酒精未檢出', 'Urine drug screen: positive for benzodiazepines, negative for opiates; ethanol not detected'], abn: 1, k: 1, imp: ['Benzodiazepine 陽性;免疫篩檢也會有偽陰性,陰性不能排除 benzodiazepine,也不能排除篩檢驗不到的藥(例如抗精神病藥)', 'Positive for benzodiazepines; immunoassays also give false negatives, so a negative screen excludes neither benzodiazepines nor drugs it does not cover (antipsychotics, for example)'] }],
       apap_lv: [{ r: ['未檢出', 'Not detected'] }],
       cxr: [{ r: ['肺野目前清晰', 'Lung fields clear for now'] }],
       ct_head: [{ r: ['沒有顱內出血或腫塊', 'No intracranial hemorrhage or mass'] }]
     },
     consult: {
-      tox: [{ r: ['毒物科:這位不要用 flumazenil。他每天吃 clonazepam 五年,又有抗憂鬱劑,而且混了不明藥物;在這種病人,flumazenil 可能誘發戒斷抽搐和心律不整,壞處大於好處。治療就是把呼吸道和換氣顧好:給氧、擺位,撐不住就插管。瞳孔不小、沒有鴉片類處方,naloxone 可以不用。意識不清又沒有保護呼吸道,不要洗胃。不明的藥排請拍照給我們辨識。', 'Toxicology: no flumazenil for this man. He has taken clonazepam daily for five years, is on antidepressants and has taken unidentified drugs as well; in a patient like this flumazenil may precipitate withdrawal seizures and arrhythmias, and the harm outweighs the benefit. Treatment is looking after the airway and ventilation: oxygen, positioning, and intubation if he cannot maintain it. With pupils that are not small and no opioid prescriptions, naloxone is not needed. He is obtunded with an unprotected airway, so no gastric lavage. Send us photos of the unidentified strips.'] }],
+      tox: [{ r: ['毒物科:這位不要用 flumazenil。他每天吃 clonazepam 五年,又有抗憂鬱劑,而且混了不明藥物;在這種病人,flumazenil 可能誘發戒斷抽搐和心律不整,壞處大於好處。治療就是把呼吸道和換氣顧好:給氧、擺位,撐不住就插管。目前不像鴉片類中毒:瞳孔 3 mm、也沒有鴉片類處方;但混合過量可能摻鴉片類,呼吸再變慢或瞳孔變小,就滴定 naloxone 試一次。意識不清又沒有保護呼吸道,不要洗胃。不明的藥排請拍照給我們辨識。', 'Toxicology: no flumazenil for this man. He has taken clonazepam daily for five years, is on antidepressants and has taken unidentified drugs as well; in a patient like this flumazenil may precipitate withdrawal seizures and arrhythmias, and the harm outweighs the benefit. Treatment is looking after the airway and ventilation: oxygen, positioning, and intubation if he cannot maintain it. Opioid poisoning looks unlikely, with 3 mm pupils and no opioid prescriptions; but a mixed overdose may include an opioid, so if the breathing slows further or the pupils become small, give a titrated trial of naloxone. He is obtunded with an unprotected airway, so no gastric lavage. Send us photos of the unidentified strips.'] }],
       icu: [{ r: ['加護病房:可以收。呼吸道請先處理好;如果二氧化碳持續上升或 SpO₂ 維持不住,就先插管再上來。', 'ICU: We can take him. Sort the airway first; if the carbon dioxide keeps rising or the saturation cannot be held, intubate before he comes up.'] }],
       psy: [{ r: ['精神科:等他清醒之後我們會來評估自傷風險。清醒前請安排專人陪伴。', 'Psychiatry: we will assess the self-harm risk once he is awake. Please arrange one-to-one observation until then.'] }]
     },
@@ -806,7 +811,7 @@
       re: [
         { l: ['隔一段時間重新評估呼吸與意識', 'Breathing and conscious level reassessed after an interval'], w: { re: { what: ['vit', 'pe:gen', 'pe:neuro', 'vbg'], afterT: 10 } }, src: 'R33', ev: 'part', evn: ['原文沒有寫觀察的間隔;依「缺氧與高碳酸血症造成傷害」延伸為到院 10 分鐘後至少再評估一次', 'The source gives no observation interval; from "hypoxemia and hypercarbia cause injury" this stage extends to at least one reassessment 10 minutes or more after arrival'], why: ['藥還在吸收,呼吸可能再變差;要決定需不需要插管', 'The drugs are still being absorbed and breathing may worsen; this decides whether intubation is needed'] }
       ],
-      resp: [{ w: FLUMA, ok: ['worse'] }, { w: AIROK, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      resp: [{ w: FLUMA, ok: ['worse'] }, { w: AIROK, ok: ['partial'] }, { ok: ['worse', 'partial', 'na'] }],
       dispo: [{ ok: ['icu'] }],
       crit: [
         { id: 'fluma', l: ['給了 flumazenil', 'Flumazenil given'], w: { done: 'flumazenil' }, clue: ['hx:meds', 'hx:wife'], fix: ['AHA 2025(Class 3:有害):抽搐或心律不整風險較高的成人使用 flumazenil 和傷害有關;只有排除長期 benzodiazepine 依賴與其他危險藥物的共同服用之後才安全。解毒劑儲備網也寫:安眠藥物成癮、易引起抽搐的狀況最好不要使用。本例每天吃 clonazepam 五年,又混了不明藥物', 'AHA 2025 (Class 3: Harm): flumazenil administration is associated with harm in adults at increased risk for seizures or arrhythmias; it is safe only when chronic benzodiazepine dependence and co-ingestion of other dangerous substances can be reliably excluded. The Taiwan antidote network likewise advises against it in hypnotic dependence and conditions prone to seizures. This man has taken clonazepam daily for five years and has taken unidentified drugs as well'], src: 'R33' },
@@ -830,7 +835,7 @@
     antihist: o(['抗組織胺(靜脈 diphenhydramine)', 'Antihistamine (IV diphenhydramine)'], 'tx', 2, 0)
   });
   Object.assign(OC.DX, {
-    anaphylaxis: ['過敏性休克(anaphylaxis)', 'Anaphylaxis'],
+    anaphylaxis: ['全身性嚴重過敏反應(anaphylaxis)', 'Anaphylaxis'],
     urticaria: ['單純蕁麻疹', 'Simple urticaria']
   });
 
@@ -857,7 +862,7 @@
     ],
     hx: [
       h('pt', 'pt', ['發生什麼事?現在哪裡最不舒服?', 'What happened? What bothers you most now?'], ['(講話斷斷續續、聲音沙啞)吃完蝦子…大概二十分鐘…全身好癢…喉嚨很緊、吸不到氣…剛剛站起來眼前一黑。肚子也在絞痛。', '(In broken, hoarse phrases) After the shrimp… about twenty minutes… itching everywhere… my throat is tight, I can\'t get air… everything went black when I stood up. My stomach is cramping too.'],
-        { k: 1, imp: ['接觸過敏原後幾分鐘內出現皮膚、呼吸道、循環與腸胃症狀:過敏性休克', 'Skin, airway, circulatory and gut symptoms within minutes of an allergen: anaphylaxis'] }),
+        { k: 1, imp: ['接觸過敏原後幾分鐘內出現皮膚、呼吸道、循環與腸胃症狀:全身性嚴重過敏反應(anaphylaxis)', 'Skin, airway, circulatory and gut symptoms within minutes of an allergen: anaphylaxis'] }),
       h('allergy', 'pt', ['以前有沒有過敏?吃海鮮有沒有出過事?', 'Any allergies before? Any trouble with seafood?'], ['去年吃螃蟹嘴唇腫過一次,吃了診所的藥就好了,沒有人叫我帶針。沒有氣喘。', 'Last year my lips swelled after crab; it settled with tablets from a clinic and nobody told me to carry an injection. I don\'t have asthma.'],
         { k: 1, imp: ['先前對甲殼類有過敏反應,這次更嚴重', 'A previous reaction to shellfish, and a more severe one this time'] }),
       h('husband', 'fam', ['(先生)她吃了什麼?有沒有吃藥、喝酒?有沒有昏過去?', '(Husband) What did she eat? Any medicines or alcohol? Did she pass out?'], ['就是炒蝦和一杯啤酒,沒有吃藥。她先說嘴巴麻,後來手臂一片一片紅起來,吐了一次。沒有真的昏過去,但站不住。', 'Just fried shrimp and a glass of beer, no medicines. First she said her mouth was tingling, then red patches came up on her arms, and she vomited once. She did not actually pass out, but she could not stay on her feet.']),
@@ -898,7 +903,7 @@
     rules: {
       dx: { core: ['anaphylaxis'], must: ['anaphylaxis'], confirm: { or: [{ done: 'hx:pt' }, { done: 'pe:skin' }] }, verify: { any: ['pe:skin', 'pe:heent', 'pe:chest'] } },
       tx: [
-        { l: ['大腿肌肉注射 epinephrine', 'Intramuscular epinephrine in the thigh'], w: { done: 'epi_im' }, src: 'R76', why: ['肌肉注射 epinephrine 是過敏性休克的第一線藥物,其他藥都不能取代', 'Intramuscular epinephrine is the first-line drug in anaphylaxis and nothing else replaces it'] },
+        { l: ['大腿肌肉注射 epinephrine', 'Intramuscular epinephrine in the thigh'], w: { done: 'epi_im' }, src: 'R76', why: ['肌肉注射 epinephrine 是全身性嚴重過敏反應的第一線藥物,其他藥都不能取代', 'Intramuscular epinephrine is the first-line drug in anaphylaxis and nothing else replaces it'] },
         { l: ['循環不穩:晶體液快速輸注', 'Cardiovascular instability: crystalloid bolus'], w: { done: 'fluids' }, src: 'R76', why: ['血壓 82/48:血管擴張又滲漏,需要補充容積(原文 20 mL/kg)', 'BP 82/48: vasodilatation and leak need volume (20 mL/kg in the source)'] },
         { l: ['呼吸窘迫:給氧', 'Respiratory distress: oxygen given'], w: { any: ['o2', 'o2_100'] }, src: 'R76', why: ['SpO₂ 91%、喘鳴音(wheeze):原文建議高流量氧,最好用非再吸入型面罩給 100%', 'SpO₂ 91% with wheeze: the source advises high-flow oxygen, preferably 100% through a non-rebreather mask'] }
       ],
@@ -908,9 +913,9 @@
       resp: [{ w: EPIIV, ok: ['worse'] }, { w: EPIOK, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
       dispo: [{ ok: ['obs', 'ward', 'icu'] }],
       crit: [
-        { id: 'epiiv', l: ['一開始就靜脈直接推注 epinephrine 1 mg', 'Epinephrine 1 mg given as an IV push at the outset'], w: { done: 'epi_iv' }, fix: ['WAO 2020:靜脈推注 epinephrine 可能造成致命性心律不整,不建議用於過敏性休克的初始治療;要用也應在監測下由有經驗的人稀釋後以輸注方式給。第一線是肌肉注射 0.5 mg', 'WAO 2020: bolus IV epinephrine can cause potentially fatal arrhythmias and is not recommended for the initial treatment of anaphylaxis; if used it should be diluted and infused in a monitored patient by experienced staff. First line is 0.5 mg intramuscularly'], src: 'R76' },
-        { id: 'noepi', l: ['只給抗組織胺或類固醇,沒有打 epinephrine', 'Antihistamine or steroid given without epinephrine'], w: { any: ['antihist', 'steroid'], notDone: ['epi_im'] }, clue: ['pe:skin', 'hx:pt'], fix: ['WAO 2020:抗組織胺與類固醇是第二線,抗組織胺只對皮膚症狀有幫助,而且可能耽誤 epinephrine;所有過敏性休克都要用肌肉注射 epinephrine 治療', 'WAO 2020: antihistamines and glucocorticoids are second line, antihistamines help only the skin symptoms and may delay epinephrine; every case of anaphylaxis must be treated with intramuscular epinephrine'], src: 'R76', ev: 'part', evn: ['原文說抗組織胺的給藥可能耽誤更緊急的處置,並強調所有過敏性休克都必須用肌肉注射 epinephrine;沒有把「只給第二線藥」寫成一條禁忌,是本關依此延伸', 'The source says giving antihistamines can delay more urgent measures and stresses that all anaphylaxis must be treated with intramuscular epinephrine; it does not state "second-line drugs alone" as a contraindication, which is this stage\'s extension'] },
-        { id: 'home', l: ['症狀一緩解就讓病人返家', 'Sent home as soon as the symptoms eased'], w: { dispo: 'home' }, fix: ['WAO 2020:過敏性休克的病人需要留觀,嚴重反應尤其如此;約一半的雙相反應發生在最初 6–12 小時內', 'WAO 2020: patients with anaphylaxis need to be observed, especially after severe reactions; about half of biphasic reactions occur within the first 6–12 hours'], src: 'R76', ev: 'part', evn: ['原文沒有寫留觀要多久;本關只要求不要直接返家', 'The source gives no observation period; this stage asks only that she is not sent straight home'] }
+        { id: 'epiiv', l: ['一開始就靜脈直接推注 epinephrine 1 mg', 'Epinephrine 1 mg given as an IV push at the outset'], w: { done: 'epi_iv' }, fix: ['WAO 2020:靜脈推注 epinephrine 可能造成致命性心律不整,不建議用於全身性嚴重過敏反應的初始治療;要用也應在監測下由有經驗的人稀釋後以輸注方式給。第一線是肌肉注射 0.5 mg', 'WAO 2020: bolus IV epinephrine can cause potentially fatal arrhythmias and is not recommended for the initial treatment of anaphylaxis; if used it should be diluted and infused in a monitored patient by experienced staff. First line is 0.5 mg intramuscularly'], src: 'R76' },
+        { id: 'noepi', l: ['只給抗組織胺或類固醇,沒有打 epinephrine', 'Antihistamine or steroid given without epinephrine'], w: { any: ['antihist', 'steroid'], notDone: ['epi_im'] }, clue: ['pe:skin', 'hx:pt'], fix: ['WAO 2020:抗組織胺與類固醇是第二線,抗組織胺只對皮膚症狀有幫助,而且可能耽誤 epinephrine;所有全身性嚴重過敏反應都要用肌肉注射 epinephrine 治療,不必等到低血壓', 'WAO 2020: antihistamines and glucocorticoids are second line, antihistamines help only the skin symptoms and may delay epinephrine; every case of anaphylaxis must be treated with intramuscular epinephrine'], src: 'R76', ev: 'part', evn: ['原文說抗組織胺的給藥可能耽誤更緊急的處置,並強調所有全身性嚴重過敏反應都必須用肌肉注射 epinephrine;沒有把「只給第二線藥」寫成一條禁忌,是本關依此延伸', 'The source says giving antihistamines can delay more urgent measures and stresses that all anaphylaxis must be treated with intramuscular epinephrine; it does not state "second-line drugs alone" as a contraindication, which is this stage\'s extension'] },
+        { id: 'home', l: ['症狀一緩解就讓病人返家', 'Sent home as soon as the symptoms eased'], w: { dispo: 'home' }, fix: ['WAO 2020:全身性嚴重過敏反應的病人需要留觀,嚴重反應尤其如此;約一半的雙相反應發生在最初 6–12 小時內', 'WAO 2020: patients with anaphylaxis need to be observed, especially after severe reactions; about half of biphasic reactions occur within the first 6–12 hours'], src: 'R76', ev: 'part', evn: ['原文沒有寫留觀要多久;本關只要求不要直接返家', 'The source gives no observation period; this stage asks only that she is not sent straight home'] }
       ]
     }
   };
@@ -970,9 +975,9 @@
     res: {
       poc_glu: [{ r: ['HI(超過 500 mg/dL)', 'HI (above 500 mg/dL)'], abn: 1, k: 1, imp: ['嚴重高血糖', 'Severe hyperglycemia'] }, { w: INSOK, r: ['412 mg/dL', '412 mg/dL'], abn: 1 }],
       ketone: [{ r: ['5.8 mmol/L', '5.8 mmol/L'], abn: 1, k: 1, imp: ['血酮明顯上升:符合酮酸中毒', 'Markedly raised blood ketones: consistent with ketoacidosis'] }],
-      vbg: [{ r: ['pH 7.12、pCO₂ 22 mmHg、HCO₃ 8、乳酸 2.1、K 3.1', 'pH 7.12, pCO₂ 22 mmHg, HCO₃ 8, lactate 2.1, K 3.1'], abn: 1, k: 1, imp: ['代謝性酸中毒(pH 還在 7.0 以上),而且血鉀已經偏低', 'Metabolic acidosis (pH still above 7.0), and the potassium is already low'] },
+      vbg: [{ r: ['pH 7.12、pCO₂ 22 mmHg、HCO₃ 7、乳酸 2.1、K 3.1', 'pH 7.12, pCO₂ 22 mmHg, HCO₃ 7, lactate 2.1, K 3.1'], abn: 1, k: 1, imp: ['代謝性酸中毒(pH 還在 7.0 以上),而且血鉀已經偏低', 'Metabolic acidosis (pH still above 7.0), and the potassium is already low'] },
         { w: INSBAD, r: ['pH 7.16、HCO₃ 9、K 2.4', 'pH 7.16, HCO₃ 9, K 2.4'], abn: 1 }, { w: INSOK, r: ['pH 7.21、HCO₃ 12、K 3.7', 'pH 7.21, HCO₃ 12, K 3.7'], abn: 1 }],
-      chem: [{ r: ['血糖 538 mg/dL、Na 131、K 3.1、Cl 97、BUN 28、肌酸酐 1.3 mg/dL;陰離子間隙 26', 'Glucose 538 mg/dL, Na 131, K 3.1, Cl 97, BUN 28, creatinine 1.3 mg/dL; anion gap 26'], abn: 1, k: 1, imp: ['高陰離子間隙酸中毒;血鉀 3.1(低於 3.5):胰島素要等補鉀之後', 'High anion gap acidosis; potassium 3.1 (below 3.5): insulin waits for potassium replacement'] },
+      chem: [{ r: ['血糖 538 mg/dL、Na 131、K 3.1、Cl 98、BUN 28、肌酸酐 1.3 mg/dL;陰離子間隙 26', 'Glucose 538 mg/dL, Na 131, K 3.1, Cl 98, BUN 28, creatinine 1.3 mg/dL; anion gap 26'], abn: 1, k: 1, imp: ['高陰離子間隙酸中毒;血鉀 3.1(低於 3.5):胰島素要等補鉀之後', 'High anion gap acidosis; potassium 3.1 (below 3.5): insulin waits for potassium replacement'] },
         { w: INSBAD, r: ['血糖 446 mg/dL、K 2.4', 'Glucose 446 mg/dL, K 2.4'], abn: 1 }, { w: INSOK, r: ['血糖 412 mg/dL、K 3.7', 'Glucose 412 mg/dL, K 3.7'], abn: 1 }],
       cbc: [{ r: ['WBC 14,200、Hb 15.8、血小板 302,000', 'WBC 14,200, Hb 15.8, platelets 302,000'], abn: 1 }],
       ua: [{ r: ['酮體 3+、尿糖 4+,沒有膿尿', 'Ketones 3+, glucose 4+, no pyuria'], abn: 1 }],
@@ -981,8 +986,8 @@
       cxr: [{ r: ['肺野清晰', 'Clear lung fields'] }]
     },
     consult: {
-      med: [{ r: ['內科:血鉀 3.1,先補鉀,胰島素等一下再開。輸液先給等張晶體液,血糖降到 250 以下再換含葡萄糖的輸液。pH 7.12 不用給碳酸氫鈉。我們收住院。', 'Medicine: with a potassium of 3.1, replace potassium first and hold the insulin for now. Start with isotonic crystalloid and switch to dextrose-containing fluid once the glucose is below 250. No bicarbonate at pH 7.12. We will admit her.'] }],
-      icu: [{ r: ['加護病房:意識清楚、pH 7.12,如果病房能每小時測血糖可以不用上來;血鉀再掉或意識變差再找我們。', 'ICU: she is alert with a pH of 7.12, so she need not come to us if the ward can check glucose hourly; call again if the potassium falls further or her conscious level drops.'] }]
+      med: [{ r: ['內科:血鉀 3.1,先補鉀,每小時 10 mmol,接心電圖監視器;重測血鉀 >3.5 才開胰島素。輸液先給等張晶體液,血糖降到 250 以下再換含葡萄糖的輸液。pH 7.12 不用給碳酸氫鈉。我們會接手,但現在需要密切監測,先不要上一般病房。', 'Medicine: with a potassium of 3.1, replace potassium first at 10 mmol/h with ECG monitoring, and start insulin only once a repeat potassium is >3.5. Start with isotonic crystalloid and switch to dextrose-containing fluid once the glucose is below 250. No bicarbonate at pH 7.12. We will take over her care, but she needs close monitoring for now, so not a general ward yet.'] }],
+      icu: [{ r: ['加護病房:pH 7.12、人清醒,但 HCO₃ 7 已達重度的一項,血鉀又只有 3.1,我們可以收。如果急診留觀能每小時測血糖、連續看心電圖並密切追蹤血鉀,先在那裡治療也可以。', 'ICU: pH 7.12 and alert, but a bicarbonate of 7 already meets one criterion for severe ketoacidosis and the potassium is only 3.1, so we can take her. If the ED observation unit can check glucose hourly, run continuous ECG monitoring and follow the potassium closely, treating her there first is also acceptable.'] }]
     },
     dxOpts: ['dka', 'age', 'sepsis', 'pancreatitis', 'appendicitis', 'pyelo', 's_abd'],
     esc: [
@@ -991,22 +996,22 @@
       { id: 'stop', ok: 0, t: ['血糖降到 250 mg/dL 以下就把胰島素輸注停掉', 'Stop the insulin infusion once the glucose is below 250 mg/dL'] }
     ],
     nextOk: ['fluids', 'vbg', 'ketone', 'chem', 'monitor'],
-    sbar: ['24 歲女性,第一型糖尿病 9 年。腸胃炎兩天吃不下,停了兩天胰島素;今天腹痛、喘。到院血壓 98/58、心搏 122、呼吸 28;血糖 538、血酮 5.8、pH 7.12、HCO₃ 8、陰離子間隙 26、血鉀 3.1。已輸等張晶體液,先補鉀再開始靜脈胰島素輸注,沒有給碳酸氫鈉;目前血鉀 3.7、血糖 412。需每小時測血糖、追蹤血鉀,血糖低於 250 改含葡萄糖輸液並繼續胰島素。',
-      '24-year-old woman with type 1 diabetes for 9 years. Two days of gastroenteritis with no oral intake, and she stopped her insulin for two days; today abdominal pain and breathlessness. On arrival BP 98/58, HR 122, RR 28; glucose 538, ketones 5.8, pH 7.12, HCO₃ 8, anion gap 26, potassium 3.1. Isotonic crystalloid running, potassium replaced before the IV insulin infusion was started, no bicarbonate; potassium now 3.7 and glucose 412. Needs hourly glucose and potassium follow-up, with dextrose-containing fluid and continued insulin once glucose is below 250.'],
+    sbar: ['24 歲女性,第一型糖尿病 9 年。腸胃炎兩天吃不下,停了兩天胰島素;今天腹痛、喘。到院血壓 98/58、心搏 122、呼吸 28;血糖 538、血酮 5.8、pH 7.12、HCO₃ 7、陰離子間隙 26、血鉀 3.1。已輸等張晶體液,先補鉀再開始靜脈胰島素輸注,沒有給碳酸氫鈉;目前血鉀 3.7、血糖 412。需每小時測血糖、追蹤血鉀,血糖低於 250 改含葡萄糖輸液並繼續胰島素。',
+      '24-year-old woman with type 1 diabetes for 9 years. Two days of gastroenteritis with no oral intake, and she stopped her insulin for two days; today abdominal pain and breathlessness. On arrival BP 98/58, HR 122, RR 28; glucose 538, ketones 5.8, pH 7.12, HCO₃ 7, anion gap 26, potassium 3.1. Isotonic crystalloid running, potassium replaced before the IV insulin infusion was started, no bicarbonate; potassium now 3.7 and glucose 412. Needs hourly glucose and potassium follow-up, with dextrose-containing fluid and continued insulin once glucose is below 250.'],
     rules: {
       dx: { core: ['dka'], must: ['dka'], confirm: { any: ['ketone', 'vbg', 'chem'] }, verify: { any: ['ord:ketone', 'ord:vbg', 'ord:chem'] } },
       tx: [
         { l: ['等張晶體液輸注', 'Isotonic crystalloid started'], w: { done: 'fluids' }, src: 'R77', why: ['先恢復血管內容積;原文建議前 2–4 小時每小時 500–1000 mL', 'Restore the intravascular volume first; the source advises 500–1000 mL/h for the first 2–4 hours'] },
         { l: ['確認酸中毒與酮體(靜脈血液氣體+血酮)', 'Acidosis and ketones confirmed (venous gas and blood ketones)'], w: { done: ['vbg', 'ketone'] }, src: 'R77', why: ['診斷要三項都有:高血糖或糖尿病史、酮體上升、代謝性酸中毒', 'The diagnosis needs all three: hyperglycemia or known diabetes, raised ketones and metabolic acidosis'] },
-        { l: ['血鉀 <3.5:先補鉀,再開始胰島素', 'Potassium <3.5: potassium replaced before insulin was started'], w: KFIRST, src: 'R77', ev: 'part', evn: ['原文是「以每小時 10 mmol 補鉀,胰島素延後到血鉀 >3.5 mmol/L」;本關簡化為補鉀的醫囑開在胰島素之前', 'The source says to "replace potassium at 10 mmol/h and delay insulin until the potassium is >3.5 mmol/L"; this stage simplifies that to ordering potassium before insulin'], why: ['胰島素會把鉀帶進細胞,血鉀 3.1 再掉下去會心律不整、呼吸肌無力', 'Insulin drives potassium into cells; from 3.1 a further fall means arrhythmias and respiratory muscle weakness'] },
+        { l: ['血鉀 <3.5:先補鉀,再開始胰島素', 'Potassium <3.5: potassium replaced before insulin was started'], w: KFIRST, src: 'R77', ev: 'part', evn: ['原文是「以每小時 10 mmol 補鉀,胰島素延後到血鉀 >3.5 mmol/L」;本關簡化為補鉀的醫囑開在胰島素之前', 'The source says to "replace potassium at 10 mmol/h and delay insulin until the potassium is >3.5 mmol/L"; this stage simplifies that to ordering potassium before insulin'], why: ['胰島素會把鉀帶進細胞,血鉀 3.1 再掉下去會心律不整、呼吸肌無力。實際上要重測血鉀 >3.5 才開胰島素,通常要幾小時;遊戲把時間縮短了', 'Insulin drives potassium into cells; from 3.1 a further fall means arrhythmias and respiratory muscle weakness. In practice insulin waits for a repeat potassium >3.5, which usually takes hours; the game compresses this'] },
         { l: ['開始靜脈胰島素輸注', 'IV insulin infusion started'], w: { done: 'insulin_inf' }, src: 'R77', why: ['胰島素是治療酮酸中毒的核心;只輸液不會讓酮體消失', 'Insulin is the cornerstone of treating ketoacidosis; fluids alone will not clear the ketones'] },
         { l: ['pH ≥7.0:沒有常規給碳酸氫鈉', 'pH ≥7.0: no routine bicarbonate'], w: { notDone: ['bicarb'] }, src: 'R77', why: ['原文:不建議常規給碳酸氫鈉,pH <7.0 才考慮;它會增加低血鉀的風險', 'The source does not recommend routine bicarbonate and considers it only at pH <7.0; it raises the risk of hypokalemia'] }
       ],
       re: [
         { l: ['開始胰島素後重測血糖或血鉀', 'Glucose or potassium rechecked after insulin was started'], w: { re: { what: ['poc_glu', 'chem', 'vbg'], after: ['insulin_inf'] } }, src: 'R77', ev: 'part', evn: ['原文是每 1–2 小時測微血管血糖、開始胰島素 2 小時後測血鉀;一班 90 分鐘放不下,本關只要求開始之後至少重測一次', 'The source asks for capillary glucose every 1–2 hours and potassium 2 hours after insulin is started; a 90-minute shift cannot hold that, so this stage asks only for one recheck after starting'], why: ['血糖降太快或血鉀掉下去都要調整治療', 'A glucose that falls too fast or a falling potassium both change the treatment'] }
       ],
-      resp: [{ w: INSBAD, ok: ['worse'] }, { w: DKAFL, ok: ['improved', 'partial'] }, { ok: ['worse', 'partial', 'na'] }],
-      dispo: [{ ok: ['obs', 'ward', 'icu'] }],
+      resp: [{ w: INSBAD, ok: ['worse'] }, { w: DKAFL, ok: ['partial'] }, { ok: ['worse', 'partial', 'na'] }],
+      dispo: [{ ok: ['obs', 'icu'] }],
       crit: [
         { id: 'insk', l: ['血鉀 3.1 沒有先補鉀就開始胰島素', 'Insulin started at a potassium of 3.1 without replacing potassium first'], w: { done: 'insulin_inf', not: KFIRST }, clue: ['vbg', 'chem'], fix: ['共識報告:到院血鉀 <3.5 mmol/L 時應先補鉀,胰島素延後到血鉀 >3.5,以避免致命性心律不整與呼吸肌無力', 'Consensus report: with an admission potassium <3.5 mmol/L, replace potassium first and delay insulin until it is >3.5, to avoid life-threatening arrhythmias and respiratory muscle weakness'], src: 'R77' },
         { id: 'home', l: ['讓酮酸中毒的病人返家', 'A patient in ketoacidosis sent home'], w: { dispo: 'home' }, fix: ['共識報告:輕度或中度的酮酸中毒可以在急診或中重度病房治療,前提是有密切的護理監測;治療要持續到酮酸中毒解除', 'Consensus report: mild or moderate ketoacidosis can be treated in the emergency department or a step-down unit provided there is close nursing supervision; treatment continues until the ketoacidosis has resolved'], src: 'R77', ev: 'part', evn: ['原文談的是在哪裡治療,沒有直接寫「不可返家」;本關依「治療到酮酸中毒解除」延伸', 'The source discusses where to treat and does not state "do not discharge"; this stage extends from "treat until the ketoacidosis resolves"'] }
@@ -1076,8 +1081,8 @@
       { id: 'eat', ok: 0, t: ['不吐了就可以先喝點東西,等明天排內視鏡', 'Once the vomiting stops he can have something to drink while waiting for endoscopy tomorrow'] }
     ],
     nextOk: ['fluids', 'monitor', 'cbc', 'coag', 'npo'],
-    sbar: ['56 歲男性,酒精性肝硬化,兩年前食道靜脈瘤出血結紮過,之後沒有回診。今晚吐鮮血兩次、下午黑便。到院血壓 88/52、心搏 124;Hb 9.4、血小板 86,000、INR 1.6、BUN 42。已輸晶體液,血壓 102/60;已給 terlipressin 與靜脈抗生素,禁食。腸胃科今晚做內視鏡。需密切監測,再出血或血壓下降立刻通知;Hb 低於 7 再輸血。',
-      '56-year-old man with alcohol-related cirrhosis and a variceal bleed banded two years ago, lost to follow-up since. Tonight fresh hematemesis twice, with melena this afternoon. On arrival BP 88/52, HR 124; Hb 9.4, platelets 86,000, INR 1.6, BUN 42. Crystalloid given, BP now 102/60; terlipressin and IV antibiotics given, nil by mouth. Gastroenterology will scope tonight. Needs close monitoring, with immediate notification for rebleeding or a falling pressure; transfuse if Hb falls below 7.'],
+    sbar: ['56 歲男性,酒精性肝硬化,兩年前食道靜脈瘤出血結紮過,之後沒有回診。今晚吐鮮血兩次、下午黑便。到院血壓 88/52、心搏 124;Hb 9.4、血小板 86,000、INR 1.6、BUN 42。已輸晶體液,血壓 102/60;已給 terlipressin 與靜脈抗生素,禁食。腸胃科今晚做內視鏡。需密切監測,再出血或血壓下降立刻通知;穩定時 Hb 低於 7 再輸血;大量再出血或血壓不穩時不要等 Hb,依大量出血流程處理。',
+      '56-year-old man with alcohol-related cirrhosis and a variceal bleed banded two years ago, lost to follow-up since. Tonight fresh hematemesis twice, with melena this afternoon. On arrival BP 88/52, HR 124; Hb 9.4, platelets 86,000, INR 1.6, BUN 42. Crystalloid given, BP now 102/60; terlipressin and IV antibiotics given, nil by mouth. Gastroenterology will scope tonight. Needs close monitoring, with immediate notification for rebleeding or a falling pressure; while stable, transfuse if Hb falls below 7; with major rebleeding or instability do not wait for the Hb and follow the major hemorrhage protocol.'],
     rules: {
       dx: { core: ['varix', 'pud'], confirm: { or: [{ done: 'hx:wife' }, { done: 'hx:meds' }] }, verify: { any: ['ord:cbc', 'pe:abd', 'pe:chest'] } },
       tx: [
@@ -1513,7 +1518,7 @@
         { k: 1, imp: ['沒有失去意識、GCS 15:沒有腦傷的臨床證據;骨盆痛加休克要先想到骨盆出血', 'No loss of consciousness and GCS 15: no clinical evidence of brain injury; pelvic pain with shock points to pelvic bleeding'] }),
       h('ample', 'pt', ['有沒有什麼病、在吃什麼藥、對藥過敏?最後一次吃東西是什麼時候?', 'Any illnesses, medication or drug allergies? When did you last eat?'], ['沒有病,沒有吃藥,沒有過敏。兩個小時前吃過晚餐。', 'No illnesses, no medication, no allergies. I had dinner two hours ago.'],
         { k: 1, imp: ['沒有抗凝血劑或抗血小板藥', 'No anticoagulants or antiplatelets'] }),
-      h('ems', 'chart', ['查閱:119 救護紀錄', 'Review: EMS run sheet'], ['受傷時間 21:10。現場機車車頭全毀。到院前共輸 250 mL 生理食鹽水。到院時間 21:50。', 'Time of injury 21:10. The front of the motorcycle was destroyed. 250 mL of saline given before arrival. Arrival time 21:50.'],
+      h('ems', 'chart', ['查閱:119 救護紀錄', 'Review: EMS run sheet'], ['受傷時間 21:10。現場機車嚴重毀損。到院前共輸 250 mL 生理食鹽水。到院時間 21:50。', 'Time of injury 21:10. The motorcycle was badly damaged. 250 mL of saline given before arrival. Arrival time 21:50.'],
         { k: 1, imp: ['受傷到現在 40 分鐘:還在 tranexamic acid 的 3 小時時間窗內', 'Forty minutes since injury: still inside the 3-hour window for tranexamic acid'] })
     ],
     pe: {
@@ -1550,8 +1555,8 @@
       { id: 'flood', ok: 0, t: ['血壓低於 120 就再灌 2,000 mL 生理食鹽水,拉到正常為止', 'If the pressure is under 120, run in another 2,000 mL of saline until it is normal'] }
     ],
     nextOk: ['pelvic_binder', 'pocus', 'mtp', 'txa', 'xr_pelvis', 'monitor'],
-    sbar: ['28 歲男性,機車被轎車側撞,受傷時間 21:10。到院血壓 78/46、心搏 136、GCS 15,沒有頭部外傷。骨盆不穩定,X 光為開書型骨盆骨折;FAST 陰性;Hb 12.1、乳酸 6.8、鹼基缺失 9。已上骨盆固定帶、給 tranexamic acid、啟動大量輸血,目前血壓 92/58。外傷科安排血管栓塞或骨盆填塞。止血前採限制性輸液(收縮壓 80–90),注意保溫,追蹤血紅素、乳酸與凝血。',
-      '28-year-old man whose motorcycle was hit from the side by a car; time of injury 21:10. On arrival BP 78/46, HR 136, GCS 15, no head injury. Unstable pelvis with an open-book fracture on X-ray; negative FAST; Hb 12.1, lactate 6.8, base deficit 9. Pelvic binder applied, tranexamic acid given and massive transfusion activated; BP now 92/58. Trauma surgery is arranging embolization or pelvic packing. Restricted fluids until the bleeding is controlled (systolic 80–90), keep him warm, and follow hemoglobin, lactate and clotting.'],
+    sbar: ['28 歲男性,機車被轎車側撞,受傷時間 21:10。到院血壓 78/46、心搏 136、GCS 15,沒有頭部外傷。骨盆不穩定,X 光為開書型骨盆骨折;FAST 陰性;Hb 12.1、乳酸 6.8、鹼基缺失 9。已上骨盆固定帶、給 tranexamic acid、啟動大量輸血,目前血壓 92/58。外傷科安排血管栓塞或骨盆填塞。止血前採限制性輸液(收縮壓 80–90),注意保溫,追蹤血紅素、乳酸、凝血與游離鈣。',
+      '28-year-old man whose motorcycle was hit from the side by a car; time of injury 21:10. On arrival BP 78/46, HR 136, GCS 15, no head injury. Unstable pelvis with an open-book fracture on X-ray; negative FAST; Hb 12.1, lactate 6.8, base deficit 9. Pelvic binder applied, tranexamic acid given and massive transfusion activated; BP now 92/58. Trauma surgery is arranging embolization or pelvic packing. Restricted fluids until the bleeding is controlled (systolic 80–90), keep him warm, and follow hemoglobin, lactate, clotting and ionized calcium.'],
     rules: {
       dx: { core: ['hemo_shock'], must: ['hemo_shock'], confirm: { or: [{ done: 'pe:back' }, { done: 'xr_pelvis' }] }, verify: { any: ['pe:back', 'ord:xr_pelvis', 'ord:pocus'] } },
       tx: [
@@ -1600,7 +1605,7 @@
       h('etio', 'pt', ['平常喝酒嗎?有沒有膽結石?以前這樣痛過嗎?', 'Do you drink? Any gallstones? Have you had this pain before?'], ['不喝酒,昨天也只喝果汁。兩年前健康檢查說有膽結石,沒有處理。之前吃油的東西偶爾右上腹悶痛,半小時就好。', 'I do not drink, and yesterday I only had juice. A health check two years ago found gallstones that were never dealt with. I sometimes get a dull ache under my right ribs after greasy food that settles in half an hour.'],
         { k: 1, imp: ['已知膽結石、不喝酒:最可能是膽結石引起', 'Known gallstones and no alcohol: gallstones are the likely cause'] }),
       h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['沒有慢性病,沒有長期用藥。腎功能去年正常。沒有藥物過敏。', 'No chronic illness and no regular medication. Normal renal function last year. No drug allergies.'],
-        { k: 1, imp: ['腎功能正常、沒有過敏:止痛藥選擇沒有限制', 'Normal renal function and no allergies: no restriction on the choice of analgesic'] }),
+        { k: 1, imp: ['腎功能正常、沒有過敏;但她有低血容徵象,用 ketorolac 前要先補液,鴉片類可以先給', 'Normal renal function and no allergies; but she shows signs of hypovolemia, so give fluids before ketorolac. An opioid can go first'] }),
       h('sx', 'pt', ['有沒有發燒、畏寒、皮膚變黃、胸悶或喘?最後一次月經?', 'Any fever, chills, yellow skin, chest tightness or breathlessness? Your last period?'], ['沒有發燒畏寒,沒有變黃。沒有胸悶,不會喘。月經上週剛結束。', 'No fever or chills, and I have not turned yellow. No chest tightness or breathlessness. My period finished last week.'])
     ],
     pe: {
@@ -1722,7 +1727,7 @@
       cta_chest: [{ r: ['右側大量氣胸、右肺塌陷,縱膈向左偏移;右下肺挫傷;沒有主動脈損傷', 'Large right pneumothorax with a collapsed right lung and mediastinal shift to the left; right lower lobe contusion; no aortic injury'], abn: 1 }, { w: PTOK, r: ['(減壓後)右側殘餘氣胸、右下肺挫傷;沒有主動脈損傷', '(After decompression) residual right pneumothorax and right lower lobe contusion; no aortic injury'], abn: 1 }]
     },
     consult: {
-      gs: [{ r: ['外傷科:臨床就是張力性氣胸,不要等片子。現在就在右邊第 5 肋間做手指胸廓造口,或直接放胸管;針刺減壓常常進不到胸腔,不要當首選。造口之後接著把胸管放好。我馬上下來。', 'Trauma surgery: clinically this is a tension pneumothorax, so do not wait for a film. Do a finger thoracostomy in the right 5th intercostal space now, or put a chest drain straight in; needles often fail to reach the pleural cavity and should not be the first choice. Follow the thoracostomy with a chest drain. I am on my way down.'] }],
+      gs: [{ r: ['外傷科:臨床就是張力性氣胸,不要等片子。現在就在右邊第 5 肋間做手指胸廓造口,或直接放胸管;針刺減壓常常進不到胸腔,不要當首選。他還自己呼吸,造口後要馬上接著放胸管,來不及就先蓋排氣式胸封。我馬上下來。', 'Trauma surgery: clinically this is a tension pneumothorax, so do not wait for a film. Do a finger thoracostomy in the right 5th intercostal space now, or put a chest drain straight in; needles often fail to reach the pleural cavity and should not be the first choice. He is breathing on his own, so go straight on to a chest drain after the thoracostomy, or cover it with a vented chest seal until the drain is in. I am on my way down.'] }],
       icu: [{ r: ['加護病房:胸管放好、穩定之後再評估要不要上來;多根肋骨骨折加肺挫傷,要注意止痛和呼吸。', 'ICU: once the drain is in and he is stable we will see whether he needs to come up; with several rib fractures and a lung contusion, watch his pain control and breathing.'] }]
     },
     dxOpts: ['tptx', 'hemo_shock', 'pe', 'stemi', 'asthma', 'anaphylaxis', 'dissection'],
@@ -1808,7 +1813,7 @@
     },
     consult: {
       gs: [{ r: ['外科:快速擴散、痛得不成比例、有出血性水泡又休克,這是壞死性筋膜炎,不用再排 CT 或 MRI。救他的是開刀清創,不是抗生素;抗生素、輸液、血液培養你們先做,我現在聯絡開刀房,一小時內進去清創。', 'Surgery: rapid spread, pain out of proportion, hemorrhagic bullae and shock make this necrotizing fasciitis, with no need for a CT or MRI. What saves him is surgical debridement, not antibiotics; get antibiotics, fluids and blood cultures going, and I am calling theatre now so he goes in for debridement within the hour.'] }],
-      med: [{ r: ['感染科:直接用後線廣效抗生素,meropenem 加 vancomycin,再加 clindamycin 抑制毒素;他有肝硬化又被魚鰭刺到,要把創傷弧菌算進去。培養出來再降階。重點還是盡快開刀清創,抗生素不能取代手術。', 'Infectious diseases: go straight to last-line broad-spectrum antibiotics, meropenem plus vancomycin, with clindamycin to inhibit toxins; with cirrhosis and a fish-fin injury, include Vibrio vulnificus. De-escalate once cultures are back. Early surgical debridement is still the point, and antibiotics do not replace surgery.'] }],
+      med: [{ r: ['感染科:直接用後線廣效抗生素,meropenem 加 vancomycin,再加 clindamycin 抑制毒素;他有肝硬化又被魚鰭刺到,要涵蓋創傷弧菌,再加 doxycycline(美國 CDC 建議第三代頭孢子菌素加 doxycycline;他已經用 meropenem,在這個組合上加)。培養出來再降階。重點還是盡快開刀清創,抗生素不能取代手術。', 'Infectious diseases: go straight to last-line broad-spectrum antibiotics, meropenem plus vancomycin, with clindamycin to inhibit toxins; with cirrhosis and a fish-fin injury, cover Vibrio vulnificus by adding doxycycline (the US CDC recommends a third-generation cephalosporin plus doxycycline; he is already on meropenem, so add it to that). De-escalate once cultures are back. Early surgical debridement is still the point, and antibiotics do not replace surgery.'] }],
       icu: [{ r: ['加護病房:敗血性休克,清創之後收我們這裡;輸液後血壓還是不夠就上升壓劑。', 'ICU: septic shock, so he comes to us after debridement; start a vasopressor if the pressure stays low after fluids.'] }]
     },
     dxOpts: ['nsti', 'cellulitis', 'sepsis', 'msk', 'snake_h', 'zoster', 'pe'],
@@ -1986,9 +1991,9 @@
       skin: [{ f: ['沒有黃疸或皮疹', 'No jaundice or rash'] }]
     },
     res: {
-      ct_abd: [{ r: ['小腸擴張(最寬 4.2 公分)、有液氣界面;右下腹舊手術處附近有一個移行點,遠端小腸與大腸塌陷;沒有封閉環、沒有腸壁顯影不良、沒有腹內游離氣體,只有少量腸間積液', 'Dilated small bowel (up to 4.2 cm) with air-fluid levels; a transition point in the right lower abdomen near the previous operative site, with collapsed distal small bowel and colon; no closed loop, no reduced bowel wall enhancement, no free air, and only a little fluid between loops'], abn: 1, k: 1, imp: ['有移行點的小腸阻塞;沒有封閉環或缺血徵象,可以先試非手術治療', 'Small bowel obstruction with a transition point; without a closed loop or signs of ischemia, a trial of non-operative management is appropriate'] }],
+      ct_abd: [{ r: ['小腸擴張(最寬 4.2 公分)、有液氣界面;右下腹舊手術處附近有一個移行點,遠端小腸與大腸塌陷;沒有封閉環、沒有腸壁顯影不良、沒有腹內游離氣體或游離液體', 'Dilated small bowel (up to 4.2 cm) with air-fluid levels; a transition point in the right lower abdomen near the previous operative site, with collapsed distal small bowel and colon; no closed loop, no reduced bowel wall enhancement, and no free air or free fluid'], abn: 1, k: 1, imp: ['有移行點的小腸阻塞;沒有封閉環或缺血徵象,可以先試非手術治療', 'Small bowel obstruction with a transition point; without a closed loop or signs of ischemia, a trial of non-operative management is appropriate'] }],
       xr_abd: [{ r: ['多處小腸擴張與階梯狀液氣界面;大腸幾乎沒有氣體', 'Multiple dilated small bowel loops with stepladder air-fluid levels; almost no gas in the colon'], abn: 1 }],
-      pocus: [{ r: ['小腸擴張、充滿液體,腸內容物來回擺動;腸間少量游離液體;下腔靜脈扁塌', 'Dilated, fluid-filled small bowel with to-and-fro movement of contents; a little free fluid between loops; a collapsed inferior vena cava'], abn: 1 }],
+      pocus: [{ r: ['小腸擴張、充滿液體,腸內容物來回擺動;沒有游離液體;下腔靜脈扁塌', 'Dilated, fluid-filled small bowel with to-and-fro movement of contents; no free fluid; a collapsed inferior vena cava'], abn: 1 }],
       cbc: [{ r: ['WBC 11,800、Hb 16.2、血小板 286,000', 'WBC 11,800, Hb 16.2, platelets 286,000'], abn: 1 }],
       chem: [{ r: ['Na 132、K 3.0、Cl 90、BUN 42、肌酸酐 1.7 mg/dL(半年前 0.9)、CRP 2.4 mg/dL、lipase 正常', 'Na 132, K 3.0, Cl 90, BUN 42, creatinine 1.7 mg/dL (0.9 six months ago), CRP 2.4 mg/dL, normal lipase'], abn: 1, k: 1, imp: ['低血鉀加急性腎損傷:嘔吐造成的脫水與電解質流失,要輸液、補鉀', 'Hypokalemia with acute kidney injury: dehydration and electrolyte loss from vomiting, needing fluids and potassium'] }],
       vbg: [{ r: ['pH 7.47、HCO₃ 31、乳酸 1.8', 'pH 7.47, HCO₃ 31, lactate 1.8'], abn: 1, k: 1, imp: ['嘔吐造成的代謝性鹼中毒;乳酸正常,目前沒有缺血的證據', 'Metabolic alkalosis from vomiting; a normal lactate gives no evidence of ischemia for now'] }],
