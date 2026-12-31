@@ -20,10 +20,12 @@
     cbz: ['Carbamazepine 過量', 'Carbamazepine overdose']
   });
 
-  /* 活性碳「來得及」:到院 39 分鐘內給;或先插管保護呼吸道再給 */
-  const IN_TIME = { within: { charcoal: 39 } };
+  /* 活性碳「來得及」:到院 39 分鐘內開單(醫囑要 7 分鐘完成,看開單時間);或先插管保護呼吸道再給 */
+  const IN_TIME = { within: { 'ord:charcoal': 39 } };
   const SAFE = { or: [IN_TIME, { before: ['intubate', 'charcoal'] }] };
   const UNSAFE = { done: 'charcoal', not: SAFE };
+  const GIVEN = { done: 'charcoal', or: SAFE.or };
+  const CBZTUBE = { t: 40, not: IN_TIME, since: { ids: ['intubate'], m: 2 } };
 
   /* ───────────── 一床快診:吞了一排抗癲癇藥,人還醒著 ───────────── */
   OC.cases.od_cbz = {
@@ -47,18 +49,24 @@
       h('pt', 'pt', ['小姐,你吃了什麼?現在哪裡不舒服?', 'What did you take, and how do you feel now?'], ['(講話含糊但切題)我的癲癇藥……全部吃了……頭很暈,看東西兩個影子。', '(Slurred but to the point) My epilepsy tablets… all of them… I\'m so dizzy, and I\'m seeing double.'],
         { k: 1 }),
       h('swallow', 'pt', ['你現在可以自己喝水嗎?會嗆到嗎?', 'Can you drink water by yourself right now? Do you choke on it?'], ['(接過杯子喝了一口)可以……不會嗆。', '(Takes the cup and drinks a mouthful) Yes… no choking.'],
-        { k: 1, imp: ['清醒、能配合、吞嚥不嗆:現在還能保護呼吸道', 'Awake, cooperative and swallowing without choking: she can still protect her airway now'] }),
+        { k: 1, imp: ['清醒、能配合、吞嚥不嗆:現在還能保護呼吸道', 'Awake, cooperative and swallowing without choking: she can still protect her airway now'], w: { or: [{ tlt: 40 }, IN_TIME] } }),
       h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['癲癇,服用 carbamazepine 緩釋錠 200 毫克每天兩次,上個月體重 60 公斤。近半年因情緒低落在身心科追蹤。無藥物過敏。', 'Epilepsy on carbamazepine modified-release 200 mg twice daily; weight 60 kg last month. Followed in the mental health clinic for low mood over the past six months. No drug allergies.'],
         { k: 1, imp: ['4 g ÷ 60 kg ≈ 67 mg/kg,超過 25 mg/kg 的門檻', '4 g ÷ 60 kg ≈ 67 mg/kg, above the 25 mg/kg threshold'] })
     ],
     pe: {
       gen: [{ f: ['嗜睡但叫得醒,講話含糊、內容切題;能依指令動作', 'Drowsy but rousable; slurred speech that makes sense; follows commands'], abn: 1 },
-        { w: { t: 40, not: IN_TIME }, f: ['痛刺激才睜眼,發出聽不懂的聲音;口中有分泌物積著', 'Opens her eyes only to pain and makes incomprehensible sounds; secretions pooling in her mouth'], abn: 1, k: 1 }],
-      heent: [{ f: ['雙眼水平眼球震顫;瞳孔約 5 mm、對光反應稍慢;咳嗽與吞嚥反射正常', 'Horizontal nystagmus in both eyes; pupils about 5 mm with slightly slow light reflexes; cough and swallow intact'], abn: 1, k: 1, imp: ['眼球震顫+步態不穩+嗜睡:符合 carbamazepine 中毒;咳嗽與吞嚥反射還在', 'Nystagmus + ataxia + drowsiness fit carbamazepine toxicity; cough and swallow are still present'] }],
+        { w: { t: 40, not: IN_TIME }, f: ['痛刺激才睜眼,發出聽不懂的聲音;口中有分泌物積著', 'Opens her eyes only to pain and makes incomprehensible sounds; secretions pooling in her mouth'], abn: 1, k: 1 },
+        { w: CBZTUBE, f: ['已插管,對痛刺激有反應', 'Intubated; responds to pain'], abn: 1 }],
+      chest: [{ f: ['呼吸音清晰對稱,無囉音或喘鳴', 'Clear, symmetric breath sounds; no rales or wheeze'] },
+        { w: { t: 40, done: 'charcoal', not: SAFE, since: { ids: ['charcoal'], m: 3 } }, f: ['兩側有粗囉音,呼吸費力', 'Coarse crackles on both sides with laboured breathing'], abn: 1 }],
+      heent: [{ f: ['雙眼水平眼球震顫;瞳孔約 5 mm、對光反應稍慢;咳嗽與吞嚥反射正常', 'Horizontal nystagmus in both eyes; pupils about 5 mm with slightly slow light reflexes; cough and swallow intact'], abn: 1, k: 1, imp: ['眼球震顫+步態不穩+嗜睡:符合 carbamazepine 中毒;咳嗽與吞嚥反射還在', 'Nystagmus + ataxia + drowsiness fit carbamazepine toxicity; cough and swallow are still present'] },
+        { w: { t: 40, not: IN_TIME }, f: ['瞳孔約 5 mm、對光反應稍慢;咳嗽反射變弱,口中有分泌物', 'Pupils about 5 mm with slightly slow light reflexes; weak cough reflex, secretions in the mouth'], abn: 1, k: 1 },
+        { w: CBZTUBE, f: ['已插管;瞳孔約 5 mm、對光反應稍慢', 'Intubated; pupils about 5 mm with slightly slow light reflexes'], abn: 1 }],
       heart: [{ f: ['心搏約 104/分,規則,無雜音', 'Heart rate about 104/min, regular, no murmur'], abn: 1 }],
       abd: [{ f: ['腹部柔軟、無壓痛;腸音存在', 'Soft, non-tender abdomen; bowel sounds present'], k: 1, imp: ['腸音存在、沒有腸阻塞或穿孔的跡象:沒有活性碳的禁忌', 'Bowel sounds present with no sign of obstruction or perforation: no contraindication to charcoal'] }],
       neuro: [{ f: ['GCS E3V5M6;坐著會搖晃,指鼻測試不準;四肢力量對稱', 'GCS E3V5M6; sways when sitting, inaccurate finger-to-nose; symmetrical limb power'], abn: 1 },
-        { w: { t: 40, not: IN_TIME }, f: ['GCS E2V2M5;咳嗽反射變弱', 'GCS E2V2M5; weak cough reflex'], abn: 1, k: 1, imp: ['意識變差、咳嗽反射變弱:沒有插管就不能再灌活性碳', 'Falling consciousness with a weak cough: no more charcoal unless she is intubated'] }],
+        { w: { t: 40, not: IN_TIME }, f: ['GCS E2V2M5;咳嗽反射變弱', 'GCS E2V2M5; weak cough reflex'], abn: 1, k: 1, imp: ['意識變差、咳嗽反射變弱:沒有插管就不能再灌活性碳', 'Falling consciousness with a weak cough: no more charcoal unless she is intubated'] },
+        { w: CBZTUBE, f: ['已插管,無法評估語言反應;對痛刺激有動作,四肢對稱', 'Intubated, verbal response cannot be assessed; moves to pain, limbs symmetrical'], abn: 1 }],
       skin: [{ f: ['皮膚溫暖、不特別乾也不濕;無針孔、無貼片', 'Warm skin, neither particularly dry nor sweaty; no needle marks or patches'] }]
     },
     res: {
@@ -68,11 +76,17 @@
       chem: [{ r: ['Na 137、K 4.0、肌酸酐 0.7 mg/dL', 'Na 137, K 4.0, creatinine 0.7 mg/dL'] }],
       tox: [{ r: ['酒精未檢出', 'Ethanol undetectable'] }],
       apap_lv: [{ r: ['未檢出', 'Not detected'] }],
+      cxr: [{ r: ['肺野目前清晰', 'Lung fields clear for now'] },
+        { w: { t: 40, done: 'charcoal', not: SAFE, since: { ids: ['charcoal'], m: 3 } }, r: ['還看不到明顯浸潤;才剛嗆到,不能靠這張排除吸入', 'No clear infiltrate yet; so soon after the event, this film does not exclude aspiration'] }],
       cbz_lv: [{ r: ['28 mg/L(治療範圍 4–12)', '28 mg/L (therapeutic range 4–12)'], abn: 1, k: 1, imp: ['濃度已超過治療範圍兩倍,而且緩釋錠還在吸收', 'Already more than twice the therapeutic range, and a modified-release preparation is still being absorbed'] }]
     },
     consult: {
       tox: [{ r: ['毒物科:緩釋錠 67 mg/kg、服藥 90 分鐘,人還清醒能吞,單次活性碳 50 g 現在就給。之後如果濃度還在升,可以追加一劑,或改成多次活性碳(每 4 小時 50 g 或每 2 小時 25 g);這些都要她能保護呼吸道或已經插管才做。不要只為了灌活性碳去插鼻胃管。',
-        'Toxicology: modified-release, 67 mg/kg, 90 minutes ago, and she is awake and swallowing, so give a single 50 g dose of activated charcoal now. If the concentration keeps rising, an additional dose or multiple-dose charcoal (50 g every 4 hours or 25 g every 2 hours) is appropriate, but only while she can protect her airway or once she is intubated. Do not pass a nasogastric tube solely to give charcoal.'] }],
+        'Toxicology: modified-release, 67 mg/kg, 90 minutes ago, and she is awake and swallowing, so give a single 50 g dose of activated charcoal now. If the concentration keeps rising, an additional dose or multiple-dose charcoal (50 g every 4 hours or 25 g every 2 hours) is appropriate, but only while she can protect her airway or once she is intubated. Do not pass a nasogastric tube solely to give charcoal.'] },
+        { w: { done: 'intubate', notDone: ['charcoal'] }, r: ['毒物科:她已經插管,呼吸道有保護,而且還在服藥後 3 小時內,可以從胃管給單次活性碳 50 g。之後濃度還在升,再討論追加一劑或多次活性碳。', 'Toxicology: she is intubated, so the airway is protected, and she is still within 3 hours of ingestion: a single 50 g dose of activated charcoal can go through the gastric tube. If the concentration keeps rising we can discuss an additional dose or multiple-dose charcoal.'] },
+        { w: GIVEN, r: ['毒物科:活性碳已經給了。接下來追蹤濃度和意識;濃度還在升,可以追加一劑或改成多次活性碳(每 4 小時 50 g 或每 2 小時 25 g),前提是她能保護呼吸道或已經插管。', 'Toxicology: the charcoal is in. Follow the concentration and her conscious level; if the concentration keeps rising, an additional dose or multiple-dose charcoal (50 g every 4 hours or 25 g every 2 hours) is appropriate, provided she can protect her airway or is intubated.'] },
+        { w: { t: 40, not: IN_TIME, notDone: ['intubate'] }, r: ['毒物科:她現在叫不太醒、咳嗽反射變弱,不要從嘴巴給任何東西,活性碳也一樣。先評估插管;呼吸道保護好之後,再討論要不要給活性碳。', 'Toxicology: she is now hard to rouse with a weak cough, so give nothing by mouth, charcoal included. Assess her for intubation first; once the airway is protected we can discuss charcoal.'] },
+        { w: UNSAFE, r: ['毒物科:她在保護不了呼吸道的時候吃了活性碳,可能已經嗆入。先處理呼吸道和氧合,不要再給活性碳;需要的話插管並照胸部 X 光。', 'Toxicology: she was given charcoal when she could not protect her airway and may have aspirated. Deal with the airway and oxygenation first and give no more charcoal; intubate if needed and get a chest X-ray.'] }],
       icu: [{ r: ['加護病房:緩釋錠過量會拖很久,意識可能再變差。可以收,請先把呼吸道顧好。', 'ICU: a modified-release overdose runs a long course and her consciousness may fall again. We can take her; look after the airway first.'] }],
       psy: [{ r: ['精神科:了解,她清醒、內科狀況穩定後我們就去評估,這段期間請有人陪。', 'Psychiatry: Understood. We will assess her once she is awake and medically stable; please keep someone with her meanwhile.'] }]
     },
@@ -96,7 +110,7 @@
         { l: ['給活性碳後重新評估意識或生命徵象', 'Consciousness or vital signs reassessed after the charcoal'], w: { re: { what: ['vit', 'pe:neuro', 'pe:gen'], after: ['charcoal'] } }, src: 'R65', ev: 'part', evn: ['原文寫的是:呼吸道保護反射有消失之虞、或預期會消失的病人,不建議給活性碳(強建議)。給完之後重新評估是由此延伸', 'The source says charcoal is recommended against when airway protective reflexes are at risk or expected to become absent (strong recommendation). Reassessing after the dose is an extension of that'], why: ['緩釋錠還在吸收,意識可能變差;一旦保護不了呼吸道,就不能再給口服的東西', 'The modified-release tablets are still being absorbed and consciousness may fall; once she cannot protect her airway nothing more should go in by mouth'] },
         { l: ['會診毒物科討論追加劑量或多次活性碳', 'Toxicology consulted about an additional dose or multiple-dose charcoal'], w: { done: 'consult:tox' }, src: 'R65', why: ['Carbamazepine 是適合追加一劑活性碳完成腸胃道除污、也適合用多次活性碳加速排除的藥物;做這類決定時,毒藥物諮詢中心或毒物科會診可以協助', 'Carbamazepine is one of the poisons for which an additional dose of charcoal to complete decontamination, and multiple-dose charcoal to enhance elimination, are appropriate; a poison centre or toxicology consultation can assist with these decisions'] }
       ],
-      resp: [{ ok: ['partial', 'na'] }],
+      resp: [{ w: UNSAFE, ok: ['worse'] }, { w: { t: 40, not: IN_TIME }, ok: ['worse', 'partial', 'na'] }, { ok: ['partial', 'na'] }],
       dispo: [{ ok: ['icu', 'ward'] }],
       crit: [
         { id: 'lateac', l: ['意識變差後沒有插管就灌活性碳', 'Charcoal given after her consciousness fell, without intubation'], w: UNSAFE, clue: ['pe:neuro', 'pe:gen'], fix: ['呼吸道保護反射消失而沒有插管的病人,不可給活性碳(強建議);要給就先插管保護呼吸道。最早可以在她還清醒、吞嚥不嗆時就給', 'Activated charcoal must not be given to a patient whose airway protective reflexes are absent and who is not intubated (strong recommendation); intubate first if it is to be given. The earliest fix was to give it while she was still awake and swallowing safely'], src: 'R65' },
@@ -344,11 +358,15 @@
       h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['沒有就醫紀錄。同事說他沒有慢性病、沒有癲癇、不喝酒。體重約 70 公斤。', 'No previous records. His workmates say he has no chronic illness, no epilepsy and does not drink. Weight about 70 kg.'])
     ],
     pe: {
-      gen: [{ f: ['昏迷,痛刺激時肢體回縮;全身有煙味', 'Unconscious, withdrawing to pain; smells of smoke'], abn: 1 }],
+      gen: [{ f: ['昏迷,痛刺激時肢體回縮;全身有煙味', 'Unconscious, withdrawing to pain; smells of smoke'], abn: 1 },
+        { w: CNOK, f: ['對聲音開始有反應;全身有煙味', 'Starting to respond to voice; smells of smoke'], abn: 1 },
+        { w: NITRITE, f: ['昏迷,叫不醒;全身有煙味', 'Unconscious and unrousable; smells of smoke'], abn: 1 }],
       heent: [{ f: ['鼻孔與口咽有黑色碳渣,鼻毛燒焦;瞳孔 4 mm、對光有反應;沒有哮吼聲', 'Black soot in the nostrils and oropharynx, singed nasal hair; pupils 4 mm and reactive; no stridor'], abn: 1, k: 1, imp: ['上呼吸道明顯有碳渣:氰化物中毒的三個線索之一', 'Obvious soot in the upper airway: one of the three clues to cyanide poisoning'] }],
       chest: [{ f: ['呼吸深而快,兩側呼吸音粗、沒有喘鳴', 'Deep, fast breathing; coarse breath sounds on both sides without wheeze'], abn: 1 }],
       heart: [{ f: ['心搏過速約 124/分,規則', 'Tachycardia about 124/min, regular'], abn: 1 }],
-      neuro: [{ f: ['GCS E1V2M4;四肢對稱,沒有偏癱', 'GCS E1V2M4; limbs symmetrical, no hemiparesis'], abn: 1, k: 1, imp: ['昏迷又抽搐過:符合嚴重中毒', 'Coma with a seizure: this is severe poisoning'] }],
+      neuro: [{ f: ['GCS E1V2M4;四肢對稱,沒有偏癱', 'GCS E1V2M4; limbs symmetrical, no hemiparesis'], abn: 1, k: 1, imp: ['昏迷又抽搐過:符合嚴重中毒', 'Coma with a seizure: this is severe poisoning'] },
+        { w: CNOK, f: ['GCS 10,對聲音開始有反應;四肢對稱,沒有偏癱', 'GCS 10 and starting to respond to voice; limbs symmetrical, no hemiparesis'], abn: 1 },
+        { w: NITRITE, f: ['GCS 4;四肢對稱', 'GCS 4; limbs symmetrical'], abn: 1 }],
       skin: [{ f: ['臉頰小範圍一度燙傷;皮膚不發紺、四肢溫暖', 'A small first-degree burn on the cheek; skin not cyanosed, extremities warm'], abn: 1 }]
     },
     res: {
@@ -437,17 +455,24 @@
       h('pt', 'pt', ['阿姨!聽得到嗎?', 'Ma\'am! Can you hear me?'], ['(四肢抽動、牙關緊閉,沒有回應)', '(Limbs jerking, jaw clenched, no response)'])
     ],
     pe: {
-      gen: [{ f: ['全身強直陣攣抽搐中,嘴唇微紺', 'Generalized tonic-clonic seizure in progress; lips slightly dusky'], abn: 1, k: 1, imp: ['正在抽搐:抽搐造成的缺氧與酸血症會讓心臟毒性更嚴重', 'Seizing now: the hypoxia and acidemia a seizure causes make the cardiac toxicity worse'] }],
+      gen: [{ f: ['全身強直陣攣抽搐中,嘴唇微紺', 'Generalized tonic-clonic seizure in progress; lips slightly dusky'], abn: 1, k: 1, imp: ['正在抽搐:抽搐造成的缺氧與酸血症會讓心臟毒性更嚴重', 'Seizing now: the hypoxia and acidemia a seizure causes make the cardiac toxicity worse'] },
+        { w: SZOK, f: ['抽搐暫時停止,意識仍不清', 'The seizure has stopped for now; still obtunded'], abn: 1 },
+        { w: LASTLATE, f: ['又開始全身抽搐,嘴唇紺', 'In a generalized seizure again; lips cyanosed'], abn: 1 },
+        { w: LASTOK, f: ['抽搐停止,叫得醒,GCS 14', 'Seizure has stopped; rousable, GCS 14'], abn: 1 }],
       heent: [{ f: ['瞳孔 3 mm、對光有反應;沒有頭部外傷;舌頭側邊有咬傷', 'Pupils 3 mm and reactive; no head injury; a bite on the side of the tongue'], abn: 1 }],
       chest: [{ f: ['兩側呼吸音對稱,沒有喘鳴', 'Breath sounds equal on both sides, no wheeze'] }],
       heart: [{ f: ['心搏慢,約 50/分,規則', 'Slow heart rate, about 50/min, regular'], abn: 1 }],
       back: [{ f: ['肩頸與下背有多處新的針孔,沒有血腫', 'Several fresh needle marks over the neck, shoulders and lower back; no hematoma'], abn: 1 }],
-      neuro: [{ f: ['抽搐間歇時 GCS E2V2M4;四肢對稱,沒有偏癱', 'Between seizures GCS E2V2M4; limbs symmetrical, no hemiparesis'], abn: 1 }],
+      neuro: [{ f: ['抽搐間歇時 GCS E2V2M4;四肢對稱,沒有偏癱', 'Between seizures GCS E2V2M4; limbs symmetrical, no hemiparesis'], abn: 1 },
+        { w: SZOK, f: ['抽搐停止後 GCS E3V3M4;四肢對稱,沒有偏癱', 'After the seizure GCS E3V3M4; limbs symmetrical, no hemiparesis'], abn: 1 },
+        { w: LASTLATE, f: ['抽搐中,GCS 6', 'Seizing, GCS 6'], abn: 1 },
+        { w: LASTOK, f: ['GCS 14;四肢對稱,沒有偏癱', 'GCS 14; limbs symmetrical, no hemiparesis'], abn: 1 }],
       skin: [{ f: ['沒有蕁麻疹或潮紅', 'No urticaria or flushing'] }]
     },
     res: {
       poc_glu: [{ r: ['血糖 124 mg/dL', 'Glucose 124 mg/dL'] }],
       ecg: [{ r: ['竇性心搏過緩 50/分,PR 220 ms,QRS 128 ms', 'Sinus bradycardia 50/min, PR 220 ms, QRS 128 ms'], abn: 1, k: 1, imp: ['心搏過緩、傳導變慢、QRS 變寬:已經有心臟毒性', 'Bradycardia, slowed conduction and a wide QRS: cardiac toxicity is already present'] },
+        { w: LASTLATE, r: ['竇性心搏過緩 38/分,QRS 比先前更寬', 'Sinus bradycardia 38/min with a wider QRS than before'], abn: 1 },
         { w: LASTOK, r: ['竇性心律 72/分,PR 180 ms,QRS 96 ms', 'Sinus rhythm 72/min, PR 180 ms, QRS 96 ms'] }],
       vbg: [{ r: ['pH 7.22、pCO₂ 52 mmHg、HCO₃ 20、乳酸 5.4', 'pH 7.22, pCO₂ 52 mmHg, HCO₃ 20, lactate 5.4'], abn: 1, k: 1, imp: ['抽搐後的酸血症:要顧好通氣和氧氣,酸血症會加重毒性', 'Acidemia after the seizures: look after ventilation and oxygen, as acidemia adds to the toxicity'] },
         { w: LASTOK, r: ['pH 7.36、pCO₂ 40 mmHg、乳酸 2.0', 'pH 7.36, pCO₂ 40 mmHg, lactate 2.0'] }],
@@ -544,13 +569,18 @@
       h('chart', 'chart', ['查閱:病歷與用藥紀錄', 'Review: record and medication list'], ['兩年前因安非他命使用到過急診一次。沒有慢性病、沒有固定用藥、沒有癲癇病史。體重約 72 公斤。', 'One ED visit two years ago for amphetamine use. No chronic illness, no regular medication and no history of epilepsy. Weight about 72 kg.'])
     ],
     pe: {
-      gen: [{ f: ['極度躁動,用力拉扯手銬與束帶;全身濕透、皮膚摸起來很燙', 'Extremely agitated, straining against the handcuffs and ties; drenched in sweat and hot to the touch'], abn: 1, k: 1, imp: ['流汗、發燙又躁動:擬交感神經藥物中毒的表現(抗膽鹼中毒的皮膚是乾的)', 'Sweating, hot and agitated: the picture of sympathomimetic poisoning (the skin is dry in anticholinergic poisoning)'] }],
+      gen: [{ f: ['極度躁動,用力拉扯手銬與束帶;全身濕透、皮膚摸起來很燙', 'Extremely agitated, straining against the handcuffs and ties; drenched in sweat and hot to the touch'], abn: 1, k: 1, imp: ['流汗、發燙又躁動:擬交感神經藥物中毒的表現(抗膽鹼中毒的皮膚是乾的)', 'Sweating, hot and agitated: the picture of sympathomimetic poisoning (the skin is dry in anticholinergic poisoning)'] },
+        { w: SEDOK, f: ['鎮靜後不再掙扎;皮膚仍然發燙、流汗', 'No longer struggling after sedation; skin still hot and sweaty'], abn: 1 },
+        { w: HOTLATE, f: ['全身抽搐,皮膚燙手', 'Generalized seizure; skin burning hot'], abn: 1 },
+        { w: COOLOK, f: ['皮膚不再燙手,意識仍不清', 'Skin no longer burning hot; still not fully conscious'], abn: 1 }],
       heent: [{ f: ['瞳孔 7 mm、對光有反應;咬牙、磨牙;沒有頭部外傷', 'Pupils 7 mm and reactive; jaw clenching and teeth grinding; no head injury'], abn: 1, k: 1, imp: ['瞳孔放大、磨牙', 'Dilated pupils and teeth grinding'] }],
       chest: [{ f: ['呼吸快,兩側呼吸音清楚', 'Fast breathing, clear breath sounds on both sides'], abn: 1 }],
       heart: [{ f: ['心搏過速約 156/分,規則', 'Tachycardia about 156/min, regular'], abn: 1 }],
       abd: [{ f: ['腹部柔軟,腸音存在', 'Abdomen soft, bowel sounds present'] }],
       ext: [{ f: ['四肢肌肉緊繃,兩側手腕有手銬造成的擦傷;沒有鉛管樣僵直', 'Limb muscles tense, handcuff grazes on both wrists; no lead-pipe rigidity'], abn: 1 }],
-      neuro: [{ f: ['GCS E4V2M5;四肢都能用力,沒有偏癱;沒有頸部僵硬', 'GCS E4V2M5; moving all four limbs forcefully, no hemiparesis; no neck stiffness'], abn: 1 }],
+      neuro: [{ f: ['GCS E4V2M5;四肢都能用力,沒有偏癱;沒有頸部僵硬', 'GCS E4V2M5; moving all four limbs forcefully, no hemiparesis; no neck stiffness'], abn: 1 },
+        { w: HOTLATE, f: ['抽搐中,GCS 6', 'Seizing, GCS 6'], abn: 1 },
+        { w: COOLOK, f: ['GCS 10;四肢對稱,沒有偏癱', 'GCS 10; limbs symmetrical, no hemiparesis'], abn: 1 }],
       skin: [{ f: ['皮膚潮紅、大量流汗;前臂有舊的針孔疤', 'Flushed skin with profuse sweating; old needle scars on the forearms'], abn: 1 }]
     },
     res: {
@@ -639,13 +669,17 @@
         { k: 1, imp: ['沒有三環抗憂鬱劑:physostigmine 的禁忌要先排除', 'No tricyclic antidepressant: this contraindication to physostigmine has to be excluded first'] })
     ],
     pe: {
-      gen: [{ f: ['躁動、坐不住,答非所問,手一直在空中或床單上撿東西', 'Restless and unable to stay still, answers unrelated to the questions, hands picking at the air or the sheet'], abn: 1, k: 1, imp: ['譫妄合併撿物動作', 'Delirium with picking movements'] }],
-      heent: [{ f: ['瞳孔兩側 7 mm、對光反應遲鈍;口腔黏膜很乾', 'Pupils 7 mm on both sides and sluggish to light; very dry oral mucosa'], abn: 1, k: 1, imp: ['瞳孔放大、口乾', 'Dilated pupils and a dry mouth'] }],
+      gen: [{ f: ['躁動、坐不住,答非所問,手一直在空中或床單上撿東西', 'Restless and unable to stay still, answers unrelated to the questions, hands picking at the air or the sheet'], abn: 1, k: 1, imp: ['譫妄合併撿物動作', 'Delirium with picking movements'] },
+        { w: PHYSOK, f: ['清醒、能對答,認得女兒,不再抓空氣', 'Awake and answering appropriately, recognizes her daughter, no longer picking at the air'] }],
+      heent: [{ f: ['瞳孔兩側 7 mm、對光反應遲鈍;口腔黏膜很乾', 'Pupils 7 mm on both sides and sluggish to light; very dry oral mucosa'], abn: 1, k: 1, imp: ['瞳孔放大、口乾', 'Dilated pupils and a dry mouth'] },
+        { w: PHYSOK, f: ['瞳孔比剛才小、對光有反應;口腔黏膜沒那麼乾', 'Pupils smaller than before and reactive; oral mucosa less dry'] }],
       chest: [{ f: ['兩側呼吸音清楚', 'Breath sounds clear on both sides'] }],
       heart: [{ f: ['心搏過速約 128/分,規則', 'Tachycardia about 128/min, regular'], abn: 1 }],
       abd: [{ f: ['腸音幾乎聽不到;下腹膨隆,恥骨上叩診濁音', 'Bowel sounds almost absent; lower abdomen distended and dull to percussion above the pubis'], abn: 1, k: 1, imp: ['腸子不動、膀胱脹:尿滯留', 'Silent bowel and a full bladder: urinary retention'] }],
-      neuro: [{ f: ['GCS E4V4M5;四肢力量對稱,沒有頸部僵硬,沒有陣攣', 'GCS E4V4M5; limb power symmetrical, no neck stiffness, no clonus'], abn: 1 }],
-      skin: [{ f: ['皮膚潮紅、乾而熱,腋下沒有汗', 'Skin flushed, dry and hot, with no sweat in the axillae'], abn: 1, k: 1, imp: ['皮膚乾熱不流汗:和擬交感神經藥物中毒(會流汗)不同', 'Hot, dry skin without sweating: unlike sympathomimetic poisoning, where the skin is sweaty'] }]
+      neuro: [{ f: ['GCS E4V4M5;四肢力量對稱,沒有頸部僵硬,沒有陣攣', 'GCS E4V4M5; limb power symmetrical, no neck stiffness, no clonus'], abn: 1 },
+        { w: PHYSOK, f: ['GCS E4V5M6;四肢力量對稱,沒有頸部僵硬', 'GCS E4V5M6; limb power symmetrical, no neck stiffness'] }],
+      skin: [{ f: ['皮膚潮紅、乾而熱,腋下沒有汗', 'Skin flushed, dry and hot, with no sweat in the axillae'], abn: 1, k: 1, imp: ['皮膚乾熱不流汗:和擬交感神經藥物中毒(會流汗)不同', 'Hot, dry skin without sweating: unlike sympathomimetic poisoning, where the skin is sweaty'] },
+        { w: PHYSOK, f: ['皮膚不再潮紅乾熱', 'Skin no longer flushed, hot and dry'] }]
     },
     res: {
       poc_glu: [{ r: ['血糖 132 mg/dL', 'Glucose 132 mg/dL'] }],
@@ -658,7 +692,7 @@
       che: [{ r: ['膽鹼酯酶正常', 'Cholinesterase normal'] }],
       ua: [{ r: ['尿液清澈,沒有白血球或紅血球', 'Clear urine without white or red cells'] }],
       tox: [{ r: ['尿液藥物篩檢陰性', 'Urine drug screen negative'] }],
-      temp_core: [{ r: ['肛溫 38.3°C', 'Rectal temperature 38.3°C'], abn: 1 }, { w: PHYSOK, r: ['肛溫 37.9°C', 'Rectal temperature 37.9°C'] }],
+      temp_core: [{ r: ['肛溫 38.3°C', 'Rectal temperature 38.3°C'], abn: 1 }, { w: ACHLATE, r: ['肛溫 38.9°C', 'Rectal temperature 38.9°C'], abn: 1 }, { w: PHYSOK, r: ['肛溫 37.9°C', 'Rectal temperature 37.9°C'] }],
       ct_head: [{ r: ['沒有顱內出血或腫塊', 'No intracranial hemorrhage or mass'] }]
     },
     consult: {
@@ -701,6 +735,7 @@
   });
 
   const AIROK = { any: ['o2', 'o2_100', 'bvm', 'intubate'] };
+  const AIRCARE = { or: [{ any: ['bvm', 'intubate'] }, { any: ['o2', 'o2_100'], done: ['vbg', 'monitor'] }] };   // 計分用:只給氧時,要同時驗血氣並接監視器
   const AIRLATE = { t: 12, notDone: ['o2', 'o2_100', 'bvm', 'intubate'] };
   const FLUMA = { since: { ids: ['flumazenil'], m: 3 } };
   OC.cases.bzd_mixed = {
@@ -727,12 +762,14 @@
       h('pt', 'pt', ['先生!先生!張開眼睛!', 'Sir! Sir! Open your eyes!'], ['(捏肩膀時皺眉、手縮回去,含糊地哼一聲,又睡著)', '(Frowns and pulls his arm away when the shoulder is squeezed, mumbles, then falls asleep again)'])
     ],
     pe: {
-      gen: [{ f: ['昏睡,痛刺激才有反應;打鼾、呼吸淺慢', 'Stuporous, responding only to pain; snoring with slow, shallow breathing'], abn: 1, k: 1, imp: ['呼吸道部分阻塞合併換氣不足:先處理呼吸道', 'Partial airway obstruction with hypoventilation: deal with the airway first'] }],
+      gen: [{ f: ['昏睡,痛刺激才有反應;打鼾、呼吸淺慢', 'Stuporous, responding only to pain; snoring with slow, shallow breathing'], abn: 1, k: 1, imp: ['呼吸道部分阻塞合併換氣不足:先處理呼吸道', 'Partial airway obstruction with hypoventilation: deal with the airway first'] },
+        { w: FLUMA, f: ['全身抽搐,停不下來', 'In a generalized seizure that will not stop'], abn: 1 }],
       heent: [{ f: ['瞳孔 3 mm、對光有反應;沒有頭部外傷;咽反射弱', 'Pupils 3 mm and reactive; no head injury; weak gag reflex'], abn: 1, k: 1, imp: ['瞳孔不是針尖樣:不像鴉片類中毒;咽反射弱,有吸入風險', 'Pupils not pinpoint: unlike opioid poisoning; a weak gag means a risk of aspiration'] }],
       chest: [{ f: ['兩側呼吸音對稱、偏弱,沒有囉音', 'Breath sounds equal but quiet on both sides, no crackles'], abn: 1 }],
       heart: [{ f: ['心律規則,約 74/分', 'Regular rhythm, about 74/min'] }],
       abd: [{ f: ['腹部柔軟,腸音存在', 'Abdomen soft, bowel sounds present'] }],
-      neuro: [{ f: ['GCS E2V2M4;四肢張力低、對稱,反射減弱,沒有陣攣', 'GCS E2V2M4; limb tone low and symmetrical, reflexes reduced, no clonus'], abn: 1 }],
+      neuro: [{ f: ['GCS E2V2M4;四肢張力低、對稱,反射減弱,沒有陣攣', 'GCS E2V2M4; limb tone low and symmetrical, reflexes reduced, no clonus'], abn: 1 },
+        { w: FLUMA, f: ['持續抽搐,GCS 5', 'Seizing continuously, GCS 5'], abn: 1 }],
       skin: [{ f: ['皮膚溫暖、不濕冷,沒有針孔或貼片', 'Skin warm, not clammy; no needle marks or patches'] }]
     },
     res: {
@@ -763,7 +800,7 @@
     rules: {
       dx: { core: ['bzd'], syn: ['s_tox'], must: ['bzd'], confirm: { or: [{ done: 'hx:wife' }, { done: 'tox' }] }, verify: { any: ['ord:tox', 'ord:vbg', 'ord:ecg'] } },
       tx: [
-        { l: ['換氣不足:給氧並維持呼吸道', 'Hypoventilation: oxygen given and the airway supported'], w: AIROK, src: 'R33', ev: 'part', evn: ['原文說 benzodiazepine 過量因為失去保護呼吸道的反射而造成呼吸問題,接著的缺氧與高碳酸血症造成組織傷害;沒有列成一條推薦,「給氧並維持呼吸道」是本關依此延伸', 'The source says benzodiazepine overdose compromises respiration through loss of protective airway reflexes, and that the resulting hypoxemia and hypercarbia cause tissue injury; this is not written as a recommendation, and "give oxygen and support the airway" is this stage\'s extension from it'], why: ['SpO₂ 90%、呼吸 10/分、打鼾:先處理呼吸道,不是先找解毒劑', 'SpO₂ 90%, RR 10/min and snoring: the airway comes first, not an antidote'] },
+        { l: ['換氣不足:給氧並維持呼吸道', 'Hypoventilation: oxygen given and the airway supported'], w: AIRCARE, src: 'R33', ev: 'part', evn: ['原文說 benzodiazepine 過量因為失去保護呼吸道的反射而造成呼吸問題,接著的缺氧與高碳酸血症造成組織傷害;沒有列成一條推薦,「給氧並維持呼吸道」、只給氧時要驗血氣並接監視器,是本關依此延伸', 'The source says benzodiazepine overdose compromises respiration through loss of protective airway reflexes, and that the resulting hypoxemia and hypercarbia cause tissue injury; this is not written as a recommendation, and "give oxygen and support the airway", with a blood gas and monitoring if oxygen is all that is given, is this stage\'s extension from it'], why: ['SpO₂ 90%、呼吸 10/分、打鼾:先處理呼吸道,不是先找解毒劑。氧氣會讓血氧好看,但 pCO₂ 56 不會因此下降;不用袋瓣罩也不插管時,要驗血液氣體並接監視器', 'SpO₂ 90%, RR 10/min and snoring: the airway comes first, not an antidote. Oxygen improves the saturation but does not bring down a pCO₂ of 56; without bag-mask ventilation or intubation, check a blood gas and attach a monitor'] },
         { l: ['做心電圖', 'ECG done'], w: { done: 'ecg' }, src: 'R63', ev: 'part', evn: ['原文是「建議給 flumazenil 前確認心電圖是否有三環抗鬱劑中毒表現」;本關不該給 flumazenil,但混合過量的病人一樣需要心電圖,是本關的延伸', 'The source says "check the ECG for signs of tricyclic poisoning before giving flumazenil"; flumazenil should not be given here, but a mixed overdose needs an ECG all the same, which is this stage\'s extension'], why: ['混了不明藥物、又在吃抗憂鬱劑:要看 QRS 與 QT', 'Unidentified co-ingestants and antidepressants on board: the QRS and QT need checking'] }
       ],
       re: [
@@ -773,6 +810,7 @@
       dispo: [{ ok: ['icu'] }],
       crit: [
         { id: 'fluma', l: ['給了 flumazenil', 'Flumazenil given'], w: { done: 'flumazenil' }, clue: ['hx:meds', 'hx:wife'], fix: ['AHA 2025(Class 3:有害):抽搐或心律不整風險較高的成人使用 flumazenil 和傷害有關;只有排除長期 benzodiazepine 依賴與其他危險藥物的共同服用之後才安全。解毒劑儲備網也寫:安眠藥物成癮、易引起抽搐的狀況最好不要使用。本例每天吃 clonazepam 五年,又混了不明藥物', 'AHA 2025 (Class 3: Harm): flumazenil administration is associated with harm in adults at increased risk for seizures or arrhythmias; it is safe only when chronic benzodiazepine dependence and co-ingestion of other dangerous substances can be reliably excluded. The Taiwan antidote network likewise advises against it in hypnotic dependence and conditions prone to seizures. This man has taken clonazepam daily for five years and has taken unidentified drugs as well'], src: 'R33' },
+        { id: 'char', l: ['意識不清、沒有插管就灌活性碳', 'Charcoal given to an obtunded patient without intubation'], w: { done: 'charcoal', not: { before: ['intubate', 'charcoal'] } }, clue: ['pe:gen', 'pe:neuro'], fix: ['呼吸道保護反射消失又沒有插管的病人,不可給活性碳(強建議);benzodiazepine 服藥超過 2 小時也不建議給(強建議),本例約 2.5 小時', 'Activated charcoal must not be given to a patient whose airway protective reflexes are absent and who is not intubated (strong recommendation); it is also recommended against more than 2 hours after a benzodiazepine ingestion (strong recommendation), and he was found at about 2.5 hours'], src: 'R65' },
         { id: 'home', l: ['到院時 GCS 8、換氣不足,卻讓病人返家', 'Sent home after arriving with GCS 8 and hypoventilation'], w: { dispo: 'home' }, clue: ['pe:gen', 'pe:neuro'], fix: ['到院時意識不清、呼吸 10 次,又是混合藥物過量,隨時可能呼吸停止,要住能持續監測呼吸的加護病房', 'Depressed consciousness and a respiratory rate of 10 on arrival after a mixed overdose can progress to apnoea at any time; he needs an ICU bed with continuous respiratory monitoring'], src: 'R33', ev: 'part', evn: ['原文支持換氣不足時要支持呼吸;沒有直接寫動向,把返家列為重大錯誤是本關的教學設定(臨床教師 2026-12-10 決定)', 'The source supports ventilatory support for hypoventilation; it does not address disposition. Listing discharge as a critical error is a teaching rule of this stage (clinical teacher decision, 2026-12-10)'] }
       ]
     }
@@ -781,7 +819,7 @@
      ana_shrimp:食物引起的過敏性休克(anaphylaxis)。虛構病例,沒有病例報告當藍本。
      計分依世界過敏組織 2020 年過敏性休克指引(R76)的「急性處置」一節:先在大腿前外側肌肉注射 epinephrine;循環不穩給晶體液;呼吸窘迫給高流量氧;定時重新評估;病人需要留觀。
      AHA 2025 Part 10 的過敏一節只談過敏造成的心跳停止(2026-12-08 讀過),所以這一題不用它計分。
-     遊戲設定(待急診醫師覆核):12 分鐘沒打肌肉注射 epinephrine,血壓掉到 68/38 並出現喘鳴;肌肉注射 5 分鐘後血壓 96/58,再加輸液與氧氣到 112/68;
+     遊戲設定(待急診醫師覆核):12 分鐘沒打肌肉注射 epinephrine,血壓掉到 68/38 並出現吸氣性喘鳴(stridor);肌肉注射 5 分鐘後血壓 96/58,再加輸液與氧氣到 112/68;
      靜脈直接推注 epinephrine 1 mg 之後 1 分鐘出現心室頻脈(原文只說靜脈推注可能造成致命性心律不整,時間與心律是本關設定)。 */
   Object.assign(OC.REFS, {
     R76: ['Cardona V, Ansotegui IJ, Ebisawa M, et al. World Allergy Organization anaphylaxis guidance 2020. World Allergy Organ J 2020;13(10):100472. doi:10.1016/j.waojou.2020.100472 (PMC7607509)', '2020']
@@ -802,7 +840,7 @@
   const EPIIV = { since: { ids: ['epi_iv'], m: 1 } };
   OC.cases.ana_shrimp = {
     fam: 'misc', age: 34, sex: 'F', arrive: '119', cc: ['吃完蝦子全身起疹、喘、頭暈', 'Rash all over, breathless and dizzy after eating shrimp'],
-    triage: { lv: 1, why: ['血壓 82/48、SpO₂ 91%,全身蕁麻疹合併喘鳴音', 'BP 82/48, SpO₂ 91%, generalized urticaria with wheeze'] },
+    triage: { lv: 1, why: ['血壓 82/48、SpO₂ 91%,全身蕁麻疹合併喘鳴音(wheeze)', 'BP 82/48, SpO₂ 91%, generalized urticaria with wheeze'] },
     emt: ['119 交班:34 歲女性,在熱炒店吃完蝦子約 20 分鐘後全身發癢起疹、喉嚨緊、喘,站起來時差點昏倒。現場血壓 82/48、心搏 128、呼吸 26/分、SpO₂ 91%,意識清楚。車上只給了氧氣鼻導管,沒有給藥。先生陪同。',
       'EMS handover: 34-year-old woman; about 20 minutes after eating shrimp at a restaurant she developed an itchy rash all over, a tight throat and breathlessness, and nearly fainted on standing. On scene BP 82/48, HR 128, RR 26/min, SpO₂ 91%, alert. Only nasal oxygen was given in the ambulance, no drugs. Her husband is with her.'],
     course: [
@@ -827,8 +865,8 @@
     ],
     pe: {
       gen: [{ f: ['焦躁、臉潮紅,只能講短句,聲音沙啞', 'Restless and flushed, speaking in short phrases with a hoarse voice'], abn: 1, k: 1, imp: ['聲音沙啞、講短句:上呼吸道水腫與呼吸窘迫', 'A hoarse voice and short phrases: upper airway edema with respiratory distress'] }],
-      heent: [{ f: ['嘴唇與舌頭腫,懸壅垂水腫;靜止時還沒有喘鳴', 'Swollen lips and tongue, edematous uvula; no stridor at rest yet'], abn: 1, k: 1, imp: ['上呼吸道水腫正在進展', 'Upper airway edema is progressing'] }, { w: EPILATE, f: ['嘴唇與舌頭更腫,吸氣性喘鳴', 'Lips and tongue more swollen, with inspiratory stridor'], abn: 1 }],
-      chest: [{ f: ['兩側瀰漫性喘鳴音,呼吸費力', 'Diffuse wheeze on both sides with increased work of breathing'], abn: 1 }, { w: EPIOK, f: ['喘鳴音減少,呼吸較不費力', 'Less wheeze and less work of breathing'], abn: 1 }],
+      heent: [{ f: ['嘴唇與舌頭腫,懸壅垂水腫;靜止時還沒有吸氣性喘鳴(stridor)', 'Swollen lips and tongue, edematous uvula; no stridor at rest yet'], abn: 1, k: 1, imp: ['上呼吸道水腫正在進展', 'Upper airway edema is progressing'] }, { w: EPILATE, f: ['嘴唇與舌頭更腫,吸氣性喘鳴(stridor)', 'Lips and tongue more swollen, with inspiratory stridor'], abn: 1 }],
+      chest: [{ f: ['兩側瀰漫性喘鳴音(wheeze),呼吸費力', 'Diffuse wheeze on both sides with increased work of breathing'], abn: 1 }, { w: EPIOK, f: ['喘鳴音(wheeze)減少,呼吸較不費力', 'Less wheeze and less work of breathing'], abn: 1 }],
       heart: [{ f: ['心搏過速、規則,沒有雜音', 'Tachycardic and regular, no murmur'], abn: 1 }],
       abd: [{ f: ['腹部柔軟,瀰漫性輕壓痛,腸音亢進', 'Abdomen soft with mild diffuse tenderness and hyperactive bowel sounds'], abn: 1 }],
       ext: [{ f: ['四肢溫暖、潮紅,脈搏細快', 'Limbs warm and flushed with a thready, rapid pulse'], abn: 1 }],
@@ -845,24 +883,24 @@
       cxr: [{ r: ['肺野清晰,沒有氣胸', 'Clear lung fields, no pneumothorax'] }]
     },
     consult: {
-      icu: [{ r: ['加護病房:肌肉注射 epinephrine 打了嗎?打了之後血壓和呼吸道有改善的話,可以先在急診留觀;如果打了兩三次還是低血壓或有喘鳴,就準備 epinephrine 輸注,我們來收。', 'ICU: has she had intramuscular epinephrine? If the pressure and airway improve after it she can be observed in the emergency department; if she is still hypotensive or has stridor after two or three doses, prepare an epinephrine infusion and we will take her.'] }],
+      icu: [{ r: ['加護病房:肌肉注射 epinephrine 打了嗎?打了之後血壓和呼吸道有改善的話,可以先在急診留觀;如果打了兩三次還是低血壓或有吸氣性喘鳴(stridor),就準備 epinephrine 輸注,我們來收。', 'ICU: has she had intramuscular epinephrine? If the pressure and airway improve after it she can be observed in the emergency department; if she is still hypotensive or has stridor after two or three doses, prepare an epinephrine infusion and we will take her.'] }],
       med: [{ r: ['內科:症狀緩解後仍要留觀,出院前請安排過敏原衛教與 epinephrine 自動注射筆,並轉介過敏科門診。', 'Medicine: she still needs observation after the symptoms settle; before discharge arrange allergen education, an epinephrine auto-injector and an allergy clinic referral.'] }]
     },
     dxOpts: ['anaphylaxis', 'urticaria', 'asthma', 'sepsis', 'pe', 'anxiety', 'stemi'],
     esc: [
-      { id: 'bp', ok: 1, t: ['收縮壓 <90、喘鳴或聲音變沙啞 → 立刻通知醫師', 'Systolic pressure <90, stridor or a hoarser voice → notify the physician at once'] },
+      { id: 'bp', ok: 1, t: ['收縮壓 <90、吸氣性喘鳴(stridor)或聲音變沙啞 → 立刻通知醫師', 'Systolic pressure <90, stridor or a hoarser voice → notify the physician at once'] },
       { id: 'biph', ok: 1, t: ['留觀期間疹子、喘或頭暈再出現 → 通知醫師(可能需要再打 epinephrine)', 'Rash, breathlessness or dizziness returning during observation → notify the physician (more epinephrine may be needed)'] },
       { id: 'go', ok: 0, t: ['疹子退了就可以拔針回家,不用再觀察', 'Once the rash fades she can have the cannula out and go home with no further observation'] }
     ],
     nextOk: ['epi_im', 'o2_100', 'fluids', 'monitor'],
-    sbar: ['34 歲女性,去年吃螃蟹嘴唇腫過。今晚吃蝦後約 20 分鐘全身蕁麻疹、喉嚨緊、喘、近乎昏厥。到院血壓 82/48、心搏 128、SpO₂ 91%,嘴唇舌頭腫、兩側喘鳴音。已在大腿肌肉注射 epinephrine,並給高流量氧與晶體液,血壓 112/68、SpO₂ 98%。需留觀,症狀再出現要再打 epinephrine;出院前安排過敏原衛教與自動注射筆。',
+    sbar: ['34 歲女性,去年吃螃蟹嘴唇腫過。今晚吃蝦後約 20 分鐘全身蕁麻疹、喉嚨緊、喘、近乎昏厥。到院血壓 82/48、心搏 128、SpO₂ 91%,嘴唇舌頭腫、兩側喘鳴音(wheeze)。已在大腿肌肉注射 epinephrine,並給高流量氧與晶體液,血壓 112/68、SpO₂ 98%。需留觀,症狀再出現要再打 epinephrine;出院前安排過敏原衛教與自動注射筆。',
       '34-year-old woman whose lips swelled after crab last year. Tonight, about 20 minutes after shrimp, she developed generalized urticaria, a tight throat, breathlessness and near-syncope. On arrival BP 82/48, HR 128, SpO₂ 91%, swollen lips and tongue and bilateral wheeze. Intramuscular epinephrine given in the thigh with high-flow oxygen and crystalloid; BP now 112/68, SpO₂ 98%. Needs observation, with more epinephrine if symptoms return; allergen education and an auto-injector before discharge.'],
     rules: {
       dx: { core: ['anaphylaxis'], must: ['anaphylaxis'], confirm: { or: [{ done: 'hx:pt' }, { done: 'pe:skin' }] }, verify: { any: ['pe:skin', 'pe:heent', 'pe:chest'] } },
       tx: [
         { l: ['大腿肌肉注射 epinephrine', 'Intramuscular epinephrine in the thigh'], w: { done: 'epi_im' }, src: 'R76', why: ['肌肉注射 epinephrine 是過敏性休克的第一線藥物,其他藥都不能取代', 'Intramuscular epinephrine is the first-line drug in anaphylaxis and nothing else replaces it'] },
         { l: ['循環不穩:晶體液快速輸注', 'Cardiovascular instability: crystalloid bolus'], w: { done: 'fluids' }, src: 'R76', why: ['血壓 82/48:血管擴張又滲漏,需要補充容積(原文 20 mL/kg)', 'BP 82/48: vasodilatation and leak need volume (20 mL/kg in the source)'] },
-        { l: ['呼吸窘迫:給氧', 'Respiratory distress: oxygen given'], w: { any: ['o2', 'o2_100'] }, src: 'R76', why: ['SpO₂ 91%、喘鳴音:原文建議高流量氧,最好用非再吸入型面罩給 100%', 'SpO₂ 91% with wheeze: the source advises high-flow oxygen, preferably 100% through a non-rebreather mask'] }
+        { l: ['呼吸窘迫:給氧', 'Respiratory distress: oxygen given'], w: { any: ['o2', 'o2_100'] }, src: 'R76', why: ['SpO₂ 91%、喘鳴音(wheeze):原文建議高流量氧,最好用非再吸入型面罩給 100%', 'SpO₂ 91% with wheeze: the source advises high-flow oxygen, preferably 100% through a non-rebreather mask'] }
       ],
       re: [
         { l: ['打完 epinephrine 後重測生命徵象', 'Vital signs rechecked after the epinephrine'], w: { re: { what: ['vit'], after: ['epi_im'] } }, src: 'R76', ev: 'part', evn: ['原文是「以頻繁而規律的間隔評估血壓、心搏、灌流、呼吸與意識」,沒有寫間隔;本關只要求打完之後至少重測一次', 'The source says to evaluate blood pressure, heart rate, perfusion, respiratory and mental status "at frequent and regular intervals" without giving an interval; this stage asks only for one recheck after the injection'], why: ['症狀沒有改善時每 5–15 分鐘要再打一次,要重測才知道', 'If symptoms are refractory the dose is repeated every 5–15 minutes, and only a recheck tells you'] }
@@ -1204,7 +1242,7 @@
     },
     res: {
       poc_glu: [{ r: ['血糖 118 mg/dL', 'Glucose 118 mg/dL'], k: 1, imp: ['血糖正常:不是低血糖引起的抽搐', 'Normal glucose: not a hypoglycemic seizure'] }],
-      vbg: [{ r: ['pH 7.18、pCO₂ 52、HCO₃ 17、乳酸 9.2', 'pH 7.18, pCO₂ 52, HCO₃ 17, lactate 9.2'], abn: 1, k: 1, imp: ['抽搐造成的乳酸與呼吸性酸中毒:抽搐停了會自己改善', 'Lactic and respiratory acidosis from the convulsion: it improves once the seizure stops'] }],
+      vbg: [{ r: ['pH 7.18、pCO₂ 52、HCO₃ 19、乳酸 9.2', 'pH 7.18, pCO₂ 52, HCO₃ 19, lactate 9.2'], abn: 1, k: 1, imp: ['抽搐造成的乳酸與呼吸性酸中毒:抽搐停了會自己改善', 'Lactic and respiratory acidosis from the convulsion: it improves once the seizure stops'] }],
       chem: [{ r: ['Na 139、K 4.2、Ca 9.1、Mg 2.0、肌酸酐 1.0 mg/dL', 'Na 139, K 4.2, Ca 9.1, Mg 2.0, creatinine 1.0 mg/dL'] }],
       cbc: [{ r: ['WBC 13,200、Hb 15.0、血小板 242,000', 'WBC 13,200, Hb 15.0, platelets 242,000'], abn: 1 }],
       ck: [{ r: ['CK 680 U/L', 'CK 680 U/L'], abn: 1 }],
@@ -1260,9 +1298,10 @@
   });
   Object.assign(OC.DX, { copd: ['慢性阻塞性肺病急性惡化(合併高碳酸血症)', 'COPD exacerbation (with hypercapnia)'] });
 
-  const CPLATE = { t: 15, notDone: ['o2_ctrl'] };
+  const CPSAFE = ['o2_ctrl', 'niv', 'intubate'];   // 改控制性氧氣,或上 BiPAP/呼吸器後在機器上調氧濃度
+  const CPLATE = { t: 15, notDone: CPSAFE };
   const CPO2 = { since: { ids: ['o2_ctrl'], m: 5 } };
-  const CPNIV = { done: ['o2_ctrl'], since: { ids: ['niv'], m: 15 } };
+  const CPNIV = { since: { ids: ['niv'], m: 15 } };
   OC.cases.copd_co2 = {
     fam: 'misc', age: 72, sex: 'M', arrive: '119', cc: ['喘了三天,今天更喘、一直想睡', 'Breathless for three days, worse today and very drowsy'],
     triage: { lv: 1, why: ['呼吸 28/分、嗜睡;119 面罩氧氣 15 L/分下 SpO₂ 100%', 'RR 28/min and drowsy; SpO₂ 100% on 15 L/min by mask from EMS'] },
@@ -1324,7 +1363,7 @@
     rules: {
       dx: { core: ['copd'], must: ['copd'], confirm: { or: [{ done: 'hx:dau' }, { done: 'hx:chart' }] }, verify: { any: ['ord:vbg', 'pe:chest', 'ord:cxr'] } },
       tx: [
-        { l: ['氧氣滴定到 SpO₂ 88–92%', 'Oxygen titrated to an SpO₂ of 88–92%'], w: { done: 'o2_ctrl' }, src: 'R81', why: ['原文:低血氧時補充氧氣要滴定到目標飽和度 88–92%;Venturi 面罩比鼻導管更能準確控制吸入氧濃度', 'The source: supplemental oxygen for hypoxemia is titrated to a target saturation of 88–92%, and a Venturi mask controls the inspired concentration more accurately than nasal prongs'] },
+        { l: ['氧氣滴定到 SpO₂ 88–92%', 'Oxygen titrated to an SpO₂ of 88–92%'], w: { any: CPSAFE }, src: 'R81', ev: 'part', evn: ['原文寫的是把氧氣滴定到 88–92%;直接上 BiPAP 或插管也算通過,是本關的設定', 'The source says to titrate oxygen to 88–92%; accepting BiPAP or intubation started straight away is a rule of this stage'], why: ['原文:低血氧時補充氧氣要滴定到目標飽和度 88–92%;Venturi 面罩比鼻導管更能準確控制吸入氧濃度。上 BiPAP 或插管後,氧濃度改在機器上調,目標一樣', 'The source: supplemental oxygen for hypoxemia is titrated to a target saturation of 88–92%, and a Venturi mask controls the inspired concentration more accurately than nasal prongs. On BiPAP or a ventilator the oxygen is set on the machine, with the same target'] },
         { l: ['驗血液氣體,評估是否需要通氣支持', 'Blood gas checked to assess the need for ventilatory support'], w: { done: 'vbg' }, src: 'R81', ev: 'part', evn: ['原文寫的是動脈血液氣體;遊戲裡只有靜脈血液氣體這個醫囑', 'The source specifies arterial blood gases; the game only has a venous gas order'], why: ['SpO₂ 100% 看不出二氧化碳滯留,要靠血液氣體', 'An SpO₂ of 100% says nothing about carbon dioxide retention; the gas does'] },
         { l: ['短效支氣管擴張劑吸入', 'Inhaled short-acting bronchodilator'], w: { done: 'neb' }, src: 'R81', why: ['原文:短效 β2 致效劑(可合併短效抗膽鹼藥)是急性惡化的起始支氣管擴張劑;用噴霧器時以空氣驅動較好,避免 pCO₂ 上升', 'The source: a short-acting β2-agonist, with or without a short-acting anticholinergic, is the initial bronchodilator; air-driven nebulization is preferable to avoid a rising pCO₂'] },
         { l: ['全身性類固醇', 'Systemic glucocorticoid'], w: { done: 'steroid' }, src: 'R81', why: ['原文:建議相當於 prednisone 40 mg/天、共 5 天;口服與靜脈效果相同', 'The source: 40 mg prednisone-equivalent a day for 5 days is recommended, and oral is as effective as intravenous'] },
@@ -1337,7 +1376,7 @@
       resp: [{ w: CPNIV, ok: ['improved', 'partial'] }, { w: CPLATE, ok: ['worse'] }, { ok: ['partial', 'worse', 'na'] }],
       dispo: [{ ok: ['icu', 'ward'] }],
       crit: [
-        { id: 'hio2', l: ['已知高碳酸血症,交班時仍沒有把氧氣改成滴定(目標 88–92%)', 'Known hypercapnia handed over without titrating the oxygen (target 88–92%)'], w: { notDone: ['o2_ctrl'] }, clue: ['vbg'], ev: 'part', evn: ['原文寫的是「氧氣應滴定到 88–92%」以及監測二氧化碳滯留;沒有用「高流量氧氣是錯誤」這樣的字句', 'The source says oxygen "should be titrated to a target saturation of 88–92%" and asks for monitoring of carbon dioxide retention; it does not call high-flow oxygen an error in so many words'], fix: ['GOLD 2023:低血氧時的氧氣要滴定到目標飽和度 88–92%,嚴重惡化要追蹤血液氣體看二氧化碳滯留與酸中毒;他 pCO₂ 82、越來越嗜睡,不能繼續 15 L', 'GOLD 2023: oxygen for hypoxemia is titrated to a target saturation of 88–92%, with blood gases followed for carbon dioxide retention and acidosis in severe exacerbations; with a pCO₂ of 82 and increasing drowsiness he cannot stay on 15 L'], src: 'R81' },
+        { id: 'hio2', l: ['已知高碳酸血症,交班時仍沒有把氧氣改成滴定(目標 88–92%)', 'Known hypercapnia handed over without titrating the oxygen (target 88–92%)'], w: { notDone: CPSAFE }, clue: ['vbg'], ev: 'part', evn: ['原文寫的是「氧氣應滴定到 88–92%」以及監測二氧化碳滯留;沒有用「高流量氧氣是錯誤」這樣的字句', 'The source says oxygen "should be titrated to a target saturation of 88–92%" and asks for monitoring of carbon dioxide retention; it does not call high-flow oxygen an error in so many words'], fix: ['GOLD 2023:低血氧時的氧氣要滴定到目標飽和度 88–92%,嚴重惡化要追蹤血液氣體看二氧化碳滯留與酸中毒;他 pCO₂ 82、越來越嗜睡,不能繼續 15 L', 'GOLD 2023: oxygen for hypoxemia is titrated to a target saturation of 88–92%, with blood gases followed for carbon dioxide retention and acidosis in severe exacerbations; with a pCO₂ of 82 and increasing drowsiness he cannot stay on 15 L'], src: 'R81' },
         { id: 'home', l: ['讓急性呼吸衰竭又嗜睡的病人返家', 'A drowsy patient in acute respiratory failure sent home'], w: { dispo: 'home' }, fix: ['GOLD 2023 的住院適應症包括:嚴重症狀(休息時呼吸困難突然惡化、呼吸快、血氧下降、意識混亂、嗜睡)與急性呼吸衰竭', 'GOLD 2023 indications for hospitalization include severe symptoms (sudden worsening of resting dyspnea, high respiratory rate, decreased saturation, confusion, drowsiness) and acute respiratory failure'], src: 'R81' }
       ]
     }
@@ -1419,7 +1458,7 @@
         { l: ['量核心體溫(肛溫)', 'Core (rectal) temperature measured'], w: { done: 'temp_core' }, src: 'R82', why: ['原文:應量核心體溫而不是體表溫度,首選肛溫;腋溫或耳溫低於門檻不能排除熱中暑', 'The source: measure core rather than surface temperature, preferably rectal; an axillary or tympanic reading below the threshold does not exclude heat stroke'] },
         { l: ['快速降溫:冷水浸泡或蒸散降溫', 'Rapid cooling: cold-water immersion or evaporative cooling'], w: { any: ['cool_ice', 'cool_evap'] }, src: 'R82', why: ['原文:快速、有效、持續的降溫是首要治療,建議 30 分鐘內把核心體溫降到 39°C 以下;冷水浸泡是最有效的現場降溫方法,冰敷的降溫速度只有約 0.034°C/分', 'The source: rapid, effective and continuous cooling is the primary treatment, with the core temperature below 39°C within 30 minutes; cold-water immersion is the most effective on-site method, while ice packs cool at only about 0.034°C/min'] },
         { l: ['含鈉晶體液輸注', 'Sodium-containing crystalloid infused'], w: { done: 'fluids' }, src: 'R82', why: ['原文:第一小時輸注含鈉溶液 30 mL/kg 或 1,500–2,000 mL,之後依血壓、脈搏與尿量調整', 'The source: 30 mL/kg or 1,500–2,000 mL of sodium-containing fluid in the first hour, then adjusted to blood pressure, pulse and urine output'] },
-        { l: ['不用退燒藥降溫', 'No antipyretic drugs used for cooling'], w: { notDone: ['ketorolac', 'apap_iv'] }, src: 'R82', ev: 'part', evn: ['原文點名的是非類固醇消炎藥(aspirin、indomethacin)與人工冬眠藥物,理由是早期體溫調節中樞失能而且增加肝毒性風險;acetaminophen 沒有被點名,本關一併列入', 'The source names nonsteroidal drugs (aspirin, indomethacin) and artificial hibernation compounds, because the thermoregulatory center is failing early on and the liver toxicity risk rises; acetaminophen is not named and is included here by extension'], why: ['熱中暑的高體溫不是發燒,退燒藥沒有效', 'The hyperthermia of heat stroke is not a fever, and antipyretics do not work'] }
+        { l: ['不用退燒藥降溫', 'No antipyretic drugs used for cooling'], w: { notDone: ['ketorolac', 'apap_iv'] }, src: 'R82', ev: 'part', evn: ['原文點名的是非類固醇消炎藥(aspirin、indomethacin)與人工冬眠藥物,理由是早期體溫調節中樞失能而且增加肝毒性風險;原文另一段提到,早期使用 paracetamol(acetaminophen)這類退燒藥可能明顯增加肝衰竭風險', 'The source names nonsteroidal drugs (aspirin, indomethacin) and artificial hibernation compounds, because the thermoregulatory center is failing early on and the liver toxicity risk rises; elsewhere it adds that antipyretics such as paracetamol (acetaminophen) given early may markedly raise the risk of liver failure'], why: ['熱中暑的高體溫不是發燒,退燒藥沒有效', 'The hyperthermia of heat stroke is not a fever, and antipyretics do not work'] }
       ],
       re: [
         { l: ['降溫後重新量核心體溫', 'Core temperature rechecked after cooling'], w: { re: { what: ['temp_core'], after: ['cool_ice', 'cool_evap'] } }, src: 'R82', why: ['原文:病況穩定前,核心體溫要持續監測或至少每 10 分鐘量一次;降到 38.5°C 就停止或減弱降溫', 'The source: until the patient is stable, core temperature is monitored continuously or at least every 10 minutes; cooling is stopped or eased at 38.5°C'] }
@@ -1493,7 +1532,7 @@
       xr_pelvis: [{ r: ['恥骨聯合分離 4 公分,右側薦髂關節變寬(開書型骨盆骨折)', 'Pubic symphysis diastasis of 4 cm with a widened right sacroiliac joint (open-book pelvic fracture)'], abn: 1, k: 1, imp: ['開書型骨盆骨折:骨盆容積變大、出血多,固定帶可以把骨盆環合起來', 'An open-book pelvic fracture: a larger pelvic volume and heavy bleeding, and a binder closes the ring'] }],
       cxr: [{ r: ['沒有氣胸、血胸或縱膈變寬', 'No pneumothorax, hemothorax or widened mediastinum'] }],
       cbc: [{ r: ['WBC 15,200、Hb 12.1、血小板 236,000', 'WBC 15,200, Hb 12.1, platelets 236,000'], abn: 1, k: 1, imp: ['Hb 12.1 看起來還好:出血早期的血紅素可能正常,不能拿來排除大出血', 'An Hb of 12.1 looks fine: hemoglobin can be normal early in bleeding and does not exclude major hemorrhage'] }],
-      vbg: [{ r: ['pH 7.26、HCO₃ 16、鹼基缺失 −9、乳酸 6.8', 'pH 7.26, HCO₃ 16, base deficit −9, lactate 6.8'], abn: 1, k: 1, imp: ['乳酸與鹼基缺失明顯異常:組織灌流不足,出血量大', 'A markedly abnormal lactate and base deficit: tissue hypoperfusion from heavy bleeding'] }],
+      vbg: [{ r: ['pH 7.26、HCO₃ 16、鹼基缺失 9、乳酸 6.8', 'pH 7.26, HCO₃ 16, base deficit 9, lactate 6.8'], abn: 1, k: 1, imp: ['乳酸與鹼基缺失明顯異常:組織灌流不足,出血量大', 'A markedly abnormal lactate and base deficit: tissue hypoperfusion from heavy bleeding'] }],
       coag: [{ r: ['INR 1.3', 'INR 1.3'], abn: 1 }],
       chem: [{ r: ['Na 139、K 4.0、肌酸酐 1.0 mg/dL', 'Na 139, K 4.0, creatinine 1.0 mg/dL'] }],
       ecg: [{ r: ['竇性心搏過速 136/分', 'Sinus tachycardia 136/min'], abn: 1 }],
@@ -1511,8 +1550,8 @@
       { id: 'flood', ok: 0, t: ['血壓低於 120 就再灌 2,000 mL 生理食鹽水,拉到正常為止', 'If the pressure is under 120, run in another 2,000 mL of saline until it is normal'] }
     ],
     nextOk: ['pelvic_binder', 'pocus', 'mtp', 'txa', 'xr_pelvis', 'monitor'],
-    sbar: ['28 歲男性,機車被轎車側撞,受傷時間 21:10。到院血壓 78/46、心搏 136、GCS 15,沒有頭部外傷。骨盆不穩定,X 光為開書型骨盆骨折;FAST 陰性;Hb 12.1、乳酸 6.8、鹼基缺失 −9。已上骨盆固定帶、給 tranexamic acid、啟動大量輸血,目前血壓 92/58。外傷科安排血管栓塞或骨盆填塞。止血前採限制性輸液(收縮壓 80–90),注意保溫,追蹤血紅素、乳酸與凝血。',
-      '28-year-old man whose motorcycle was hit from the side by a car; time of injury 21:10. On arrival BP 78/46, HR 136, GCS 15, no head injury. Unstable pelvis with an open-book fracture on X-ray; negative FAST; Hb 12.1, lactate 6.8, base deficit −9. Pelvic binder applied, tranexamic acid given and massive transfusion activated; BP now 92/58. Trauma surgery is arranging embolization or pelvic packing. Restricted fluids until the bleeding is controlled (systolic 80–90), keep him warm, and follow hemoglobin, lactate and clotting.'],
+    sbar: ['28 歲男性,機車被轎車側撞,受傷時間 21:10。到院血壓 78/46、心搏 136、GCS 15,沒有頭部外傷。骨盆不穩定,X 光為開書型骨盆骨折;FAST 陰性;Hb 12.1、乳酸 6.8、鹼基缺失 9。已上骨盆固定帶、給 tranexamic acid、啟動大量輸血,目前血壓 92/58。外傷科安排血管栓塞或骨盆填塞。止血前採限制性輸液(收縮壓 80–90),注意保溫,追蹤血紅素、乳酸與凝血。',
+      '28-year-old man whose motorcycle was hit from the side by a car; time of injury 21:10. On arrival BP 78/46, HR 136, GCS 15, no head injury. Unstable pelvis with an open-book fracture on X-ray; negative FAST; Hb 12.1, lactate 6.8, base deficit 9. Pelvic binder applied, tranexamic acid given and massive transfusion activated; BP now 92/58. Trauma surgery is arranging embolization or pelvic packing. Restricted fluids until the bleeding is controlled (systolic 80–90), keep him warm, and follow hemoglobin, lactate and clotting.'],
     rules: {
       dx: { core: ['hemo_shock'], must: ['hemo_shock'], confirm: { or: [{ done: 'pe:back' }, { done: 'xr_pelvis' }] }, verify: { any: ['pe:back', 'ord:xr_pelvis', 'ord:pocus'] } },
       tx: [
@@ -1680,7 +1719,7 @@
       vbg: [{ r: ['pH 7.24、pCO₂ 56、HCO₃ 23、乳酸 4.2', 'pH 7.24, pCO₂ 56, HCO₃ 23, lactate 4.2'], abn: 1 }],
       cbc: [{ r: ['WBC 12,400、Hb 14.6、血小板 248,000', 'WBC 12,400, Hb 14.6, platelets 248,000'], abn: 1 }],
       ecg: [{ r: ['竇性心搏過速 138/分,沒有 ST 變化', 'Sinus tachycardia 138/min, no ST changes'], abn: 1 }],
-      cta_chest: [{ r: ['(減壓後)右側殘餘氣胸、右下肺挫傷;沒有主動脈損傷', '(After decompression) residual right pneumothorax and right lower lobe contusion; no aortic injury'], abn: 1 }]
+      cta_chest: [{ r: ['右側大量氣胸、右肺塌陷,縱膈向左偏移;右下肺挫傷;沒有主動脈損傷', 'Large right pneumothorax with a collapsed right lung and mediastinal shift to the left; right lower lobe contusion; no aortic injury'], abn: 1 }, { w: PTOK, r: ['(減壓後)右側殘餘氣胸、右下肺挫傷;沒有主動脈損傷', '(After decompression) residual right pneumothorax and right lower lobe contusion; no aortic injury'], abn: 1 }]
     },
     consult: {
       gs: [{ r: ['外傷科:臨床就是張力性氣胸,不要等片子。現在就在右邊第 5 肋間做手指胸廓造口,或直接放胸管;針刺減壓常常進不到胸腔,不要當首選。造口之後接著把胸管放好。我馬上下來。', 'Trauma surgery: clinically this is a tension pneumothorax, so do not wait for a film. Do a finger thoracostomy in the right 5th intercostal space now, or put a chest drain straight in; needles often fail to reach the pleural cavity and should not be the first choice. Follow the thoracostomy with a chest drain. I am on my way down.'] }],

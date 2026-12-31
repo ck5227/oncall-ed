@@ -11,7 +11,7 @@
   OC.SENIOR = { n: ['阿哲學長', 'Zhe (senior)'] };
 
   OC.cases.first_stroke = {
-    fam: 'ams', age: 74, sex: 'M', arrive: 'walk', cc: ['頭暈、走路不穩 2 小時', 'Dizziness and unsteady gait for 2 hours'],
+    fam: 'ams', age: 74, sex: 'M', arrive: 'walk', cc: ['頭暈、走路不穩約 1 小時', 'Dizziness and unsteady gait for about 1 hour'],
     story: 1, famSpr: 'fam_y',
     triage: { lv: 3, why: ['頭暈,生命徵象穩定,可自行行走', 'Dizziness, stable vital signs, walking unaided'] },
     course: [
@@ -61,8 +61,7 @@
     consult: {
       neuro: [
         { r: ['神經內科:我剛看到會診單,上面只寫頭暈。有沒有局部神經學症狀?最後正常時間是幾點?這兩件事確定了再打給我,我才能決定要不要啟動腦中風流程。', 'Neurology: I\'ve just seen the request, and it only says dizziness. Any focal neurological signs? What time was he last known well? Call me back with those two things so I can decide whether to activate the stroke pathway.'] },
-        { w: { any: ['hx:lkw', 'hx:lkw_tel'], done: ['pe:neuro'] }, r: ['神經內科:最後正常 15:30,有右側無力和語言障礙。啟動腦中風流程。請立刻做無顯影劑頭部 CT、量床邊血糖,我五分鐘內到床邊。抗凝血劑停了一週這件事很重要,謝謝你問到。', 'Neurology: Last known well 15:30, right-sided weakness and a language deficit. Activating the stroke pathway. Get a non-contrast head CT and a bedside glucose now; I\'ll be at the bedside in five minutes. The week off anticoagulation matters a lot. Thank you for asking.'] }
-,
+        { w: { any: ['hx:lkw', 'hx:lkw_tel'], done: ['pe:neuro'] }, r: ['神經內科:最後正常時間確認了,有右側無力和語言障礙。啟動腦中風流程。請立刻做無顯影劑頭部 CT、量床邊血糖,我五分鐘內到床邊。有沒有吃抗凝血劑、什麼時候停的,也請一併確認。', 'Neurology: Last known well is established, with right-sided weakness and a language deficit. Activating the stroke pathway. Get a non-contrast head CT and a bedside glucose now; I\'ll be at the bedside in five minutes. Please also confirm whether he takes an anticoagulant and when it was stopped.'] },
         { w: { any: ['hx:lkw', 'hx:lkw_tel'], done: ['pe:neuro', 'seen:ct_head'] }, r: ['神經內科:CT 沒有出血,我在床邊評估完了,還在時間窗內。請先重測血壓,太高要先降下來;血壓可以就開立血栓溶解,之後 24 小時內不要給抗血小板藥或抗凝血劑。收加護病房觀察。', 'Neurology: No bleed on the CT, and I\'ve assessed him at the bedside: he is still within the window. Recheck the blood pressure first and bring it down if it is too high; once it is acceptable, order thrombolysis, and no antiplatelets or anticoagulants for the next 24 hours. Admit to the ICU for monitoring.'] }
       ]
     },

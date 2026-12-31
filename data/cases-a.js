@@ -9,7 +9,7 @@
 
   /* ───────────── Clerk 練習:右上腹痛 ───────────── */
   OC.cases.abd_chole = {
-    fam: 'abd', age: 52, sex: 'F', arrive: 'walk', cc: ['右上腹痛 6 小時', 'RUQ pain for 6 hours'],
+    fam: 'abd', age: 52, sex: 'F', arrive: 'walk', cc: ['右上腹痛 12 小時', 'RUQ pain for 12 hours'],
     triage: { lv: 3, why: ['中度急性疼痛(7/10)合併發燒', 'Moderate acute pain (7/10) with fever'] },
     course: [{ v: { sbp: 138, dbp: 84, hr: 104, rr: 18, spo2: 98, t: 38.3, gcs: 15, pain: 7 } }],
     hx: [
@@ -44,8 +44,8 @@
       { id: 'wait', t: ['先觀察,不痛就不用檢查', 'Observe; no tests if pain settles'] },
       { id: 'scope', t: ['安排胃鏡', 'Arrange an upper endoscopy'] }
     ],
-    sbar: ['52 歲女性,油膩飲食後右上腹痛 6 小時合併發燒,Murphy 陽性,已知膽結石;初步診斷急性膽囊炎,須排除膽管炎,建議超音波與肝膽指數。',
-      '52-year-old woman with 6 hours of post-prandial RUQ pain and fever, positive Murphy sign and known gallstones. Working diagnosis acute cholecystitis; cholangitis must be excluded. I suggest ultrasound and LFTs.'],
+    sbar: ['52 歲女性,油膩飲食後右上腹痛 12 小時合併發燒,Murphy 陽性,已知膽結石;初步診斷急性膽囊炎,須排除膽管炎,建議超音波與肝膽指數。',
+      '52-year-old woman with 12 hours of post-prandial RUQ pain and fever, positive Murphy sign and known gallstones. Working diagnosis acute cholecystitis; cholangitis must be excluded. I suggest ultrasound and LFTs.'],
     rules: {
       dx: { core: ['cholecystitis'], syn: ['s_ruq'], must: ['cholangitis'] },
       tx: [{ l: ['提出正確的下一步:超音波+抽血', 'Proposes the right next step: ultrasound + labs'], w: { next: ['us_lab'] }, src: 'R14', why: ['TG18:臨床疑診後以影像確認', 'TG18: imaging confirms a clinical suspicion'] }],

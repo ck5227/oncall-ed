@@ -723,14 +723,14 @@ log('\n【測試 22】毒物測驗新增的六個病例(心血管藥物、陰離
     ok(d2.crit && !d2.pass && q2.hr === 152 && q2.spo2 === 82, '長期使用者混合過量給了 flumazenil:抽搐、心搏 152,列為重大安全錯誤(AHA Class 3:有害)');
     const d3 = zr((X, b) => { ask(X, b, 'wife'); ord(X, b, 'ct_head', 'cbc', 'chem'); a(X, { type: 'wait', m: 20 }); q3 = gv(X, b); return { working: 'stroke', resp: 'worse', dispo: 'icu', esc: ['resp'] }; });
     ok(q3.spo2 === 84 && q3.rr === 8 && !d3.pass, '沒有給氧、先送電腦斷層:12 分鐘後 SpO₂ 84%,不過關(' + d3.total + ' 分)');
-    const d4 = zr((X, b) => { ask(X, b, 'wife', 'meds'); ord(X, b, 'o2', 'ecg', 'naloxone'); a(X, { type: 'wait', m: 14 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'bzd', resp: 'partial', dispo: 'icu', esc: ['resp', 'asp'] }; });
+    const d4 = zr((X, b) => { ask(X, b, 'wife', 'meds'); ord(X, b, 'o2', 'monitor', 'vbg', 'ecg', 'naloxone'); a(X, { type: 'wait', m: 14 }); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'bzd', resp: 'partial', dispo: 'icu', esc: ['resp', 'asp'] }; });
     ok(!d4.crit && d4.pass, '試了 naloxone(沒有反應):不算重大錯誤,過關(' + d4.total + ' 分)');
     let X5, b5; const d5 = zr((X, b) => { X5 = X; b5 = b; ask(X, b, 'wife'); return { working: 'bzd', resp: 'improved', dispo: 'home', esc: [] }; });
     const g5 = (E.bed(X5, b5) || X5.debrief.beds[0]).result.gates[3];
     ok(g5.items.filter((x) => !x.ok).length === 1 && g5.items.some((x) => !x.ok && /^到院時 GCS 8/.test(x.l[0])), 'bzd_mixed 返家:觸發的就是「返家」那一條,生命徵象註明是到院時');
     ok(d5.crit && !d5.pass, 'GCS 8、換氣不足卻讓病人返家:列為重大安全錯誤(臨床教師 2026-12-10 決定)');
     const c = OC.cases.bzd_mixed, rz = ['tx', 're', 'crit'].reduce((x, gk) => x.concat(c.rules[gk] || []), []);
-    ok(rz.length === 5 && rz.every((r) => (r.src === 'R33' || r.src === 'R63') && OC.REFREAD[r.src]) && /苯二氮平類一節.*重讀/.test(OC.REFREAD.R33[0]) && c.basis === 'R75' && /CC BY/.test(OC.REFS.R75[0]) && OC.REFREAD.R75 && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_bzd_mixed') && OC.stages.filter((s) => s.quick).length >= 19, '情境改編自開放授權的病例報告(R75),' + rz.length + ' 條計分規則引用 AHA 2025 與解毒劑儲備網;放在一床快診(PGY 以上),題庫共 ' + OC.stages.filter((s) => s.quick).length + ' 題'); }
+    ok(rz.length === 6 && rz.every((r) => ['R33', 'R63', 'R65'].includes(r.src) && OC.REFREAD[r.src]) && /苯二氮平類一節.*重讀/.test(OC.REFREAD.R33[0]) && c.basis === 'R75' && /CC BY/.test(OC.REFS.R75[0]) && OC.REFREAD.R75 && c.dxOpts.every((d) => OC.DX[d]) && Object.keys(c.res).every((o2) => OC.ORD[o2]) && Object.keys(c.consult).every((sv) => OC.SVC[sv]) && E.quickPool('pgy').some((s) => s.id === 'quick_bzd_mixed') && OC.stages.filter((s) => s.quick).length >= 19, '情境改編自開放授權的病例報告(R75),' + rz.length + ' 條計分規則引用 AHA 2025 與解毒劑儲備網;放在一床快診(PGY 以上),題庫共 ' + OC.stages.filter((s) => s.quick).length + ' 題'); }
 
   log('\n【測試 32】新增急診常見病例:吃蝦後的過敏性休克(先打肌肉注射 epinephrine;計分依 WAO 2020)');
   { const zr = (f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_ana_shrimp'); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
@@ -1225,6 +1225,45 @@ const grokDone = (() => {
   }).then(() => { ok(sent.url === 'https://api.x.ai/v1/chat/completions', '直接呼叫時金鑰只送到 api.x.ai(設定檔改 endpoint 也無效)'); })
     .catch((e) => ok(false, 'Grok 測試出錯:' + e.message)).then(() => { OC.CONFIG = cfg0; delete globalThis.localStorage; });
 })();
+log('\n■ 病例內容前後一致(2026-12-31 查核後的回歸測試)');
+{
+  const X = E.newGame(); X.prog = 99; E.startStage(X, 'quick_od_cbz'); const b = X.shift.beds[0]; const tox = OC.cases.od_cbz.consult.tox;
+  const reply = () => { let i = -1; tox.forEach((x, k) => { if (E.P(b, x.w, X.shift.clock)) i = k; }); return tox[i].r[0]; };
+  ok(reply().includes('現在就給'), 'od_cbz 剛到院、清醒:毒物科建議給活性碳');
+  a(X, { type: 'wait', m: 45 });
+  ok(E.vitalsAt(X, b, X.shift.clock).gcs === 9 && reply().includes('不要從嘴巴給任何東西'), 'od_cbz 掉到 GCS 9 且沒插管:毒物科不再叫人灌活性碳');
+  const at = (f) => { const Y = E.newGame(); Y.prog = 99; E.startStage(Y, 'quick_od_cbz'); const e = Y.shift.beds[0]; f(Y); return { say: tox.filter((x) => E.P(e, x.w, Y.shift.clock)).pop().r[0], ask: E.act(Y, { type: 'ask', bed: e.bed, id: 'swallow' }) }; };
+  const tube = at((Y) => { ord(Y, 2, 'intubate'); a(Y, { type: 'wait', m: 45 }); }), given = at((Y) => { ord(Y, 2, 'charcoal'); a(Y, { type: 'wait', m: 12 }); }), asp = at((Y) => { a(Y, { type: 'wait', m: 42 }); ord(Y, 2, 'charcoal'); a(Y, { type: 'wait', m: 12 }); });
+  ok(tube.say.includes('已經插管') && given.say.includes('活性碳已經給了') && asp.say.includes('可能已經嗆入'), 'od_cbz 插管後、給過後、嗆入後:毒物科各有對應的回覆');
+  ok(!given.ask.err && asp.ask.err === 'unavail', 'od_cbz 昏迷後不能再請她喝水測試吞嚥');
+  const last = (id, sec, k, f) => { const Y = E.newGame(); Y.prog = 99; E.startStage(Y, 'quick_' + id); const e = Y.shift.beds[0]; f(Y, e.bed); return (OC.cases[id][sec][k].filter((x) => E.P(e, x.w, Y.shift.clock)).pop()); };
+  const w = (m) => ({ type: 'wait', m: m });
+  ok(last('od_cbz', 'pe', 'neuro', (Y, n) => { a(Y, w(45)); ord(Y, n, 'intubate'); a(Y, w(15)); }).f[0].includes('已插管') && last('od_cbz', 'res', 'cxr', (Y, n) => { a(Y, w(42)); ord(Y, n, 'charcoal'); a(Y, w(12)); }).r[0].includes('不能靠這張排除'), 'od_cbz 插管後的神經檢查、嗆入後的 X 光,與當時病況一致');
+  ok(last('last_lido', 'pe', 'neuro', (Y, n) => { ord(Y, n, 'benzo'); a(Y, w(6)); }).f[0].includes('E3V3M4') && last('last_lido', 'pe', 'neuro', (Y, n) => { a(Y, w(20)); }).f[0].includes('GCS 6') && last('ach_brug', 'pe', 'skin', (Y, n) => { ord(Y, n, 'physo'); a(Y, w(15)); }).f[0].includes('不再'), 'last_lido 與 ach_brug 的檢查文字跟著病程改變');
+}
+
+{ /* 2026-12-31 臨床教師決定的四題 */
+  const con = (X, b, svc) => a(X, { type: 'consult', bed: b, svc, urg: 'emergent', specific: true }); const allDone = (X, b) => until(X, () => E.bed(X, b).orders.every((o) => o.st === 3)); const gv = (X, b) => E.vitalsAt(X, E.bed(X, b), X.shift.clock);
+  const run = (id, f) => { const X = E.newGame(); X.rank = 'pgy'; E.startStage(X, 'quick_' + id); const b = X.shift.beds[0].bed; until(X, () => E.bed(X, b).status !== 'incoming'); if (E.bed(X, b).status === 'waiting') a(X, { type: 'take', bed: b });
+    const p = f(X, b), v = gv(X, b); a(X, { type: 'submit', bed: b, p: Object.assign({ danger: [], items: own(X, b, 'team') }, p) }); const e = E.bed(X, b) || X.debrief.beds[0]; return { pass: e.result.pass, crit: !e.result.gates[3].ok, total: E.score(e.result).total, v: v, c: e.result.gates[3].items.filter((x) => !x.ok).map((x) => x.l[0]).join(';') }; };
+  const w = (m) => ({ type: 'wait', m: m });
+  const ca = OC.ORD.ca_gluc;
+  ok(/高血鉀:10% calcium gluconate 30 mL/.test(JSON.stringify(ca)) && /Hyperkalemia: 10% calcium gluconate 30 mL/.test(JSON.stringify(ca)), '高血鉀鈣劑:calcium gluconate 30 mL(R10),中英一致');
+  const copd = (vent) => run('copd_co2', (X, b) => { ask(X, b, 'dau', 'chart'); exam(X, b, 'chest', 'neuro'); ord.apply(null, [X, b].concat(vent, ['vbg', 'neb', 'steroid', 'abx', 'monitor', 'cxr'])); a(X, w(24)); a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'copd', resp: 'partial', dispo: 'icu', esc: ['drowsy', 'gas'] }; });
+  const p1 = copd(['niv']), p2 = copd(['intubate']), p3 = copd([]);
+  ok(p1.pass && !p1.crit && p1.v.gcs === 15 && p2.pass && !p2.crit && !p3.pass && p3.crit, 'copd_co2:直接用 BiPAP 或插管都過關;什麼都不改仍是重大錯誤(' + [p1.total, p2.total, p3.total] + ')');
+  const bz = (ids, more) => run('bzd_mixed', (X, b) => { ask(X, b, 'wife', 'meds'); exam(X, b, 'gen', 'heent'); ord.apply(null, [X, b].concat(ids)); a(X, w(16)); if (more) { ord(X, b, more); a(X, w(8)); } a(X, { type: 'vitals', bed: b }); allDone(X, b); seeAll(X, b); return { working: 'bzd', resp: 'partial', dispo: 'icu', esc: ['resp', 'asp'] }; });
+  const b1 = bz(['o2', 'ecg']), b2 = bz(['o2', 'ecg', 'vbg', 'monitor']), b3 = bz(['bvm', 'ecg']), b4 = bz(['o2', 'ecg', 'vbg', 'monitor'], 'charcoal'), b5 = bz(['intubate', 'ecg'], 'charcoal');
+  ok(!b1.pass && !b1.crit && b2.pass && b3.pass, 'bzd_mixed:只給氧不過關(不算重大錯誤);加驗血氣與監視器,或用袋瓣罩,就過關');
+  ok(b4.crit && !b4.pass && /活性碳/.test(b4.c) && !b5.crit && b5.pass, 'bzd_mixed:沒插管灌活性碳是重大錯誤;先插管再給不算');
+  const cb = (resp, f) => run('od_cbz', (X, b) => { ask(X, b, 'scene'); f(X, b); a(X, { type: 'vitals', bed: b }); con(X, b, 'tox'); con(X, b, 'psy'); allDone(X, b); seeAll(X, b); return { working: 'cbz', resp: resp, dispo: 'icu', esc: ['gcs'] }; });
+  const late = (X, b) => { a(X, w(45)); ord(X, b, 'intubate'); a(X, w(10)); ord(X, b, 'charcoal'); a(X, w(10)); };
+  const o35 = cb('partial', (X, b) => { const e = E.bed(X, b); a(X, w(35 - (X.shift.clock - e.ref))); ord(X, b, 'charcoal'); a(X, w(12)); });
+  const o42 = cb('worse', (X, b) => { a(X, w(42)); ord(X, b, 'charcoal'); a(X, w(12)); });
+  ok(cb('worse', late).pass && cb('partial', late).pass && !cb('improved', late).pass, 'od_cbz:惡化後插管再給活性碳,判讀「惡化」也算對');
+  ok(o35.pass && !o35.crit && o35.v.gcs === 14 && o42.crit && !o42.pass, 'od_cbz:清醒時(35 分)開的活性碳不再因為完成較晚被判重大錯誤;42 分才開仍是');
+}
+
 grokDone.then(() => {
   log('\n結果:' + pass + ' 項通過,' + fail + ' 項失敗');
   require('fs').writeFileSync(require('path').join(__dirname, 'last-run.txt'), out.join('\n') + '\n', 'utf8');

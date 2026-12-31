@@ -223,7 +223,7 @@
     pe: { gen: [{ f: ['虛弱但清醒', 'Weak but alert'] }], ext: [{ f: ['左前臂動靜脈瘻管震顫良好;雙下肢輕度水腫', 'Good thrill over left forearm AV fistula; mild bilateral leg edema'], abn: 1 }], heart: [{ f: ['心搏過緩約 56/分', 'Bradycardic ~56/min'], abn: 1 }] },
     res: {
       chem: [{ r: ['K 6.8 mmol/L、Cr 9.4、Na 134(檢體無溶血)', 'K 6.8 mmol/L, Cr 9.4, Na 134 (non-hemolyzed)'], abn: 1, k: 1, imp: ['立即心電圖;有變化先給鈣', 'ECG now; calcium first if changes present'] }],
-      ecg: [{ r: ['T 波高尖、PR 延長、QRS 寬 130 ms', 'Peaked T waves, prolonged PR, QRS 130 ms'], abn: 1, k: 1 }, { w: { since: { ids: ['ca_gluc'], m: 3 } }, r: ['QRS 變窄至 100 ms,T 波仍高', 'QRS narrowed to 100 ms; T waves still tall'] }],
+      ecg: [{ r: ['T 波高尖、PR 延長、QRS 寬 145 ms', 'Peaked T waves, prolonged PR, QRS 145 ms'], abn: 1, k: 1 }, { w: { since: { ids: ['ca_gluc'], m: 3 } }, r: ['QRS 變窄至 110 ms,T 波仍高', 'QRS narrowed to 110 ms; T waves still tall'] }],
       poc_glu: [{ r: ['血糖 118 mg/dL', 'Glucose 118 mg/dL'] }]
     },
     consult: { nephro: [{ r: ['腎臟科:安排緊急血液透析,透析室 40 分鐘後可上機;先給鈣和 insulin。', 'Nephrology: Arranging emergency hemodialysis; machine ready in 40 minutes. Give calcium and insulin first.'] }] },
@@ -327,10 +327,10 @@
   OC.cases.l_trop = {
     fam: 'cp', age: 61, sex: 'M', arrive: 'walk', cc: ['胸悶已緩解,等第二次 troponin', 'Chest tightness resolved; awaiting second troponin'],
     triage: { lv: 3, why: ['胸悶已緩解,生命徵象穩定', 'Chest tightness resolved, stable vital signs'] },
-    pre: { orders: [['ecg', -70], ['trop', -110], ['trop', -42]], hx: ['hpi'], seen: ['ecg', 'trop'] },
+    pre: { orders: [['ecg', -118], ['trop', -110], ['trop', -42]], hx: ['hpi'], seen: ['ecg', 'trop'] },
     course: [{ v: { sbp: 136, dbp: 82, hr: 78, rr: 16, spo2: 98, t: 36.5, gcs: 15, pain: 0 } }],
     hx: [
-      h('hpi', 'chart', ['查閱:白班紀錄', 'Review: day-shift notes'], ['休息時胸悶 20 分鐘,到院已緩解。第一次 hs-cTnT 18 ng/L,ECG 無 ST 變化。高血壓、抽菸。', 'Twenty minutes of chest tightness at rest, resolved on arrival. First hs-cTnT 18 ng/L; ECG without ST changes. Hypertension, smoker.'], { k: 1 }),
+      h('hpi', 'chart', ['查閱:白班紀錄', 'Review: day-shift notes'], ['休息時胸悶 20 分鐘,到院已緩解。第一次 hs-cTnT 18 ng/L,ECG 無 ST 變化。高血壓、抽菸。無 aspirin 過敏、無出血病史。', 'Twenty minutes of chest tightness at rest, resolved on arrival. First hs-cTnT 18 ng/L; ECG without ST changes. Hypertension, smoker. No aspirin allergy, no bleeding history.'], { k: 1 }),
       h('now', 'pt', ['現在還會悶嗎?', 'Any tightness now?'], ['現在不會。醫生,我可以回家了嗎?', 'Not now. Doctor, can I go home?'])
     ],
     pe: { heart: [{ f: ['心律規則,無雜音', 'Regular rhythm, no murmur'] }], chest: [{ f: ['呼吸音清晰', 'Clear breath sounds'] }] },
